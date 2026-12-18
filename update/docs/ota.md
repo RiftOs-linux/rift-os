@@ -138,8 +138,9 @@ On the PC, `rift-update` verifies the bundle before trusting any of it:
    `rift-ota.json` must parse as schema 1 with the same version as the
    release tag and a channel consistent with the prerelease state.
 4. Every package entry is checked for safe name/file/digest/size, its asset
-   must exist on the release, and `SHA256SUMS` must agree with the
-   manifest's `sha256`.
+   must exist on the release with an `https://` URL, and `SHA256SUMS` must
+   agree with the manifest's `sha256`. This covers all listed packages, not
+   only the ones pending on this machine.
 5. The new verified small files replace `/var/lib/rift-update/ota/cache/<tag>/`
    atomically. A failed fetch or bad signature leaves any previously
    verified cache untouched.
@@ -425,11 +426,11 @@ present on `ubuntu-24.04`).
 
 ## Tests
 
-- `update/tests/test_ota.py`: 77 tests covering manifest/signature
+- `update/tests/test_ota.py`: 81 tests covering manifest/signature
   verification, tampering, semver/channel selection, rate-limit handling,
   ETag/caching, resumable/atomic downloads, merge with apt, start-up install
   including staged checksum failures, state schema and CLI.
-- `update/tests` (full suite): `782 passed, 1 xfailed`.
+- `update/tests` (full suite): `786 passed, 1 xfailed`.
 - `settings/tests`: `update_surfaces`, `updatepage` and `updatestatus`
   targets pass (OTA parsing/defaults, channel/auto-check actions,
   download-now, QML surface checks).

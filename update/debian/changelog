@@ -1,3 +1,14 @@
+rift-update (1.0.8+rift3) resolute; urgency=medium
+
+  * Refuse an OTA release as a whole when any package listed in its signed
+    manifest has no release asset, an unsafe asset name, or a SHA256SUMS
+    line that disagrees with the manifest, even if that package is not
+    pending on this machine. Package file names must be GitHub-safe; the
+    publisher now writes `~`, `:` and similar characters as `.` in asset
+    names while keeping the Debian version unchanged.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Fri, 18 Dec 2026 00:00:00 +0000
+
 rift-update (1.0.8+rift2) resolute; urgency=medium
 
   * Rift OS updates from GitHub Releases: Rift Update checks the signed

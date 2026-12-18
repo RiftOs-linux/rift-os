@@ -559,6 +559,12 @@ def test_ota_manifest_notes_and_body_fallback():
                                   "file": "a.rpm", "sha256": "0" * 64, "size": 1, "kind": "system"}]),
      "v2.0.1", "stable", "2.0", {}, "invalid"),
     (manifest("2.0.1", packages=[{"name": "rift-desktop", "version": "2.0.1",
+                                  "file": "a_2.0.1~1_amd64.deb", "sha256": "0" * 64, "size": 1, "kind": "system"}]),
+     "v2.0.1", "stable", "2.0", {}, "invalid"),
+    (manifest("2.0.1", packages=[{"name": "rift-desktop", "version": "2.0.1",
+                                  "file": "a_2.0.1:1_amd64.deb", "sha256": "0" * 64, "size": 1, "kind": "system"}]),
+     "v2.0.1", "stable", "2.0", {}, "invalid"),
+    (manifest("2.0.1", packages=[{"name": "rift-desktop", "version": "2.0.1",
                                   "file": "a.deb", "sha256": "zz", "size": 1, "kind": "system"}]),
      "v2.0.1", "stable", "2.0", {}, "invalid"),
     (manifest("2.0.1", packages=[{"name": "rift-desktop", "version": "2.0.1",
@@ -746,6 +752,38 @@ def test_network_failure_keeps_the_prepared_release_and_staged_files(ota):
     assert st.phase == "ready" and st.readyId == ready
     assert st.ota["error"] == "server" and st.ota["available"] is True
     assert os.path.exists(path)
+
+
+def test_a_release_is_refused_when_any_listed_package_asset_is_missing(ota):
+    github = ota["github"]
+    # rift-desktop 2.0.0 is already installed, so it is not pending; its
+    # asset must still be present because the manifest entry lists it.
+    rel = github.add_release("v2.0.1", packages=[
+        ("rift-desktop", "2.0.0", "system"), ("rift-settings", None, "app")])
+    rel["release"]["assets"] = [a for a in rel["release"]["assets"]
+                                if a["name"] != "rift-desktop_2.0.0_amd64.deb"]
+    st = ru.check(ru.State(), now=1000.0)
+    assert st.ota["error"] == "invalid"
+    assert "release is missing rift-desktop_2.0.0_amd64.deb" in st.ota["detail"]
+    assert st.pending == [] and st.phase == "error"
+    assert st.error["code"] == "ota-invalid"
+
+
+def test_a_release_is_refused_when_any_listed_package_disagrees_with_sums(ota):
+    github = ota["github"]
+    # The non-pending package's SHA256SUMS line is signed, but differs from
+    # the manifest's sha256: the bundle as a whole is inconsistent.
+    def break_desktop(files, text):
+        old = sha256(files["rift-desktop_2.0.0_amd64.deb"]).encode()
+        return text.replace(old, b"0" * 64)
+    github.add_release("v2.0.1", packages=[
+        ("rift-desktop", "2.0.0", "system"), ("rift-settings", None, "app")],
+        sums_mutator=break_desktop)
+    st = ru.check(ru.State(), now=1000.0)
+    assert st.ota["error"] == "invalid"
+    assert "rift-desktop_2.0.0_amd64.deb does not match SHA256SUMS" in st.ota["detail"]
+    assert st.pending == [] and st.phase == "error"
+    assert st.error["code"] == "ota-invalid"
 
 
 def test_a_tampered_release_is_refused_and_drops_the_pending_set(ota):

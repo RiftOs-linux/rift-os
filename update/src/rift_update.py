@@ -2458,7 +2458,7 @@ def _ota_parse_manifest(data, release, channel, current, installed):
         if not isinstance(pver, str) or not pver:
             raise OtaError("invalid", f"bad version for {name}")
         if not isinstance(filename, str) or os.path.basename(filename) != filename \
-                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_~:-]*\.deb", filename):
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]*\.deb", filename):
             raise OtaError("invalid", f"bad package file name: {filename!r}")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
             raise OtaError("invalid", f"bad sha256 for {name}")
@@ -2556,16 +2556,20 @@ def _ota_read_bundle(directory, tag, release, channel, current, assets, cached=F
         raise OtaError("invalid", "rift-ota.json does not match SHA256SUMS")
     installed = dpkg_installed()
     meta, pending = _ota_parse_manifest(manifest_data, release, channel, current, installed)
-    for entry in pending:
-        asset = assets.get(entry["file"])
+    # Validate every package the signed manifest lists, not only the ones
+    # pending on this machine, so an incomplete or inconsistent release is
+    # refused as a whole (a package may be pending on another installed set).
+    for package in manifest_data["packages"]:
+        filename = package["file"]
+        asset = assets.get(filename)
         if not asset:
-            raise OtaError("invalid", f"release is missing {entry['file']}")
-        if sums.get(entry["file"]) != entry["sha256"]:
-            raise OtaError("invalid", f"{entry['file']} does not match SHA256SUMS")
-        url = asset.get("browser_download_url")
-        if not _ota_allowed_url(url):
-            raise OtaError("invalid", f"unsafe download URL for {entry['file']}")
-        entry["url"] = url
+            raise OtaError("invalid", f"release is missing {filename}")
+        if sums.get(filename) != package["sha256"].lower():
+            raise OtaError("invalid", f"{filename} does not match SHA256SUMS")
+        if not _ota_allowed_url(asset.get("browser_download_url")):
+            raise OtaError("invalid", f"unsafe download URL for {filename}")
+    for entry in pending:
+        entry["url"] = assets[entry["file"]]["browser_download_url"]
     return meta, pending
 
 

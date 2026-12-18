@@ -108,7 +108,7 @@ Each `packages` entry:
 |---|---|---|
 | `name` | yes | Debian package name: `[a-z0-9][a-z0-9+.-]*` |
 | `version` | yes | Debian package version string; compared with the installed version to skip packages already current |
-| `file` | yes | release asset name: `[A-Za-z0-9][A-Za-z0-9.+_~:-]*\.deb`, no path |
+| `file` | yes | release asset name: `[A-Za-z0-9][A-Za-z0-9.+_-]*\.deb`, no path; `prepare` maps Debian version characters GitHub rewrites (`~`, `:` and the like) to `.`, e.g. `0.5~beta1+rift1` becomes `0.5.beta1+rift1`, while the entry's `version` stays the real Debian version |
 | `sha256` | yes | 64 hex digits, lower-case recommended |
 | `size` | yes | integer bytes, `1 .. 2 GiB` |
 | `kind` | no | `kernel`, `driver`, `security`, `app` or `system`; default `system` |
@@ -360,6 +360,10 @@ exactly the packages to ship), reads `Package`, `Version` and
   prerelease version (`2.1.0-beta.1`); the tag is `v` + version;
 - package names, file names, architecture (target arch or `all`), package
   count (at most 200), duplicate names/files and the 2 GiB asset limit;
+  package copies get the same file names GitHub gives release assets
+  (`~`, `:` and other special characters become `.`), collisions are
+  refused, and the manifest records those safe file names while `version`
+  keeps the original Debian version;
 - optional `--min-version`, `--max-version`, `--published-at`, `--arch`,
   `--kind NAME=KIND` (repeated) and `--notes`/`--notes-file`.
 
@@ -427,9 +431,9 @@ present on `ubuntu-24.04`).
 - `settings/tests`: `update_surfaces`, `updatepage` and `updatestatus`
   targets pass (OTA parsing/defaults, channel/auto-check actions,
   download-now, QML surface checks).
-- `iso/tools/tests/test_publish_ota.py`: 10 tests covering bundle
-  creation, signing, verification, tamper detection, upload commands and
-  CLI.
+- `iso/tools/tests/test_publish_ota.py`: 13 tests covering bundle
+  creation, GitHub-safe asset naming, signing, verification, tamper
+  detection, upload commands and CLI.
 
 Run them with:
 

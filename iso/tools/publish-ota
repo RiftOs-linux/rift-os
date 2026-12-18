@@ -13,6 +13,10 @@
 their SHA-256 and size), writes `SHA256SUMS` over the manifest and every
 package, and signs it detached as `SHA256SUMS.asc` with the archive key
 from release.conf (or the environment). It never touches the network.
+Package copies use GitHub's release-asset file names (`~` and `:` become
+`.`, as GitHub rewrites them on upload), so manifest names match the
+assets that are actually stored; the Debian version inside the package is
+unchanged.
 
 `upload` attaches the manifest, SHA256SUMS, signature and packages to the
 GitHub release tagged `v<version>`. A prerelease version (for example
@@ -44,6 +48,9 @@ import rift_publish as rp  # noqa: E402
 SEMVER = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$")
 PACKAGE_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]*$")
 PACKAGE_FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_~:-]*\.deb$")
+ASSET_FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]*\.deb$")
+# Characters GitHub Releases rewrites in asset names (gh's sanitizeFileName).
+GITHUB_UNSAFE = re.compile(r"[^A-Za-z0-9\-_+@]+")
 KINDS = ("kernel", "driver", "security", "app", "system")
 CHANNELS = ("stable", "beta")
 DEFAULT_REPO = "RiftOs-linux/releases"
@@ -54,6 +61,21 @@ SIGNATURE = "SHA256SUMS.asc"
 
 def fail(message):
     raise rp.PublishError(message)
+
+
+def github_asset_name(name):
+    """The file name GitHub Releases stores an uploaded asset under.
+
+    GitHub rewrites special characters (``~``, ``:`` and so on) to ``.``,
+    collapses runs of them and trims leading/trailing dots. Do the same in
+    the bundle so the manifest and SHA256SUMS name the asset GitHub hosts,
+    while the package's Debian version keeps its original ``~``/epoch."""
+    value = GITHUB_UNSAFE.sub(".", name).strip(".")
+    if value != name and "." not in value:
+        value = "default." + value
+    if not ASSET_FILE.match(value):
+        fail(f"package file name cannot be made safe for a GitHub release asset: {name}")
+    return value
 
 
 def normalise_version(version):
@@ -192,6 +214,7 @@ def build_bundle(version, channel, deb_dir, out, notes="", min_version="", max_v
         for deb in debs:
             if not PACKAGE_FILE.match(deb.name):
                 fail(f"package file name is not safe for a release asset: {deb.name}")
+            asset = github_asset_name(deb.name)
             name, pver, parch = deb_metadata(deb)
             if not PACKAGE_NAME.match(name):
                 fail(f"{deb.name}: bad package name {name!r}")
@@ -199,21 +222,23 @@ def build_bundle(version, channel, deb_dir, out, notes="", min_version="", max_v
                 fail(f"{deb.name}: no package version")
             if parch not in (arch, "all"):
                 fail(f"{deb.name}: architecture {parch!r} is not {arch!r} or all")
-            if name in seen_names or deb.name in seen_files:
+            if name in seen_names:
                 fail(f"duplicate package {name} / {deb.name}")
+            if asset in seen_files:
+                fail(f"package file names collide as GitHub asset {asset}: {deb.name}")
             if len(seen_names) >= 200:
                 fail("a release carries at most 200 packages (rift-update's limit)")
             if deb.stat().st_size > 2 * 1024 ** 3:
                 fail(f"{deb.name}: larger than the 2 GiB release asset limit")
             seen_names.add(name)
-            seen_files.add(deb.name)
-            target = tmp / deb.name
+            seen_files.add(asset)
+            target = tmp / asset
             shutil.copy2(deb, target)
             digest = rp.sha256(target)
             packages.append({
                 "name": name,
                 "version": pver,
-                "file": deb.name,
+                "file": asset,
                 "sha256": digest,
                 "size": target.stat().st_size,
                 "kind": kinds.get(name, "system"),
@@ -293,10 +318,16 @@ def verify_bundle(out, keyring=rp.KEYRING):
         fail(f"{MANIFEST} is not valid JSON: {exc}")
     if not isinstance(manifest, dict) or not isinstance(manifest.get("packages"), list):
         fail(f"{MANIFEST} has no package list")
+    seen_files = set()
     for p in manifest["packages"]:
         if not isinstance(p, dict) or not isinstance(p.get("file"), str):
             fail(f"{MANIFEST} has a bad package entry")
         name = p["file"]
+        if not ASSET_FILE.match(name) or github_asset_name(name) != name:
+            fail(f"{MANIFEST} package file is not a safe GitHub release asset name: {name!r}")
+        if name in seen_files:
+            fail(f"{MANIFEST} has duplicate package file {name}")
+        seen_files.add(name)
         path = out / name
         if not path.is_file():
             fail(f"bundle is missing {name}")

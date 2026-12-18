@@ -142,6 +142,48 @@ class OtaBundleTests(unittest.TestCase):
         self.assertEqual(assets[:3], [out / po.MANIFEST, out / po.CHECKSUMS, out / po.SIGNATURE])
         self.assertEqual(assets[3:], [out / p["file"] for p in manifest["packages"]])
 
+    def test_prepare_uses_github_safe_asset_names(self):
+        # GitHub rewrites "~" and ":" in uploaded asset names to "."; the
+        # bundle files, manifest and SHA256SUMS must already use those names
+        # while the Debian versions inside the packages stay unchanged.
+        self.deb("rift-wine", "11.22-1~rift4")
+        self.deb("librift-archive0", "0.5~beta1+rift1")
+        self.deb("rift-epoch", "1:2.0-1")
+        manifest = self.build("2.1.0-beta.1", "beta")
+        by_name = {p["name"]: p for p in manifest["packages"]}
+        self.assertEqual(by_name["rift-wine"]["version"], "11.22-1~rift4")
+        self.assertEqual(by_name["rift-wine"]["file"], "rift-wine_11.22-1.rift4_amd64.deb")
+        self.assertEqual(by_name["librift-archive0"]["version"], "0.5~beta1+rift1")
+        self.assertEqual(by_name["librift-archive0"]["file"],
+                         "librift-archive0_0.5.beta1+rift1_amd64.deb")
+        self.assertEqual(by_name["rift-epoch"]["version"], "1:2.0-1")
+        self.assertEqual(by_name["rift-epoch"]["file"], "rift-epoch_1.2.0-1_amd64.deb")
+        for p in manifest["packages"]:
+            self.assertEqual(po.github_asset_name(p["file"]), p["file"])
+            self.assertTrue((self.out / p["file"]).is_file(), p["file"])
+            self.assertEqual(rp.sha256(self.out / p["file"]), p["sha256"])
+        self.assertEqual(sorted(x.name for x in self.out.glob("*.deb")),
+                         sorted(p["file"] for p in manifest["packages"]))
+        sums = sorted(line.split("  ", 1)[1]
+                      for line in (self.out / po.CHECKSUMS).read_text(encoding="utf-8").splitlines())
+        self.assertEqual(sums, sorted([po.MANIFEST] + [p["file"] for p in manifest["packages"]]))
+        self.assertEqual(po.verify_bundle(self.out, self.keyring), manifest)
+        _, _, upload = po.upload_commands("2.1.0-beta.1", "beta", self.out, keyring=self.keyring)
+        self.assertFalse(any("~" in a or ":" in a for a in upload), upload)
+        self.assertIn(str(self.out / "rift-wine_11.22-1.rift4_amd64.deb"), upload)
+        self.assertEqual(po.github_asset_name("pkg_1..2_amd64.deb"), "pkg_1.2_amd64.deb")
+
+    def test_prepare_rejects_asset_name_collisions(self):
+        self.deb("rift-a", "1~1")
+        b = self.deb("rift-b", "2.0")
+        # Different package metadata, but both file names become
+        # rift-a_1.1_amd64.deb once GitHub-safe characters are applied.
+        shutil.copy(b, self.debs / "rift-a_1.1_amd64.deb")
+        b.unlink()
+        with self.assertRaisesRegex(rp.PublishError, "collide"):
+            self.build()
+        self.assertFalse(self.out.exists())
+
     def test_unsplit_versions_are_stable_and_prereleases_are_beta(self):
         self.deb("rift-system", "2.0.1")
         self.assertEqual(po.channel_of("v2.0.1", "stable"), ("2.0.1", "stable", "v2.0.1"))
@@ -244,6 +286,21 @@ class OtaBundleTests(unittest.TestCase):
         out = fresh()
         (out / po.CHECKSUMS).write_text((out / po.CHECKSUMS).read_text() + "0" * 64 + "  extra\n")
         with self.assertRaisesRegex(rp.PublishError, "does not verify"):
+            po.verify_bundle(out, self.keyring)
+
+    def test_verify_rejects_an_unsafe_manifest_file_name(self):
+        self.deb("rift-system", "2.0.1")
+        manifest = self.build()
+        out = self.out
+        raw = out / "rift-system_2.0.1_amd64.deb"
+        unsafe = out / "rift-system_2.0.1~1_amd64.deb"
+        raw.rename(unsafe)
+        manifest["packages"][0]["file"] = unsafe.name
+        (out / po.MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+        self.signed_sums(out,
+                         f"{rp.sha256(out / po.MANIFEST)}  {po.MANIFEST}\n"
+                         f"{manifest['packages'][0]['sha256']}  {unsafe.name}\n")
+        with self.assertRaisesRegex(rp.PublishError, "not a safe GitHub release asset"):
             po.verify_bundle(out, self.keyring)
 
     def test_verify_checks_the_manifest_and_its_checksum_lines(self):

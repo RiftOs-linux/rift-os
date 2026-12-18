@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Description": "Window decoration using the Rift visual style for the Plasma Desktop",
+        "Description[fr]": "Décorations de fenêtres utilisant le style visuel Rift pour le bureau Plasma",
+        "EnabledByDefault": true,
+        "Name": "Rift",
+        "Name[fr]": "Rift"
+    },
+    "X-KDE-ConfigModule": "kcm_riftdecoration",
+    "org.kde.kdecoration3": {
+        "blur": false,
+        "recommendedBorderSize": "None"
+    }
+}

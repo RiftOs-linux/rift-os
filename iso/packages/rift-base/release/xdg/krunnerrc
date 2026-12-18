@@ -1,0 +1,5 @@
+# Start menu search defaults. Apps to get come from Rift Store, under its
+# own "Rift Store" entry; settings come from Rift Settings' own entry.
+[Plugins]
+krunner_appstreamEnabled=false
+krunner_systemsettingsEnabled=false

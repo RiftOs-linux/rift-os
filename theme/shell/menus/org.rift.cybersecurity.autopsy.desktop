@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Autopsy
+Name[fr]=Autopsy
+Comment=Digital forensic case analysis.
+Comment[fr]=Analyse de dossiers de criminalistique numérique.
+Exec=autopsy
+Icon=utilities-log-viewer
+Terminal=false
+Categories=Utility;Security;
+StartupNotify=true

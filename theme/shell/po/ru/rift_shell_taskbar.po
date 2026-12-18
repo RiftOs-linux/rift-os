@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_taskbar\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Running apps"
+msgstr "Запущенные приложения"
+
+msgid "Show more apps"
+msgstr "Показать больше приложений"
+
+msgid "Move the focus to the taskbar"
+msgstr "Переместить фокус на панель задач"
+
+msgid "%1 new item"
+msgid_plural "%1 new items"
+msgstr[0] "%1 новый элемент"
+msgstr[1] "%1 новых элемента"
+msgstr[2] "%1 новых элементов"
+
+msgid "Pin to taskbar"
+msgstr "Закрепить на панели задач"
+
+msgid "Unpin from taskbar"
+msgstr "Открепить от панели задач"
+
+msgid "Close window"
+msgstr "Закрыть окно"
+
+msgid "Close all windows"
+msgstr "Закрыть все окна"
+
+msgid "Recent"
+msgstr "Недавние"
+
+msgid "Tasks"
+msgstr "Задачи"
+
+msgid "End task"
+msgstr "Снять задачу"
+
+msgid "Task Manager"
+msgstr "Диспетчер задач"
+
+msgid "Taskbar settings"
+msgstr "Параметры панели задач"

@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "riftsetupchoices"
+interface:  "python"
+script:     "main.py"

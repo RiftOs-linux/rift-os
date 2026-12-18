@@ -1,0 +1,13 @@
+[Unit]
+Description=Finish the first start of Rift
+ConditionPathExists=/var/lib/rift-first-start/done
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/var/lib/rift-first-start/rift-first-start cleanup
+TimeoutStartSec=5min
+
+[Install]
+WantedBy=multi-user.target

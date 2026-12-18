@@ -1,0 +1,14 @@
+opt/rift-wine/bin
+opt/rift-wine/lib/wine/x86_64-unix
+opt/rift-wine/lib/wine/x86_64-windows
+opt/rift-wine/share/applications
+opt/rift-wine/share/wine/fonts
+opt/rift-wine/share/wine/nls
+opt/rift-wine/share/wine/wine.inf
+opt/rift-wine/share/wine/winmd
+usr/bin
+usr/lib
+usr/share/applications
+usr/share/pipewire
+usr/share/rift
+var/lib/rift

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <!-- The clock's options live in riftshellrc (ShellSettings). This file
+       keeps what the applet remembers for itself. -->
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- when the notification centre was last opened (ISO date and time):
+         what came after counts on the bell -->
+    <entry name="lastRead" type="String">
+      <default></default>
+    </entry>
+    <!-- the length picked on the Focus strip, in minutes -->
+    <entry name="focusMinutes" type="Int">
+      <default>30</default>
+      <min>5</min>
+      <max>240</max>
+    </entry>
+    <entry name="calendarCollapsed" type="Bool">
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

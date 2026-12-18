@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+ </defs>
+ <g id="g7" transform="matrix(1.2709087,0,0,1.2709087,-9.2396649,-5.8554779)" style="stroke-width:0.786839">
+  <path style="fill:currentColor;stroke:currentColor;stroke-width:4.19647;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" d="m 32,38.211791 2.2e-5,-26.522928" id="path4" class="ColorScheme-Text" />
+  <path style="fill:currentColor;stroke:currentColor;stroke-width:4.19648;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" d="m 48.767434,22.283657 2.2e-5,-5.187533" id="path5" class="ColorScheme-Text" />
+  <path style="fill:currentColor;stroke:currentColor;stroke-width:4.19647;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" d="m 32.000022,11.688863 16.767435,5.407261" id="path6" class="ColorScheme-Text" />
+  <ellipse style="fill:none;stroke:currentColor;stroke-width:4.19647;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="path7" cx="24.065239" cy="39.541161" rx="7.934782" ry="8.3422766" class="ColorScheme-Text" />
+ </g>
+</svg>

@@ -1,0 +1,67 @@
+# Brazilian Portuguese for Rift (rift_shell_desktopmenu).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_desktopmenu\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "View"
+msgstr "Exibir"
+
+msgid "Large icons"
+msgstr "Ícones grandes"
+
+msgid "Medium icons"
+msgstr "Ícones médios"
+
+msgid "Small icons"
+msgstr "Ícones pequenos"
+
+msgid "Auto arrange icons"
+msgstr "Organizar ícones automaticamente"
+
+msgid "Align icons to grid"
+msgstr "Alinhar ícones à grade"
+
+msgid "Show desktop icons"
+msgstr "Mostrar ícones da área de trabalho"
+
+msgid "Sort by"
+msgstr "Classificar por"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Item type"
+msgstr "Tipo de item"
+
+msgid "Date modified"
+msgstr "Data de modificação"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "New"
+msgstr "Novo"
+
+msgid "Display settings"
+msgstr "Configurações de tela"
+
+msgid "Personalize"
+msgstr "Personalizar"
+
+msgid "Open in Terminal"
+msgstr "Abrir no Terminal"
+
+msgid "Task Manager"
+msgstr "Gerenciador de Tarefas"
+
+msgid "Taskbar settings"
+msgstr "Configurações da barra de tarefas"
+

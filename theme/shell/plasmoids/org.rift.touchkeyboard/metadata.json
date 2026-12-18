@@ -1,0 +1,23 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Rift OS"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Open and close the on-screen keyboard",
+        "Description[fr]": "Ouvrir et fermer le clavier à l'écran",
+        "EnabledByDefault": true,
+        "Icon": "input-keyboard-virtual",
+        "Id": "org.rift.touchkeyboard",
+        "License": "GPL-3.0-or-later",
+        "Name": "On-screen keyboard",
+        "Name[fr]": "Clavier à l'écran",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

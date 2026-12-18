@@ -1,0 +1,244 @@
+# System defaults for every user (installed to /etc/xdg/kdeglobals).
+# A user's own ~/.config/kdeglobals wins over every key here, so these
+# only decide what a new account starts with.
+
+[KDE]
+LookAndFeelPackage=org.rift.night.desktop
+# Day and night themes for "Change with the time of day" in Settings.
+# Off by default: Rift starts dark and stays dark until the user asks.
+DefaultDarkLookAndFeel=org.rift.night.desktop
+DefaultLightLookAndFeel=org.rift.day.desktop
+AutomaticLookAndFeel=false
+# Rift's own drawing of buttons, menus and scroll bars. Plasma falls back
+# to Breeze when the style is not installed.
+widgetStyle=Rift
+# Normal speed; Settings' "Animation effects" writes 0 to turn them off.
+AnimationDurationFactor=1
+contrast=4
+
+[General]
+ColorScheme=RiftNight
+# No AccentColor: with one, Plasma blends the accent into the scheme
+# (70 % over the view) and replaces the gray tuned in it. A colour
+# picked in Settings is written as a whole scheme by rift-accent.
+accentActiveTitlebar=false
+shadeSortColumn=true
+TitlebarIsAccentColored=false
+# Inter, sized so it reads like the text people know from Windows
+# (Inter is larger than other fonts at the same size).
+font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Inter,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Inter,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Cascadia Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+# Links and "Open in browser" go to Firefox.
+BrowserApplication=firefox.desktop
+# "Open terminal here" and the terminal shortcut use Rift's terminal;
+# while it is not installed, Plasma opens Konsole instead.
+# konsole, not rift-terminal. The Rift terminal is not written: its
+# folder does not exist in apps/ and its stanza was removed from
+# apps/debian/control on 2026-11-06 because the package shipped empty.
+# Pointing Plasma at a binary nothing provides makes every "Open
+# Terminal Here" do nothing, silently. konsole is what the image
+# installs (rift-base/debian/control). Put rift-terminal back the day
+# apps declares it again -- iso/tools/tests/test_staged_packages.py
+# fails until the two agree.
+TerminalApplication=konsole
+# And this one too. TerminalService is the OTHER half: KDE reads the
+# .desktop id from it, and org.rift.terminal.desktop is provided by
+# nothing either. Fixing TerminalApplication alone left the desktop
+# pointed at a missing service -- found on 2026-11-06 by the theme test
+# that froze both keys, after a first fix that only changed one.
+TerminalService=org.kde.konsole.desktop
+
+[WM]
+activeFont=Inter,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1
+activeBackground=20,20,20
+activeBlend=20,20,20
+activeForeground=241,241,241
+inactiveBackground=20,20,20
+inactiveBlend=20,20,20
+inactiveForeground=149,149,149
+
+[Icons]
+Theme=Rift-Dark
+
+[Sounds]
+Theme=rift
+
+# Settings > Personalisation > Colours > Transparency effects. Off: Rift's
+# own windows stop blurring what is behind them and paint opaque (Settings
+# also turns off the compositor's blur and contrast, which makes Plasma
+# use the opaque drawings of its style). Written with KConfig's Notify
+# flag, open windows follow at once.
+[Rift]
+TransparencyEffects=true
+
+# Qt Quick's own default, named so the Plasma platform theme does not open
+# an OpenGL context in every program at start just to test it: helpers
+# that never draw a Qt Quick window kept the graphics driver loaded.
+[QtQuickRendererSettings]
+SceneGraphBackend=opengl
+
+# The file dialog of an application that does not use the desktop's own
+# one: details view, the path as buttons and the places on the left.
+[KFileDialog Settings]
+View Style=Detail
+Breadcrumb Navigation=true
+Show Speedbar=true
+# The places on the left as Windows draws its navigation pane: small
+# icons, names in full. Left to itself the pane grows its icons to 32 px
+# and more and cuts "Documents" and "Downloads" short.
+Places Icons Auto-resize=false
+Places Icons Static Size=16
+Speedbar Width=200
+
+# Stock applications keep their own name, icon and licence, but lose the
+# menu entries that send people to KDE's website: about KDE, report a
+# bug, donate, the online handbook, "What's this?", the language switch
+# and "Get new..." downloads. Rift's own apps have an About page instead.
+[KDE Action Restrictions]
+action/help_about_app=false
+action/help_about_kde=false
+action/help_report_bug=false
+action/help_donate=false
+action/help_contents=false
+action/help_whats_this=false
+action/switch_application_language=false
+ghns=false
+
+# The Rift Night colours, the same as colors/RiftNight.colors (the tests
+# check it). They are written out here because a program that reads only
+# kdeglobals, outside a Plasma session, would otherwise get Plasma's
+# built-in light colours from a file that just names the scheme.
+[ColorEffects:Disabled]
+Color=20,20,20
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.55
+ContrastEffect=1
+IntensityAmount=0
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=false
+Color=20,20,20
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0
+ContrastEffect=0
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=44,44,44
+BackgroundNormal=38,38,38
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=180,180,180
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=241,241,241
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185
+
+[Colors:Complementary]
+BackgroundAlternate=16,16,16
+BackgroundNormal=20,20,20
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=180,180,180
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=241,241,241
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185
+
+[Colors:Header]
+BackgroundAlternate=16,16,16
+BackgroundNormal=20,20,20
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=180,180,180
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=241,241,241
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185
+
+[Colors:Header][Inactive]
+BackgroundAlternate=16,16,16
+BackgroundNormal=20,20,20
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=149,149,149
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=149,149,149
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185
+
+[Colors:Selection]
+BackgroundAlternate=92,92,92
+BackgroundNormal=107,107,107
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=255,255,255
+ForegroundInactive=237,237,237
+ForegroundLink=255,255,255
+ForegroundNegative=255,232,236
+ForegroundNeutral=255,235,192
+ForegroundNormal=255,255,255
+ForegroundPositive=207,246,224
+ForegroundVisited=237,237,237
+
+[Colors:Tooltip]
+BackgroundAlternate=26,26,26
+BackgroundNormal=42,42,42
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=180,180,180
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=241,241,241
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185
+
+[Colors:View]
+BackgroundAlternate=33,33,33
+BackgroundNormal=27,27,27
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=180,180,180
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=241,241,241
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185
+
+[Colors:Window]
+BackgroundAlternate=16,16,16
+BackgroundNormal=20,20,20
+DecorationFocus=107,107,107
+DecorationHover=118,118,118
+ForegroundActive=161,161,161
+ForegroundInactive=180,180,180
+ForegroundLink=161,161,161
+ForegroundNegative=255,107,133
+ForegroundNeutral=255,200,87
+ForegroundNormal=241,241,241
+ForegroundPositive=95,224,161
+ForegroundVisited=185,185,185

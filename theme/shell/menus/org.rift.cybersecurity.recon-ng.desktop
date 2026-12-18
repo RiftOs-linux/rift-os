@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Recon-ng
+Name[fr]=Recon-ng
+Comment=Modular OSINT framework.
+Comment[fr]=Cadriciel OSINT modulaire.
+Exec=recon-ng
+Icon=applications-internet
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

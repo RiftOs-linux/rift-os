@@ -1,0 +1,22 @@
+# Brazilian Portuguese for Rift (rift_shell_osd).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_osd\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Previous track"
+msgstr "Faixa anterior"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Play"
+msgstr "Reproduzir"
+
+msgid "Next track"
+msgstr "Próxima faixa"
+

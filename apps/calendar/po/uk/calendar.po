@@ -1,0 +1,560 @@
+# Ukrainian for Rift (calendar).
+msgid ""
+msgstr ""
+"Project-Id-Version: calendar\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgctxt "@info"
+msgid "Nothing in the next three months"
+msgstr "Нічого на найближчі три місяці"
+
+msgctxt "@title day"
+msgid "Today"
+msgstr "Сьогодні"
+
+msgctxt "@title day"
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgctxt "@info"
+msgid "Holiday"
+msgstr "Свято"
+
+msgctxt "@info"
+msgid "All day"
+msgstr "Цілий день"
+
+msgctxt "@info an event with no title"
+msgid "(No title)"
+msgstr "(Без назви)"
+
+msgctxt "@item reminder"
+msgid "None"
+msgstr "Немає"
+
+msgctxt "@item reminder"
+msgid "When it starts"
+msgstr "У момент початку"
+
+msgctxt "@item reminder"
+msgid "5 minutes before"
+msgstr "За 5 хвилин"
+
+msgctxt "@item reminder"
+msgid "10 minutes before"
+msgstr "За 10 хвилин"
+
+msgctxt "@item reminder"
+msgid "15 minutes before"
+msgstr "За 15 хвилин"
+
+msgctxt "@item reminder"
+msgid "30 minutes before"
+msgstr "За 30 хвилин"
+
+msgctxt "@item reminder"
+msgid "1 hour before"
+msgstr "За 1 годину"
+
+msgctxt "@item reminder"
+msgid "2 hours before"
+msgstr "За 2 години"
+
+msgctxt "@item reminder"
+msgid "1 day before"
+msgstr "За 1 день"
+
+msgctxt "@item reminder"
+msgid "1 week before"
+msgstr "За 1 тиждень"
+
+msgctxt "@item reminder"
+msgid "On the day, at 9:00 AM"
+msgstr "У день події о 9:00"
+
+msgctxt "@item reminder"
+msgid "The day before, at 9:00 AM"
+msgstr "Напередодні о 9:00"
+
+msgctxt "@item reminder"
+msgid "A week before, at 9:00 AM"
+msgstr "За тиждень о 9:00"
+
+msgctxt "@item repeat"
+msgid "Does not repeat"
+msgstr "Не повторюється"
+
+msgctxt "@item repeat"
+msgid "Every day"
+msgstr "Щодня"
+
+msgctxt "@item repeat"
+msgid "Every week on %1"
+msgstr "Щотижня (%1)"
+
+msgctxt "@item repeat"
+msgid "Every month on day %1"
+msgstr "Щомісяця %1-го числа"
+
+msgctxt "@item repeat"
+msgid "Every year on %1"
+msgstr "Щороку %1"
+
+msgctxt "@title"
+msgid "New event"
+msgstr "Нова подія"
+
+msgctxt "@title"
+msgid "Edit event"
+msgstr "Редагувати подію"
+
+msgctxt "@info:placeholder"
+msgid "Add a title"
+msgstr "Додайте назву"
+
+msgctxt "@label"
+msgid "All day"
+msgstr "Цілий день"
+
+msgctxt "@label"
+msgid "Starts"
+msgstr "Початок"
+
+msgctxt "@label"
+msgid "Ends"
+msgstr "Кінець"
+
+msgctxt "@label"
+msgid "Repeat"
+msgstr "Повторення"
+
+msgctxt "@label"
+msgid "Reminder"
+msgstr "Нагадування"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Колір"
+
+msgctxt "@info colour of an event"
+msgid "Accent color"
+msgstr "Колір акценту"
+
+msgctxt "@info colour of an event"
+msgid "Color %1"
+msgstr "Колір %1"
+
+msgctxt "@label"
+msgid "Location"
+msgstr "Місце"
+
+msgctxt "@info:placeholder"
+msgid "Add a place"
+msgstr "Додайте місце"
+
+msgctxt "@info:placeholder"
+msgid "Add a note"
+msgstr "Додайте нотатку"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Видалити"
+
+msgctxt "@action:inmenu delete"
+msgid "Only this one"
+msgstr "Лише цю подію"
+
+msgctxt "@action:inmenu delete"
+msgid "Every time it repeats"
+msgstr "Усі повторення"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Calendar"
+msgstr "Календар"
+
+msgctxt "@title:tab"
+msgid "Day"
+msgstr "День"
+
+msgctxt "@title:tab"
+msgid "Week"
+msgstr "Тиждень"
+
+msgctxt "@title:tab"
+msgid "Month"
+msgstr "Місяць"
+
+msgctxt "@title:tab"
+msgid "Agenda"
+msgstr "Розклад"
+
+msgctxt "@info"
+msgid "One event added"
+msgid_plural "%1 events added"
+msgstr[0] "Додано %1 подію"
+msgstr[1] "Додано %1 події"
+msgstr[2] "Додано %1 подій"
+
+msgctxt "@title"
+msgid "From %1"
+msgstr "З %1"
+
+msgctxt "@action:button"
+msgid "New event"
+msgstr "Нова подія"
+
+msgctxt "@label"
+msgid "Holidays"
+msgstr "Свята"
+
+msgctxt "@info"
+msgid "Your events stay on this computer."
+msgstr "Ваші події залишаються на цьому комп’ютері."
+
+msgctxt "@info:tooltip"
+msgid "Hide the side pane"
+msgstr "Приховати бічну панель"
+
+msgctxt "@info:tooltip"
+msgid "Show the side pane"
+msgstr "Показати бічну панель"
+
+msgctxt "@action:button"
+msgid "Today"
+msgstr "Сьогодні"
+
+msgctxt "@info:tooltip"
+msgid "Previous"
+msgstr "Назад"
+
+msgctxt "@info:tooltip"
+msgid "Next"
+msgstr "Далі"
+
+msgctxt "@info:tooltip"
+msgid "More"
+msgstr "Більше"
+
+msgctxt "@action:inmenu"
+msgid "Import a calendar file…"
+msgstr "Імпортувати файл календаря…"
+
+msgctxt "@action:inmenu"
+msgid "Export my calendar…"
+msgstr "Експортувати мій календар…"
+
+msgctxt "@info"
+msgid "Saved"
+msgstr "Збережено"
+
+msgctxt "@title:window"
+msgid "Import a calendar file"
+msgstr "Імпортувати файл календаря"
+
+msgctxt "@item file type"
+msgid "Calendar files (*.ics)"
+msgstr "Файли календаря (*.ics)"
+
+msgctxt "@title:window"
+msgid "Export my calendar"
+msgstr "Експортувати мій календар"
+
+msgctxt "@info file name, no extension"
+msgid "My calendar"
+msgstr "Мій календар"
+
+msgctxt "@info"
+msgid "Calendar exported"
+msgstr "Календар експортовано"
+
+msgctxt "@info:tooltip"
+msgid "Previous month"
+msgstr "Попередній місяць"
+
+msgctxt "@info:tooltip"
+msgid "Next month"
+msgstr "Наступний місяць"
+
+msgctxt "@action:button events of a day that do not fit"
+msgid "+%1 more"
+msgid_plural "+%1 more"
+msgstr[0] "ще +%1"
+msgstr[1] "ще +%1"
+msgstr[2] "ще +%1"
+
+msgctxt "@info:tooltip"
+msgid "Pick a time"
+msgstr "Виберіть час"
+
+msgctxt "@info"
+msgid "Your calendar could not be saved: %1"
+msgstr "Не вдалося зберегти ваш календар: %1"
+
+msgctxt "@item no holidays"
+msgid "None"
+msgstr "Немає"
+
+msgctxt "@info"
+msgid "The file could not be read: %1"
+msgstr "Не вдалося прочитати файл: %1"
+
+msgctxt "@info"
+msgid "The file could not be written: %1"
+msgstr "Не вдалося записати файл: %1"
+
+msgctxt "@info holiday"
+msgid "New Year's Day"
+msgstr "Новий рік"
+
+msgctxt "@info holiday"
+msgid "Good Friday"
+msgstr "Страсна п’ятниця"
+
+msgctxt "@info holiday"
+msgid "Easter Monday"
+msgstr "Великодній понеділок"
+
+msgctxt "@info holiday"
+msgid "National Patriots' Day"
+msgstr "Національний день патріотів"
+
+msgctxt "@info holiday"
+msgid "Victoria Day"
+msgstr "День Вікторії"
+
+msgctxt "@info holiday"
+msgid "Saint-Jean-Baptiste Day"
+msgstr "День святого Івана Хрестителя"
+
+msgctxt "@info holiday"
+msgid "Canada Day"
+msgstr "День Канади"
+
+msgctxt "@info holiday"
+msgid "Labour Day"
+msgstr "День праці"
+
+msgctxt "@info holiday"
+msgid "Truth and Reconciliation Day"
+msgstr "День правди та примирення"
+
+msgctxt "@info holiday"
+msgid "Thanksgiving"
+msgstr "День подяки"
+
+msgctxt "@info holiday"
+msgid "Remembrance Day"
+msgstr "День пам’яті"
+
+msgctxt "@info holiday"
+msgid "Christmas Day"
+msgstr "Різдво"
+
+msgctxt "@info holiday"
+msgid "Boxing Day"
+msgstr "День подарунків"
+
+msgctxt "@info holiday"
+msgid "Labour Day (May 1)"
+msgstr "День праці (1 травня)"
+
+msgctxt "@info holiday"
+msgid "Victory in Europe Day"
+msgstr "День перемоги в Європі"
+
+msgctxt "@info holiday"
+msgid "Ascension Day"
+msgstr "Вознесіння Господнє"
+
+msgctxt "@info holiday"
+msgid "Whit Monday"
+msgstr "День Святого Духа"
+
+msgctxt "@info holiday"
+msgid "Bastille Day"
+msgstr "День взяття Бастилії"
+
+msgctxt "@info holiday"
+msgid "Assumption Day"
+msgstr "Успіння Пресвятої Богородиці"
+
+msgctxt "@info holiday"
+msgid "All Saints' Day"
+msgstr "День усіх святих"
+
+msgctxt "@info holiday"
+msgid "Armistice Day"
+msgstr "День перемир’я"
+
+msgctxt "@info holiday"
+msgid "Belgian National Day"
+msgstr "Національний день Бельгії"
+
+msgctxt "@info holiday"
+msgid "Swiss National Day"
+msgstr "Національний день Швейцарії"
+
+msgctxt "@info holiday"
+msgid "St. Stephen's Day"
+msgstr "День святого Стефана"
+
+msgctxt "@info holiday"
+msgid "Martin Luther King Jr. Day"
+msgstr "День Мартіна Лютера Кінга"
+
+msgctxt "@info holiday"
+msgid "Presidents' Day"
+msgstr "День президентів"
+
+msgctxt "@info holiday"
+msgid "Memorial Day"
+msgstr "День пам’яті"
+
+msgctxt "@info holiday"
+msgid "Juneteenth"
+msgstr "День звільнення рабів (Juneteenth)"
+
+msgctxt "@info holiday"
+msgid "Independence Day"
+msgstr "День незалежності"
+
+msgctxt "@info holiday"
+msgid "Labor Day"
+msgstr "День праці"
+
+msgctxt "@info holiday"
+msgid "Columbus Day"
+msgstr "День Колумба"
+
+msgctxt "@info holiday"
+msgid "Veterans Day"
+msgstr "День ветеранів"
+
+msgctxt "@info holiday"
+msgid "Thanksgiving Day"
+msgstr "День подяки"
+
+msgctxt "@info holiday"
+msgid "Early May bank holiday"
+msgstr "Травневий вихідний (початок травня)"
+
+msgctxt "@info holiday"
+msgid "Spring bank holiday"
+msgstr "Весняний вихідний"
+
+msgctxt "@info holiday"
+msgid "Summer bank holiday"
+msgstr "Літній вихідний"
+
+msgctxt "@item holidays of"
+msgid "Canada (Quebec)"
+msgstr "Канада (Квебек)"
+
+msgctxt "@item holidays of"
+msgid "Canada"
+msgstr "Канада"
+
+msgctxt "@item holidays of"
+msgid "France"
+msgstr "Франція"
+
+msgctxt "@item holidays of"
+msgid "Belgium"
+msgstr "Бельгія"
+
+msgctxt "@item holidays of"
+msgid "Switzerland"
+msgstr "Швейцарія"
+
+msgctxt "@item holidays of"
+msgid "United States"
+msgstr "США"
+
+msgctxt "@item holidays of"
+msgid "United Kingdom"
+msgstr "Велика Британія"
+
+msgctxt "@info"
+msgid "Today"
+msgstr "Сьогодні"
+
+msgctxt "@info"
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgctxt "@info"
+msgid "In %1 minute"
+msgid_plural "In %1 minutes"
+msgstr[0] "За %1 хвилину"
+msgstr[1] "За %1 хвилини"
+msgstr[2] "За %1 хвилин"
+
+msgctxt "@info the event has begun"
+msgid "Now"
+msgstr "Зараз"
+
+msgctxt "@info day, start - end"
+msgid "%1, %2 – %3"
+msgstr "%1, %2 – %3"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Відкрити"
+
+msgctxt "@action:button remind again in a few minutes"
+msgid "Later"
+msgstr "Пізніше"
+
+msgctxt "@action:button"
+msgid "Dismiss"
+msgstr "Закрити"
+
+msgctxt "@info"
+msgid "Event"
+msgstr "Подія"
+
+msgctxt "@title"
+msgid "Calendar"
+msgstr "Календар"
+
+msgctxt "@info date format, QDate pattern"
+msgid "ddd, MMM d, yyyy"
+msgstr "ddd, d MMM yyyy"
+
+msgctxt "@info date format, QDate pattern"
+msgid "dddd, MMMM d, yyyy"
+msgstr "dddd, d MMMM yyyy"
+
+msgctxt "@info date format, QDate pattern"
+msgid "MMMM d"
+msgstr "d MMMM"
+
+msgctxt "@info date format, QDate pattern"
+msgid "MMM d"
+msgstr "d MMM"
+
+msgctxt "@info date format, QDate pattern"
+msgid "dddd, MMMM d"
+msgstr "dddd, d MMMM"
+
+msgctxt "@info"
+msgid "One change to a single date of a repeating event was left out."
+msgid_plural "%1 changes to single dates of repeating events were left out."
+msgstr[0] "Пропущено %1 зміну окремої дати повторюваної події."
+msgstr[1] "Пропущено %1 зміни окремих дат повторюваних подій."
+msgstr[2] "Пропущено %1 змін окремих дат повторюваних подій."
+
+msgctxt "@info"
+msgid "This event repeats in a way Calendar can't show yet, so only its first date appears. Pick another repeat to replace it."
+msgstr "Ця подія повторюється у спосіб, який Календар ще не може показати, тому відображається лише її перша дата. Виберіть інший варіант повторення, щоб замінити його."

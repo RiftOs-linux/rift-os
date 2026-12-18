@@ -1,0 +1,43 @@
+Source: rift-archive
+Section: utils
+Priority: optional
+Maintainer: Rift OS Maintainers <maintainers@rift.example>
+Build-Depends: cmake (>= 3.20),
+               debhelper-compat (= 13),
+               libbrotli-dev,
+               libbz2-dev,
+               liblz4-dev,
+               liblzma-dev,
+               libssl-dev,
+               libzstd-dev,
+               pkgconf,
+               python3,
+               zlib1g-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: librift-archive0
+Section: libs
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Rift archive engine (library)
+ Opens, tests and extracts ZIP, 7z, RAR, tar and many more archives, and
+ creates 7z, ZIP and tar archives. Detection is by content, extraction
+ never writes outside the destination folder.
+
+Package: librift-archive-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: librift-archive0 (= ${binary:Version}), ${misc:Depends}
+Description: Rift archive engine (development files)
+ Headers and pkg-config file of the Rift archive engine.
+
+Package: rift-archive
+Architecture: any
+Depends: librift-archive0 (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Description: Rift archive engine (command line tool)
+ rift-archive lists, extracts, tests, creates and updates archives from a
+ terminal: 7z, ZIP, RAR (read only), tar and its compressed forms, ISO,
+ CAB and more.

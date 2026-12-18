@@ -1,0 +1,378 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56">
+   <stop offset="0" stop-color="#515151" id="stop1" />
+   <stop offset="1" stop-color="#5d5d5d" id="stop2" />
+  </linearGradient>
+  <linearGradient id="linearGradient295" x1="11.791707" y1="15.791707" x2="55.208294" y2="59.208294" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2401" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2400" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2400" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2400" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2400" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2401" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2403" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2401" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2401" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2401" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2402" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2403" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2405" x="-0.012857143" y="-0.020000001" width="1.0257143" height="1.0455556">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2403" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2403" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2403" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2404" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2405" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2407" x="-0.0407863" y="-0.042799205" width="1.0815727" height="1.1101187">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2405" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2405" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2405" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2406" />
+   <feComposite result="fbSourceGraphic" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2407" />
+   <feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix4236" />
+   <feFlood id="feFlood4236" result="flood" in="fbSourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" />
+   <feGaussianBlur id="feGaussianBlur4236" result="blur" in="fbSourceGraphic" stdDeviation="0.500000" />
+   <feOffset id="feOffset4236" result="offset" in="blur" dx="0.000000" dy="0.900000" />
+   <feComposite id="feComposite4237" result="comp1" operator="in" in="flood" in2="offset" />
+   <feComposite id="feComposite4238" result="comp2" operator="over" in="fbSourceGraphic" in2="comp1" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2409" x="-0.045930672" y="-0.032940734" width="1.0918612" height="1.0750318">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2407" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2407" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2407" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2408" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2409" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2411" x="-0.037735652" y="-0.033567656" width="1.0754713" height="1.0764596">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2409" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2409" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2409" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2410" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2411" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2413" x="-0.037696928" y="-0.033561546" width="1.0753939" height="1.0764457">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2411" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2411" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2411" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2412" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2413" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2415" x="-0.045953538" y="-0.032940757" width="1.0919071" height="1.0750318">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2413" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2413" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2413" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2414" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2415" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2417" x="-0.037704825" y="-0.033564601" width="1.0754097" height="1.0764527">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2415" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2415" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2415" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2416" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2417" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2419" x="-0.0377317" y="-0.033567656" width="1.0754634" height="1.0764596">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2417" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2417" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2417" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2418" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2419" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2421" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2419" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2419" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2419" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2420" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2421" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2423" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2421" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2421" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2421" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2422" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2423" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2425" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2423" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2423" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2423" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2424" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2425" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2427" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2425" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2425" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2425" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2426" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2427" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2429" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2427" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2427" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2427" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2428" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2429" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2431" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2429" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2429" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2429" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2430" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2431" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2433" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2431" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2431" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2431" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2432" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2433" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2435" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2433" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2433" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2433" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2434" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2435" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2437" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2435" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2435" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2435" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2436" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2437" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2439" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2437" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2437" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2437" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2438" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2439" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2441" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2439" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2439" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2439" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2440" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2441" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2443" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2441" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2441" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2441" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2442" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2443" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2445" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2443" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2443" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2443" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2444" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2445" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2447" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2445" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2445" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2445" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2446" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2447" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2449" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2447" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2447" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2447" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2448" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2449" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2451" x="-0.063229457" y="-0.042485673" width="1.1264589" height="1.1093121">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2449" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2449" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2449" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2450" />
+   <feComposite result="fbSourceGraphic" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2451" />
+   <feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix4208" />
+   <feFlood id="feFlood4208" result="flood" in="fbSourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" />
+   <feGaussianBlur id="feGaussianBlur4208" result="blur" in="fbSourceGraphic" stdDeviation="0.500000" />
+   <feOffset id="feOffset4208" result="offset" in="blur" dx="0.000000" dy="0.900000" />
+   <feComposite id="feComposite4209" result="comp1" operator="in" in="flood" in2="offset" />
+   <feComposite id="feComposite4210" result="comp2" operator="over" in="fbSourceGraphic" in2="comp1" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2453" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2451" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2451" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2451" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2452" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2453" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4208" x="-0.034285714" y="-0.025531915" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4207" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4207" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4207" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4207" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4208" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4212" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4210" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4210" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4210" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4211" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4212" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4214" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4212" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4212" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4212" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4213" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4214" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4216" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4214" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4214" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4214" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4215" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4216" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4218" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4216" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4216" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4216" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4217" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4218" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4220" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4218" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4218" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4218" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4219" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4220" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4222" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4220" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4220" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4220" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4221" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4222" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4224" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4222" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4222" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4222" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4223" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4224" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4226" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4224" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4224" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4224" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4225" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4226" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4228" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4226" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4226" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4226" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4227" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4228" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4230" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4228" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4228" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4228" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4229" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4230" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4232" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4230" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4230" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4230" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4231" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4232" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4234" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4232" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4232" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4232" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4233" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4234" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4236" x="-0.040949691" y="-0.040851049" width="1.0818994" height="1.1051064">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4234" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4234" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4234" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4235" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4236" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4240" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4238" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4238" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4238" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4239" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4240" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4242" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4240" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4240" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4240" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4241" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4242" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4244" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4242" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4242" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4242" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4243" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4244" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4246" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4244" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4244" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4244" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4245" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4246" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4248" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4246" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4246" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4246" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4247" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4248" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4250" x="-0.034285713" y="-0.025531914" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4248" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4248" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4248" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4249" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4250" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4252" x="-0.029526558" y="-0.025531914" width="1.0590531" height="1.0702128">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4250" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4250" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4250" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4251" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4252" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4254" x="-0.029526558" y="-0.033539031" width="1.0590531" height="1.0725889">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4252" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4252" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4252" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4253" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4254" />
+  </filter>
+ </defs>
+ <g id="g3737" style="filter:url(#filter4208)">
+  <path d="M 4,13 A 4,4 0 0 1 8,9 h 16 l 8,4 h 24 a 4,4 0 0 1 4,4 v 35 a 4,4 0 0 1 -4,4 H 8 A 4,4 0 0 1 4,52 Z" fill="url(#g2)" id="path8" style="fill:url(#g2);fill-opacity:1" />
+  <path id="path222" style="fill:url(#linearGradient295);fill-opacity:1;filter:url(#filter2453)" d="m 32,14 -8,4 H 4 v 7 21 6 a 4,4 0 0 0 4,4 h 48 a 4,4 0 0 0 4,-4 V 46 25 18 a 4,4 0 0 0 -4,-4 h -8 z" />
+  <g transform="matrix(2.5954399,0,0,2.5954399,16.42736,22.528293)" opacity="0.8" id="g13" style="stroke-width:0.770583">
+   <path d="m 6.0110334,0.5672174 c -0.010422,-4.2897e-4 -0.020631,-5.226e-5 -0.031143,6.4872e-4 -0.069404,0.004759 -0.1369485,0.0354979 -0.1888101,0.0836997 L 1.8182824,4.3414718 C 1.6933235,4.4577725 1.685664,4.6485877 1.8014128,4.7742425 1.9180409,4.9005576 2.1094292,4.9075837 2.2354814,4.7904633 L 2.6254293,4.4284152 a 0.13501807,0.13501807 0 0 1 0.2277399,0.09992 v 3.8216194 c -1.1e-4,0.1717367 0.1365439,0.3083048 0.3081951,0.3081947 H 5.05206 5.05401 5.05596 C 5.226949,8.6577742 5.3623367,8.5214411 5.3622092,8.3499546 V 7.9081 6.3340342 A 0.13501807,0.13501807 0 0 1 5.4971586,6.1990771 H 6.502848 A 0.13501807,0.13501807 0 0 1 6.6378049,6.3340342 V 7.9081 8.3499546 c -1.272e-4,0.1717507 0.1365436,0.3083216 0.3081952,0.3081947 h 0.00195 1.8906958 C 9.0103836,8.6582594 9.1469512,8.5216045 9.1468412,8.3499546 V 4.5283352 a 0.13501807,0.13501807 0 0 1 0.2277362,-0.09992 L 9.7645259,4.7904633 C 9.8905906,4.9075949 10.08186,4.9006725 10.198594,4.7742427 10.314237,4.648703 10.306783,4.4559186 10.181726,4.3395255 L 6.2089272,0.65156545 C 6.1541673,0.60068916 6.0839955,0.57022008 6.0110334,0.5672174 Z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#ffffff;stroke-width:0.770583;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1" id="path20" />
+  </g>
+ </g>
+ <g transform="matrix(2,0,0,2,316,26.25)" opacity="0.8" id="g13-0" />
+ <g transform="matrix(2.7240802,0,0,2.83291,533.65552,15.479138)" opacity="0.8" id="g15" style="stroke-width:0.719953" />
+ <g transform="matrix(2.0371116,0,0,2.0371116,758.44433,22.277333)" opacity="0.8" id="g13-1" style="stroke-width:0.981782" />
+ <g transform="matrix(2,0,0,2,1574,26.25)" opacity="0.8" id="g13-2" />
+</svg>

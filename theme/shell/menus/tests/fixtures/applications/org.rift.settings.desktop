@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Exec=org.rift.settings
+Categories=Qt;KDE;Settings;

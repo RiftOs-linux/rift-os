@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=John the Ripper
+Name[fr]=John the Ripper
+Comment=Password-hash auditing on authorized samples.
+Comment[fr]=Audit de mots de passe par empreinte sur des échantillons autorisés.
+Exec=john
+Icon=lock
+Terminal=true
+Categories=Utility;Security;
+StartupNotify=true

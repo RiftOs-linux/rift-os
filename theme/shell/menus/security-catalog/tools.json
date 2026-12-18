@@ -1,0 +1,436 @@
+{
+  "catalog_version": "1.0",
+  "os_target": "Rift OS 2.0",
+  "tool_count": 42,
+  "tools": [
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "category": "Reconnaissance",
+      "description": "Network and service discovery for authorized assets.",
+      "commands": [
+        "nmap"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "netdiscover",
+      "name": "Netdiscover",
+      "category": "Reconnaissance",
+      "description": "Local network host discovery.",
+      "commands": [
+        "netdiscover"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "arp-scan",
+      "name": "arp-scan",
+      "category": "Reconnaissance",
+      "description": "Local network inventory using ARP.",
+      "commands": [
+        "arp-scan"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "category": "OSINT",
+      "description": "Collect publicly available domain and email metadata.",
+      "commands": [
+        "theHarvester",
+        "theharvester"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "recon-ng",
+      "name": "Recon-ng",
+      "category": "OSINT",
+      "description": "Modular OSINT framework.",
+      "commands": [
+        "recon-ng"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "maltego",
+      "name": "Maltego",
+      "category": "OSINT",
+      "description": "Visual link analysis and relationship mapping.",
+      "commands": [
+        "maltego"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "owasp-zap",
+      "name": "OWASP ZAP",
+      "category": "Web Security",
+      "description": "Web application security testing in authorized environments.",
+      "commands": [
+        "zaproxy",
+        "owasp-zap"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "burp-suite",
+      "name": "Burp Suite Community",
+      "category": "Web Security",
+      "description": "Inspect and manually test HTTP traffic in authorized environments.",
+      "commands": [
+        "burpsuite",
+        "BurpSuiteCommunity"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "category": "Web Security",
+      "description": "Web server configuration assessment.",
+      "commands": [
+        "nikto"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "category": "Web Security",
+      "description": "Identify web technologies.",
+      "commands": [
+        "whatweb"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "category": "Network Analysis",
+      "description": "Graphical packet capture and protocol analysis.",
+      "commands": [
+        "wireshark"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "tcpdump",
+      "name": "tcpdump",
+      "category": "Network Analysis",
+      "description": "Command-line packet capture and inspection.",
+      "commands": [
+        "tcpdump"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "tshark",
+      "name": "TShark",
+      "category": "Network Analysis",
+      "description": "Command-line protocol analyzer.",
+      "commands": [
+        "tshark"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "zeek",
+      "name": "Zeek",
+      "category": "Network Analysis",
+      "description": "Network traffic analysis and security monitoring.",
+      "commands": [
+        "zeek"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "kismet",
+      "name": "Kismet",
+      "category": "Wireless",
+      "description": "Wireless network monitoring.",
+      "commands": [
+        "kismet"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "aircrack-ng",
+      "name": "Aircrack-ng",
+      "category": "Wireless",
+      "description": "Wireless security auditing for networks you own or are authorized to test.",
+      "commands": [
+        "aircrack-ng"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "john",
+      "name": "John the Ripper",
+      "category": "Password Auditing",
+      "description": "Password-hash auditing on authorized samples.",
+      "commands": [
+        "john"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "hashcat",
+      "name": "Hashcat",
+      "category": "Password Auditing",
+      "description": "Password-hash auditing on authorized samples.",
+      "commands": [
+        "hashcat"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "autopsy",
+      "name": "Autopsy",
+      "category": "Forensics",
+      "description": "Digital forensic case analysis.",
+      "commands": [
+        "autopsy"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "sleuthkit",
+      "name": "The Sleuth Kit",
+      "category": "Forensics",
+      "description": "Filesystem forensic utilities.",
+      "commands": [
+        "fls",
+        "mmls",
+        "tsk_recover"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "volatility3",
+      "name": "Volatility 3",
+      "category": "Forensics",
+      "description": "Memory forensics.",
+      "commands": [
+        "vol"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "foremost",
+      "name": "Foremost",
+      "category": "Forensics",
+      "description": "File carving from forensic images.",
+      "commands": [
+        "foremost"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "category": "Reverse Engineering",
+      "description": "Software reverse engineering suite.",
+      "commands": [
+        "ghidra"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "radare2",
+      "name": "radare2",
+      "category": "Reverse Engineering",
+      "description": "Binary analysis framework.",
+      "commands": [
+        "r2"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "cutter",
+      "name": "Cutter",
+      "category": "Reverse Engineering",
+      "description": "Graphical interface for radare2.",
+      "commands": [
+        "cutter"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "jadx",
+      "name": "JADX",
+      "category": "Reverse Engineering",
+      "description": "Android application decompiler and analyzer.",
+      "commands": [
+        "jadx-gui",
+        "jadx"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "yara",
+      "name": "YARA",
+      "category": "Malware Analysis",
+      "description": "Rule-based file classification and detection.",
+      "commands": [
+        "yara"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "capa",
+      "name": "CAPA",
+      "category": "Malware Analysis",
+      "description": "Identify capabilities in executable files.",
+      "commands": [
+        "capa"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "floss",
+      "name": "FLOSS",
+      "category": "Malware Analysis",
+      "description": "Extract strings from executable files, including obfuscated strings.",
+      "commands": [
+        "floss"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "greenbone",
+      "name": "Greenbone / GVM",
+      "category": "Vulnerability Assessment",
+      "description": "Vulnerability management and scanning for authorized assets.",
+      "commands": [
+        "gvm-start",
+        "greenbone-security-assistant"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei",
+      "category": "Vulnerability Assessment",
+      "description": "Template-based security checks against authorized scope.",
+      "commands": [
+        "nuclei"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "aflpp",
+      "name": "AFL++",
+      "category": "Fuzzing",
+      "description": "Coverage-guided fuzz testing for software you own or may test.",
+      "commands": [
+        "afl-fuzz"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "libfuzzer",
+      "name": "libFuzzer",
+      "category": "Fuzzing",
+      "description": "Coverage-guided in-process fuzz testing.",
+      "commands": [
+        "clang"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "bloodhound",
+      "name": "BloodHound Community Edition",
+      "category": "Active Directory Auditing",
+      "description": "Map directory relationships during authorized audits.",
+      "commands": [
+        "bloodhound"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "impacket",
+      "name": "Impacket",
+      "category": "Active Directory Auditing",
+      "description": "Network protocol and directory security research utilities for authorized labs.",
+      "commands": [
+        "impacket-smbclient",
+        "impacket-GetUserSPNs"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "dradis",
+      "name": "Dradis",
+      "category": "Reporting",
+      "description": "Security assessment collaboration and reporting.",
+      "commands": [
+        "dradis"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "faraday",
+      "name": "Faraday",
+      "category": "Reporting",
+      "description": "Vulnerability assessment workflow and reporting.",
+      "commands": [
+        "faraday"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "cyberchef",
+      "name": "CyberChef",
+      "category": "Utilities",
+      "description": "Data transformation, encoding, and decoding.",
+      "commands": [
+        "cyberchef"
+      ],
+      "launch": "gui"
+    },
+    {
+      "id": "binwalk",
+      "name": "Binwalk",
+      "category": "Utilities",
+      "description": "Firmware image analysis.",
+      "commands": [
+        "binwalk"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "steghide",
+      "name": "Steghide",
+      "category": "Utilities",
+      "description": "Steganography inspection and extraction.",
+      "commands": [
+        "steghide"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "netcat",
+      "name": "Netcat",
+      "category": "Utilities",
+      "description": "Network troubleshooting utility.",
+      "commands": [
+        "nc",
+        "netcat"
+      ],
+      "launch": "terminal"
+    },
+    {
+      "id": "socat",
+      "name": "Socat",
+      "category": "Utilities",
+      "description": "Network relay and troubleshooting utility.",
+      "commands": [
+        "socat"
+      ],
+      "launch": "terminal"
+    }
+  ]
+}

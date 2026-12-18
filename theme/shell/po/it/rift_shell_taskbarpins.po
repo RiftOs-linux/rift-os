@@ -1,0 +1,50 @@
+# Italian for Rift (rift_shell_taskbarpins).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_taskbarpins\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@action:inmenu"
+msgid "&Pin to taskbar"
+msgstr "&Aggiungi alla barra delle applicazioni"
+
+msgctxt "@action:inmenu"
+msgid "&Unpin from taskbar"
+msgstr "&Rimuovi dalla barra delle applicazioni"
+
+msgctxt "@action:inmenu"
+msgid "Network and Internet settings"
+msgstr "Impostazioni di rete e Internet"
+
+msgctxt "@action:inmenu"
+msgid "Sound settings"
+msgstr "Impostazioni audio"
+
+msgctxt "@action:inmenu"
+msgid "Power settings"
+msgstr "Impostazioni di alimentazione"
+
+msgctxt "@action:inmenu"
+msgid "Night light settings"
+msgstr "Impostazioni luce notturna"
+
+msgctxt "@action:inmenu"
+msgid "Bluetooth settings"
+msgstr "Impostazioni Bluetooth"
+
+msgctxt "@action:inmenu"
+msgid "Clipboard settings"
+msgstr "Impostazioni degli Appunti"
+
+msgctxt "@action:inmenu"
+msgid "AutoPlay settings"
+msgstr "Impostazioni di AutoPlay"
+
+msgctxt "@action:inmenu"
+msgid "Notification settings"
+msgstr "Impostazioni di notifica"
+

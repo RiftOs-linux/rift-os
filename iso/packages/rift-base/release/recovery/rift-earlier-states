@@ -1,0 +1,152 @@
+#!/usr/bin/python3 -I
+# Writes the "Rift OS, earlier states" submenu of the boot menu: one
+# entry per restore point. Each starts today's kernel with
+# rift.go-back=N, and rift-go-back-at-boot makes point N the system before
+# the desktop starts. GRUB reads the file at boot (42_rift_earlier_states),
+# so a new or deleted point only rewrites it, never the whole grub.cfg.
+#
+#   rift-earlier-states [FILE]      default /boot/grub/rift-earlier-states.cfg
+#
+# RIFT_EARLIER_ROOT stands for / (cmdline, locale), RIFT_SNAPSHOTS_SNAPPER
+# for snapper and RIFT_EARLIER_LIB for grub-mkconfig_lib in the tests.
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.environ.get("RIFT_EARLIER_ROOT", "")
+LIB = os.environ.get("RIFT_EARLIER_LIB", "/usr/share/grub/grub-mkconfig_lib")
+TITLES = {"en": "Rift OS, earlier states", "fr": "Rift OS, états précédents",
+          "es": "Rift OS, estados anteriores", "de": "Rift OS, frühere Zustände",
+          "pt": "Rift OS, estados anteriores", "it": "Rift OS, stati precedenti"}
+# the names Settings gives the points (settings recovery.cpp, its .po)
+WORDS = {
+    "en": {"update": "Before installing updates", "daily": "Daily restore point",
+           "apt": "Before installing updates or apps", "timeline": "Automatic restore point",
+           "boot": "When the computer started", "": "Restore point"},
+    "fr": {"update": "Avant l'installation des mises à jour",
+           "daily": "Point de restauration quotidien",
+           "apt": "Avant l'installation de mises à jour ou d'applications",
+           "timeline": "Point de restauration automatique",
+           "boot": "Au démarrage de l'ordinateur", "": "Point de restauration"},
+    "es": {"update": "Antes de instalar actualizaciones", "daily": "Punto de restauración diario",
+           "apt": "Antes de instalar actualizaciones o aplicaciones", "timeline": "Punto de restauración automático",
+           "boot": "Cuando se inició el equipo", "": "Punto de restauración"},
+    "de": {"update": "Vor der Installation von Updates", "daily": "Täglicher Wiederherstellungspunkt",
+           "apt": "Vor der Installation von Updates oder Apps", "timeline": "Automatischer Wiederherstellungspunkt",
+           "boot": "Beim Start des Computers", "": "Wiederherstellungspunkt"},
+    "pt": {"update": "Antes de instalar atualizações", "daily": "Ponto de restauração diário",
+           "apt": "Antes de instalar atualizações ou aplicativos", "timeline": "Ponto de restauração automático",
+           "boot": "Quando o computador iniciou", "": "Ponto de restauração"},
+    "it": {"update": "Prima di installare gli aggiornamenti", "daily": "Punto di ripristino giornaliero",
+           "apt": "Prima di installare aggiornamenti o app", "timeline": "Punto di ripristino automatico",
+           "boot": "All'avvio del computer", "": "Punto di ripristino"},
+}
+MAX_POINTS = 30
+# one-time words of this boot, never carried into another
+DROP = re.compile(r"^(BOOT_IMAGE=|rift\.go-back=|systemd\.unit=|recovery$|single$|nomodeset$)")
+
+
+def language():
+    try:
+        with open(ROOT + "/etc/default/locale") as f:
+            m = re.search(r"^LANG=\"?([a-z]{2})", f.read(), re.M)
+    except OSError:
+        m = None
+    return m.group(1) if m and m.group(1) in TITLES else "en"
+
+
+def command_line():
+    with open(ROOT + "/proc/cmdline") as f:
+        return [w for w in f.read().split() if not DROP.match(w)]
+
+
+def quoted(text):
+    # GRUB quotes like sh: a quote inside single quotes is '\''
+    text = re.sub(r"[\x00-\x1f\x7f]", "", text).strip()
+    return "'%s'" % text.replace("'", "'\\''")
+
+
+def title(point, lang):
+    words = WORDS[lang]
+    description = (point.get("description") or "").strip()
+    userdata = point.get("userdata")
+    maker = userdata.get("rift", "") if isinstance(userdata, dict) else ""
+    if maker in ("update", "daily"):
+        return words[maker]
+    if maker == "manual" and description:
+        return description
+    if description == "apt" or description.startswith("apt "):
+        return words["apt"]
+    if description in ("timeline", "boot", ""):
+        return words[description]
+    return description
+
+
+def grub(script):
+    r = subprocess.run(["sh", "-c", '. "$1"; ' + script, "sh", LIB],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise OSError(r.stderr.strip())
+    return r.stdout
+
+
+def points():
+    snapper = os.environ.get("RIFT_SNAPSHOTS_SNAPPER", "snapper")
+    r = subprocess.run([snapper, "--no-dbus", "-c", "root", "--jsonout", "list",
+                        "--disable-used-space"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return []
+    try:
+        snaps = json.loads(r.stdout).get("root", [])
+    except ValueError:
+        return []
+    # a "post" point is the state just after a change, the broken one;
+    # Settings leaves it out too
+    out = [s for s in snaps if isinstance(s.get("number"), int) and s["number"] > 0
+           and s.get("type") != "post"]
+    return sorted(out, key=lambda s: s["number"], reverse=True)[:MAX_POINTS]
+
+
+def menu():
+    found = points()
+    if not found:
+        return ""
+    early = command_line()
+    if "boot=casper" in early or not any(w.startswith("root=") for w in early):
+        return ""
+    access = grub('prepare_grub_to_access_device "$(grub-probe --target=device /boot)"')
+    kernel = grub("make_system_path_relative_to_its_root /boot/vmlinuz").strip()
+    initrd = grub("make_system_path_relative_to_its_root /boot/initrd.img").strip()
+    words = " ".join(command_line())
+    lang = language()
+    body = ["submenu %s --class rift {" % quoted(TITLES[lang])]
+    for s in found:
+        name = quoted("%s  %s" % (s.get("date", "")[:16], title(s, lang)[:64]))
+        n = s["number"]
+        body.append("\tmenuentry %s --class rift --id rift-earlier-%d {" % (name, n))
+        body += ["\t\t" + line for line in access.splitlines() if line.strip()]
+        body.append("\t\tlinux %s %s rift.go-back=%d" % (kernel, words, n))
+        body.append("\t\tinitrd %s" % initrd)
+        body.append("\t}")
+    body.append("}")
+    return "\n".join(body) + "\n"
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else "/boot/grub/rift-earlier-states.cfg"
+    try:
+        text = menu()
+    except OSError as e:
+        print("rift-earlier-states: %s" % e, file=sys.stderr)
+        text = ""
+    tmp = out + ".new"
+    with open(tmp, "w") as f:
+        f.write(text)
+    os.replace(tmp, out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

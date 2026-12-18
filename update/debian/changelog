@@ -1,0 +1,284 @@
+rift-update (1.0.8+rift2) resolute; urgency=medium
+
+  * Rift OS updates from GitHub Releases: Rift Update checks the signed
+    release feed on the Beta or Stable channel, verifies the bundle and
+    installs its packages at the next restart with the usual snapper
+    restore point. Settings offers Check for updates, then Download and
+    install, then Restart.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Fri, 18 Dec 2026 00:00:00 +0000
+
+rift-update (1.0.8+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-update (1.0.8) resolute; urgency=medium
+
+  * Updates wait for the end of a game again. Raye Update runs for the whole
+    PC and could not see a game started in someone's session, so it could
+    download and install updates, or restart outside active hours, in the
+    middle of a game. It now sees Game mode on in any session.
+  * The regular look for updates also waits for the game to end (up to 90
+    minutes): reading the update lists took seconds of processor and disk
+    and made games stutter. "Check for updates" pressed in Settings still
+    looks at once.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 23:30:00 +0000
+
+raye-update (1.0.7) resolute; urgency=medium
+
+  * Notify when system and app updates are waiting to download (battery or
+    metered network) with an Open Settings button, and when background live
+    updates finish installing.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 07 Dec 2026 15:12:00 +0000
+
+raye-update (1.0.5) resolute; urgency=medium
+
+  * Raye Insider: Dev now also gets Beta and Public Beta updates, and Beta gets
+    Public Beta updates (each channel used to read only its own suite).
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 04 Dec 2026 12:48:54 +0000
+
+raye-update (1.0.4) resolute; urgency=medium
+
+  * The Secure Boot code at start-up now shows on a Raye screen instead of
+    plain text.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 18:13:17 +0000
+
+raye-update (1.0.3) resolute; urgency=high
+
+  * A desktop PC no longer waits "until your PC is plugged in": the battery
+    of a wireless mouse, keyboard, headset or controller does not count,
+    only the PC's own battery does.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 28 Nov 2026 10:14:24 +0000
+
+raye-update (1.0.2) resolute; urgency=high
+
+  * A release known to break a PC (raye-shell 1.0.1, the taskbar with
+    several screens) does not wait for a click: once its fix is downloaded,
+    the update is set to install and the PC restarts on its own a few
+    minutes later, before anyone signs in.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 27 Nov 2026 05:17:42 +0000
+
+raye-update (1.0~rc3) resolute; urgency=medium
+
+  * After the update to Raye Linux 1.0, the next start switches to the Raye
+    kernel. With Secure Boot on, it shows a six-digit code and the steps for
+    the blue screen before restarting.
+  * If nobody is at the PC, the start goes on as usual and the switch is
+    offered again at the next start (three times at most).
+  * Right after the key is enrolled, the PC restarts once more into the Raye
+    kernel by itself.
+  * Raye Update can move your PC between the Stable, Public Beta, Beta and
+    Dev update channels (raye-update channel).
+  * Going back to Stable never downgrades anything: newer versions stay
+    until Stable catches up.
+  * Restart now while updates install in use now restarts as soon as they
+    are done, instead of doing nothing.
+  * A restart or shutdown waits 5 minutes at most for updates that install
+    in use.
+  * Raye Update speaks Spanish, German, Brazilian Portuguese and Italian at
+    start-up, at the Raye kernel step and in its notification, which now
+    follows the display language.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
+raye-update (1.0~beta2.1) resolute; urgency=medium
+
+  * Qsynth goes from PCs where an update brought it with Raye Synth (it is
+    only a suggestion of fluidsynth, and its window fails on JACK). A copy a
+    person installed stays.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 21 Nov 2026 12:00:00 +0000
+
+raye-update (1.0~beta2) resolute; urgency=medium
+
+  * PCs on the Raye kernel get its new versions with the other updates;
+    older kernels are removed, the newest two kept.
+  * An update always ends on the newest version: a version that came out
+    after the check, during the download, or while the update waited for
+    the next start replaces the one that was waiting, and an older file is
+    never installed in its place. The lists are read again right before an
+    install, before a restart, and as the PC shuts down.
+  * Raye's packages built together still wait together when only part of
+    their newest version could be downloaded, also at start-up.
+  * An update waiting for the restart is set again as the PC stops when
+    PackageKit took it away after a look at the lists: it installs instead
+    of the PC starting normally with nothing installed.
+  * Check for updates always gives an answer: a check already running is
+    joined, and while another install holds the package manager (the first
+    start of a new system) the check waits for it, still saying Checking,
+    instead of waiting six hours for the next one. The folder Settings
+    watches is there from the install on.
+  * The update at start-up says when a step takes a few minutes (the new
+    version of the system being prepared), and on a PC that starts without
+    the boot screen it shows its progress in plain text instead of a black
+    screen.
+  * Synaptic, which the 1.0 Beta image brought, is removed with the update;
+    a copy you installed yourself stays.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 19:00:00 +0000
+
+raye-update (1.0~beta1.1) resolute; urgency=high
+
+  * Raye's packages that are built together now update together: an
+    install while the PC is in use no longer takes part of them and leaves
+    the rest for the restart. On the way from 0.5 to 1.0 Beta it took the
+    new desktop without its system package, and after a plain restart the
+    sign-in screen did not come up.
+  * A PC an earlier update left that way finishes the update at its next
+    start, whatever start that is.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 20 Nov 2026 00:30:00 +0000
+
+raye-update (1.0~beta1) resolute; urgency=medium
+
+  * Updates Ubuntu hands out in phases (Plasma point releases) come in once
+    everyone gets them, in one set, instead of a few packages a day.
+  * A file that fails to download or turns up missing no longer stops the
+    other updates or shows an error: it is tried again at the next check.
+  * Raye Update says how far the check got, the download speed and time
+    left, and where each update is while they install.
+  * The GRUB theme, the Raye account and the admin prompt update without a
+    restart.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
+
+raye-update (0.5.9~beta1) resolute; urgency=medium
+
+  * Settings closed for its own update now opens again on the Raye Update
+    page, not on the home page.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 20:07:24 +0000
+
+raye-update (0.5.8~beta1) resolute; urgency=medium
+
+  * Updates that waited for the charger install as soon as it is plugged
+    in, without a manual check.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 13:06:42 +0000
+
+raye-update (0.5.7~beta1) resolute; urgency=medium
+
+  * After updates install in use, the open Raye apps that were updated
+    (File Explorer, Settings, Store, Task Manager) close and open again,
+    so the new version works at once. Apps where people write are never
+    closed.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 00:23:45 +0000
+
+raye-update (0.5.6~beta1) resolute; urgency=medium
+
+  * Downloaded packages are deleted once they are installed. Updates that
+    still wait for a restart keep theirs until then.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 00:29:17 +0000
+
+raye-update (0.5.2~beta1) resolute; urgency=medium
+
+  * "Preparing updates" shows as soon as a restart that installs updates
+    begins, instead of "Restarting".
+  * A late percentage from apt no longer comes back on the boot screen
+    after the install, and the same number is sent only once.
+  * The taskbar progress watch no longer hits its start limit during an
+    install, and the upgrade starts it again if it had.
+  * The new shutdown screen unit counts from the first restart after the
+    upgrade.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 13 Nov 2026 20:46:35 +0000
+
+raye-update (0.5~beta1) resolute; urgency=medium
+
+  * Tell about a restart again when the same packages come in newer
+    versions.
+  * Suspend the TPM binding before secureboot-db writes the dbx at
+    start-up.
+  * Restart now arms the updates even while others install in use.
+  * A failed install in use waits for the restart instead of retrying
+    every 6 hours.
+  * Install now on a low battery says why it waits.
+  * raye-shell, raye-style, raye-polkit-agent and the Plasma, KWin and
+    Qt libraries wait for the restart; packages are classified by source
+    too.
+  * Each simulation and install in use gets its own apt pins file.
+  * Finish an interrupted dpkg before asking apt anything.
+  * Standard users are asked for a password every time.
+  * Clear "Installing updates" when the install in use is killed.
+  * The notification says "Restart now to install", since only that
+    button installs the updates.
+  * The 0.3 update removes WineHQ's packages once raye-wine is in, and
+    nothing else.
+  * The restart notice no longer gets lost when the install writes its
+    state many times in a row.
+  * When the 0.3 release downloaded the update, the WineHQ swap happens
+    at the next check instead of never.
+  * Updating from 0.3 shows "Updates are ready" too: the old notify
+    watch is reloaded and started again.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:42:05 +0000
+
+raye-update (0.3~beta1) resolute; urgency=medium
+
+  * Updates that need no restart install right away, while you work.
+    Only the kernel, drivers, firmware and the desktop itself wait for a
+    restart, and each one says so.
+  * Firmware already up to date is no longer offered, and firmware that
+    needs the charger says so.
+  * The restart screen no longer stands still at 90 % while firmware
+    installs: updates count to 100 %, then firmware gets its own step
+    with the ring turning.
+  * The ring keeps turning into the restart after updates, without a
+    black screen in between.
+  * A pair of restore points is taken around each install at restart.
+  * Nothing is installed while another program is using dpkg.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:18 +0000
+
+raye-update (0.2~beta1) resolute; urgency=medium
+
+  * Updates installed at restart need one restart, not two, unless the
+    kernel or the boot chain changed.
+  * The update screen keeps the system language.
+  * Updating raye-update itself no longer stops the install it is part of.
+  * Notices say "1 update" and "4 updates", not "update(s)", in both
+    languages.
+  * A Raye archive that is not published yet no longer throws away Ubuntu's
+    updates.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
+
+raye-update (0.1~dev3) resolute; urgency=medium
+
+  * A place updates come from that cannot be read no longer stops the
+    others. Measured on apt 3.0.3: a name that does not resolve is a
+    warning and apt exits 0, while a missing index or a signature that
+    does not check is an error and apt exits 100 -- so a 404 on our own
+    archive used to stop every Ubuntu security update with it, and a PC
+    that reached nothing at all was told it was up to date. The list of
+    updates now comes from the simulation, which works on the indexes apt
+    does have; the repositories that failed are named in brokenSources,
+    with why; and when every one of them failed we say so instead of
+    claiming freshness.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 04 Nov 2026 09:40:00 -0500
+
+raye-update (0.1~dev2) resolute; urgency=medium
+
+  * raye-update pause N (1 to 5 weeks) and resume: nothing is checked or
+    downloaded meanwhile; security fixes keep coming through
+    unattended-upgrades. Allowed for the people who run the computer.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 02:20:00 -0400
+
+raye-update (0.1~dev1) resolute; urgency=medium
+
+  * First version: background check and download, install on restart,
+    notification when ready.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:30:00 -0400

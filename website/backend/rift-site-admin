@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""Entry point of rift-site-admin (see deploy/rift-site-admin)."""
+import sys
+
+from rift_site.admin import main
+
+sys.exit(main())

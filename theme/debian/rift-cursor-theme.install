@@ -1,0 +1,7 @@
+#!/bin/sh
+# Drawn by art/cursors.py into cursors/Rift and cursors/Rift-Dark;
+# optional until they land. See debian/install-built.
+exec debian/install-built <<'LIST'
+? cursors/Rift usr/share/icons
+? cursors/Rift-Dark usr/share/icons
+LIST

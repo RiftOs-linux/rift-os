@@ -1,0 +1,189 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_quicksettings\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Open quick settings"
+msgstr "Открыть быстрые параметры"
+
+msgid "Quick settings"
+msgstr "Быстрые параметры"
+
+msgid "Sound off"
+msgstr "Звук выключен"
+
+msgid "Volume: %1%"
+msgstr "Громкость: %1%"
+
+msgid "Battery: %1%"
+msgstr "Заряд батареи: %1%"
+
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Режим «В самолёте»"
+
+msgid "Energy saver"
+msgstr "Экономия заряда"
+
+msgid "Night light"
+msgstr "Ночной свет"
+
+msgid "Accessibility"
+msgstr "Специальные возможности"
+
+msgid "Do not disturb"
+msgstr "Не беспокоить"
+
+msgid "Mic off"
+msgstr "Микрофон выключен"
+
+msgid "Project"
+msgstr "Проецировать"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile hotspot"
+msgstr "Мобильный хот-спот"
+
+msgid "Brightness"
+msgstr "Яркость"
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Mute"
+msgstr "Выключить звук"
+
+msgid "Unmute"
+msgstr "Включить звук"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Play"
+msgstr "Воспроизвести"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "No VPN connections yet"
+msgstr "VPN-подключений пока нет"
+
+msgid "Power and battery settings"
+msgstr "Параметры питания и батареи"
+
+msgid "Edit quick settings"
+msgstr "Изменить быстрые параметры"
+
+msgid "All settings"
+msgstr "Все параметры"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Add %1"
+msgstr "Добавить %1"
+
+msgid "Remove %1"
+msgstr "Удалить %1"
+
+msgid "Network and internet settings"
+msgstr "Параметры сети и интернета"
+
+msgid "Sound settings"
+msgstr "Параметры звука"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Connected · %1"
+msgstr "Подключено · %1"
+
+msgid "Secured"
+msgstr "Защищена"
+
+msgid "Open"
+msgstr "Открыта"
+
+msgid "Connect"
+msgstr "Подключиться"
+
+msgid "Disconnect"
+msgstr "Отключиться"
+
+msgid "Enter the network security key"
+msgstr "Введите ключ безопасности сети"
+
+msgid "Wi-Fi is turned off"
+msgstr "Wi-Fi отключён"
+
+msgid "No networks found"
+msgstr "Сети не найдены"
+
+msgid "More Bluetooth settings"
+msgstr "Дополнительные параметры Bluetooth"
+
+msgid "Paired"
+msgstr "Сопряжено"
+
+msgid "Bluetooth is turned off"
+msgstr "Bluetooth отключён"
+
+msgid "No paired devices"
+msgstr "Нет сопряжённых устройств"
+
+msgid "Sound output"
+msgstr "Вывод звука"
+
+msgid "More volume settings"
+msgstr "Дополнительные параметры громкости"
+
+msgid "No sound outputs found"
+msgstr "Устройства вывода звука не найдены"
+
+msgid "Go to settings"
+msgstr "Перейти в параметры"
+
+msgid "No cable plugged in"
+msgstr "Кабель не подключён"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Hide the key"
+msgstr "Скрыть ключ"
+
+msgid "Show the key"
+msgstr "Показать ключ"

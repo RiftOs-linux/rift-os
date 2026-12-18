@@ -1,0 +1,35 @@
+#!/bin/sh
+# KDE Plasma as KDE ships it, started by the sign-in screen: the same
+# Plasma and the same system as Rift's (kernel, services, power and lock
+# settings), without Rift's look. This account's taskbar, colours and
+# shortcuts of the standard version come back (rift-desktop-profile), and
+# Plasma reads /etc/xdg without the files of Rift's look packages.
+#
+# Nothing here may keep anyone from signing in: whatever fails, Plasma
+# starts, as Rift's if the account's files could not be switched.
+tool=${RIFT_DESKTOP_PROFILE:-/usr/libexec/rift-desktop-profile}
+start=${RIFT_STARTPLASMA:-/usr/bin/startplasma-wayland}
+
+view=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/rift-standard-xdg
+dirs=
+old_ifs=$IFS
+IFS=:
+for d in ${XDG_CONFIG_DIRS:-/etc/xdg}; do
+    [ "$d" = /etc/xdg ] && d=$view
+    dirs=${dirs:+$dirs:}$d
+done
+IFS=$old_ifs
+# the switch builds the app menu again: it reads /etc/xdg as Plasma will
+if "$tool" mirror "$view" && XDG_CONFIG_DIRS=$dirs "$tool" use standard; then
+    export RIFT_PROFILE=standard XDG_CONFIG_DIRS="$dirs"
+    # KDE's own apps, lock screen and displays, first among the data
+    data=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/rift-standard-data
+    if "$tool" data "$data"; then
+        export XDG_DATA_DIRS="$data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+        [ -d "$data/qml" ] && export QML_IMPORT_PATH="$data/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+    fi
+    # and "dolphin" is KDE's here, as a terminal or an app asks for it
+    kde=${RIFT_KDE_DOLPHIN_BIN:-/usr/lib/rift/kde-dolphin/bin}
+    [ -d "$kde" ] && export PATH="$kde:$PATH"
+fi
+exec "$start" "$@"

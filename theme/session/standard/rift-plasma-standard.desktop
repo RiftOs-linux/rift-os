@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/bin/rift-plasma-standard-session
+TryExec=/usr/bin/rift-plasma-standard-session
+DesktopNames=KDE
+Name=KDE Plasma (standard)
+Name[fr]=KDE Plasma (standard)
+Comment=KDE Plasma as KDE ships it, without Rift's look
+Comment[fr]=KDE Plasma tel que KDE le livre, sans l'apparence de Rift
+Keywords=kde;plasma;standard;wayland;

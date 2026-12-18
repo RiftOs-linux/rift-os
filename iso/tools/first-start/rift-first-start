@@ -1,0 +1,47 @@
+#!/bin/sh
+# The first start of a ready-made Rift virtual machine.
+#
+# The image has no account at all. Until Rift Setup made one, SDDM signs in
+# rift-setup, a system account without a password, into the setup session
+# (rift-setup-session, the same as on the USB stick), and Setup asks the
+# questions of a new PC.
+#
+#   rift-first-start done      Setup's last job: the account exists
+#   rift-first-start cleanup   next start, before the sign-in screen: take
+#                              the setup account and Setup itself away
+#
+# RIFT_FIRST_START_ROOT stands for / in the tests.
+set -u
+
+root=${RIFT_FIRST_START_ROOT:-}
+dir=$root/var/lib/rift-first-start
+autologin=$root/etc/sddm.conf.d/zz-rift-first-start.conf
+sudoers=$root/etc/sudoers.d/rift-first-start
+wrapper=$root/usr/local/bin/calamares
+unit=$root/etc/systemd/system/rift-first-start.service
+packages="calamares-settings-rift calamares calamares-data libcalamares3.3 libcalamaresui3.3"
+
+case ${1:-} in
+done)
+    touch "$dir/done"
+    # signing in again as rift-setup has no point now, even if the
+    # cleanup never runs
+    rm -f "$autologin"
+    ;;
+cleanup)
+    [ -e "$dir/done" ] || exit 0
+    rm -f "$autologin" "$sudoers" "$wrapper"
+    if [ -z "$root" ]; then
+        userdel --force --remove rift-setup 2>/dev/null || true
+        DEBIAN_FRONTEND=noninteractive apt-get -y -q purge $packages ||
+            echo "rift-first-start: could not remove Setup, it stays installed" >&2
+        systemctl disable rift-first-start.service 2>/dev/null || true
+    fi
+    rm -f "$unit"
+    rm -rf "$dir"
+    ;;
+*)
+    echo "usage: rift-first-start done|cleanup" >&2
+    exit 2
+    ;;
+esac

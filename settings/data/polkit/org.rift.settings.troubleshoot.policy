@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Settings > System > Troubleshoot: the fixes that touch the system
+     (restart the network, Bluetooth or printing service, start paused
+     printers, repair Rift Update). The helper refuses anything else. -->
+<policyconfig>
+  <vendor>Rift OS</vendor>
+  <action id="org.rift.settings.troubleshoot">
+    <description>Fix problems found by a troubleshooter</description>
+    <description xml:lang="fr">Résoudre les problèmes trouvés par un utilitaire de résolution</description>
+    <description xml:lang="es">Solucionar problemas encontrados por un solucionador</description>
+    <description xml:lang="de">Von einer Problembehandlung gefundene Probleme beheben</description>
+    <description xml:lang="pt_BR">Corrigir problemas encontrados por um solucionador</description>
+    <description xml:lang="it">Risolvi i problemi trovati da uno strumento di risoluzione</description>
+    <description xml:lang="ru">Исправить проблемы, найденные средством устранения неполадок</description>
+    <description xml:lang="uk">Виправити проблеми, знайдені засобом усунення несправностей</description>
+    <message>Fixing these problems needs root access</message>
+    <message xml:lang="fr">La résolution de ces problèmes demande l'accès root</message>
+    <message xml:lang="es">Para solucionar estos problemas se necesita acceso root</message>
+    <message xml:lang="de">Zum Beheben dieser Probleme ist Root-Zugriff erforderlich</message>
+    <message xml:lang="pt_BR">Corrigir esses problemas exige acesso root</message>
+    <message xml:lang="it">Per risolvere questi problemi serve l'accesso root</message>
+    <message xml:lang="ru">Для исправления этих проблем требуются права root</message>
+    <message xml:lang="uk">Для виправлення цих проблем потрібні права root</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/rift-settings/troubleshoot</annotate>
+  </action>
+</policyconfig>

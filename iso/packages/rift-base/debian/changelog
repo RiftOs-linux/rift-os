@@ -1,0 +1,790 @@
+rift-base (1.0.26+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-base (1.0.26) resolute; urgency=medium
+
+  * The install no longer fails at its last step with "grub-mkconfig
+    returned error code 1" on a PC with a second EFI partition (Windows or
+    another Linux on another disk): the boot menu's scan of the other EFI
+    partitions left them mounted and its clean-up failed. They are now
+    unmounted, never emptied, and a clean-up never fails the menu.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sun, 13 Dec 2026 17:00:00 +0000
+
+raye-base (1.0.25) resolute; urgency=medium
+
+  * FL Studio installs about 1.4 GB lighter and several minutes faster:
+    its first start no longer downloads two Windows 7 service packs to
+    take one file out of them, a file FL Studio never uses.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 12:00:00 +0000
+
+raye-base (1.0.24.1) resolute; urgency=medium
+
+  * Raye Linux 2.0: Settings › About, the sign-in screen and apt's software
+    sources say "Raye Linux 2.0".
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 11:34:20 +0000
+
+raye-base (1.0.24) resolute; urgency=medium
+
+  * Windows programs: a program's own .raye-windows.conf can say
+    direct3d=opengl or vulkan; the launcher tells raye-wine-gpu which
+    program's space it starts, and still works with an older raye-wine.
+  * Raye Linux 2.0 Beta: Settings › About, the login screen and apt's
+    software sources now say "Raye Linux 2.0 Beta" on the Dev, Beta and
+    Public Beta channels.
+  * raye-fps-check is removed.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 11 Dec 2026 03:00:00 +0000
+
+raye-base (1.0.23) resolute; urgency=medium
+
+  * New raye-fps-check: measures how smoothly a game runs. With no options
+    it starts Quadra and records 3 minutes of Roblox; "raye-fps-check -- CMD"
+    does the same for any game. It writes average FPS, 1 % and 0.1 % lows,
+    the stutters, and what the PC was doing in each stutter's second
+    (processor speed, temperatures, game scheduler, power mode, the busiest
+    other programs) to ~/raye-fps-check. MangoHud records with its overlay
+    hidden, only for that game; nothing stays on.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 23:59:00 +0000
+
+raye-base (1.0.22) resolute; urgency=medium
+
+  * apt update no longer ends with "Skipping acquire of configured file
+    'main/binary-i386/Packages' ... mozilla": Firefox's source now names
+    amd64, the only architecture Raye uses from Mozilla's archive. i386
+    stays on for Steam and Wine.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 14:00:00 +0000
+
+raye-base (1.0.21) resolute; urgency=medium
+
+  * Boot menu: other Linux systems on the PC are listed again when os-prober
+    cannot read them (btrfs with subvolumes: Fedora, openSUSE, another Raye).
+    Their entry starts their own boot loader, signed shim first; the menu
+    opens for 3 seconds when there is a choice.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 13:35:00 +0000
+
+raye-base (1.0.20) resolute; urgency=medium
+
+  * Games: the cursor no longer grows when the mouse moves fast while a game
+    runs. KDE's "shake to find the pointer" took a quick flick for someone
+    looking for the cursor; it pauses in every game and comes back after.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 12:00:00 +0000
+
+raye-base (1.0.19) resolute; urgency=medium
+
+  * Games: the game scheduler stays in its performance mode. Its automatic
+    mode read a game held back by the graphics card as a light load and
+    moved to power saving after a few minutes (Roblox down to 20 FPS).
+  * Screen recordings are made in MP4/H.264 by default, on the graphics card
+    when it can: WebM/VP9 is encoded on the processor and a long recording
+    could stay on "Finishing the Recording" for hours.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 11:45:00 +0000
+
+raye-base (1.0.18) resolute; urgency=medium
+
+  * Raye Community is no longer installed on every PC: the Store offers it.
+    A PC that has it keeps it.
+  * Restore points: the first boot sets them up before Snapper starts, so the
+    first one is really made.
+  * Live session: its disk check runs at idle priority and the Windows
+    programs space is not prepared there, so the installer stays responsive.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 23:30:00 +0000
+
+raye-base (1.0.17) resolute; urgency=medium
+
+  * Network: use BBRv3 on kernels that have it (Raye 7.3); older kernels
+    keep BBR.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 21:45:00 +0000
+
+raye-base (1.0.16) resolute; urgency=medium
+
+  * Sleep: a PC that wakes up to a black screen and is turned off within
+    10 minutes now counts as a failed sleep, like one that never wakes.
+  * Sleep: on a PC that sleeps in "deep" and also offers s2idle, two failed
+    sleeps in a row move it to s2idle first, and say so; two more turn
+    sleep off, as before.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 13:45:00 +0000
+
+raye-base (1.0.15) resolute; urgency=medium
+
+  * The sign-in screen waits up to 15 seconds for the graphics driver of a
+    real display card, so slow cards no longer start on a black screen.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 08:50:17 +0000
+
+raye-base (1.0.14) resolute; urgency=medium
+
+  * Add LINE for PC Windows profile (installs signed native gdiplus via
+    winetricks so LineInst.exe passes its DLL signature check).
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 07 Dec 2026 01:00:00 +0000
+
+raye-base (1.0.13) resolute; urgency=medium
+
+  * Older AMD GCN graphics cards get the amdgpu driver.
+  * Uninstalling a Windows program no longer closes the others in its space.
+  * Raye Display Sanity no longer shows in Startup apps.
+  * The Plasma on-screen keyboard is installed.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 04 Dec 2026 15:29:40 +0000
+
+raye-base (1.0.12) resolute; urgency=medium
+
+  * Fall back to compatible signed NVIDIA modules and retry old driver skips.
+  * A screen seen for the first time gets its largest mode, and a scale
+    that leaves less than 1280 pixels of width is lowered.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 10:12:00 -0000
+
+raye-base (1.0.11) resolute; urgency=medium
+
+  * Remote Viewer comes with Raye: SPICE consoles (.vv files and spice://
+    links) open with nothing to set up.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 07:54:41 -0000
+
+raye-base (1.0.10) resolute; urgency=medium
+
+  * Windows programs: their Wine space is stopped before it is removed.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 04:06:56 -0000
+
+raye-base (1.0.9) resolute; urgency=medium
+
+  * Game Mode turns on by itself while Horizon runs, and leaves its launcher
+    alone.
+  * The weekly clean-up goes on when a file disappears while it runs.
+  * Settings no longer says Raye's key could not be queued when it was.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:53:22 +0000
+
+raye-base (1.0.8) resolute; urgency=medium
+
+  * raye-kernel-setup can add Raye's key with Secure Boot off, so turning it on
+    later never stops the PC from starting.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:33:04 +0000
+
+raye-base (1.0.7) resolute; urgency=medium
+
+  * Old package downloads, unused Flatpak runtimes, crash dumps and thumbnails
+    are cleaned once a week; /var/tmp keeps a week and the system log a month.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 20:43:50 +0000
+
+raye-base (1.0.6) resolute; urgency=medium
+
+  * Virtual machines: Proxmox's VMware display no longer leaves a black screen.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 19:55:55 +0000
+
+raye-base (1.0.5) resolute; urgency=medium
+
+  * Laptop microphones: the Intel SOF firmware and ALSA profiles are installed,
+    so built-in digital microphone arrays work and sound clean.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 17:54:44 +0000
+
+raye-base (1.0.4) resolute; urgency=medium
+
+  * The sign-in screen waits (at most 10 seconds) for the graphics driver,
+    so AMD PCs no longer get a black sign-in screen.
+  * A Windows program whose setup was cut short (the PC went to sleep or
+    off) gets its Start entries at the next sign-in.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
+
+raye-base (1.0~rc3) resolute; urgency=medium
+
+  * The Raye kernel and its NVIDIA modules now come from the Raye archive
+    (linux-raye), so kernel updates arrive like any other update.
+  * A switch that starts from an earlier Raye kernel falls back to it if the
+    new one does not start.
+  * Ubuntu's kernel is removed only when nothing else would go with it.
+  * On the Raye kernel, the NVIDIA driver installs with Raye's signed
+    modules, never with a module built on the computer.
+  * The switch to the Raye kernel takes the newest one, also when an older
+    Raye kernel from a beta is still on the disk.
+  * Wi-Fi cards that need a driver Raye builds itself, starting with
+    Broadcom, get it on their own at start, when plugged in, or from
+    Settings > Drivers. These drivers are signed by Raye, so anti-cheat
+    games keep working.
+  * Raye Proton appears in Steam's Compatibility menu: it runs a Windows
+    game on Raye's Windows layer with Raye's settings, for Steam from Raye
+    and from the Store.
+  * Game Mode turns on while Roblox runs through Quadra, and off when you
+    leave the game.
+  * New raye-proton-bench: runs the same Windows programs or games with Raye
+    Proton, GE-Proton and Proton-CachyOS on your own PC and writes down
+    launches, times, CPU time, FPS, 1 % lows and stutters.
+  * On a PC with 2 to 4 GB of memory, the first sign-in turns on a light
+    mode: visual effects and file indexing go off, with a notice that opens
+    Performance options to turn them back on.
+  * On a PC with 2 to 4 GB of memory, the Store's catalog refresh, app
+    updates and the first preparation of the Windows space wait until the PC
+    has settled after starting.
+  * The recovery key opens a disk encrypted from Settings with or without
+    its dashes.
+  * On battery, a laptop lets its idle disks, the internal USB devices it
+    can and other idle PCI devices rest, and puts everything back on the
+    charger. Graphics, sound, network cards, Bluetooth, keyboards and
+    anything you plug in are left alone.
+  * Energy saver follows the charger by itself, and Scan is installed with
+    the desktop in place of Skanpage.
+  * Raye Community is installed with the desktop.
+  * A Windows program can be got ready without being started, so the Store
+    can finish its install.
+  * The image includes Spanish, German, Brazilian Portuguese and Italian
+    language support; Raye's notices, crash screen and admin prompts are
+    translated.
+  * Raye Proton is now its own package, built by Raye from GE-Proton, and
+    comes with Raye's games setup: it replaces the first Raye Proton, which
+    ran games on Raye's Windows layer.
+  * Steam uses Raye Proton for Windows games when you never picked a
+    compatibility tool yourself; a tool you chose, for all games or for one,
+    is never changed, and Steam's own Compatibility settings switch it back.
+  * Raye Proton now shows up in Steam from the Store (Flatpak) too.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
+raye-base (1.0~rc2) resolute; urgency=medium
+
+  * The system now calls itself Raye Linux 1.0.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
+
+raye-base (1.0~rc1) resolute; urgency=medium
+
+  * Steam from the Store can now add a game library on another drive
+    (/media, /run/media, /mnt).
+  * After an NVIDIA driver update, the matching Flatpak graphics libraries
+    are added as soon as the network is up, even when Wi-Fi only connects
+    after you sign in.
+  * Less memory shows as used at idle on PCs with a lot of RAM (about 40 MB
+    less at 16 GB, more above).
+  * USB Wi-Fi adapters that first show up as a driver CD now switch to a
+    network card by themselves.
+  * A PC the boot menu had put on a safe graphics level (low resolution, no
+    graphics acceleration) tries its full graphics driver again after each
+    new kernel. If the screen stays black, it restarts by itself on the
+    level that worked; after two tries that fail, it stops trying.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
+
+raye-base (1.0~beta2.1) resolute; urgency=medium
+
+  * Games: Valve's own Steam .deb can take the place of steam-devices. The
+    games part now needs steam-devices or Valve's Steam launcher, which
+    brings the same controller rules.
+  * Qsynth leaves Start: updated PCs got it with Raye Synth's fluidsynth,
+    and its window fails on JACK, which Raye does not run. Raye Synth plays
+    the music of Windows programs through PipeWire with no window.
+  * KGpg stays out of Start, and no longer opens its assistant or starts
+    by itself at sign-in: Raye does not install it, but a package a person
+    installs can bring it. It still opens by hand.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 21 Nov 2026 12:00:00 +0000
+
+raye-base (1.0~beta2) resolute; urgency=medium
+
+  * Chromebooks: map the top row of keys through keyd and show where to fix
+    the sound.
+  * FL Studio no longer downloads extra fonts on first start.
+  * Game Mode turns on by itself while a Steam, Store or Windows game
+    runs: full processor speed (it was refused before), the game
+    scheduler, blur and transparency paused, and Best performance power
+    mode while plugged in. Everything comes back when the game ends or
+    crashes.
+  * Ubuntu's upgrade guard starts with each upgrade run and fwupd leaves
+    when idle, about 25 MB less memory at idle.
+  * The kernel keeps a free-memory reserve sized to the RAM instead of a
+    fixed 66 MB, and the disk, battery and network notices run once a
+    minute instead of staying in memory.
+  * X11 settings are written when X11 starts, not at every sign-in.
+  * Starting Windows or the firmware settings from the boot menu no longer
+    takes the boot screen away from Raye.
+  * A start that reaches the sign-in screen counts as working graphics:
+    restarting from the sign-in screen, or after an update, no longer
+    turns the boot screen off.
+  * Synaptic is no longer installed: the Store does its work, and Raye
+    Update removes the one the 1.0 Beta image brought. A copy you install
+    yourself is no longer hidden from Start.
+  * The spell checker's dictionaries plug-in comes with the desktop, so
+    Settings can turn spelling on.
+  * Windows programs get what they need the first time they start (Visual
+    Basic 6, MFC, OpenAL, PhysX, .NET 6 to 9), with no question; USB
+    serial adapters, boards and COM ports can be opened without being
+    added to a group.
+  * Installed Windows programs are in a Windows programs folder in your
+    home, and a program opened from there starts in its own place.
+  * MIDI music plays with nothing plugged in: Raye Synth is always there
+    for Windows programs and MIDI apps, and only runs while something
+    plays. A Print to PDF printer is there from the start; it asks where
+    to save the PDF, or puts it in Documents.
+  * Firewall on by default, with private and public networks; a private
+    Wi-Fi address per network; Thunderbolt devices work once the screen is
+    unlocked; safer network defaults; two boot services sandboxed.
+  * OpenVPN files (.ovpn) can be added in Settings > VPN, like WireGuard
+    ones.
+  * A PC that does not wake up from sleep gets sleep turned off: the first
+    time it never comes back, Raye warns; the second time in a row, sleep
+    is turned off, closing the lid locks the PC and turns off the screen,
+    and a notice says so. The Dell Latitude 5490 has sleep off from the
+    start. Settings > System > Power turns it back on.
+
+  * Ubuntu updates come from the Ubuntu mirror of your country first, found
+    from the time zone, when the country has one of its own. A mirror that
+    does not answer or is days behind is left out for a day, so updates
+    never wait for it; security updates still come from Ubuntu's security
+    server first, and archive.ubuntu.com and the other servers stay behind
+    as fallbacks.
+  * Games are fast again after an NVIDIA driver is installed, changed or
+    updated: Steam and other Flatpak apps get the NVIDIA libraries made
+    for that driver at the next start (raye-flatpak-gl); without them they
+    drew on the processor.
+  * A graphics driver change gives the PC its normal graphics back when
+    the boot menu had stepped down to a fallback (nomodeset), and the
+    driver check runs again when a new graphics card is put in; a driver
+    picked by hand stays, and nothing is installed on the Raye kernel.
+  * A PC without an AMD card that earlier versions had put on the fallback
+    graphics level (restarts where nobody signed in, such as an update's)
+    gets its boot screen back, once; updates no longer run on a text screen.
+    Starts the old count still held when the update comes in are forgotten
+    too, so the first start of 1.0 Beta Sundog does not take the boot screen
+    away again.
+  * The graphics fallback no longer turns off the display code of newer
+    AMD cards (RX 5000 and later, Ryzen graphics since Raven), which left
+    them on a black screen with no boot screen, the first update included;
+    only cards up to RX 500 and Vega still get it. A PC with a newer AMD
+    card that the fallback had reached, the low resolution safe mode
+    included, goes back to its normal graphics.
+  * The system calls itself Raye Linux 1.0 Beta Sundog (About, sign-in,
+    software sources, Setup, the boot menu); the release is written in one
+    place and checked at every build.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
+
+raye-base (1.0~beta1.3) resolute; urgency=high
+
+  * Games are fast again after an NVIDIA driver is installed, changed or
+    updated: Steam and other Flatpak apps get the NVIDIA libraries made
+    for that driver at the next start (raye-flatpak-gl); without them they
+    drew on the processor.
+  * A graphics driver change gives the PC its normal graphics back when
+    the boot menu had stepped down to a fallback (nomodeset), and the
+    driver check runs again when a new graphics card is put in; a driver
+    picked by hand stays, and nothing is installed on the Raye kernel.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 20 Nov 2026 01:15:00 +0000
+
+raye-base (1.0~beta1.2) resolute; urgency=high
+
+  * A start that reaches the sign-in screen counts as working graphics, and
+    starting Windows or the firmware settings no longer counts: restarting
+    from the sign-in screen or after an update no longer turns the boot
+    screen off or moves the PC to simpler graphics.
+  * Updating from 0.5 no longer leaves the PC without a sign-in screen: the
+    desktop package needs the system package of the same version, and the
+    sign-in screen starts even when a helper of the system package is not
+    there yet.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 18:00:00 +0000
+
+raye-base (1.0~beta1.1) resolute; urgency=medium
+
+  * Checking for updates no longer hangs for minutes when an Ubuntu server
+    goes quiet: apt moves to the next mirror after 15 seconds.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 09:00:00 +0000
+
+raye-base (1.0~beta1) resolute; urgency=high
+
+  * Raye starts without waiting on the boot menu: it shows only after a start
+    that did not reach the desktop, and for 3 seconds (not 10) when Windows
+    is on the disk.
+  * The NVIDIA helper no longer runs before the sign-in screen on PCs without
+    NVIDIA's driver; the start-up files carry only this PC's microcode.
+  * The X11 helpers start with the first X11 program instead of at every
+    sign-in. Ctrl+Win+Enter turns the screen reader on or off.
+  * The NVIDIA Control Panel is installed with the driver; the Clock and
+    Graphics Card apps come with the desktop.
+  * Windows programs start in their own folder, 32-bit ones get 4 GB, and
+    Store packages (.msix, .appx) open with Raye.
+  * No switch to the Raye kernel while NVIDIA's prebuilt modules are
+    installed (they only load on the standard kernel).
+  * Old BIOS PCs: GRUB for BIOS comes with the system.
+  * Boot menu: Try Raye Linux without installing, in English and French.
+  * VirtualBox and VMware guest tools come with the desktop (they only
+    start inside their own kind of virtual machine), like QEMU's already did.
+  * On AMD cards with a kernel that lacks the RGBA8888 fix, the sign-in
+    screen and the desktop draw the pointer themselves, so the screen no
+    longer stays black; AMD PCs the graphics fallback had left in safe
+    graphics try normal graphics once more after this update.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
+
+raye-base (0.5.17~beta1) resolute; urgency=high
+
+  * Graphics ladder, second step: amdgpu.dc=0 now also starts without the
+    boot screen (plymouth.enable=0), the other likely cause of a black
+    screen on some older AMD cards.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 18 Nov 2026 12:05:01 +0000
+
+raye-base (0.5.16~beta1) resolute; urgency=high
+
+  * Graphics ladder: when a start never reaches the desktop twice in a row,
+    the next one tries amdgpu.dc=0, then nomodeset. Installs made in Safe
+    graphics leave nomodeset (800x600) for amdgpu.dc=0, with nomodeset
+    coming back by itself if the screen stays black.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 18 Nov 2026 11:55:25 +0000
+
+raye-base (0.5.15~beta1) resolute; urgency=high
+
+  * The start menu keeps its usual layout ("Raye Linux GNU/Linux", then
+    "Advanced options") and opens on its first line, which starts the
+    Raye kernel. Undoes the kernels-in-the-main-menu change of 0.5.11-0.5.13.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 14:27:46 +0000
+
+raye-base (0.5.14~beta1) resolute; urgency=medium
+
+  * The advanced restore point tool (Btrfs Assistant) is hidden from the
+    Start menu, the search and Installed apps: Settings > System >
+    Recovery covers it. It stays installed for support.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 14:05:08 +0000
+
+raye-base (0.5.13~beta1) resolute; urgency=high
+
+  * The start menu no longer opens on "Advanced options" on any computer:
+    every kernel sits in the main menu, and a default saved inside the old
+    submenu is moved over when this update installs.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 13:37:15 +0000
+
+raye-base (0.5.12~beta1) resolute; urgency=high
+
+  * The start menu no longer opens inside "Advanced options": the kernels
+    sit in the main menu and the Raye kernel is selected there. Computers
+    set up before are moved over at the next start.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 12:55:59 +0000
+
+raye-base (0.5.11~beta1) resolute; urgency=high
+
+  * Plugging in a screen no longer freezes the session: PowerDevil no longer
+    probes every display connection (DDC/CI) for monitor brightness.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 12:39:56 +0000
+
+raye-base (0.5.10~beta1) resolute; urgency=medium
+
+  * "Restart to Windows" also needs a Windows partition (NTFS or BitLocker)
+    on a disk: a loader left on the boot partition after Windows was erased
+    no longer counts.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 00:16:36 +0000
+
+raye-base (0.5.9~beta1) resolute; urgency=medium
+
+  * "Restart to Windows" only shows when Windows is really there: a firmware
+    entry left behind after Windows was erased no longer counts.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 23:42:50 +0000
+
+raye-base (0.5.8~beta1) resolute; urgency=medium
+
+  * USB sticks and external USB disks keep at most 32 MB of a copy waiting
+    in memory: the copy bar follows what is really written, and copies and
+    ejects no longer seem frozen.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 20:43:24 +0000
+
+raye-base (0.5.7~beta1) resolute; urgency=medium
+
+  * The boot menu shows for 3 seconds, with a "Raye Linux (safe
+    graphics)" entry that boots with nomodeset.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 14:58:53 +0000
+
+raye-base (0.5.6~beta1) resolute; urgency=medium
+
+  * Tests check that ntsync is loaded at boot and handed to the person at
+    the computer by the uaccess tag alone, so Windows programs keep using
+    the kernel's fast waits.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 12:00:00 +0000
+
+raye-base (0.5.5~beta1) resolute; urgency=medium
+
+  * raye-run-windows takes --args for a setup's quiet switches, and on
+    request stops what a space keeps running after a setup, so the
+    registry is written at once instead of after a minute.
+  * After login, Start entries of Windows programs get their icons again
+    once, so a scrambled 16-colour small icon from before is replaced.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 20:28:01 +0000
+
+raye-base (0.5.3~beta1) resolute; urgency=medium
+
+  * raye-desktop brings in raye-account: sign in to a Raye account from
+    Settings and your settings follow you.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 15:00:00 +0000
+
+raye-base (0.5.2~beta1) resolute; urgency=medium
+
+  * Shared folders work out of the box: cifs-utils and smbclient are in
+    the desktop, for network drives and \\server\share.
+  * With the firewall on, the replies of PCs and NAS found on the network
+    get through (UDP 3702 and 5353 only, nothing is offered to the
+    network).
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 13 Nov 2026 18:11:55 +0000
+
+raye-base (0.5~beta1) resolute; urgency=medium
+
+  * The system now calls itself Raye Linux 0.5 Beta Alpenglow.
+  * Windows programs run on Raye's own Windows layer, with .NET, the web
+    engine some programs embed and DirectX through Vulkan. The outside
+    packages and package source used for them in 0.3 are removed on
+    upgrade.
+  * Windows programs: games blocked by their anti-cheat stop before the
+    installer runs, WebView2 sign-in pages no longer crash, profiles
+    match programs saved in Downloads, VST plugins go into FL Studio's
+    space, programs open the files and links their profile names,
+    uninstallers with spaces in their path work, and a space is brought
+    up to the current Raye settings before it runs.
+  * The .deb of minecraft.net installs.
+  * Crash details and Windows components say root, not administrator.
+  * unattended-upgrades leaves the desktop and boot packages to Raye
+    Update, with every binary of the sources Raye Update keeps for a
+    restart (Kirigami, the NSS modules, locales...), and Raye's Plasma
+    builds are pinned above Ubuntu updates.
+  * The boot menu has a "Raye Linux, earlier states" entry to start from
+    a restore point, named like in Settings and in French too, without
+    the after-update points; going back at boot talks to the boot screen
+    through its own keys.
+  * The last three restore points made by hand are kept out of update
+    cleanup.
+  * Boot failures show again, and an ended session brings back the sign-
+    in screen instead of a text console.
+  * avahi-utils is pulled in for the Device Portal, and Raye Archive
+    replaces Ark.
+  * System Monitor pins from 0.2 become Task Manager pins at sign-in.
+  * Typing notepad, regedit, taskmgr, control or cmd in a terminal opens
+    the Raye app for it; winetricks is no longer a command anyone sees.
+  * Windows programs print nothing in a terminal and never make ~/.wine;
+    a ~/.wine left by 0.3 becomes the default space, nothing lost.
+  * Every Windows program gets a default profile, WinRAR a checked one,
+    and a slow first setup shows "Preparing <program>…".
+  * A shortcut starts its program in the program's own folder.
+  * "Preparing <program>…" stays up until the program starts, then goes
+    away instead of lingering in the notification list.
+  * Microsoft's Visual C++ runtimes 2005 to 2022 and the core fonts are
+    fetched in the background after boot and put in every new Windows
+    space, with nothing on screen. A program no longer fetches again what
+    its space already has, and Paint.NET brings its own .NET.
+  * Programs load Microsoft's Visual C++ runtimes from the ready space
+    instead of the layer's own copies. The ready space is rebuilt as soon
+    as new runtimes arrive, and a first boot without network tries again
+    every 30 minutes instead of 6 hours.
+  * Faster start: network and SAN drivers leave the initramfs (99 to 67
+    MB), the graphics driver check no longer waits for the network on
+    every start, binfmt_misc is not mounted for Python alone, and
+    "Working on updates" shows as soon as the disk is open.
+  * The TPM binding is only suspended when a Secure Boot database really
+    changed, so a dbx update turned down by the firmware no longer leaves
+    the disk opening without PCR 7 every other start.
+  * Disk encryption can be turned on or off from Settings while the PC is
+    running (raye-encryption, an initramfs hook and a polkit action); the
+    plain disk is then mounted by UUID and the boot menu refreshed.
+  * Game mode starts the lavd scheduler while a game runs and stops it
+    afterwards; raye-gaming pulls in raye-scx.
+  * raye-kernel: Settings knows at every start whether the security chip
+    opens the disk, and right after the disk is encrypted from Settings.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:40:59 +0000
+
+raye-base (0.3~beta1) resolute; urgency=medium
+
+  * The system now calls itself Raye Linux 0.3 Beta.
+  * New in the system: Raye Calendar, Control Panel and Registry Editor.
+    Task Manager replaces System Monitor.
+  * Ubuntu packages come from a mirror list (archive, then ca. and
+    gb.archive.ubuntu.com). Older machines are moved over on upgrade,
+    with a copy of their old ubuntu.sources.
+  * The night background shows from the moment GRUB starts, so no black
+    screen while the system loads. No boot menu after an update restart,
+    and no text at shutdown.
+  * PackageKit no longer installs or restarts during Raye's updates at
+    restart. The quiet boot command line now reaches existing installs,
+    and the disk unlock scripts get the realpath they call.
+  * The sign-in screen comes back when a session is ended from outside
+    (loginctl terminate-user, out of memory) instead of leaving a black
+    screen.
+  * Daily restore points with space limits: fewer of them, at most a
+    tenth of the disk. Btrfs Assistant is installed as Restore Points.
+  * Windows programs use the new Raye Night and Raye Day greys.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:33 +0000
+
+raye-base (0.2~beta2.1) resolute; urgency=medium
+
+  * Firefox shows the bookmarks bar by default.
+  * Ship the signed fwupd EFI binary, so BIOS updates can be installed.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 09 Nov 2026 04:40:00 +0000
+
+raye-base (0.2~beta2) resolute; urgency=medium
+
+  * Firefox opens on rayelinux.com.
+  * Moving desktop icons drags the icon alone, not a box around it.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 14:30:10 +0000
+
+raye-base (0.2~beta1) resolute; urgency=medium
+
+  * The system now calls itself Raye Linux 0.2 Beta.
+  * No kernel text over the Raye screen at start, at shutdown and while
+    updates install.
+  * Firefox starts clean: no sponsored tiles, no data sent, and no "managed
+    by your organization" notice.
+  * Ctrl+Alt+Del and Ctrl+Shift+Esc open the Raye Task Manager.
+  * Restart now works for every restart notice, and a notice nobody waited
+    for stays on screen.
+  * System notices in plain words, and one help line at a terminal sign-in.
+  * A French session gets French user folders and a French Firefox.
+  * Stock tools leave Start, and stock apps get plain names.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
+
+raye-base (0.1~dev6) resolute; urgency=medium
+
+  * Adding a software source works again. aptsources needs a template
+    named after the system, and there was none: add-apt-repository,
+    software-properties and Synaptic's repository dialog all stopped on
+    NoDistroTemplateException before doing any work. raye-release now
+    ships it, so an upgrade of python-apt cannot take it away.
+  * Raye in a virtual machine works over SPICE with nothing to set: the
+    clipboard, the resize to the window and a visible cursor. The agent
+    was only recommended, and the image build never installs a
+    recommended package, so it was absent from every image so far.
+  * Firefox no longer offers to install a browser add-on named after
+    another desktop.
+  * The boot menu of a machine with two or three systems on it reads in
+    plain names: "Windows" and "Fedora Linux 42" rather than "Windows
+    Boot Manager (on /dev/nvme0n1p1)". Two systems of the same name keep
+    what tells them apart. Only the titles change -- what boots, the
+    entry ids and the icon classes come out byte for byte the same, the
+    new menu is checked before it is put in place, and a pass that fails
+    never fails a kernel update.
+  * The mouse pointer shows up in a virtual machine. The desktop was
+    leaving it to the graphics card's cursor plane, which a console or a
+    SPICE viewer does not show: the pointer worked and was invisible.
+  * Everyday tools come with the system: the two software managers, a
+    drop-down terminal, Google Drive and network shares in the file
+    manager, disk snapshots, the ALSA/JACK/PulseAudio and camera faces of
+    the audio server, and the usual terminal tools.
+  * The repository dialog calls the system by its full name. It was the
+    one place out of six that showed the version without the word the
+    other five carry, so Synaptic listed "Raye Linux 0.1" while the login
+    screen, the terminal banner and the installer all said "Raye Linux
+    0.1 Beta".
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 04 Nov 2026 11:44:17 +0000
+
+raye-base (0.1~dev5) resolute; urgency=medium
+
+  * zstd for a smaller, faster initramfs.
+  * The KDE wallet opens at login (pam_kwallet5), phones show up over
+    USB (mtp-probe), fingerprint readers work (fprintd).
+  * Windows programs: a ready space is prepared in the background after
+    login (core fonts, DXVK, vkd3d-proton), so a .exe opens in about
+    three seconds with nothing to answer. Free fonts and Xvfb shipped;
+    installers a profile needs run on an invisible screen. winetricks
+    may no longer accept a file whose SHA-256 does not match.
+  * The launcher stopped upgrading every space on each launch: Wine
+    writes its timestamp with a Windows line ending.
+  * Wine 11 from WineHQ (key checked by fingerprint, pinned; the
+    archive's Wine 10 kept out), with ntsync loaded at boot and opened
+    for the person at the computer. gamescope and vulkan-tools for games.
+  * "Restart to Windows" on computers that have it: one click starts
+    Windows next time only (BootNext), without the boot menu. Allowed
+    for the person at the computer, like a restart; the menu entry shows
+    only when a Windows entry is found at boot.
+  * raye-kernel: the Raye key and the steps to switch kernels safely. The
+    key is queued for MokManager with a six-digit code, and the kernel is
+    installed at the next boot only once the key is enrolled, so Secure
+    Boot never meets a kernel it does not know. Ubuntu's kernel stays.
+  * raye-kernel: the kernel image is signed with a boot key that
+    MokManager accepts, and modules with a separate key; the kernel gets
+    one trial boot and Ubuntu's stays the default until it has started.
+  * raye-kernel: a disk the TPM opens gets a second TPM binding for the
+    Raye kernel after its first start, so it keeps opening by itself;
+    "raye-kernel-setup rebind" does the same with the disk password.
+  * raye-kernel-setup status says "enrolled" only when the kernel is
+    queued for the next boot, not for a key left in the firmware.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 00:16:00 -0400
+
+raye-base (0.1~dev4) resolute; urgency=medium
+
+  * raye-system pulls the Raye boot menu theme and whiptail.
+  * raye-desktop adds fastfetch and Cascadia Code.
+  * raye-desktop installs Raye Settings.
+  * Boot menu entry reads "Raye GNU/Linux" instead of "Raye Linux GNU/Linux".
+  * Security updates install on their own (Ubuntu security and Firefox)
+    until Raye Update exists. The origins are spelled out: the stock
+    ${distro_id} pattern turns into "Raye" here and matches nothing.
+  * apt takes a btrfs snapshot before and after each change, set up by
+    raye-snapshots.service on first boot.
+  * raye-drivers installs the recommended NVIDIA driver with its signed
+    modules, at install or at the first boot with a network. Unsigned
+    (DKMS) drivers are skipped, OEM packages never pulled in.
+  * clevis in the base set, for TPM unlocking of encrypted disks.
+  * raye-desktop ships Raye Update.
+  * raye-desktop ships the Raye Store.
+  * raye-gaming: Wine, GameMode, MangoHud. raye-windows-apps opens .exe
+    and .msi files with a double click, one Wine prefix per program.
+  * zram (half the RAM, zstd), BBR and fq, vm.max_map_count for games.
+  * After a kernel crash the computer restarts on its own after 30 s.
+  * Windows program profiles: known installers get the components they
+    need and one shared space with the installed program (FL Studio,
+    Notepad++, 7-Zip, Paint.NET, Battle.net). For Steam, Epic, Discord,
+    Spotify, OBS, VLC and Chrome the Linux version is offered instead.
+  * raye-drivers --again and raye-drivers-check.service, which the sudo
+    group may start from Raye Settings without a password.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 19:58:50 -0400
+
+raye-base (0.1~dev2) resolute; urgency=medium
+
+  * Wired networks are managed by NetworkManager (netplan config).
+  * GRUB stays hidden unless another system is installed.
+  * raye-desktop pulls the Breeze login theme.
+  * Discover is gone and pinned out, the Raye Store will take its place.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 16:51:19 -0400
+
+raye-base (0.1~dev1) resolute; urgency=medium
+
+  * First packages of the new Raye: archive keyring, release files and
+    the system and desktop metapackages.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 13:30:00 -0400

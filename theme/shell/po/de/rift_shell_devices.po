@@ -1,0 +1,100 @@
+# German for Rift (rift_shell_devices).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_devices\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Safely Remove Hardware and Eject Media"
+msgstr "Hardware sicher entfernen und Medium auswerfen"
+
+msgid "No devices to eject"
+msgstr "Keine Geräte zum Auswerfen"
+
+msgctxt "@info a kind of device"
+msgid "USB drive"
+msgstr "USB-Laufwerk"
+
+msgctxt "@info a kind of device"
+msgid "Memory card"
+msgstr "Speicherkarte"
+
+msgctxt "@info a kind of device"
+msgid "Disc"
+msgstr "Datenträger"
+
+msgctxt "@info a kind of device"
+msgid "Removable drive"
+msgstr "Wechseldatenträger"
+
+msgctxt "@info size and kind of a device: 7.5 GB USB drive"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "@action:inmenu"
+msgid "Eject %1"
+msgstr "%1 auswerfen"
+
+msgctxt "@action:inmenu"
+msgid "Open %1 in Files"
+msgstr "%1 in „Dateien“ öffnen"
+
+msgctxt "@action:inmenu"
+msgid "Open in Files"
+msgstr "In „Dateien“ öffnen"
+
+msgctxt "@title notification"
+msgid "Safe to remove hardware"
+msgstr "Hardware kann jetzt entfernt werden"
+
+msgctxt "@info notification"
+msgid "The '%1' device can now be safely removed from the computer."
+msgstr "Das Gerät „%1“ kann jetzt sicher vom Computer entfernt werden."
+
+msgctxt "@title notification"
+msgid "Problem ejecting USB device"
+msgstr "Problem beim Auswerfen des USB-Geräts"
+
+msgctxt "@title notification"
+msgid "Problem ejecting memory card"
+msgstr "Problem beim Auswerfen der Speicherkarte"
+
+msgctxt "@title notification"
+msgid "Problem ejecting disc"
+msgstr "Problem beim Auswerfen des Datenträgers"
+
+msgctxt "@title notification"
+msgid "Problem ejecting device"
+msgstr "Problem beim Auswerfen des Geräts"
+
+msgctxt "@info notification"
+msgid "This device is currently in use. Close any programs or windows that might be using the device, and then try again."
+msgstr "Das Gerät wird gerade verwendet. Schließen Sie alle Programme oder Fenster, die das Gerät verwenden könnten, und versuchen Sie es erneut."
+
+msgctxt "@info notification: the apps keeping a device busy"
+msgid "In use by: %1"
+msgstr "Verwendet von: %1"
+
+msgctxt "@title notification: a USB drive was plugged in"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info notification"
+msgid "Select to choose what happens with removable drives."
+msgstr "Auswählen, um festzulegen, was mit Wechseldatenträgern geschieht."
+
+msgctxt "@action:button notification"
+msgid "Open folder to view files"
+msgstr "Ordner öffnen, um Dateien anzuzeigen"
+
+msgctxt "@action:button notification"
+msgid "Take no action"
+msgstr "Keine Aktion durchführen"
+
+msgctxt "@title notification source"
+msgid "Devices"
+msgstr "Geräte"
+

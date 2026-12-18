@@ -1,0 +1,154 @@
+#!/bin/sh
+# The Rift desktop on Hyprland, started by the sign-in screen.
+#
+# Hyprland reads ~/.config/rift-hyprland/hyprland.conf, made here the
+# first time: it sources Rift's defaults, the keyboard of the machine,
+# then the user's own file, so the user's lines win and a Rift update
+# reaches every account.
+set -eu
+
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/rift-hyprland
+system=${RIFT_HYPRLAND_DATA:-/usr/share/rift/hyprland}
+mkdir -p "$conf"
+
+# Rift's own file is written again at each start (an update may add a
+# line to it); a file the user wrote instead is kept.
+if [ ! -e "$conf/hyprland.conf" ] || head -n 1 "$conf/hyprland.conf" | grep -q '^# Made once by Rift'; then
+    cat > "$conf/hyprland.conf.new" <<CONF
+# Made once by Rift. Put your own settings in user.conf: this file and
+# Rift's own settings may be replaced by an update.
+source = $system/hyprland.conf
+source = $conf/keyboard.conf
+source = $conf/monitors.conf
+source = $conf/shell.conf
+source = $conf/user.conf
+CONF
+    mv "$conf/hyprland.conf.new" "$conf/hyprland.conf"
+fi
+# the person's own file, with notes on how to use it and go back
+if [ ! -e "$conf/user.conf" ]; then
+    "${RIFT_HYPRLAND_CONFIG_TOOL:-/usr/bin/rift-hyprland-config}" --template > "$conf/user.conf.new" 2>/dev/null \
+        || printf '# Your Hyprland settings. They win over Rift'"'"'s.\n' > "$conf/user.conf.new"
+    mv "$conf/user.conf.new" "$conf/user.conf"
+fi
+
+"${RIFT_HYPRLAND_CONFIG_TOOL:-/usr/bin/rift-hyprland-config}" shell --keys > "$conf/shell.conf.new" 2>/dev/null \
+    || printf '# The shell of this account could not be read.\n' > "$conf/shell.conf.new"
+mv "$conf/shell.conf.new" "$conf/shell.conf"
+
+# the keyboard the machine was set up with (the installer writes it there)
+"${RIFT_HYPRLAND_KEYBOARD:-/usr/libexec/rift-hyprland-start}" --keyboard \
+    "${RIFT_KEYBOARD_FILE:-/etc/default/keyboard}" > "$conf/keyboard.conf.new"
+mv "$conf/keyboard.conf.new" "$conf/keyboard.conf"
+
+# the size of each screen picked in Rift Settings (KWin keeps it), so
+# Hyprland shows things at the same size as Plasma does
+"${RIFT_HYPRLAND_KEYBOARD:-/usr/libexec/rift-hyprland-start}" --monitors \
+    "${XDG_CONFIG_HOME:-$HOME/.config}/kwinoutputconfig.json" > "$conf/monitors.conf.new" \
+    || printf '# The screen settings of Plasma could not be read.\n' > "$conf/monitors.conf.new"
+mv "$conf/monitors.conf.new" "$conf/monitors.conf"
+
+# The region and language picked in Rift Settings (plasma-localerc), as the
+# Plasma session exports them: the clock is 12 or 24 hours, and dates are
+# written, the way the user's region writes them. Only the known keys, and
+# only a plain locale name: the file is the user's, not a script.
+localerc=${XDG_CONFIG_HOME:-$HOME/.config}/plasma-localerc
+if [ -r "$localerc" ]; then
+    picked=$(awk '
+        /^\[/ { group = $0; next }
+        group == "[Formats]" && /^(LANG|LC_NUMERIC|LC_TIME|LC_MONETARY|LC_MEASUREMENT|LC_COLLATE|LC_CTYPE|LC_PAPER|LC_ADDRESS|LC_NAME|LC_TELEPHONE)=[A-Za-z0-9_.@-]+$/ { print }
+        group == "[Translations]" && /^LANGUAGE=[A-Za-z0-9_.@:-]+$/ { print }
+    ' "$localerc")
+    for pair in $picked; do
+        export "$pair"
+    done
+fi
+
+# the lock screen speaks the session's language
+lock_text='PIN or password'
+lock_fail='That password is not right'
+case "${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in
+fr*)
+    lock_text='Code PIN ou mot de passe'
+    lock_fail="Ce mot de passe n'est pas le bon"
+    ;;
+esac
+sed -e "s|PIN or password|$lock_text|" -e "s|That password is not right|$lock_fail|" \
+    "$system/hyprlock.conf" > "$conf/hyprlock.conf"
+
+export XDG_CURRENT_DESKTOP=Hyprland
+# Rift's desktop, whatever a KDE Plasma (standard) session left in the
+# user manager: Rift's services start here (rift-desktop-profile)
+export RIFT_PROFILE=rift
+# the Rift categories: without a menu the app database (Start, the
+# taskbar's icons, "Open with") is empty. Same as the Plasma session.
+export XDG_MENU_PREFIX=rift-
+export XDG_SESSION_DESKTOP=rift-hyprland
+export XDG_SESSION_TYPE=wayland
+
+[ -n "${RIFT_HYPRLAND_DRY_RUN:-}" ] && exit 0
+
+# Coming straight from Plasma (Settings > Desktop environment, or a quick
+# sign-out and sign-in), the account's service manager is still the same:
+# Plasma's own services may still be there, and plasmashell restarts by
+# itself when its compositor goes. Started again with this session's
+# display, it put Plasma's taskbar and desktop on Hyprland, next to Rift's.
+# They have no place here, unless the account really has a Plasma session
+# open elsewhere at the same time (another screen of the PC).
+plasma_open_elsewhere() {
+    command -v loginctl >/dev/null 2>&1 || return 1
+    for s in $(loginctl show-user "$(id -u)" -p Sessions --value 2>/dev/null); do
+        [ "$s" = "${XDG_SESSION_ID:-}" ] && continue
+        info=$(loginctl show-session "$s" -p State -p Type -p Desktop 2>/dev/null) || continue
+        case $info in *State=closing*) continue ;; esac
+        case $info in *Type=wayland*|*Type=x11*) ;; *) continue ;; esac
+        case $info in *Desktop=KDE*|*Desktop=plasma*) return 0 ;; esac
+    done
+    return 1
+}
+if command -v systemctl >/dev/null 2>&1 && ! plasma_open_elsewhere; then
+    systemctl --user stop plasma-workspace.target plasma-workspace-wayland.target \
+        plasma-workspace-x11.target plasma-core.target 2>/dev/null || true
+    systemctl --user stop 'plasma-*.service' 2>/dev/null || true
+    systemctl --user reset-failed 'plasma-*.service' 2>/dev/null || true
+fi
+
+# The screen of this session's terminal shows for a moment once Hyprland
+# is gone (until the sign-in screen or the next desktop draws): leave it
+# empty, without a cursor, rather than with old text.
+blank_vt() {
+    [ -t 0 ] || return 0
+    printf '\033[0m\033[H\033[2J\033[3J\033[?25l' >&0 2>/dev/null || true
+}
+
+# not exec: once Hyprland ends, the session's apps started through
+# rift-hyprland-session.target (XDG autostart) end with it
+# Hyprland 0.53 crashes on its way out (its DRM backend logs from a
+# destructor after its logger is gone): a core dump at every exit kept the
+# screen black almost a second longer when switching to Plasma. Only the
+# soft limit: rift-hyprland-start gives the apps their crash reports back.
+ulimit -S -c 0
+# A setup installed with "rift-hyprland-config dots install" lives in
+# ~/.config/hypr and is used while dots-active exists. If it dies at once,
+# the next sign-in is Rift's own again: the session stays usable.
+config=$conf/hyprland.conf
+dots_cfg=${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprland.conf
+using_dots=
+if [ -e "$conf/dots-active" ] && [ -e "$dots_cfg" ]; then
+    config=$dots_cfg
+    using_dots=1
+fi
+rc=0
+began=$(date +%s)
+start-hyprland -- --config "$config" || rc=$?
+if [ -n "$using_dots" ] && { [ "$rc" -ne 0 ] || [ $(( $(date +%s) - began )) -lt 5 ]; }; then
+    mv -f "$conf/dots-active" "$conf/dots-active.failed" 2>/dev/null || true
+    printf 'The Hyprland setup in ~/.config/hypr stopped at once, so Rift'"'"'s settings are back.\nPut yours back with: rift-hyprland-config dots restore\n' > "$conf/dots-failed.txt"
+fi
+blank_vt
+systemctl --user stop rift-hyprland-session.target 2>/dev/null || true
+# the account's service manager outlives the session: a Plasma started next
+# (Settings > Desktop environment) must not find Hyprland's display and
+# socket there, for the apps D-Bus and systemd start for it
+systemctl --user unset-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE 2>/dev/null || true
+exit "$rc"

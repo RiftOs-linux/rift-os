@@ -1,0 +1,8 @@
+[Misc]
+Name=Rift
+Name[fr]=Rift
+ConfigPage=kstyle_config/riftstyleconfig
+Comment=Widget style for KDE Frameworks
+Comment[fr]=Style de composants graphiques pour KDE
+[KDE]
+WidgetStyle=Rift

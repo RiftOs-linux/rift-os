@@ -1,0 +1,42 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: rift-store
+Source: https://github.com/RiftOs-linux/store
+
+Files: data/icons/windows/winrar.png data/icons/windows/7-zip.png
+ data/icons/windows/notepad-plus-plus.png data/icons/windows/fl-studio.png
+ data/icons/windows/roblox-studio.png data/icons/windows/affinity.png
+ data/icons/windows/tiktok-live-studio.png data/icons/windows/rekordbox.png
+ data/icons/windows/faststone.png data/icons/windows/mp3tag.png
+ data/icons/windows/winmerge.png data/icons/windows/sumatrapdf.png
+ data/icons/windows/digital-editions.png data/icons/windows/aimp.png
+ data/icons/windows/windirstat.png data/icons/windows/total-commander.png
+ data/icons/windows/foobar2000.png data/icons/windows/winamp.png
+ data/icons/windows/heidisql.png data/icons/windows/sharex.png
+ data/icons/windows/itunes.png data/icons/windows/ea-app.png
+Copyright: their makers (win.rar GmbH, Igor Pavlov, Don Ho, Image-Line,
+ Roblox Corporation, Canva, TikTok, AlphaTheta, FastStone Soft, Florian
+ Heidenreich, the WinMerge and WinDirStat developers, Krzysztof Kowalczyk,
+ Adobe, Artem Izmaylov, Christian Ghisler, Peter Pawlowski, Llama Group,
+ Ansgar Becker, the ShareX Team, Apple, Electronic Arts)
+License: other
+ Each program's own icon, taken from its official installer or website,
+ shown only to name that program in the Store. The names and icons are
+ trademarks of their owners.
+
+Files: data/icons/quadra.png
+Copyright: the Quadra developers (QuadraHQ)
+License: GPL-3
+ Quadra's own icon, from its AppImage, shown to name Quadra in the Store.
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+Files: *
+Copyright: 2026 techoraye
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

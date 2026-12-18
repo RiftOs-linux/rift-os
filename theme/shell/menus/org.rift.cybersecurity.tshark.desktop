@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=TShark
+Name[fr]=TShark
+Comment=Command-line protocol analyzer.
+Comment[fr]=Analyseur de protocoles en ligne de commande.
+Exec=tshark
+Icon=utilities-system-monitor
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

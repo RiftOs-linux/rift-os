@@ -1,0 +1,1 @@
+usr/lib/systemd/user/rift-app-icons.path usr/lib/systemd/user/default.target.wants/rift-app-icons.path

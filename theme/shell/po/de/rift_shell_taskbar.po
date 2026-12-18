@@ -1,0 +1,51 @@
+# German for Rift (rift_shell_taskbar).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_taskbar\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Running apps"
+msgstr "Ausgeführte Apps"
+
+msgid "Show more apps"
+msgstr "Weitere Apps anzeigen"
+
+msgid "Move the focus to the taskbar"
+msgstr "Fokus auf die Taskleiste setzen"
+
+msgid "%1 new item"
+msgid_plural "%1 new items"
+msgstr[0] "%1 neues Element"
+msgstr[1] "%1 neue Elemente"
+
+msgid "Pin to taskbar"
+msgstr "An Taskleiste anheften"
+
+msgid "Unpin from taskbar"
+msgstr "Von Taskleiste lösen"
+
+msgid "Close window"
+msgstr "Fenster schließen"
+
+msgid "Close all windows"
+msgstr "Alle Fenster schließen"
+
+msgid "Recent"
+msgstr "Zuletzt verwendet"
+
+msgid "Tasks"
+msgstr "Aufgaben"
+
+msgid "End task"
+msgstr "Task beenden"
+
+msgid "Task Manager"
+msgstr "Task-Manager"
+
+msgid "Taskbar settings"
+msgstr "Taskleisteneinstellungen"
+

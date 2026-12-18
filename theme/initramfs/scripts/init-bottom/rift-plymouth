@@ -1,0 +1,24 @@
+#!/bin/sh
+# Keep the Rift boot screen in /run for the shutdown screen (see the
+# rift-plymouth initramfs hook), and stop the TPM watch.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+prereqs) prereqs; exit 0 ;;
+esac
+if [ -r /run/rift-plymouth-tpm.pid ]; then
+    read -r pid < /run/rift-plymouth-tpm.pid
+    kill "$pid" 2>/dev/null
+    rm -f /run/rift-plymouth-tpm.pid
+fi
+# The root disk is open: a password question the TPM beat is over, even
+# though nothing told the screen (it showed it during offline updates).
+plymouth display-message --text=rift:disk-open 2>/dev/null || true
+theme=/usr/share/plymouth/themes/rift
+[ -r "$theme/run.plymouth" ] || exit 0
+mkdir -p /run/plymouth/themes/rift
+cp "$theme"/* /run/plymouth/themes/rift/ 2>/dev/null
+mv /run/plymouth/themes/rift/run.plymouth /run/plymouth/themes/rift/rift.plymouth
+rm -f /run/plymouth/themes/rift/run.defaults /run/plymouth/themes/rift/tpm.png
+cp "$theme/run.defaults" /run/plymouth/plymouthd.defaults
+exit 0

@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "riftos" } ],
+        "Description": "The Rift OS desktop, light",
+        "Description[fr]": "Le bureau de Rift OS, clair",
+        "Id": "org.rift.day.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Rift Day",
+        "Name[fr]": "Rift Jour",
+        "Version": "0.2"
+    },
+    "X-Plasma-APIVersion": "2"
+}

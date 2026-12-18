@@ -1,0 +1,42 @@
+[Unit]
+Description=Tell the boot menu this start-up worked
+# An offline update starts into system-update.target and restarts from
+# there, so boot-complete.target (where grub2-common.service clears the
+# flag) is never reached and the next start showed the boot menu. Getting
+# this far means the kernel, the disk and the system are fine.
+DefaultDependencies=no
+Requires=local-fs.target
+After=local-fs.target
+Before=system-update.target rift-update-install.service
+ConditionPathIsSymbolicLink=/system-update
+ConditionPathExists=/boot/grub/grubenv
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/grub-editenv /boot/grub/grubenv unset recordfail
+# an update start is not a graphics failure (09_rift_graphics)
+ExecStart=/usr/bin/grub-editenv /boot/grub/grubenv set rift_gfx_fails=0
+# writes the boot menu's little state file, nothing else
+ReadWritePaths=-/boot/grub
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_FOWNER CAP_CHOWN
+
+[Install]
+WantedBy=system-update.target

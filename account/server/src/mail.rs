@@ -1,0 +1,564 @@
+//! The two letters this server sends: "confirm your address" and "reset your
+//! password", both from `bonjour@rift.example`.
+//!
+//! There is no SMTP client here and no password anywhere. Mail leaves through
+//! a local submission binary (`/usr/sbin/sendmail -i -f <from> -- <to>`), which is what the
+//! lab's relay already offers: no TLS code of our own to get wrong, and no
+//! credential to keep in a config file or a repository.
+//!
+//! With `RIFT_ACCOUNT_SENDMAIL` unset -- the default, and what the tests and
+//! a developer's machine get -- nothing is sent. The letter goes to an
+//! in-memory outbox instead, so a test can read the link it would have
+//! mailed, and a prototype cannot quietly mail a stranger.
+
+use std::sync::Mutex;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Mail {
+    pub to: String,
+    pub subject: String,
+    /// The plain text, English then French. It is also what the HTML part
+    /// is built from, so the two parts can never say different things.
+    pub body: String,
+    /// The button the HTML part draws for the link of the letter, in English
+    /// and French. None: the letter has no link to press (a code, a notice).
+    pub action: Option<(&'static str, &'static str)>,
+}
+
+/// Where mail goes.
+#[derive(Clone, Debug)]
+pub enum Mailer {
+    /// Kept in memory, nothing leaves the process.
+    Outbox,
+    /// Handed to a local submission binary, argv only, never a shell.
+    Sendmail(std::path::PathBuf),
+}
+
+/// A letter that was not sent, for tests and local work. Bounded: a long-run
+/// prototype must not grow a list of everyone's reset links in memory.
+const OUTBOX_MAX: usize = 50;
+
+#[derive(Default)]
+pub struct Outbox(Mutex<Vec<Mail>>);
+
+impl Outbox {
+    pub fn push(&self, m: Mail) {
+        let mut v = self.0.lock().unwrap();
+        if v.len() >= OUTBOX_MAX {
+            v.remove(0);
+        }
+        v.push(m);
+    }
+
+    pub fn all(&self) -> Vec<Mail> {
+        self.0.lock().unwrap().clone()
+    }
+
+    pub fn last_to(&self, address: &str) -> Option<Mail> {
+        self.0.lock().unwrap().iter().rev().find(|m| m.to == address).cloned()
+    }
+}
+
+/// An address is put in a header, so it may not carry a line break or
+/// anything that could start another header. `normalize_email` has already
+/// refused whitespace and control characters; this is the second door, on the
+/// side that actually writes the header.
+fn header_safe(s: &str) -> bool {
+    !s.is_empty() && s.len() <= 254 && !s.bytes().any(|b| b < 0x20 || b == 0x7f)
+}
+
+/// An address must name exactly one mailbox: no list separator, no quoted or
+/// commented part, no display name.
+fn address_safe(s: &str) -> bool {
+    header_safe(s) && s.matches('@').count() == 1 && !s.bytes().any(|b| b",;\"()<>[]:\\ ".contains(&b))
+}
+
+impl Mailer {
+    /// Returns an error only when the local binary could not take the letter.
+    /// A caller must not tell the user whether it worked: whether an address
+    /// exists is exactly what the answer must not reveal.
+    pub fn send(&self, from: &str, m: &Mail, outbox: &Outbox) -> Result<(), String> {
+        if !address_safe(&m.to) || !address_safe(from) || !header_safe(&m.subject) {
+            return Err("address or subject is not safe for a header".into());
+        }
+        match self {
+            Mailer::Outbox => {
+                outbox.push(m.clone());
+                Ok(())
+            }
+            Mailer::Sendmail(path) => {
+                use std::io::Write;
+                use std::process::{Command, Stdio};
+                let letter = m.render(from);
+                // The recipient is given on the command line, never read back
+                // from the headers. -i: a lone dot in the body is not the end.
+                let mut child = Command::new(path)
+                    .args(["-i", "-f", from, "--", &m.to])
+                    .stdin(Stdio::piped())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .spawn()
+                    .map_err(|e| format!("{}: {e}", path.display()))?;
+                child
+                    .stdin
+                    .take()
+                    .ok_or("no stdin")?
+                    .write_all(letter.as_bytes())
+                    .map_err(|e| e.to_string())?;
+                match child.wait().map_err(|e| e.to_string())?.success() {
+                    true => Ok(()),
+                    false => Err("the submission binary refused the message".into()),
+                }
+            }
+        }
+    }
+}
+
+
+/// The logo drawn at the top of every letter, carried inside the message
+/// (multipart/related) rather than fetched: a remote image is a beacon that
+/// tells a sender when and where a letter was opened, and most clients block
+/// it anyway.
+const LOGO_CID: &str = "rift-logo@rift.example";
+
+fn esc(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
+/// French puts a space before : ; ? and !; in HTML it must not break, or the
+/// mark lands alone at the start of a line on a phone.
+fn nbsp(text: &str, lang: &str) -> String {
+    if lang != "fr" {
+        return text.to_owned();
+    }
+    text.replace(" :", "\u{a0}:").replace(" ;", "\u{a0};").replace(" ?", "\u{a0}?").replace(" !", "\u{a0}!")
+}
+
+/// One language half of the plain text, drawn as HTML: the paragraph that is
+/// only a link becomes the button (and the address under it, for clients
+/// that draw no buttons), an indented one becomes the code box, the others
+/// stay paragraphs. Built from the text so the two parts always agree.
+fn html_half(text: &str, lang: &str, label: Option<&str>) -> String {
+    let mut out = format!("<div lang=\"{lang}\" style=\"padding:0 0 8px\">");
+    for para in text.trim().split("\n\n") {
+        let trimmed = para.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        if trimmed.starts_with("https://") || trimmed.starts_with("http://") {
+            let link = esc(trimmed);
+            if let Some(label) = label {
+                out.push_str(&format!(
+                    "<p style=\"margin:24px 0\"><a class=\"btn\" href=\"{link}\" style=\"display:inline-block;padding:12px 22px;\
+                     background:#6b6b6b;color:#ffffff;font-weight:600;text-decoration:none;border-radius:6px\">{}</a></p>",
+                    esc(label)
+                ));
+            }
+            out.push_str(&format!(
+                "<p class=\"fine\" style=\"margin:0 0 16px;font-size:13px;color:#696969;word-break:break-all\">{}<br><a href=\"{link}\" style=\"color:#5c5c5c\">{link}</a></p>",
+                nbsp(if lang == "fr" { "Ou copiez cette adresse dans votre navigateur :" } else { "Or paste this address in your browser:" }, lang)
+            ));
+        } else if para.starts_with("    ") {
+            out.push_str(&format!(
+                "<p class=\"code\" style=\"margin:20px 0;padding:14px 18px;font:600 26px/1.2 'Cascadia Mono',Consolas,monospace;\
+                 letter-spacing:6px;background:#f1f1f1;color:#141414;border-radius:8px;text-align:center\">{}</p>",
+                esc(trimmed)
+            ));
+        } else {
+            let joined = trimmed.lines().map(str::trim).collect::<Vec<_>>().join(" ");
+            out.push_str(&format!("<p style=\"margin:0 0 14px\">{}</p>", nbsp(&esc(&joined), lang)));
+        }
+        // a line break between paragraphs keeps every line of the part far
+        // under the 998 octets an 8bit body may carry
+        out.push('\n');
+    }
+    out.push_str("</div>");
+    out
+}
+
+impl Mail {
+    /// The HTML part: light by default, dark where the reader's client asks
+    /// for it, one column that fits a phone, no script, no remote content.
+    pub fn html(&self) -> String {
+        let (en, fr) = match self.body.split_once("\n--\n") {
+            Some((a, b)) => (a, b),
+            None => (self.body.as_str(), ""),
+        };
+        let (label_en, label_fr) = match self.action {
+            Some((e, f)) => (Some(e), Some(f)),
+            None => (None, None),
+        };
+        let fr_html = if fr.trim().is_empty() {
+            String::new()
+        } else {
+            format!("<hr style=\"border:0;border-top:1px solid #e3e3e3;margin:24px 0\">{}", html_half(fr, "fr", label_fr))
+        };
+        format!(
+            "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n\
+             <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\
+             <meta name=\"color-scheme\" content=\"light dark\"><meta name=\"supported-color-schemes\" content=\"light dark\">\n\
+             <title>{title}</title>\n<style>\n\
+             @media (prefers-color-scheme: dark) {{\n\
+             body, .page {{ background:#101010 !important; }}\n\
+             .card {{ background:#1b1b1b !important; color:#f1f1f1 !important; border-color:#2a2a2a !important; }}\n\
+             .fine, .foot {{ color:#b4b4b4 !important; }}\n\
+             .fine a {{ color:#a1a1a1 !important; }}\n\
+             .code {{ background:#262626 !important; color:#f1f1f1 !important; }}\n\
+             hr {{ border-top-color:#2a2a2a !important; }}\n\
+             }}\n</style></head>\n\
+             <body style=\"margin:0;padding:0;background:#f3f3f3\">\n\
+             <table role=\"presentation\" class=\"page\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f3f3f3\"><tr><td align=\"center\" style=\"padding:32px 16px\">\n\
+             <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:560px\">\n\
+             <tr><td style=\"padding:0 4px 18px;font:600 16px/1 Inter,'Segoe UI',Roboto,Arial,sans-serif;color:#6b6b6b\">\
+             <img src=\"cid:{LOGO_CID}\" width=\"28\" height=\"28\" alt=\"\" style=\"vertical-align:middle;margin-right:10px;border:0\">\
+             <span style=\"vertical-align:middle\">Rift</span></td></tr>\n\
+             <tr><td class=\"card\" style=\"padding:32px 32px 18px;background:#ffffff;color:#141414;border:1px solid #e3e3e3;border-radius:10px;\
+             font:15px/1.55 Inter,'Segoe UI',Roboto,Arial,sans-serif\">\n{en_html}\n{fr_html}\n</td></tr>\n\
+             <tr><td class=\"foot\" style=\"padding:18px 4px;font:12px/1.5 Inter,'Segoe UI',Roboto,Arial,sans-serif;color:#696969\">\
+             Rift OS &middot; rift.example<br>\
+             Rift never asks for your password in a message. &middot; Rift ne demande jamais votre mot de passe par message.</td></tr>\n\
+             </table></td></tr></table>\n</body></html>\n",
+            title = esc(&self.subject),
+            en_html = html_half(en, "en", label_en),
+        )
+    }
+
+    /// The whole message as handed to the submission binary: plain text and
+    /// HTML as alternatives, the logo inside. 8bit parts, short lines.
+    pub fn render(&self, from: &str) -> String {
+        use base64::Engine;
+        // The boundaries are fixed strings no part can contain: the text is
+        // ours, and the HTML and base64 alphabets have no "=_".
+        let alt = "=_rift_alt_7f3c";
+        let rel = "=_rift_rel_7f3c";
+        let logo = base64::engine::general_purpose::STANDARD.encode(crate::pages::LOGO);
+        let logo = logo.as_bytes().chunks(76).map(|c| std::str::from_utf8(c).unwrap()).collect::<Vec<_>>().join("\r\n");
+        let crlf = |s: &str| s.replace("\r\n", "\n").replace('\n', "\r\n");
+        format!(
+            "From: Rift <{from}>\r\nTo: {to}\r\nSubject: {subject}\r\n\
+             MIME-Version: 1.0\r\nAuto-Submitted: auto-generated\r\n\
+             Content-Type: multipart/alternative; boundary=\"{alt}\"\r\n\r\n\
+             --{alt}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n{text}\r\n\
+             --{alt}\r\nContent-Type: multipart/related; boundary=\"{rel}\"\r\n\r\n\
+             --{rel}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n{html}\r\n\
+             --{rel}\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\
+             Content-ID: <{LOGO_CID}>\r\nContent-Disposition: inline; filename=\"rift.png\"\r\n\r\n{logo}\r\n\
+             --{rel}--\r\n--{alt}--\r\n",
+            to = self.to,
+            subject = encode_subject(&self.subject),
+            text = crlf(&self.body),
+            html = crlf(&self.html()),
+        )
+    }
+}
+
+/// A subject with accents goes out as an RFC 2047 encoded word, so an old
+/// relay cannot mangle it; a plain one is left readable.
+fn encode_subject(s: &str) -> String {
+    use base64::Engine;
+    if s.is_ascii() {
+        s.to_owned()
+    } else {
+        format!("=?utf-8?B?{}?=", base64::engine::general_purpose::STANDARD.encode(s))
+    }
+}
+
+/// English and French in one letter: the server does not know which the
+/// reader prefers once the browser is gone, and guessing wrong on a password
+/// reset is worse than two short paragraphs.
+pub fn verify_email_letter(link: &str) -> Mail {
+    Mail {
+        to: String::new(),
+        action: Some(("Confirm my address", "Confirmer mon adresse")),
+        subject: "Confirm your email address - Confirmez votre adresse".into(),
+        body: format!(
+            "Hello,\n\n\
+             Open this link to confirm this address belongs to your Rift account:\n\n\
+             {link}\n\n\
+             The link works once and stops working in 24 hours. If you did not\n\
+             ask for this, you can ignore this message -- nothing changes.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             Ouvrez ce lien pour confirmer que cette adresse est bien celle de\n\
+             votre compte Rift :\n\n\
+             {link}\n\n\
+             Le lien fonctionne une seule fois et expire dans 24 heures. Si vous\n\
+             n'avez rien demandé, ignorez ce message : rien ne change.\n"
+        ),
+    }
+}
+
+pub fn reset_password_letter(link: &str) -> Mail {
+    Mail {
+        to: String::new(),
+        action: Some(("Choose a new password", "Choisir un nouveau mot de passe")),
+        subject: "Reset your Rift password - Réinitialiser votre mot de passe".into(),
+        body: format!(
+            "Hello,\n\n\
+             Open this link to choose a new password for your Rift account:\n\n\
+             {link}\n\n\
+             The link works once and stops working in 30 minutes. Every PC signed\n\
+             in to the account will ask you to sign in again afterwards.\n\n\
+             If you did not ask for this, ignore this message: your password has\n\
+             not changed, and nobody learned anything about your account.\n\n\
+             Rift never asks for your password inside an application.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             Ouvrez ce lien pour choisir un nouveau mot de passe :\n\n\
+             {link}\n\n\
+             Le lien fonctionne une seule fois et expire dans 30 minutes. Chaque PC\n\
+             connecté au compte vous demandera ensuite de vous reconnecter.\n\n\
+             Si vous n'avez rien demandé, ignorez ce message : votre mot de passe\n\
+             n'a pas changé.\n\n\
+             Rift ne demande jamais ce mot de passe dans une application.\n"
+        ),
+    }
+}
+
+pub fn confirm_signup_letter(link: &str) -> Mail {
+    Mail {
+        to: String::new(),
+        action: Some(("Finish creating my account", "Terminer la création de mon compte")),
+        subject: "Finish creating your Rift account - Terminez la création de votre compte".into(),
+        body: format!(
+            "Hello,\n\n\
+             Open this link to finish creating your Rift account:\n\n\
+             {link}\n\n\
+             The link works once and stops working in 24 hours. Whoever filled in\n\
+             the sign-up form chose the password. If that wasn't you, don't open\n\
+             the link: ignore this message and no account is made.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             Ouvrez ce lien pour terminer la création de votre compte Rift :\n\n\
+             {link}\n\n\
+             Le lien fonctionne une seule fois et expire dans 24 heures. La personne\n\
+             qui a rempli le formulaire a choisi le mot de passe. Si ce n'était pas\n\
+             vous, n'ouvrez pas le lien : ignorez ce message, aucun compte n'est créé.\n"
+        ),
+    }
+}
+
+pub fn sign_in_code_letter(code: &str) -> Mail {
+    Mail {
+        to: String::new(),
+        action: None,
+        subject: "Your Rift sign-in code - Votre code de connexion Rift".into(),
+        body: format!(
+            "Hello,\n\n\
+             Your code to sign in to your Rift account is:\n\n    {code}\n\n\
+             It works once, for 10 minutes. If you are not signing in right now,\n\
+             someone has your password: change it from the sign-in page with\n\
+             \"Forgot your password?\". Never give this code to anyone.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             Votre code pour vous connecter à votre compte Rift :\n\n    {code}\n\n\
+             Il fonctionne une seule fois, pendant 10 minutes. Si vous n'êtes pas\n\
+             en train de vous connecter, quelqu'un connaît votre mot de passe :\n\
+             changez-le depuis la page de connexion avec \"Mot de passe oublié ?\".\n\
+             Ne donnez jamais ce code à personne.\n"
+        ),
+    }
+}
+
+/// Sent when a reset is started with the authenticator app or a passkey,
+/// which needs no mailbox: the owner hears of it anyway.
+pub fn reset_started_letter() -> Mail {
+    Mail {
+        to: String::new(),
+        action: None,
+        subject: "A password reset was started - Réinitialisation du mot de passe".into(),
+        body: "Hello,\n\n\
+             Someone proved they are you with your authenticator app or a passkey\n\
+             and is choosing a new password for your Rift account.\n\n\
+             If it wasn't you, your phone or passkey may be in someone else's hands:\n\
+             reset your password from the sign-in page, then remove that device\n\
+             from Security on account.rift.example.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             Quelqu'un a prouvé être vous avec votre application d'authentification\n\
+             ou une clé d'accès, et choisit un nouveau mot de passe pour votre\n\
+             compte Rift.\n\n\
+             Si ce n'était pas vous, réinitialisez votre mot de\n\
+             passe depuis la page de connexion, puis retirez cet appareil dans\n\
+             Sécurité sur account.rift.example.\n"
+            .into(),
+    }
+}
+
+/// Sent instead of a confirmation when the address already has an account,
+/// so the sign-up page can say the same thing in both cases.
+pub fn invite_letter(link: &str, invited_by: &str) -> Mail {
+    Mail {
+        to: String::new(),
+        action: Some(("Create my Rift account", "Créer mon compte Rift")),
+        subject: "You are invited to the Rift Team - Invitation dans l'équipe Rift".into(),
+        body: format!(
+            "Hello,\n\n\
+             {invited_by} invited you to create your Rift account, the one you use\n\
+             with the Rift Team. Open this link, choose a name and a password, and\n\
+             you are signed in right away:\n\n\
+             {link}\n\n\
+             The link works once and stops working in 7 days. If you did not\n\
+             expect this, ignore this message: nothing is created.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             {invited_by} vous invite à créer votre compte Rift, celui qui sert dans\n\
+             l'équipe Rift. Ouvrez ce lien, choisissez un nom et un mot de passe,\n\
+             et vous êtes connecté tout de suite :\n\n\
+             {link}\n\n\
+             Le lien fonctionne une seule fois et expire dans 7 jours. Si vous ne\n\
+             l'attendiez pas, ignorez ce message : rien n'est créé.\n"
+        ),
+    }
+}
+
+pub fn already_registered_letter(reset_link: &str) -> Mail {
+    Mail {
+        to: String::new(),
+        action: Some(("Choose a new password", "Choisir un nouveau mot de passe")),
+        subject: "You already have a Rift account - Vous avez déjà un compte Rift".into(),
+        body: format!(
+            "Hello,\n\n\
+             Someone tried to create a Rift account with this address. There is\n\
+             already one. Sign in with it, or choose a new password here:\n\n\
+             {reset_link}\n\n\
+             If it wasn't you, ignore this message: nothing changed.\n\n\
+             --\n\n\
+             Bonjour,\n\n\
+             Quelqu'un a essayé de créer un compte Rift avec cette adresse. Il en\n\
+             existe déjà un. Connectez-vous avec, ou choisissez un nouveau mot de\n\
+             passe ici :\n\n\
+             {reset_link}\n\n\
+             Si ce n'était pas vous, ignorez ce message : rien n'a changé.\n"
+        ),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_outbox_keeps_the_last_letter_for_an_address() {
+        let o = Outbox::default();
+        let m = Mailer::Outbox;
+        for i in 0..3 {
+            let mut mail = verify_email_letter(&format!("https://x/verify-email?token=t{i}"));
+            mail.to = "ana@example.com".into();
+            m.send("bonjour@rift.example", &mail, &o).unwrap();
+        }
+        assert!(o.last_to("ana@example.com").unwrap().body.contains("token=t2"));
+        assert!(o.last_to("nobody@example.com").is_none());
+        assert_eq!(o.all().len(), 3);
+    }
+
+    #[test]
+    fn french_punctuation_never_starts_a_line_in_html() {
+        let html = verify_email_letter("https://x/verify-email?token=t").html();
+        let fr = &html[html.find("lang=\"fr\"").expect("a French half")..];
+        for mark in [" :", " ?", " !", " ;"] {
+            assert!(!fr.contains(mark), "a breakable space before {mark:?} in the French half");
+        }
+        assert!(fr.contains("navigateur\u{a0}:"));
+    }
+
+    #[test]
+    fn the_outbox_is_bounded() {
+        let o = Outbox::default();
+        for i in 0..OUTBOX_MAX + 20 {
+            o.push(Mail { to: format!("{i}@x.test"), subject: String::new(), body: String::new(), action: None });
+        }
+        assert_eq!(o.all().len(), OUTBOX_MAX);
+        // The oldest went, the newest stayed.
+        assert!(o.last_to("0@x.test").is_none());
+        assert!(o.last_to(&format!("{}@x.test", OUTBOX_MAX + 19)).is_some());
+    }
+
+    #[test]
+    fn an_address_cannot_smuggle_a_header() {
+        let o = Outbox::default();
+        let m = Mailer::Outbox;
+        let mut mail = verify_email_letter("https://x/verify-email?token=t");
+        mail.to = "ana@example.com\r\nBcc: thief@example.net".into();
+        assert!(m.send("bonjour@rift.example", &mail, &o).is_err());
+        assert!(o.all().is_empty(), "nothing was queued");
+        mail.to = "ana@example.com".into();
+        assert!(m.send("bonjour@rift.example\nX: y", &mail, &o).is_err(), "the sender too");
+        mail.subject = "hi\r\nBcc: thief@example.net".into();
+        assert!(m.send("bonjour@rift.example", &mail, &o).is_err(), "and the subject");
+    }
+
+    #[test]
+    fn one_letter_goes_to_one_address() {
+        let o = Outbox::default();
+        let m = Mailer::Outbox;
+        let mut mail = verify_email_letter("https://x/verify-email?token=t");
+        for to in ["a@x.com,b@y.com", "a@x.com;b@y.com", "\"a\" <a@x.com>", "a@x.com (b@y.com)"] {
+            mail.to = to.into();
+            assert!(m.send("bonjour@rift.example", &mail, &o).is_err(), "{to}");
+        }
+        assert!(o.all().is_empty());
+    }
+
+    #[test]
+    fn both_letters_carry_the_link_in_both_languages() {
+        for mail in [
+            verify_email_letter("https://a/x?token=K"),
+            reset_password_letter("https://a/x?token=K"),
+            confirm_signup_letter("https://a/x?token=K"),
+            already_registered_letter("https://a/x?token=K"),
+        ] {
+            assert_eq!(mail.body.matches("https://a/x?token=K").count(), 2, "once per language");
+            assert!(mail.body.contains("Hello,") && mail.body.contains("Bonjour,"));
+            // Someone who did not ask for this must be told that ignoring it
+            // is safe -- otherwise the letter reads like a break-in.
+            assert!(mail.body.contains("ignore this message"), "{}", mail.subject);
+            assert!(mail.body.contains("ignorez ce message"), "{}", mail.subject);
+        }
+    }
+
+    /// Point 75c: every letter has an HTML part in Rift's colours with a real
+    /// button for its link, works in dark mode and on a phone, carries its
+    /// logo inside, and the plain text stays as the alternative.
+    #[test]
+    fn every_letter_is_a_designed_html_letter_with_a_text_fallback() {
+        for mail in [
+            verify_email_letter("https://a/x?token=K&n=1"),
+            reset_password_letter("https://a/x?token=K&n=1"),
+            confirm_signup_letter("https://a/x?token=K&n=1"),
+            already_registered_letter("https://a/x?token=K&n=1"),
+            sign_in_code_letter("482913"),
+            reset_started_letter(),
+        ] {
+            let html = mail.html();
+            assert!(html.contains("lang=\"en\"") && html.contains("lang=\"fr\""), "{}", mail.subject);
+            assert!(html.contains("prefers-color-scheme: dark"), "dark mode");
+            assert!(html.contains("name=\"viewport\"") && html.contains("max-width:560px"), "phone width");
+            assert!(html.contains("cid:rift-logo@rift.example"), "logo carried inside");
+            assert!(!html.contains("<script") && !html.contains("src=\"http"), "no script, no remote image");
+            if let Some((en, fr)) = mail.action {
+                assert!(html.contains(&format!(">{en}</a>")) && html.contains(&format!(">{fr}</a>")), "button");
+                // escaped once, as an attribute should be
+                assert_eq!(html.matches("href=\"https://a/x?token=K&amp;n=1\"").count(), 4, "button + address, per language");
+            }
+            let raw = mail.render("bonjour@rift.example");
+            assert!(raw.contains("multipart/alternative") && raw.contains("Content-Type: text/plain; charset=utf-8"));
+            assert!(raw.contains("Content-Type: text/html; charset=utf-8") && raw.contains("Content-ID: <rift-logo@rift.example>"));
+            assert!(raw.split("\r\n").all(|l| l.len() <= 998), "{}: a line too long for SMTP", mail.subject);
+            assert!(raw.find("text/plain").unwrap() < raw.find("text/html").unwrap(), "the richest part comes last");
+        }
+        let code = sign_in_code_letter("482913").html();
+        assert!(code.contains("class=\"code\"") && code.contains(">482913</p>"), "the code is drawn as a code");
+    }
+
+    #[test]
+    fn the_french_half_is_written_with_its_accents() {
+        for mail in [verify_email_letter("https://a"), reset_password_letter("https://a"), sign_in_code_letter("1"), already_registered_letter("https://a"), invite_letter("https://a", "riftos")] {
+            for bad in ["demande,", "deja", " a personne", "connecte au", "Mot de passe oublie ?", "n'etait"] {
+                assert!(!mail.body.contains(bad), "{}: {bad}", mail.subject);
+            }
+        }
+        let raw = reset_password_letter("https://a").render("bonjour@rift.example");
+        assert!(raw.contains("Subject: =?utf-8?B?"), "an accented subject is encoded");
+    }
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Netdiscover
+Name[fr]=Netdiscover
+Comment=Local network host discovery.
+Comment[fr]=Découverte des hôtes du réseau local.
+Exec=netdiscover
+Icon=system-search
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

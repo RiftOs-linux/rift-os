@@ -1,0 +1,13 @@
+[Unit]
+Description=Set up system restore points
+ConditionPathExists=!/var/lib/rift/snapshots-v3
+After=local-fs.target
+# the config must exist before snapperd reads its list (D1)
+Before=snapperd.service snapper-boot.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-snapshots-setup
+
+[Install]
+WantedBy=multi-user.target

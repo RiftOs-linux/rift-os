@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" width="22" height="22"><g transform="matrix(0.048125 0 0 0.048125 -1.32 -1.32)">
+<defs>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#303030"/><stop offset="1" stop-color="#1f1f1f"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/>
+    <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".03"/>
+    <stop offset="1" stop-color="#000000" stop-opacity=".25"/>
+  </linearGradient>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#c8c8c8"/>
+  </linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#9c9c9c"/>
+  </linearGradient>
+  <filter id="neo" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b1"/>
+    <feOffset in="b1" dx="12" dy="14" result="o1"/>
+    <feFlood flood-color="#000000" flood-opacity=".62"/><feComposite in2="o1" operator="in" result="dark"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b2"/>
+    <feOffset in="b2" dx="-8" dy="-8" result="o2"/>
+    <feFlood flood-color="#f5f5f5" flood-opacity=".08"/><feComposite in2="o2" operator="in" result="light"/>
+    <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="gs" x="-20%" y="-20%" width="140%" height="150%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+    <feOffset in="b" dx="0" dy="6" result="o"/>
+    <feFlood flood-color="#000" flood-opacity=".5"/><feComposite in2="o" operator="in" result="s"/>
+    <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs><g filter="url(#neo)"><rect x="56" y="56" width="400" height="400" rx="96" fill="url(#tile)"/></g><rect x="57" y="57" width="398" height="398" rx="95" fill="none" stroke="url(#rim)" stroke-width="2"/><g filter="url(#gs)"><rect x="140" y="184" width="232" height="124" rx="18" fill="url(#g)"/><rect x="128" y="196" width="18" height="100" rx="5" fill="url(#g2)"/><rect x="172" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="192" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="212" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="232" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="252" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="272" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="292" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="312" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><rect x="332" y="304" width="10" height="20" rx="2" fill="url(#g2)"/><circle cx="300" cy="246" r="46" fill="#2a2a2a"/><g transform="translate(300 246)"><path d="M0 -6 Q14 -20 8 -36" stroke="url(#g)" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(0)"/><path d="M0 -6 Q14 -20 8 -36" stroke="url(#g)" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(72)"/><path d="M0 -6 Q14 -20 8 -36" stroke="url(#g)" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(144)"/><path d="M0 -6 Q14 -20 8 -36" stroke="url(#g)" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(216)"/><path d="M0 -6 Q14 -20 8 -36" stroke="url(#g)" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(288)"/></g><rect x="166" y="206" width="70" height="14" rx="7" fill="#2a2a2a" opacity=".55"/><rect x="166" y="232" width="50" height="14" rx="7" fill="#2a2a2a" opacity=".35"/></g></g></svg>

@@ -1,0 +1,5 @@
+[General]
+Name=Rift OS
+LogoPath=/usr/share/icons/hicolor/256x256/apps/rift-eye.png
+Website=https://github.com/RiftOs-linux
+Variant=Based on Ubuntu 26.04 LTS

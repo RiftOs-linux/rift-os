@@ -1,0 +1,10 @@
+# Accounts made by an older Rift carry AccentColor, which makes Plasma
+# blend the accent over the scheme: see rift-accent-repair.sh
+Version=6
+
+Id=rift-accent-repair-1
+Script=rift-accent-repair.sh
+
+# 0.3 changed the greys: a picked accent's own scheme still had the old ones
+Id=rift-accent-repair-2
+Script=rift-accent-repair.sh

@@ -1,0 +1,25 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# rift-update for a terminal: the status for anyone, everything else
+# as root through pkexec (no password for the administrators at the
+# computer, see org.rift.update).
+set -eu
+libexec=${RIFT_UPDATE_LIBEXEC:-/usr/libexec/rift-update}
+# archive-check only reads /etc: a check that asks for a password is a
+# check nobody runs, so it goes straight through like the status
+case "${1:-status}" in
+    status|progress|archive-check|-h|--help) exec "$libexec" "$@" ;;
+esac
+# the update channel is read by anyone, changed as root
+if [ "${1:-}" = channel ] && [ "${2:-status}" = status ]; then
+    exec "$libexec" "$@"
+fi
+# the OTA channel and automatic-check switches are read by anyone too
+if { [ "${1:-}" = ota-channel ] || [ "${1:-}" = auto-check ]; } && \
+        { [ "$#" -le 1 ] || [ "${2:-status}" = status ]; }; then
+    exec "$libexec" "$@"
+fi
+if [ "$(id -u)" -eq 0 ]; then
+    exec "$libexec" "$@"
+fi
+exec pkexec "$libexec" "$@"

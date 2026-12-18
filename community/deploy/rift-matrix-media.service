@@ -1,0 +1,21 @@
+[Unit]
+Description=Rift Community Matrix Media Compression Proxy
+After=network-online.target tuwunel.service
+Wants=tuwunel.service
+
+[Service]
+Type=simple
+User=rift-community
+Group=rift-community
+ExecStart=/usr/bin/python3 /opt/rift/community/deploy/media_proxy.py
+Environment=RIFT_MEDIA_PROXY_HOST=192.168.8.201
+Environment=RIFT_MEDIA_PROXY_PORT=8009
+Environment=RIFT_TUWUNEL_HOST=127.0.0.1
+Environment=RIFT_TUWUNEL_PORT=8008
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

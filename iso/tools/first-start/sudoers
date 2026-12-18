@@ -1,0 +1,4 @@
+# The setup account of the first start, the commands rift-setup-run runs.
+# Removed with the account once Setup is done.
+Defaults:rift-setup !lecture
+rift-setup ALL=(root) NOPASSWD:SETENV: /usr/local/bin/calamares, /usr/libexec/rift-preflight, /usr/libexec/rift-disks, /usr/libexec/rift-setup-private, /usr/bin/install, /usr/bin/systemctl --no-wall reboot, /usr/bin/systemctl --no-wall poweroff

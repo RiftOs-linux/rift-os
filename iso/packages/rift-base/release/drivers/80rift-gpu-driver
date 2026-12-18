@@ -1,0 +1,3 @@
+// Rift: after each dpkg run, a changed graphics driver resets the graphics
+// ladder (/usr/libexec/rift-gpu-driver-changed). Never stops apt.
+DPkg::Post-Invoke { "if [ -x /usr/libexec/rift-gpu-driver-changed ]; then /usr/libexec/rift-gpu-driver-changed || true; fi"; };

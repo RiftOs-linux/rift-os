@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Rift: sync the mirrors when the local apt tree is published again
+
+[Path]
+PathChanged=/srv/publish
+Unit=rift-publish-mirrors.service
+
+[Install]
+WantedBy=paths.target

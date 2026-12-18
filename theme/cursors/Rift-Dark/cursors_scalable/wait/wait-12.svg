@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+<defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.6"/></filter><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="28"><stop offset="0" stop-color="#333333"/><stop offset="1" stop-color="#151515"/></linearGradient></defs>
+<g filter="url(#s)" opacity="0.28" transform="translate(0 0.7)"><g><circle cx="16" cy="16" r="7.4" fill="none" stroke="#000" stroke-width="5.2"/></g></g>
+<g>
+<circle cx="16" cy="16" r="7.4" fill="none" stroke="#FFFFFF" stroke-width="5.2"/>
+<circle cx="16" cy="16" r="7.4" fill="none" stroke="url(#b)" stroke-width="3"/>
+<path d="M17.92 23.15 A7.4 7.4 0 0 1 16.44 23.39" fill="none" stroke="#6b6b6b" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M16.44 23.39 A7.4 7.4 0 0 1 14.96 23.33" fill="none" stroke="#6d6d6d" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M14.96 23.33 A7.4 7.4 0 0 1 13.51 22.97" fill="none" stroke="#6f6f6f" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M13.51 22.97 A7.4 7.4 0 0 1 12.17 22.33" fill="none" stroke="#717171" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M12.17 22.33 A7.4 7.4 0 0 1 10.98 21.43" fill="none" stroke="#747474" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M10.98 21.43 A7.4 7.4 0 0 1 9.99 20.32" fill="none" stroke="#767676" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M9.99 20.32 A7.4 7.4 0 0 1 9.25 19.03" fill="none" stroke="#797979" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M9.25 19.03 A7.4 7.4 0 0 1 8.78 17.61" fill="none" stroke="#7c7c7c" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M8.78 17.61 A7.4 7.4 0 0 1 8.6 16.13" fill="none" stroke="#7f7f7f" stroke-width="2.34" stroke-linecap="round"/>
+<path d="M8.6 16.13 A7.4 7.4 0 0 1 8.72 14.65" fill="none" stroke="#818181" stroke-width="2.34" stroke-linecap="round"/>
+</g>
+</svg>

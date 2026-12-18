@@ -1,0 +1,13 @@
+[Unit]
+Description=Rift Team: Rift account badges queued by rift.example
+After=network-online.target rift-account-server.service
+
+[Service]
+Type=oneshot
+User=rift-account
+EnvironmentFile=/etc/rift-account/server.env
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/rift-team-badges
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

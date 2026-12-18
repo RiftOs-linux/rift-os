@@ -1,0 +1,11 @@
+#!/bin/sh
+# What goes into rift-windows-ui, from what the build installed (see
+# rift-store.install): the windows and the rift-windows tool, once they
+# exist.
+set -e
+cd debian/tmp
+for path in usr/libexec/rift-windows-ui usr/bin/rift-windows; do
+    if [ -e "$path" ]; then
+        echo "$path"
+    fi
+done

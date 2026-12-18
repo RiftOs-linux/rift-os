@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=arp-scan
+Name[fr]=arp-scan
+Comment=Local network inventory using ARP.
+Comment[fr]=Inventaire du réseau local via ARP.
+Exec=arp-scan
+Icon=system-search
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

@@ -1,0 +1,50 @@
+rift-account (1.0.2+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-account (1.0.2) resolute; urgency=medium
+
+  * Your devices shows the real Raye version of each PC, and it follows
+    updates.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 07:54:41 -0000
+
+raye-account (1.0.1) resolute; urgency=high
+
+  * A badge from the Raye Team reaches your PC right away: Raye Insider
+    asks your account for new badges when it opens and while it stays open,
+    so Beta or Dev unlock without waiting for a sync.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 27 Nov 2026 01:36:43 +0000
+
+raye-account (1.0~rc3) resolute; urgency=medium
+
+  * Settings sync has one switch for all your settings, and each category
+    keeps its own choice.
+  * The taskbar's size and alignment now follow you to your other PCs too.
+  * Your Raye account signs you in to Raye Community, and signing in from
+    the account site comes back to the chat instead of stopping on the code
+    page.
+  * Your account's badges reach Settings, so Raye Insider can open the Beta
+    and Dev channels to beta testers and developers.
+  * Account pages in Settings are now available in Spanish, German,
+    Brazilian Portuguese and Italian.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
+raye-account (0.5.4~beta1) resolute; urgency=medium
+
+  * Signing in sends this PC's settings and picture to an empty account,
+    and asks which to keep when the account already has other settings.
+    Sign-in waits up to 30 minutes for a slow confirmation email.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 21:00:00 +0000
+
+raye-account (0.5.3~beta1) resolute; urgency=medium
+
+  * First package: sign in to a Raye account from Settings, and your
+    settings follow you to every PC you sign in to.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 15:00:00 +0000

@@ -1,0 +1,97 @@
+#!/bin/sh
+# The "Try Rift OS" session of the USB stick (rift-try.desktop, picked by
+# casper-bottom/16rift_setup when the boot entry passes rift.try): the full
+# desktop as the live account, with Install Rift OS on the desktop and
+# first in Start. Everything lives in RAM and is gone at the next start.
+#
+#   rift-try-session          set the account up, then start Plasma
+#   rift-try-session notice   the note that nothing is kept (autostart)
+#
+# Nothing here may stop the desktop from starting: every step is allowed
+# to fail.
+
+apps=${RIFT_APPS:-/usr/share/applications}
+sessions=${RIFT_SESSIONS:-/usr/share/wayland-sessions}
+install=${RIFT_INSTALL:-/usr/bin/rift-install}
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+
+french() {
+    case ${LANGUAGE:-${LANG:-}} in
+        fr*) return 0 ;;
+    esac
+    return 1
+}
+
+notice() {
+    if french; then
+        title="Vous essayez Rift OS"
+        body="Rien n'est conservé : ce que vous faites ici disparaît au redémarrage du PC. Les disques de votre PC s'ouvrent en lecture seule, rien n'y est modifié. Pour garder Rift, installez-le."
+        button="Installer Rift OS"
+    else
+        title="You're trying Rift OS"
+        body="Nothing is kept: what you do here is gone when the PC restarts. Your PC's own drives open read-only, so nothing on them changes. To keep Rift, install it."
+        button="Install Rift OS"
+    fi
+    # Plasma's notification server can come up a little after autostart;
+    # a critical notice stays until it is closed
+    tries=0
+    while [ "$tries" -lt 10 ]; do
+        if answer=$(notify-send --app-name="Rift OS" --icon=rift-eye \
+                --urgency=critical --wait --action=install="$button" \
+                "$title" "$body" 2>/dev/null); then
+            [ "$answer" = install ] && exec "$install"
+            exit 0
+        fi
+        tries=$((tries + 1))
+        sleep 3
+    done
+    exit 0
+}
+
+[ "${1:-}" = notice ] && notice
+
+# Install Rift OS on the desktop. Ask xdg-user-dirs where the desktop
+# is: in French it is ~/Bureau, not the ~/Desktop casper makes.
+xdg-user-dirs-update >/dev/null 2>&1
+folder=$(xdg-user-dir DESKTOP 2>/dev/null)
+[ -n "$folder" ] || folder=$HOME/Desktop
+if mkdir -p "$folder" && cp "$apps/rift-install.desktop" "$folder/rift-install.desktop"; then
+    # executable, or Plasma asks whether to trust it before running it
+    chmod 0755 "$folder/rift-install.desktop"
+fi
+
+# and first in Start, in front of the usual pins
+pins=$(kreadconfig6 --file riftshellrc --group Start --key Pinned 2>/dev/null)
+case ",$pins," in
+    *,rift-install.desktop,*) ;;
+    *) kwriteconfig6 --file riftshellrc --group Start --key Pinned \
+           "rift-install.desktop${pins:+,$pins}" >/dev/null 2>&1 ;;
+esac
+
+# The screen locks when it turns off on Rift; here that would ask for a
+# password the live account does not have.
+kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false >/dev/null 2>&1
+kwriteconfig6 --file kscreenlockerrc --group Daemon --key LockOnResume false >/dev/null 2>&1
+for profile in AC Battery LowBattery; do
+    kwriteconfig6 --file powerdevilrc --group "$profile" --group Display \
+        --key LockBeforeTurnOffDisplay false >/dev/null 2>&1
+done
+
+# the note, once the desktop and its notifications are up
+if mkdir -p "$config/autostart"; then
+    cat > "$config/autostart/rift-try-notice.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Trying Rift OS
+Name[fr]=Essai de Rift OS
+Exec=/usr/libexec/rift-try-session notice
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+EOF
+fi
+
+# the same command as Plasma's own session file
+plasma=$(sed -n 's/^Exec=//p' "$sessions/plasma.desktop" 2>/dev/null | head -1)
+[ -n "$plasma" ] || plasma=/usr/bin/startplasma-wayland
+exec $plasma

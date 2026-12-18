@@ -1,0 +1,17 @@
+# One line per Rift revision of the desktop packages: the number build.sh
+# writes after +rift, and the sha256 of the whole patch series it was built
+# from (tests/test_revision.py says how it is taken). A changed patch needs
+# a new line and a new rift_revision, or the update reaches no machine.
+#
+# +rift1 was built from several series between 2026-11-04 and 2026-11-07
+# and none was recorded: 1 stands for all of them.
+1 -
+2 8ea5c1e8d97774872f17467b27ef78ca549bf07cec6c10d70fb47b7441c29aa7
+3 d5e9fbb5af8d08a8d956e6ab50a08d7bcb49a5d3ef5e9c3f5f0d45b1a896c019
+4 f453e0c9f1a763c94ea7f9d9600ebb9c7fe6e3323819dfe1074e18eb76138e48
+5 cbdbe884c825fc3de6f6950e105d8971d06eef0a31f234edcfa33d19c3b006fd
+6 5af286429ff92351532f04f8958c82df52cdd00fd8d82cdc4c1dfe627cc9a283
+7 7f36339fbb95fcd2a04aa67e0a371f1225d2dc182939df254e9edb0951f1b25d
+8 b4a0fe177fba3fb8aa6f6d58743e2ee6f9c050e51239d1ca0a8267b4c87af58f
+9 c72ea20f5612b5e00795285c4d74fa6f625e2f5a84f3057366379ba6be637837
+10 7e601a65e11df731ec6a65c66769362614a8c75f3407929802cb091708e59570

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+ </defs>
+ <g id="g4" style="fill:none;stroke:currentColor;stroke-width:6.36563;stroke-dasharray:none;stroke-opacity:1" transform="matrix(0.83783294,0,0,0.83783294,5.1889237,5.2704296)" class="ColorScheme-Text">
+  <path d="M 7.46875,9 C 5.2026816,9 3.3489583,10.85479 3.3489583,13.119792 v 32.244791 6.520834 c 0,0.308835 0.03326,0.612849 0.098958,0.90625 C 3.862868,54.623986 5.5117743,55.999156 7.4635417,56 H 56.53125 c 1.952293,0 3.594677,-1.375872 4.010417,-3.208333 0.0657,-0.291365 0.104166,-0.594714 0.104166,-0.90625 V 45.364583 13.119792 C 60.645833,10.855271 58.795479,9.0019683 56.53125,9 Z" style="opacity:1;fill:none;stroke:currentColor;stroke-width:6.36562;stroke-dasharray:none;stroke-opacity:1" id="path3" class="ColorScheme-Text" />
+  <path style="fill:none;stroke:currentColor;stroke-width:6.36562;stroke-dasharray:none;stroke-opacity:1" d="M 3.3489583,43.938469 H 60.645833" id="path4" class="ColorScheme-Text" />
+ </g>
+</svg>

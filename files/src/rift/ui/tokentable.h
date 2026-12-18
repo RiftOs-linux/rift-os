@@ -1,0 +1,81 @@
+/*
+ * SPDX-FileCopyrightText: 2026 riftos
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+// The Rift colour table, Night and Day, as the theme writes it into
+// org.rift.ui (theme: tokens/rift-tokens.json, qml/org/rift/ui/Tokens.qml).
+// Names are the QML names. Values are 0xAARRGGBB: a colour with alpha is
+// drawn over the surface below it; "Solid" is the opaque value KDE stores.
+// The accent shades are not here: they follow the user's accent (tokens.cpp).
+//
+// test_ui_tokens compares this table with org.rift.ui whenever that module
+// is installed, so a change in the theme shows up as a failing test here.
+
+// RIFT_TOKEN(name, night, day)
+RIFT_TOKEN(acrylicTaskbar, 0xdb131313, 0xdbf4f4f4)
+RIFT_TOKEN(acrylicTaskbarSolid, 0xff131313, 0xfff4f4f4)
+RIFT_TOKEN(acrylicTint, 0xcc1b1b1b, 0xd1fafafa)
+RIFT_TOKEN(acrylicTintSolid, 0xff1a1a1a, 0xfff9f9f9)
+RIFT_TOKEN(bgBase, 0xff141414, 0xfff4f4f4)
+RIFT_TOKEN(bgCard, 0x0dffffff, 0xd9ffffff)
+RIFT_TOKEN(bgCardSolid, 0xff212121, 0xffffffff)
+RIFT_TOKEN(bgCardHover, 0x14ffffff, 0xfff7f7f7)
+RIFT_TOKEN(bgCardHoverSolid, 0xff282828, 0xfff7f7f7)
+RIFT_TOKEN(bgLayer, 0x08ffffff, 0x99ffffff)
+RIFT_TOKEN(bgLayerSolid, 0xff1b1b1b, 0xfffbfbfb)
+RIFT_TOKEN(bgQuarternary, 0xff202020, 0xffffffff)
+RIFT_TOKEN(bgSecondary, 0xff101010, 0xffeeeeee)
+RIFT_TOKEN(bgSmoke, 0x73000000, 0x4c161616)
+RIFT_TOKEN(bgSmokeSolid, 0xff0a0a0a, 0xffb2b1b5)
+RIFT_TOKEN(bgTertiary, 0xff1a1a1a, 0xfffafafa)
+RIFT_TOKEN(bgTooltip, 0xff2a2a2a, 0xffffffff)
+RIFT_TOKEN(captionClose, 0xffe5334f, 0xffe5334f)
+RIFT_TOKEN(captionClosePressed, 0xffc22a44, 0xffc22a44)
+RIFT_TOKEN(edgeLit, 0x1fffffff, 0x1fffffff)
+RIFT_TOKEN(edgeLitSolid, 0xff303030, 0xfff5f5f5)
+RIFT_TOKEN(fillControl, 0x12ffffff, 0xd9ffffff)
+RIFT_TOKEN(fillControlSolid, 0xff262626, 0xfffdfdfd)
+RIFT_TOKEN(fillControlDisabled, 0xff1c1c1c, 0xfff1f1f1)
+RIFT_TOKEN(fillControlHover, 0x1affffff, 0xfff7f7f7)
+RIFT_TOKEN(fillControlHoverSolid, 0xff2c2c2c, 0xfff7f7f7)
+RIFT_TOKEN(fillControlPressed, 0x0affffff, 0xfff1f1f1)
+RIFT_TOKEN(fillControlPressedSolid, 0xff202020, 0xfff1f1f1)
+RIFT_TOKEN(fillInputActive, 0xff101010, 0xffffffff)
+RIFT_TOKEN(fillSubtleHover, 0x0fffffff, 0x0a161616)
+RIFT_TOKEN(fillSubtleHoverSolid, 0xff222222, 0xffebebeb)
+RIFT_TOKEN(fillSubtlePressed, 0x0affffff, 0x06161616)
+RIFT_TOKEN(fillSubtlePressedSolid, 0xff1d1d1d, 0xffefefef)
+RIFT_TOKEN(fillSubtleSelectedSolid, 0xff292929, 0xffe7e7e7)
+RIFT_TOKEN(focusInner, 0xb2000000, 0xb2ffffff)
+RIFT_TOKEN(focusInnerSolid, 0xff060606, 0xfffcfcfc)
+RIFT_TOKEN(focusOuter, 0xfff1f1f1, 0xff161616)
+RIFT_TOKEN(glow, 0x386b6b6b, 0x246b6b6b)
+RIFT_TOKEN(glowSolid, 0xff252525, 0xffdedede)
+RIFT_TOKEN(linkVisited, 0xffb9b9b9, 0xff626262)
+RIFT_TOKEN(selectionInactive, 0xffededed, 0xffededed)
+RIFT_TOKEN(selectionNegative, 0xffffe8ec, 0xffffe8ec)
+RIFT_TOKEN(selectionNeutral, 0xffffebc0, 0xffffebc0)
+RIFT_TOKEN(selectionPositive, 0xffcff6e0, 0xffcff6e0)
+RIFT_TOKEN(selectionVisited, 0xffededed, 0xffededed)
+RIFT_TOKEN(shadow, 0xff000000, 0xff161616)
+RIFT_TOKEN(statusCaution, 0xffffc857, 0xff945e00)
+RIFT_TOKEN(statusCritical, 0xffff6b85, 0xffc4264b)
+RIFT_TOKEN(statusInfo, 0xff8fb8ff, 0xff2f5fc9)
+RIFT_TOKEN(statusSuccess, 0xff5fe0a1, 0xff0e7a47)
+RIFT_TOKEN(strokeCard, 0x33000000, 0x12161616)
+RIFT_TOKEN(strokeCardSolid, 0xff101010, 0xffe5e5e5)
+RIFT_TOKEN(strokeControl, 0x12ffffff, 0x14161616)
+RIFT_TOKEN(strokeControlSolid, 0xff2a2a2a, 0xffe1e1e1)
+RIFT_TOKEN(strokeControlBottom, 0x0affffff, 0x29161616)
+RIFT_TOKEN(strokeControlBottomSolid, 0xff1d1d1d, 0xffcecece)
+RIFT_TOKEN(strokeDivider, 0x14ffffff, 0x14161616)
+RIFT_TOKEN(strokeDividerSolid, 0xff272727, 0xffe2e2e2)
+RIFT_TOKEN(strokeStrong, 0xff898989, 0xff838383)
+RIFT_TOKEN(strokeSurface, 0x17ffffff, 0x1a161616)
+RIFT_TOKEN(strokeSurfaceSolid, 0xff292929, 0xffdedede)
+RIFT_TOKEN(textDisabled, 0xff5c5c5c, 0xffa9a9a9)
+RIFT_TOKEN(textPrimary, 0xfff1f1f1, 0xff161616)
+RIFT_TOKEN(textSecondary, 0xffb4b4b4, 0xff535353)
+RIFT_TOKEN(textTertiary, 0xff959595, 0xff6b6b6b)

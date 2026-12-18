@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# meta/build-meta.sh: the archive packages that always point at the newest
+# Rift kernel (linux-rift, linux-image-rift, linux-headers-rift) and at its
+# NVIDIA modules (linux-modules-nvidia-<branch>-rift). Built here from tiny
+# stand-in packages, then read back with dpkg-deb.
+
+import os
+import subprocess
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.join(os.path.dirname(HERE), "meta", "build-meta.sh")
+NVIDIA = os.path.join(os.path.dirname(HERE), "nvidia", "build-nvidia-modules.sh")
+REL = "7.0.14-44r4-rift"
+KVER = "7.0.0-44.44+rift4"
+NVVER = "580.178.04-0ubuntu0.26.04.1"
+
+
+def deb(tmp, package, version, provides=""):
+    root = tmp / package
+    (root / "DEBIAN").mkdir(parents=True)
+    ctl = f"Package: {package}\nVersion: {version}\nArchitecture: amd64\nMaintainer: x <x@x>\nDescription: x\n"
+    if provides:
+        ctl += f"Provides: {provides}\n"
+    (root / "DEBIAN" / "control").write_text(ctl)
+    out = tmp / f"{package}_{version}_amd64.deb"
+    subprocess.run(["dpkg-deb", "--root-owner-group", "-b", str(root), str(out)],
+                   check=True, capture_output=True)
+    return str(out)
+
+
+def field(path, name):
+    return subprocess.run(["dpkg-deb", "-f", path, name], capture_output=True,
+                          text=True, check=True).stdout.strip()
+
+
+@pytest.fixture
+def built(tmp_path):
+    image = deb(tmp_path, f"linux-image-{REL}", KVER)
+    headers = deb(tmp_path, f"linux-headers-{REL}", KVER)
+    nv_open = deb(tmp_path, f"linux-modules-nvidia-580-open-{REL}", f"{NVVER}+rift1")
+    nv = deb(tmp_path, f"linux-modules-nvidia-580-{REL}", f"{NVVER}+rift1")
+    out = tmp_path / "out"
+    subprocess.run(["sh", SCRIPT, str(out), image, headers, nv_open, nv], check=True)
+    return {p.split("_")[0]: str(out / p) for p in os.listdir(out)}
+
+
+def test_script_is_valid_sh():
+    assert subprocess.run(["sh", "-n", SCRIPT]).returncode == 0
+
+
+def test_the_kernel_metapackages_point_at_this_build(built):
+    assert set(built) == {"linux-rift", "linux-image-rift", "linux-headers-rift",
+                          "linux-modules-nvidia-580-open-rift", "linux-modules-nvidia-580-rift"}
+    assert field(built["linux-image-rift"], "Depends") == f"linux-image-{REL} (= {KVER})"
+    assert field(built["linux-headers-rift"], "Depends") == f"linux-headers-{REL} (= {KVER})"
+    assert field(built["linux-rift"], "Depends") == \
+        f"linux-image-rift (= {KVER}), linux-headers-rift (= {KVER})"
+    for p in ("linux-rift", "linux-image-rift", "linux-headers-rift"):
+        assert field(built[p], "Version") == KVER
+        assert field(built[p], "Architecture") == "amd64"
+
+
+def test_the_nvidia_metapackage_stands_in_for_dkms(built):
+    # nvidia-driver-580-open depends on nvidia-dkms-580-open: the Rift
+    # modules must satisfy it, or apt pulls DKMS, which builds and signs
+    # with a key made on the computer (Easy Anti-Cheat refuses it)
+    p = built["linux-modules-nvidia-580-open-rift"]
+    assert field(p, "Depends") == \
+        f"linux-modules-nvidia-580-open-{REL} (= {NVVER}+rift1), nvidia-kernel-common-580 (>= 580.178.04)"
+    assert field(p, "Provides") == f"nvidia-dkms-580-open (= {NVVER}), nvidia-prebuilt-kernel"
+    # a newer driver from Ubuntu waits until Rift built its modules
+    assert field(p, "Breaks") == "nvidia-kernel-common-580 (>= 580.178.04+1~)"
+    assert field(built["linux-modules-nvidia-580-rift"], "Provides") == \
+        f"nvidia-dkms-580 (= {NVVER}), nvidia-prebuilt-kernel"
+
+
+def test_nvidia_metapackage_version_grows_with_the_kernel_and_the_driver(built):
+    v = field(built["linux-modules-nvidia-580-open-rift"], "Version")
+    assert v == f"{KVER}+nv580.178.04"
+
+    def newer(a, b):
+        return subprocess.run(["dpkg", "--compare-versions", a, "gt", b]).returncode == 0
+    assert newer("7.0.0-44.44+rift4+nv580.181.02", v)      # driver update
+    assert newer("7.0.0-45.45+rift1+nv580.178.04", v)      # kernel update
+    assert newer("7.0.0-44.44+rift5+nv580.178.04", v)      # rebuild
+
+
+def test_the_breaks_lets_the_same_driver_rebuilt_through():
+    def holds(version):
+        return subprocess.run(["dpkg", "--compare-versions", version, "ge", "580.178.04+1~"]).returncode == 0
+    assert not holds("580.178.04-0ubuntu0.26.04.2")   # same upstream, new Ubuntu build
+    assert holds("580.181.02-0ubuntu0.26.04.1")       # new upstream: wait for Rift's modules
+    assert holds("580.178.05-0ubuntu1")
+
+
+def test_refuses_a_package_that_is_not_a_rift_kernel(tmp_path):
+    bad = deb(tmp_path, "linux-image-7.0.0-44-generic", "7.0.0-44.44")
+    headers = deb(tmp_path, f"linux-headers-{REL}", KVER)
+    r = subprocess.run(["sh", SCRIPT, str(tmp_path / "o"), bad, headers], capture_output=True, text=True)
+    assert r.returncode != 0 and "not a Rift kernel" in r.stderr
+
+
+def test_the_per_kernel_nvidia_package_also_stands_in_for_dkms():
+    # the copy shipped next to the kernel is installed without the
+    # metapackage: purging Ubuntu's modules must not take the driver along
+    s = open(NVIDIA, encoding="utf-8").read()
+    assert "Provides: nvidia-dkms-$branch (= $nvver), nvidia-prebuilt-kernel" in s
+    # its old virtual name is now the metapackage's real name
+    assert "Provides: linux-modules-nvidia-$branch-rift" not in s
+
+
+@pytest.mark.parametrize(("locale", "lang"), [
+    ('LANG="fr_CA.UTF-8"\n', "fr"),
+    ("LANG=de_DE.UTF-8\n", "de"),
+    ("LANG=C.UTF-8\n", "en"),
+    (None, "en"),
+])
+def test_image_metapackage_sets_crash_language(built, tmp_path, locale, lang):
+    root = tmp_path / "pkg"
+    subprocess.run(["dpkg-deb", "-R", built["linux-image-rift"], str(root)],
+                   check=True)
+    cfg = "/etc/default/grub.d/63-rift-crash-lang.cfg"
+    assert (root / "DEBIAN" / "conffiles").read_text().splitlines() == [cfg]
+    snippet = (root / cfg.lstrip("/")).read_text()
+    locale_file = tmp_path / "locale"
+    if locale is not None:
+        locale_file.write_text(locale)
+    # Redirect the system locale path so the test can run without root.
+    injected = tmp_path / "test.cfg"
+    injected.write_text(snippet.replace("/etc/default/locale", '"$2"'))
+    result = subprocess.run(
+        ["sh", "-eu", "-c",
+         'LANG=it_IT.UTF-8; GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"; '
+         '. "$1"; printf "%s" "$GRUB_CMDLINE_LINUX_DEFAULT"',
+         "sh", str(injected), str(locale_file)],
+        check=True, capture_output=True, text=True,
+    )
+    assert result.stdout == f"quiet splash rift.lang={lang}"

@@ -1,0 +1,6 @@
+File=rift.kcfg
+ClassName=StyleConfigData
+NameSpace=Rift
+Singleton=true
+Mutators=true
+GlobalEnums=true

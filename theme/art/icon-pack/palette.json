@@ -1,0 +1,39 @@
+{
+  "name": "Rift OS Neutral Dark",
+  "colored_gradients": false,
+  "colors": {
+    "primary_light": "#f5f5f5",
+    "main_dark": "#1d1d1d",
+    "secondary": "#252525",
+    "surface": "#2a2a2a",
+    "accent_subtle": "#3a3a3a",
+    "muted_text": "#8E8E8E"
+  },
+  "glyph_gradient": [
+    "#FFFFFF",
+    "#c8c8c8"
+  ],
+  "glyph_secondary_gradient": [
+    "#d9d9d9",
+    "#9c9c9c"
+  ],
+  "tile_gradient": [
+    "#303030",
+    "#1f1f1f"
+  ],
+  "neumorphism": {
+    "dark_shadow": "x12 y14 blur 22 #000 @62%",
+    "light_shadow": "x-8 y-8 blur 18 #f5f5f5 @8%"
+  },
+  "icon": {
+    "canvas": 512,
+    "tile": 400,
+    "padding": 56,
+    "corner_radius": 96,
+    "format": "transparent PNG + SVG"
+  },
+  "typography": {
+    "preferred": "Segoe UI Variable",
+    "alternative": "Inter"
+  }
+}

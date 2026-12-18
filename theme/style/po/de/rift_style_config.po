@@ -1,0 +1,97 @@
+# German for Rift (rift_style_config).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_style_config\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Rift Style Settings"
+msgstr "Rift-Stileinstellungen"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "W&indows' drag mode:"
+msgstr "&Ziehmodus für Fenster:"
+
+msgid "Draw focus indicator in lists"
+msgstr "Fokusanzeige in Listen zeichnen"
+
+msgid "&Keyboard accelerators visibility:"
+msgstr "Sichtbarkeit der &Tastenkürzel:"
+
+msgid "Always hide"
+msgstr "Immer ausblenden"
+
+msgid "Show when Alt key is pressed"
+msgstr "Beim Drücken der Alt-Taste anzeigen"
+
+msgid "Always show"
+msgstr "Immer anzeigen"
+
+msgid "Drag windows from titlebar only"
+msgstr "Fenster nur an der Titelleiste ziehen"
+
+msgid "Drag windows from titlebar, menubar and toolbars"
+msgstr "Fenster an Titelleiste, Menüleiste und Werkzeugleisten ziehen"
+
+msgid "Drag windows from all empty areas"
+msgstr "Fenster an allen leeren Bereichen ziehen"
+
+msgid "Center tabbar tabs"
+msgstr "Reiter zentrieren"
+
+msgid "Draw toolbar item separators"
+msgstr "Trenner in Werkzeugleisten zeichnen"
+
+msgid "Draw slider tick marks"
+msgstr "Markierungen an Schiebereglern zeichnen"
+
+msgid "Enable extended resize handles"
+msgstr "Erweiterte Anfasser zur Größenänderung aktivieren"
+
+msgid "Frames"
+msgstr "Rahmen"
+
+msgid "Draw frame around dockable panels"
+msgstr "Rahmen um andockbare Bereiche zeichnen"
+
+msgid "Draw frame around side panels"
+msgstr "Rahmen um Seitenleisten zeichnen"
+
+msgid "Draw a thin line to indicate focus in menus and menubars"
+msgstr "Dünne Linie als Fokusanzeige in Menüs und Menüleisten zeichnen"
+
+msgid "Scrollbars"
+msgstr "Bildlaufleisten"
+
+msgid "Bottom arrow button t&ype:"
+msgstr "&Typ des unteren Pfeilknopfs:"
+
+msgid "&Top arrow button type:"
+msgstr "Typ des &oberen Pfeilknopfs:"
+
+msgid "No buttons"
+msgstr "Keine Knöpfe"
+
+msgid "One button"
+msgstr "Ein Knopf"
+
+msgid "Two buttons"
+msgstr "Zwei Knöpfe"
+
+msgid "Transparency"
+msgstr "Transparenz"
+
+msgid "Transparent"
+msgstr "Transparent"
+
+msgid "Opaque"
+msgstr "Undurchsichtig"
+
+msgid "Menu:"
+msgstr "Menü:"
+

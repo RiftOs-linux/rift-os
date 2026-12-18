@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Rift OS</vendor>
+  <vendor_url>https://rift.example</vendor_url>
+  <!-- no password: setting when the PC wakes for an alarm is harmless, the
+       helper only takes a time, and it is asked from the clock's own
+       timer, outside any open session -->
+  <action id="org.rift.clock.wake">
+    <description>Wake the computer for an alarm</description>
+    <description xml:lang="fr">Réveiller l'ordinateur pour une alarme</description>
+    <description xml:lang="es">Activar el equipo para una alarma</description>
+    <description xml:lang="de">Computer für einen Wecker aufwecken</description>
+    <description xml:lang="pt_BR">Despertar o computador para um alarme</description>
+    <description xml:lang="it">Riattiva il computer per una sveglia</description>
+    <message>Clock wants to wake your PC from sleep for an alarm</message>
+    <message xml:lang="fr">Horloge veut sortir votre PC de la veille pour une alarme</message>
+    <message xml:lang="es">Reloj quiere activar el PC desde la suspensión para una alarma</message>
+    <message xml:lang="de">Die Uhr möchte den PC für einen Wecker aus dem Energiesparmodus aufwecken</message>
+    <message xml:lang="pt_BR">O Relógio quer despertar o PC da suspensão para um alarme</message>
+    <message xml:lang="it">Orologio vuole riattivare il PC dalla sospensione per una sveglia</message>
+    <icon_name>org.rift.clock</icon_name>
+    <defaults>
+      <allow_any>yes</allow_any>
+      <allow_inactive>yes</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@RIFT_CLOCK_WAKE_HELPER_PATH@</annotate>
+  </action>
+</policyconfig>

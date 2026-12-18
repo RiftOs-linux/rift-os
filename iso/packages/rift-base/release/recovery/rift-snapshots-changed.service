@@ -1,0 +1,8 @@
+[Unit]
+Description=Sort restore points and list them in the boot menu
+ConditionPathExists=/etc/snapper/configs/root
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-snapshots-sort
+ExecStart=-/usr/libexec/rift-earlier-states

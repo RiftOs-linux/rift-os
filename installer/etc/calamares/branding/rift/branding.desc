@@ -1,0 +1,35 @@
+---
+componentName: rift
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: fullscreen
+windowPlacement: center
+# the stages along the top, Back and Next along the bottom, the page in
+# between draws its own card (branding/rift/components/RiftFrame.qml)
+sidebar: qml,top
+navigation: qml,bottom
+
+strings:
+    productName:         Rift OS
+    shortProductName:    Rift
+    version:             2.0
+    shortVersion:        2.0
+    versionedName:       Rift OS 2.0
+    shortVersionedName:  Rift 2.0
+    bootloaderEntryName: Rift OS
+    productUrl:          https://github.com/RiftOs-linux
+    supportUrl:          https://github.com/RiftOs-linux/handbook
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:        "#0c0c0c"
+   SidebarText:              "#eeeeee"
+   SidebarTextCurrent:       "#0c0c0c"
+   SidebarBackgroundCurrent: "#a2a2a2"

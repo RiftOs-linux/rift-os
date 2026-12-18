@@ -1,0 +1,330 @@
+# Spanish for Rift (rift_shell_start).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_start\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Start"
+msgstr "Inicio"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Task view"
+msgstr "Vista de tareas"
+
+msgid "Search for apps, settings and documents"
+msgstr "Busca aplicaciones, configuración y documentos"
+
+msgid "Open Search"
+msgstr "Abrir Buscar"
+
+msgid "Open Search (second shortcut)"
+msgstr "Abrir Buscar (segundo atajo)"
+
+msgid "Open the quick link menu"
+msgstr "Abrir el menú de vínculo rápido"
+
+msgid "Open Start"
+msgstr "Abrir Inicio"
+
+msgid "Pinned"
+msgstr "Anclado"
+
+msgid "All apps"
+msgstr "Todas las aplicaciones"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Recommended"
+msgstr "Recomendado"
+
+msgid "Recently added"
+msgstr "Agregadas recientemente"
+
+msgid "Your recent files and new apps will show up here."
+msgstr "Aquí aparecerán tus archivos recientes y las aplicaciones nuevas."
+
+msgid "Pin apps here: right-click an app in All apps and choose Pin to Start."
+msgstr "Ancla aplicaciones aquí: haz clic con el botón derecho en una aplicación de Todas las aplicaciones y elige Anclar a Inicio."
+
+msgid "Pin to Start"
+msgstr "Anclar a Inicio"
+
+msgid "Unpin from Start"
+msgstr "Desanclar de Inicio"
+
+msgid "Pin to taskbar"
+msgstr "Anclar a la barra de tareas"
+
+msgid "Unpin from taskbar"
+msgstr "Desanclar de la barra de tareas"
+
+msgid "Move to front"
+msgstr "Mover al principio"
+
+msgid "App settings"
+msgstr "Configuración de la aplicación"
+
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+msgid "Change account settings"
+msgstr "Cambiar la configuración de la cuenta"
+
+msgid "Lock"
+msgstr "Bloquear"
+
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+msgid "Switch user"
+msgstr "Cambiar de usuario"
+
+msgid "Power"
+msgstr "Inicio/apagado"
+
+msgid "Sleep"
+msgstr "Suspender"
+
+msgid "Shut down"
+msgstr "Apagar"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Update and shut down"
+msgstr "Actualizar y apagar"
+
+msgid "Update and restart"
+msgstr "Actualizar y reiniciar"
+
+msgid "Best match"
+msgstr "Mejor coincidencia"
+
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Get it from Rift Store"
+msgstr "Obtener en Rift Store"
+
+msgid "Calculations"
+msgstr "Cálculos"
+
+msgid "More results"
+msgstr "Más resultados"
+
+msgid "Top apps"
+msgstr "Aplicaciones principales"
+
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+msgid "No results for “%1”"
+msgstr "No hay resultados para “%1”"
+
+msgid "App"
+msgstr "Aplicación"
+
+msgid "Rift Settings"
+msgstr "Rift Settings"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "Rift Store"
+msgstr "Rift Store"
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Get"
+msgstr "Obtener"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open file location"
+msgstr "Abrir ubicación del archivo"
+
+msgid "Installed a&pps"
+msgstr "A&plicaciones instaladas"
+
+msgid "P&ower options"
+msgstr "&Opciones de energía"
+
+msgid "System &log"
+msgstr "Registro del &sistema"
+
+msgid "S&ystem"
+msgstr "S&istema"
+
+msgid "De&vices"
+msgstr "Dis&positivos"
+
+msgid "Net&work connections"
+msgstr "Conexiones de &red"
+
+msgid "Dis&k management"
+msgstr "Administración de dis&cos"
+
+msgid "Term&inal"
+msgstr "Term&inal"
+
+msgid "Termin&al (root)"
+msgstr "Termin&al (root)"
+
+msgid "&Task manager"
+msgstr "Administrador de &tareas"
+
+msgid "Setti&ngs"
+msgstr "Config&uración"
+
+msgid "Fil&es"
+msgstr "Arch&ivos"
+
+msgid "&Search"
+msgstr "&Buscar"
+
+msgid "&Run"
+msgstr "&Ejecutar"
+
+msgid "Sh&ut down or sign out"
+msgstr "Apagar o c&errar sesión"
+
+msgid "&Desktop"
+msgstr "E&scritorio"
+
+msgid "&Back"
+msgstr "&Atrás"
+
+msgid "S&ign out"
+msgstr "C&errar sesión"
+
+msgid "S&leep"
+msgstr "S&uspender"
+
+msgid "Shut d&own"
+msgstr "Ap&agar"
+
+msgid "&Restart"
+msgstr "&Reiniciar"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Pictures"
+msgstr "Imágenes"
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "Network"
+msgstr "Red"
+
+msgid "Personal folder"
+msgstr "Carpeta personal"
+
+msgid "Most used"
+msgstr "Más usadas"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Grid"
+msgstr "Cuadrícula"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Restart to Windows"
+msgstr "Reiniciar en Windows"
+
+msgid "Type here to search"
+msgstr "Escribe aquí para buscar"
+
+msgctxt "section of Start"
+msgid "Recently added"
+msgstr "Agregadas recientemente"
+
+msgid "Expand"
+msgstr "Expandir"
+
+msgid "Collapse"
+msgstr "Contraer"
+
+msgid "Productivity"
+msgstr "Productividad"
+
+msgid "Explore"
+msgstr "Explorar"
+
+msgid "Name group"
+msgstr "Asignar nombre al grupo"
+
+msgid "Drop here for a new group"
+msgstr "Suelta aquí para crear un grupo"
+
+msgid "Resize"
+msgstr "Cambiar tamaño"
+
+msgctxt "tile size"
+msgid "Small"
+msgstr "Pequeño"
+
+msgctxt "tile size"
+msgid "Medium"
+msgstr "Mediano"
+
+msgctxt "tile size"
+msgid "Wide"
+msgstr "Ancho"
+
+msgctxt "tile size"
+msgid "Large"
+msgstr "Grande"
+
+
+msgid "Cybersecurity"
+msgstr "Ciberseguridad"
+
+msgid "Authorized use only"
+msgstr "Solo para uso autorizado"
+
+msgid "Use these tools only on systems and networks you own or have explicit permission to assess."
+msgstr "Utiliza estas herramientas solo en sistemas y redes que sean de tu propiedad o para los que tengas permiso explícito de evaluación."
+
+msgid "Search tools"
+msgstr "Buscar herramientas"
+
+msgid "All categories"
+msgstr "Todas las categorías"
+
+msgid "Not included in this ISO"
+msgstr "No incluido en esta ISO"
+
+msgid "Included in this ISO"
+msgstr "Incluido en esta ISO"
+
+msgid "No tools match your search."
+msgstr "Ninguna herramienta coincide con tu búsqueda."

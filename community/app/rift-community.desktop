@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Rift Community
+Name[fr]=Rift Community
+GenericName=Chat
+GenericName[fr]=Discussion
+Comment=Chat with other Rift users, with your Rift account
+Comment[fr]=Discuter avec les autres utilisateurs de Rift, avec votre compte Rift
+Keywords=chat;community;friends;help;forum;
+Keywords[fr]=discussion;communauté;amis;aide;forum;
+Exec=rift-community-window
+Icon=rift-community
+Terminal=false
+Categories=Network;Chat;InstantMessaging;
+StartupNotify=true

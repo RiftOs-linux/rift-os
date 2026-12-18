@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Rift Display Sanity
+Exec=/usr/libexec/rift-display-sanity
+OnlyShowIn=KDE;
+NoDisplay=true

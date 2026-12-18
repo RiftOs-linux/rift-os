@@ -1,0 +1,12 @@
+# Started by Settings > System > Storage when Storage Sense is on. Weekly
+# unless the page wrote a drop-in with another OnCalendar.
+[Unit]
+Description=Storage Sense
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

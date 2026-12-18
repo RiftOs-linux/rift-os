@@ -1,0 +1,177 @@
+# Ukrainian for Rift (rift_shell_inputpanel).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_inputpanel\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Emoji and clipboard"
+msgstr "Емодзі та буфер обміну"
+
+msgid "Emoji"
+msgstr "Емодзі"
+
+msgid "Kaomoji"
+msgstr "Каомодзі"
+
+msgid "Symbols"
+msgstr "Символи"
+
+msgid "Clipboard history"
+msgstr "Журнал буфера обміну"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Search emoji"
+msgstr "Пошук емодзі"
+
+msgid "Results"
+msgstr "Результати"
+
+msgid "Most recently used"
+msgstr "Нещодавно використані"
+
+msgid "Smileys and emotion"
+msgstr "Смайли та емоції"
+
+msgid "People"
+msgstr "Люди"
+
+msgid "Animals and nature"
+msgstr "Тварини та природа"
+
+msgid "Food and drink"
+msgstr "Їжа та напої"
+
+msgid "Travel and places"
+msgstr "Подорожі та місця"
+
+msgid "Activities"
+msgstr "Діяльність"
+
+msgid "Objects"
+msgstr "Об’єкти"
+
+msgid "Flags"
+msgstr "Прапори"
+
+msgid "Skin tone"
+msgstr "Відтінок шкіри"
+
+msgid "Default"
+msgstr "Типовий"
+
+msgid "Light"
+msgstr "Світлий"
+
+msgid "Medium-light"
+msgstr "Помірно світлий"
+
+msgid "Medium"
+msgstr "Середній"
+
+msgid "Medium-dark"
+msgstr "Помірно темний"
+
+msgid "Dark"
+msgstr "Темний"
+
+msgid "No emoji found"
+msgstr "Емодзі не знайдено"
+
+msgid "Emoji couldn't be loaded."
+msgstr "Не вдалося завантажити емодзі."
+
+msgid "Emoji you use show up here."
+msgstr "Емодзі, які ви використовуєте, з’являться тут."
+
+msgid "Happy"
+msgstr "Щастя"
+
+msgid "Greetings"
+msgstr "Вітання"
+
+msgid "Love"
+msgstr "Кохання"
+
+msgid "Sad"
+msgstr "Сум"
+
+msgid "Angry"
+msgstr "Злість"
+
+msgid "Surprised"
+msgstr "Здивування"
+
+msgid "Shrug"
+msgstr "Знизування плечима"
+
+msgid "Animals"
+msgstr "Тварини"
+
+msgid "Classic"
+msgstr "Класика"
+
+msgid "Punctuation"
+msgstr "Пунктуація"
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Latin"
+msgstr "Латиниця"
+
+msgid "Shapes"
+msgstr "Фігури"
+
+msgid "Math"
+msgstr "Математика"
+
+msgid "Arrows"
+msgstr "Стрілки"
+
+msgid "Greek"
+msgstr "Грецькі"
+
+msgid "Other"
+msgstr "Інші"
+
+msgid "Clear all"
+msgstr "Очистити все"
+
+msgid "Pin"
+msgstr "Закріпити"
+
+msgid "Unpin"
+msgstr "Відкріпити"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Nothing here yet"
+msgstr "Тут поки що порожньо"
+
+msgid "Copy something and it will show up here."
+msgstr "Скопіюйте щось, і воно з’явиться тут."
+
+msgid "Clipboard history isn't available right now."
+msgstr "Журнал буфера обміну зараз недоступний."
+
+msgid "Open on the clipboard history"
+msgstr "Відкрити журнал буфера обміну"
+
+msgid "Open on the emoji"
+msgstr "Відкрити емодзі"
+
+msgid "Open on the kaomoji"
+msgstr "Відкрити каомодзі"
+
+msgid "Open on the symbols"
+msgstr "Відкрити символи"
+
+msgid "Paste what you picked into the window you were typing in"
+msgstr "Вставити вибране у вікно, де ви друкували"

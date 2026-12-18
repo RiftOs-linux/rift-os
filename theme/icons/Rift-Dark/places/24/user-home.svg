@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+ </defs>
+ <g id="g9" transform="matrix(1.0435227,0,0,1.0435227,-1.3927273,-1.3937494)" style="stroke-width:0.958292">
+  <path d="M 32,9.046875 14.109375,26.9375 V 31.5 a 0.76764629,0.76764629 0 0 1 0,0.02083 v 21.333334 c 0,1.187571 0.953709,2.143136 2.140625,2.145833 h 0.0052 10.354167 0.01042 0.01042 H 27 V 42.192708 c 0,-1.400389 1.125653,-2.526041 2.526042,-2.526041 h 4.947916 C 35.874347,39.666667 37,40.792319 37,42.192708 V 55 h 0.375 0.0052 0.01042 10.354167 c 1.187101,-9.55e-4 2.143709,-0.953807 2.145833,-2.140625 v -0.0052 -21.333334 a 0.76764629,0.76764629 0 0 1 0,-0.02083 v -4.5625 z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:none;stroke:currentColor;stroke-width:5.1109;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:currentColor;stop-opacity:1" id="path9" class="ColorScheme-Text" />
+  <path style="opacity:1;fill:none;stroke:currentColor;stroke-width:5.11089;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" d="M 8.1287753,32.919072 32,9.0478481 55.871243,32.919091" id="path6" class="ColorScheme-Text" />
+ </g>
+</svg>

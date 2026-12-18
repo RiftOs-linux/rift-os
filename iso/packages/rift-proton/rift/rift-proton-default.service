@@ -1,0 +1,7 @@
+[Unit]
+Description=Make Rift Proton Steam's default for Windows games, if no tool was chosen
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-proton-setup
+ExecStart=/usr/libexec/rift-proton-default --wait 300

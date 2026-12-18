@@ -1,0 +1,438 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Builds and uploads the signed GitHub Releases OTA bundle for rift-update
+(update/docs/ota.md).
+
+    publish-ota prepare --version 2.0.1 --deb-dir build/debs --out dist/ota \
+        --notes-file CHANGELOG.md [--channel stable|beta]
+    publish-ota upload --version 2.0.1 --out dist/ota --notes-file CHANGELOG.md \
+        [--repo RiftOs-linux/releases] [--dry-run]
+
+`prepare` copies the .deb packages into the bundle folder, writes
+`rift-ota.json` (schema 1: version, channel, arch, notes, packages with
+their SHA-256 and size), writes `SHA256SUMS` over the manifest and every
+package, and signs it detached as `SHA256SUMS.asc` with the archive key
+from release.conf (or the environment). It never touches the network.
+
+`upload` attaches the manifest, SHA256SUMS, signature and packages to the
+GitHub release tagged `v<version>`. A prerelease version (for example
+`2.1.0-beta.1`) is a beta-channel release and is marked as a GitHub
+prerelease; a plain `X.Y.Z` is the stable channel. Packages are only
+taken from the input folder; nothing is built or fetched here.
+
+The client (rift-update) accepts a release only when its tag matches the
+manifest version, the signature verifies against the pinned Rift archive
+key, SHA256SUMS covers the manifest and each package, and version,
+channel, architecture and min/max version are compatible.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True  # no __pycache__ in the repo
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import rift_publish as rp  # noqa: E402
+
+SEMVER = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$")
+PACKAGE_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]*$")
+PACKAGE_FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_~:-]*\.deb$")
+KINDS = ("kernel", "driver", "security", "app", "system")
+CHANNELS = ("stable", "beta")
+DEFAULT_REPO = "RiftOs-linux/releases"
+MANIFEST = "rift-ota.json"
+CHECKSUMS = "SHA256SUMS"
+SIGNATURE = "SHA256SUMS.asc"
+
+
+def fail(message):
+    raise rp.PublishError(message)
+
+
+def normalise_version(version):
+    """(version without a leading v, is_prerelease); raises on bad semver."""
+    text = str(version or "").strip()
+    m = SEMVER.match(text)
+    pre = m.group(4) if m else None
+    if not m or (pre is not None and any(not part for part in pre.split("."))):
+        fail(f"version {version!r} is not MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-beta.N")
+    text = text[1:] if text.startswith("v") else text
+    return text, bool(pre)
+
+
+def channel_of(version, channel):
+    """Check that channel and version agree; return (version, channel, tag)."""
+    version, prerelease = normalise_version(version)
+    if channel not in CHANNELS:
+        fail(f"channel must be one of {', '.join(CHANNELS)}")
+    if channel == "beta" and not prerelease:
+        fail(f"{version} is a stable version: a beta release needs a prerelease "
+             "version such as 2.1.0-beta.1")
+    if channel == "stable" and prerelease:
+        fail(f"{version} is a prerelease: publish it on the beta channel")
+    return version, channel, "v" + version
+
+
+def loose_semver(value):
+    """MAJOR.MINOR[.PATCH][-PRERELEASE]: what rift-update takes for min/max."""
+    text = str(value or "").strip()
+    if not SEMVER.match(text):
+        m = re.match(r"^v?(\d+)\.(\d+)$", text)
+        if not m:
+            return None
+        return (int(m.group(1)), int(m.group(2)), 0, 0)
+    m = SEMVER.match(text)
+    pre = m.group(4)
+    if pre is not None and any(not part for part in pre.split(".")):
+        return None
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3)), 1 if pre is None else 0)
+
+
+def semver_ok(value):
+    return loose_semver(value) is not None
+
+
+def deb_metadata(path):
+    """(package, version, architecture) from dpkg-deb, or the file name."""
+    name = version = arch = ""
+    try:
+        out = subprocess.run(["dpkg-deb", "-f", str(path), "Package", "Version", "Architecture"],
+                             capture_output=True, text=True, timeout=60)
+        if out.returncode == 0:
+            for line in out.stdout.splitlines():
+                key, _, value = line.partition(":")
+                value = value.strip()
+                if key.strip() == "Package":
+                    name = value
+                elif key.strip() == "Version":
+                    version = value
+                elif key.strip() == "Architecture":
+                    arch = value
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if not name or not version or not arch:
+        # name_version_arch.deb; the version itself carries no underscore
+        stem = path.name[:-4] if path.name.endswith(".deb") else path.name
+        parts = stem.split("_")
+        if len(parts) >= 3:
+            name = name or parts[0]
+            version = version or "_".join(parts[1:-1])
+            arch = arch or parts[-1]
+    return name, version, arch
+
+
+def parse_kinds(items):
+    kinds = {}
+    for item in items or ():
+        name, sep, kind = str(item).partition("=")
+        if not sep or not PACKAGE_NAME.match(name) or kind not in KINDS:
+            fail(f"--kind wants NAME=KIND with KIND one of {', '.join(KINDS)}: {item!r}")
+        kinds[name] = kind
+    return kinds
+
+
+def build_bundle(version, channel, deb_dir, out, notes="", min_version="", max_version="",
+                 published_at=None, signed=True, kind_map=None, arch="amd64",
+                 keyring=rp.KEYRING, conf=None):
+    """Write the OTA bundle into `out` atomically; returns the manifest."""
+    version, channel, tag = channel_of(version, channel)
+    if min_version and not semver_ok(min_version):
+        fail(f"minVersion {min_version!r} is not MAJOR.MINOR[.PATCH]")
+    if max_version and not semver_ok(max_version):
+        fail(f"maxVersion {max_version!r} is not MAJOR.MINOR[.PATCH]")
+    if min_version and max_version and loose_semver(max_version) < loose_semver(min_version):
+        fail("maxVersion is older than minVersion")
+    if not isinstance(arch, str) or not arch:
+        fail("arch is empty")
+    if published_at is None:
+        env = os.environ.get("SOURCE_DATE_EPOCH", "").strip()
+        try:
+            published_at = int(env) if env else int(time.time())
+        except ValueError:
+            fail(f"SOURCE_DATE_EPOCH is not a number: {env!r}")
+    if isinstance(published_at, bool):
+        fail(f"publishedAt is not seconds since 1970: {published_at!r}")
+    if isinstance(published_at, float):
+        if not published_at.is_integer():
+            fail(f"publishedAt is not seconds since 1970: {published_at!r}")
+        published_at = int(published_at)
+    if isinstance(published_at, str):
+        try:
+            published_at = int(published_at)
+        except ValueError:
+            fail(f"publishedAt is not seconds since 1970: {published_at!r}")
+    if not isinstance(published_at, int) or published_at < 0:
+        fail(f"publishedAt is not seconds since 1970: {published_at!r}")
+    if not isinstance(notes, str):
+        fail("notes must be text")
+    deb_dir = pathlib.Path(deb_dir)
+    out = pathlib.Path(out)
+    if not deb_dir.is_dir():
+        fail(f"no package folder at {deb_dir}")
+    debs = sorted(p for p in deb_dir.iterdir() if p.is_file() and p.name.endswith(".deb"))
+    if not debs:
+        fail(f"no .deb packages in {deb_dir}")
+    kinds = parse_kinds([]) if kind_map is None else dict(kind_map)
+    for name in kinds:
+        if not PACKAGE_NAME.match(name):
+            fail(f"bad package name in kind map: {name!r}")
+
+    tmp = out.with_name(out.name + ".new")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    try:
+        packages, seen_names, seen_files = [], set(), set()
+        for deb in debs:
+            if not PACKAGE_FILE.match(deb.name):
+                fail(f"package file name is not safe for a release asset: {deb.name}")
+            name, pver, parch = deb_metadata(deb)
+            if not PACKAGE_NAME.match(name):
+                fail(f"{deb.name}: bad package name {name!r}")
+            if not pver:
+                fail(f"{deb.name}: no package version")
+            if parch not in (arch, "all"):
+                fail(f"{deb.name}: architecture {parch!r} is not {arch!r} or all")
+            if name in seen_names or deb.name in seen_files:
+                fail(f"duplicate package {name} / {deb.name}")
+            if len(seen_names) >= 200:
+                fail("a release carries at most 200 packages (rift-update's limit)")
+            if deb.stat().st_size > 2 * 1024 ** 3:
+                fail(f"{deb.name}: larger than the 2 GiB release asset limit")
+            seen_names.add(name)
+            seen_files.add(deb.name)
+            target = tmp / deb.name
+            shutil.copy2(deb, target)
+            digest = rp.sha256(target)
+            packages.append({
+                "name": name,
+                "version": pver,
+                "file": deb.name,
+                "sha256": digest,
+                "size": target.stat().st_size,
+                "kind": kinds.get(name, "system"),
+            })
+        packages.sort(key=lambda p: p["name"])
+        manifest = {
+            "schema": 1,
+            "version": version,
+            "channel": channel,
+            "arch": arch,
+            "publishedAt": published_at,
+            "notes": notes,
+            "packages": packages,
+        }
+        if min_version:
+            manifest["minVersion"] = min_version
+        if max_version:
+            manifest["maxVersion"] = max_version
+        data = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        if len(data) > 1 << 20:
+            fail(f"{MANIFEST} is larger than the 1 MiB limit rift-update reads")
+        (tmp / MANIFEST).write_bytes(data)
+        lines = [f"{rp.sha256(tmp / MANIFEST)}  {MANIFEST}"]
+        lines += [f"{p['sha256']}  {p['file']}" for p in packages]
+        (tmp / CHECKSUMS).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if signed:
+            if conf is None:
+                conf = rp.settings()
+            if not rp.have_key(conf):
+                fail(f"no signing key {conf.get('SIGNING_KEY', '?')} in {conf.get('GNUPGHOME', '?')}")
+            rp.sign_detached(conf, tmp / CHECKSUMS, tmp / SIGNATURE)
+            if not rp.verify(keyring, tmp / SIGNATURE, tmp / CHECKSUMS):
+                fail(f"{SIGNATURE} does not verify with {keyring}")
+        else:
+            (tmp / SIGNATURE).write_bytes(b"")
+        shutil.rmtree(out, ignore_errors=True)
+        tmp.rename(out)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
+    return manifest
+
+
+def verify_bundle(out, keyring=rp.KEYRING):
+    """Check a prepared bundle the way rift-update will: signature by the
+    pinned archive keyring, SHA256SUMS covering the manifest and every
+    package, and file sizes. Returns the manifest."""
+    out = pathlib.Path(out)
+    sums_path, sig_path = out / CHECKSUMS, out / SIGNATURE
+    if not sums_path.is_file() or not sig_path.is_file() or sig_path.stat().st_size == 0:
+        fail(f"{out} is not signed: {CHECKSUMS} and {SIGNATURE} are required")
+    keyring = pathlib.Path(keyring)
+    if not keyring.is_file():
+        fail(f"no archive keyring at {keyring}")
+    if not rp.verify(keyring, sig_path, sums_path):
+        fail(f"{SIGNATURE} does not verify with {keyring}")
+    sums = {}
+    for line in sums_path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^([0-9a-fA-F]{64}) [ *](.+)$", line)
+        if not m:
+            fail(f"malformed {CHECKSUMS} line: {line!r}")
+        name = m.group(2)
+        if not name or "/" in name or "\\" in name or name in (".", ".."):
+            fail(f"unsafe file name in {CHECKSUMS}: {name!r}")
+        digest = m.group(1).lower()
+        if name in sums:
+            fail(f"duplicate {CHECKSUMS} entry for {name}")
+        sums[name] = digest
+    manifest_path = out / MANIFEST
+    if not manifest_path.is_file() or MANIFEST not in sums:
+        fail(f"{CHECKSUMS} does not cover {MANIFEST}")
+    if rp.sha256(manifest_path) != sums[MANIFEST]:
+        fail(f"{MANIFEST} does not match {CHECKSUMS}")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        fail(f"{MANIFEST} is not valid JSON: {exc}")
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("packages"), list):
+        fail(f"{MANIFEST} has no package list")
+    for p in manifest["packages"]:
+        if not isinstance(p, dict) or not isinstance(p.get("file"), str):
+            fail(f"{MANIFEST} has a bad package entry")
+        name = p["file"]
+        path = out / name
+        if not path.is_file():
+            fail(f"bundle is missing {name}")
+        if sums.get(name) != str(p.get("sha256", "")).lower():
+            fail(f"{CHECKSUMS} does not match the manifest checksum for {name}")
+        if rp.sha256(path) != sums[name] or path.stat().st_size != p.get("size"):
+            fail(f"{name} does not match its checksum and size")
+    return manifest
+
+
+def bundle_assets(out, manifest=None):
+    """The files of a prepared bundle, in attachment order."""
+    out = pathlib.Path(out)
+    if manifest is None:
+        manifest = json.loads((out / MANIFEST).read_text(encoding="utf-8"))
+    files = [out / MANIFEST, out / CHECKSUMS, out / SIGNATURE]
+    files += [out / p["file"] for p in manifest["packages"]]
+    for path in files:
+        if not path.is_file():
+            fail(f"bundle is missing {path.name}")
+    return manifest, files
+
+
+def upload_commands(version, channel, out, repo=DEFAULT_REPO, notes_file=None,
+                    keyring=rp.KEYRING):
+    """The gh commands that attach the bundle to its GitHub release."""
+    version, channel, tag = channel_of(version, channel)
+    manifest = verify_bundle(out, keyring)
+    files = bundle_assets(out, manifest)[1]
+    if manifest["version"] != version or manifest["channel"] != channel:
+        fail(f"{MANIFEST} is for {manifest['version']} ({manifest['channel']}), "
+             f"not {version} ({channel})")
+    repo = repo or DEFAULT_REPO
+    title = f"Rift OS {version}"
+    notes = []
+    if notes_file:
+        if not pathlib.Path(notes_file).is_file():
+            fail(f"no release notes at {notes_file}")
+        notes = ["--notes-file", str(notes_file)]
+    else:
+        notes = ["--notes", f"Rift OS {version}"]
+    create = ["gh", "release", "create", tag, "--repo", repo, "--title", title]
+    if channel == "beta":
+        create.append("--prerelease")
+    create += notes
+    upload = ["gh", "release", "upload", tag, "--repo", repo] + [str(f) for f in files]
+    return tag, create, upload
+
+
+def run_upload(version, channel, out, repo=DEFAULT_REPO, notes_file=None,
+               dry_run=False, runner=subprocess.run, keyring=rp.KEYRING):
+    tag, create, upload = upload_commands(version, channel, out, repo, notes_file, keyring)
+    repo = repo or DEFAULT_REPO
+    exists = runner(["gh", "release", "view", tag, "--repo", repo],
+                    capture_output=True).returncode == 0
+    if exists:
+        fail(f"release {tag} already exists on {repo}; existing releases are "
+             "never overwritten, publish a new higher version")
+    commands = [create, upload]
+    if dry_run:
+        for cmd in commands:
+            print(" ".join(str(a) for a in cmd))
+        print(f"dry run: nothing uploaded for {tag}")
+        return 0
+    for cmd in commands:
+        p = runner(cmd)
+        if p.returncode != 0:
+            fail(f"{' '.join(str(a) for a in cmd[:3])} failed with exit {p.returncode}")
+    print(f"uploaded {len(upload) - 6} files to {repo} {tag}")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    prep = sub.add_parser("prepare", help="build and sign the OTA bundle")
+    prep.add_argument("--version", required=True)
+    prep.add_argument("--channel", choices=CHANNELS, default="stable")
+    prep.add_argument("--deb-dir", required=True)
+    prep.add_argument("--out", required=True)
+    prep.add_argument("--notes-file")
+    prep.add_argument("--notes", default=None)
+    prep.add_argument("--min-version", default="")
+    prep.add_argument("--max-version", default="")
+    prep.add_argument("--published-at", default=None)
+    prep.add_argument("--arch", default="amd64")
+    prep.add_argument("--kind", action="append", default=[], help="NAME=KIND override")
+    prep.add_argument("--keyring", default=str(rp.KEYRING))
+    prep.add_argument("--no-sign", action="store_true", help="for a test only")
+    prep.add_argument("--dry-run", action="store_true")
+
+    up = sub.add_parser("upload", help="attach the bundle to its GitHub release")
+    up.add_argument("--version", required=True)
+    up.add_argument("--channel", choices=CHANNELS, default="stable")
+    up.add_argument("--out", required=True)
+    up.add_argument("--repo", default=DEFAULT_REPO)
+    up.add_argument("--keyring", default=str(rp.KEYRING))
+    up.add_argument("--notes-file")
+    up.add_argument("--dry-run", action="store_true")
+
+    args = ap.parse_args(argv)
+    try:
+        if args.command == "prepare":
+            notes = args.notes
+            if notes is None and args.notes_file:
+                path = pathlib.Path(args.notes_file)
+                if not path.is_file():
+                    fail(f"no notes file at {args.notes_file}")
+                notes = path.read_text(encoding="utf-8")
+            if args.dry_run:
+                version, channel, tag = channel_of(args.version, args.channel)
+                debs = sorted(pathlib.Path(args.deb_dir).glob("*.deb"))
+                if not debs:
+                    fail(f"no .deb packages in {args.deb_dir}")
+                print(f"{tag} ({channel}): {len(debs)} packages -> {args.out}/{MANIFEST}, "
+                      f"{CHECKSUMS}, {SIGNATURE}")
+                for deb in debs:
+                    print(f"  {deb.name}")
+                return 0
+            manifest = build_bundle(
+                args.version, args.channel, args.deb_dir, args.out,
+                notes=notes if notes is not None else "",
+                min_version=args.min_version, max_version=args.max_version,
+                published_at=args.published_at, signed=not args.no_sign,
+                kind_map=parse_kinds(args.kind), arch=args.arch,
+                keyring=args.keyring)
+            print(f"{MANIFEST}: Rift OS {manifest['version']} ({manifest['channel']}), "
+                  f"{len(manifest['packages'])} packages -> {args.out}")
+            return 0
+        return run_upload(args.version, args.channel, args.out, args.repo,
+                          args.notes_file, args.dry_run, keyring=args.keyring)
+    except (rp.PublishError, OSError, ValueError) as exc:
+        print(f"publish-ota: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

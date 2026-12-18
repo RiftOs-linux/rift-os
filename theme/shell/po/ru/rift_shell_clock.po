@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_clock\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1 new notification"
+msgid_plural "%1 new notifications"
+msgstr[0] "%1 новое уведомление"
+msgstr[1] "%1 новых уведомления"
+msgstr[2] "%1 новых уведомлений"
+
+msgid "Do not disturb is on"
+msgstr "Режим «Не беспокоить» включён"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Clear all"
+msgstr "Очистить все"
+
+msgid "Turn on do not disturb"
+msgstr "Включить режим «Не беспокоить»"
+
+msgid "Turn off do not disturb"
+msgstr "Отключить режим «Не беспокоить»"
+
+msgid "No new notifications"
+msgstr "Новых уведомлений нет"
+
+msgid "Clear these notifications"
+msgstr "Очистить эти уведомления"
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgctxt "minutes ago, short"
+msgid "%1m"
+msgstr "%1 мин"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgctxt "progress of a file copy"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Show the calendar"
+msgstr "Показать календарь"
+
+msgid "Hide the calendar"
+msgstr "Скрыть календарь"
+
+msgid "Alarms & clock"
+msgstr "Будильники и часы"
+
+msgid "Previous month"
+msgstr "Предыдущий месяц"
+
+msgid "Next month"
+msgstr "Следующий месяц"
+
+msgid "Less time"
+msgstr "Меньше времени"
+
+msgid "More time"
+msgstr "Больше времени"
+
+msgid "%1 min"
+msgid_plural "%1 mins"
+msgstr[0] "%1 мин"
+msgstr[1] "%1 мин"
+msgstr[2] "%1 мин"
+
+msgctxt "time left of a focus session"
+msgid "Focus, %1 left"
+msgstr "Фокусировка, осталось %1"
+
+msgid "End session"
+msgstr "Завершить сеанс"
+
+msgid "Focus"
+msgstr "Фокусировка"
+
+msgid "Adjust date and time"
+msgstr "Настройка даты и времени"
+
+msgid "Notification settings"
+msgstr "Параметры уведомлений"
+
+msgid "Task Manager"
+msgstr "Диспетчер задач"
+
+msgid "Taskbar settings"
+msgstr "Параметры панели задач"
+
+msgid "Show desktop"
+msgstr "Показать рабочий стол"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Devices"
+msgstr "Устройства"
+
+msgid "Storage"
+msgstr "Память"
+
+msgid "Power"
+msgstr "Питание"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Accessibility"
+msgstr "Специальные возможности"
+
+msgid "Passwords"
+msgstr "Пароли"
+
+msgid "Security"
+msgstr "Безопасность"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Connected to %1"
+msgstr "Подключено к %1"
+
+msgid "Disconnected from %1"
+msgstr "Отключено от %1"
+
+msgid "More options"
+msgstr "Другие параметры"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "See more"
+msgstr "Подробнее"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Resume"
+msgstr "Возобновить"
+
+msgid "Reply"
+msgstr "Ответить"
+
+msgid "Write a reply"
+msgstr "Напишите ответ"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Turn off notifications from %1"
+msgstr "Отключить уведомления от %1"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgid "Add an event"
+msgstr "Добавить событие"
+
+msgid "No events"
+msgstr "Нет событий"
+
+msgid "All day"
+msgstr "Весь день"
+
+msgid "%1 more"
+msgid_plural "%1 more"
+msgstr[0] "ещё %1"
+msgstr[1] "ещё %1"
+msgstr[2] "ещё %1"

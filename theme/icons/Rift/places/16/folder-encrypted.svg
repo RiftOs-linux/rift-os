@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#161616}.ColorScheme-NegativeText{color:#C4264B}.ColorScheme-NeutralText{color:#945E00}.ColorScheme-PositiveText{color:#0E7A47}.ColorScheme-Highlight{color:#5c5c5c}</style>
+ </defs>
+ <g id="g11" transform="matrix(1.0588354,0,0,1.0588354,-1.1933854,-4.5356138)" style="stroke-width:0.944434">
+  <g id="g5" transform="matrix(1.2126365,0,0,1.2126392,-7.4554094,-7.3322659)" style="stroke:currentColor;stroke-width:0.778823;stroke-opacity:1" class="ColorScheme-Text">
+   <path style="fill:currentColor;stroke:currentColor;stroke-width:4.15373;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1" d="m 31.999998,32.335852 v 7.589687" id="path7" class="ColorScheme-Text" />
+   <path d="m 31.999999,15.667432 c -0.30359,-4.79e-4 -0.602094,0.04995 -0.88478,0.158917 l -13.817173,5.368799 c -0.92409,0.358934 -1.527712,1.238468 -1.529037,2.216241 v 10.724714 c 0,4.821983 1.698593,8.957843 4.501211,12.124896 2.802617,3.167052 6.627836,5.401352 10.90513,6.932194 0.536344,0.19265 1.112955,0.19265 1.649299,0 4.277295,-1.530842 8.102512,-3.765142 10.90513,-6.932194 2.802618,-3.167053 4.501211,-7.302913 4.501211,-12.124896 V 23.411389 c -0.0013,-0.977773 -0.604948,-1.857307 -1.529037,-2.216241 L 32.884779,15.826349 c -0.282685,-0.108962 -0.58119,-0.159396 -0.88478,-0.158917 z" style="fill:none;stroke-width:4.15374" id="path8" />
+  </g>
+  <ellipse style="fill:currentColor;stroke:none;stroke-width:5.03698;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1" id="path6" cx="31.348957" cy="31.879457" rx="4.6030622" ry="4.6017756" class="ColorScheme-Text" />
+ </g>
+</svg>

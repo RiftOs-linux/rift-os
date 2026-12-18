@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+%:
+	dh $@ --buildsystem=cmake --sourcedirectory=app
+
+override_dh_auto_test:
+	QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input app/tests
+	python3 -I -B app/tests/test_window_fit.py
+	desktop-file-validate app/rift-community.desktop
+
+execute_after_dh_install:
+	install -D -m 0644 app/rift-community.png \
+		debian/rift-community/usr/share/icons/hicolor/256x256/apps/rift-community.png
+	install -D -m 0644 app/ping.wav \
+		debian/rift-community/usr/share/rift-community/ping.wav

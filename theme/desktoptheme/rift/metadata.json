@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "riftos" } ],
+        "Description": "The Rift look for the taskbar, Start, quick settings and every popup",
+        "Description[fr]": "L'apparence Rift de la barre des tâches, de Démarrer, des paramètres rapides et de chaque fenêtre contextuelle",
+        "Id": "rift",
+        "License": "GPL-3.0-or-later",
+        "Name": "Rift",
+        "Name[fr]": "Rift",
+        "Version": "0.2"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

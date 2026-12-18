@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""extras.json and windows-alternatives.json: every download pinned, in
+both languages, with its icon; every Windows name pointing at real ids."""
+import json
+import pathlib
+import re
+import struct
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+APP_ID = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$")
+
+
+def extras():
+    return json.loads((DATA / "extras.json").read_text(encoding="utf-8"))["apps"]
+
+
+def alternatives():
+    return json.loads((DATA / "windows-alternatives.json").read_text(encoding="utf-8"))["alternatives"]
+
+
+def png_size(path):
+    head = path.read_bytes()[:24]
+    assert head[:8] == b"\x89PNG\r\n\x1a\n", path
+    return struct.unpack(">II", head[16:24])
+
+
+class TestExtras(unittest.TestCase):
+    def test_enough(self):
+        self.assertGreaterEqual(len(extras()), 4)
+
+    def test_downloads_are_pinned(self):
+        for app in extras():
+            # an app that comes only as its makers' AppImage, or from Rift's repo
+            if "url" not in app and ("appimage" in app or "apt" in app):
+                continue
+            with self.subTest(app["id"]):
+                self.assertTrue(app["url"].startswith("https://"))
+                self.assertTrue(app["url"].endswith(".deb"))
+                self.assertRegex(app["sha256"], r"^[0-9a-f]{64}$")
+                self.assertRegex(app["package"], r"^[a-z0-9][a-z0-9+.-]+$")
+                # the file of a version, never a "latest" link that moves
+                self.assertNotIn("latest", app["url"])
+                self.assertIn(app["version"], app["url"])
+
+    def test_repo_apps_are_rift_packages_and_one_is_featured(self):
+        repo = [a for a in extras() if "apt" in a]
+        self.assertIn("rift-community", [a["apt"] for a in repo])
+        for app in repo:
+            with self.subTest(app["id"]):
+                # only Rift's own repo: anything else comes as a pinned download
+                self.assertRegex(app["apt"], r"^rift-[a-z0-9-]+$")
+                self.assertNotIn("url", app)
+        self.assertEqual([a["id"] for a in extras() if a.get("featured")], ["com.rift.Community"])
+
+    def test_appimages_are_pinned(self):
+        for app in extras():
+            image = app.get("appimage")
+            if image is None:
+                continue
+            with self.subTest(app["id"]):
+                self.assertTrue(image["url"].startswith("https://"))
+                self.assertTrue(image["url"].endswith(".AppImage"))
+                self.assertRegex(image["sha256"], r"^[0-9a-f]{64}$")
+                self.assertNotIn("latest", image["url"])
+                self.assertIn(app["version"], image["url"])
+                for arg in image.get("args", []):
+                    self.assertRegex(arg, r"^--[a-z][a-z0-9-]*$")
+
+    def test_heroic_comes_as_deb_and_appimage(self):
+        heroic = [a for a in extras() if a["id"] == "com.heroicgameslauncher.hgl"]
+        self.assertEqual(len(heroic), 1)
+        self.assertEqual(heroic[0]["package"], "heroic")
+        self.assertIn("appimage", heroic[0])
+
+    def test_quadra_comes_as_its_appimage_and_leads_roblox(self):
+        quadra = [a for a in extras() if a["id"] == "org.quadrahq.Quadra"]
+        self.assertEqual(len(quadra), 1)
+        self.assertNotIn("package", quadra[0])
+        self.assertEqual(quadra[0]["categories"], ["Game"])
+        image = quadra[0]["appimage"]
+        self.assertTrue(image["url"].startswith("https://github.com/QuadraHQ/Quadra/releases/download/"))
+        # the Roblox player's window, a program Quadra starts, has a taskbar entry of its own
+        self.assertEqual(image["windows"], [{"id": "com.roblox.RobloxPlayer", "name": "Roblox"}])
+        found = {alt["windows"]: alt["apps"] for alt in alternatives()}
+        self.assertEqual(found["Roblox"], ["org.quadrahq.Quadra", "org.vinegarhq.Sober"])
+        collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")
+        self.assertIn('"org.quadrahq.Quadra", "org.vinegarhq.Sober"', collections)
+
+    def test_opencode_as_its_makers_deb(self):
+        # one OpenCode in the Store: the Flathub id, so the .deb (ranked
+        # before Flatpak) and the Flatpak are two ways to install one app
+        opencode = [a for a in extras() if a.get("package") == "opencode"]
+        self.assertEqual(len(opencode), 1)
+        app = opencode[0]
+        self.assertEqual(app["id"], "ai.opencode.opencode")
+        self.assertEqual(app["desktop"], "ai.opencode.desktop.desktop")
+        self.assertTrue(app["url"].startswith("https://github.com/anomalyco/opencode/releases/download/v"))
+        self.assertEqual(app["updates"], {"github": "anomalyco/opencode",
+                                          "asset": "opencode-desktop-linux-amd64.deb"})
+
+    def test_horizon_comes_as_its_appimage(self):
+        horizon = [a for a in extras() if a["id"] == "dev.playhorizon.Horizon"]
+        self.assertEqual(len(horizon), 1)
+        app = horizon[0]
+        self.assertNotIn("package", app)
+        self.assertNotIn("url", app)
+        self.assertEqual(app["categories"], ["Game"])
+        self.assertEqual(
+            app["appimage"]["url"],
+            f"https://dl.playhorizon.dev/launcher%40{app['version']}/horizon-launcher-linux-x86_64.AppImage",
+        )
+        self.assertRegex(app["appimage"]["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(app["icon"], "/usr/share/rift-store/icons/horizon.png")
+        self.assertTrue((DATA / "icons" / "horizon.png").is_file())
+
+    def test_foreign_architecture_list(self):
+        listed = json.loads((DATA / "apt-foreign.json").read_text(encoding="utf-8"))["packages"]
+        self.assertEqual(listed["steam-installer"]["architectures"], ["i386"])
+        for name, entry in listed.items():
+            self.assertRegex(name, r"^[a-z0-9][a-z0-9+.-]+$")
+            self.assertTrue(set(entry["architectures"]) <= {"i386"})
+
+    def test_one_entry_per_package(self):
+        packages = [a["package"] for a in extras() if "package" in a]
+        self.assertEqual(len(packages), len(set(packages)))
+        ids = [a["id"] for a in extras()]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_icons(self):
+        for app in extras():
+            with self.subTest(app["id"]):
+                self.assertTrue(app["icon"].startswith("/usr/share/rift-store/icons/"))
+                path = DATA / "icons" / app["icon"].removeprefix("/usr/share/rift-store/icons/")
+                self.assertTrue(path.is_file(), path)
+                self.assertGreaterEqual(min(png_size(path)), 128)
+
+    def test_says_what_it_is(self):
+        for app in extras():
+            with self.subTest(app["id"]):
+                self.assertRegex(app["id"], APP_ID)
+                self.assertTrue(app["name"].strip())
+                self.assertTrue(app["categories"])
+                if "desktop" in app:
+                    self.assertRegex(app["desktop"], r"^[A-Za-z0-9][A-Za-z0-9._-]*\.desktop$")
+                if "homepage" in app:
+                    self.assertTrue(app["homepage"].startswith("https://"))
+
+    def test_both_languages(self):
+        # ArtCraft came before the file had French
+        for app in extras():
+            if isinstance(app["summary"], str):
+                continue
+            for key in ("summary", "description"):
+                with self.subTest(app["id"], key=key):
+                    self.assertTrue(app[key]["en"].strip())
+                    self.assertTrue(app[key]["fr"].strip())
+                    self.assertNotEqual(app[key]["en"], app[key]["fr"])
+
+
+class TestAlternatives(unittest.TestCase):
+    def test_enough(self):
+        self.assertGreaterEqual(len(alternatives()), 50)
+
+    def test_entries(self):
+        names = set()
+        for alt in alternatives():
+            with self.subTest(alt.get("windows")):
+                self.assertTrue(alt["windows"].strip())
+                self.assertNotIn(alt["windows"].lower(), names)
+                names.add(alt["windows"].lower())
+                self.assertTrue(alt["apps"])
+                self.assertEqual(len(alt["apps"]), len(set(alt["apps"])))
+                for app in alt["apps"]:
+                    self.assertRegex(app, APP_ID)
+                for word in alt.get("words", []):
+                    self.assertTrue(word.strip())
+
+    def test_rift_entries_exist(self):
+        # an id that is not on Flathub must be one Rift offers itself
+        offered = {a["id"] for a in extras()}
+        for alt in alternatives():
+            for app in alt["apps"]:
+                if app.startswith(("io.balena.", "com.teamviewer.", "net.mullvad.")):
+                    self.assertIn(app, offered)
+
+    def test_game_stores_lead_to_launchers(self):
+        found = {alt["windows"]: alt["apps"] for alt in alternatives()}
+        self.assertEqual(found["GOG Galaxy"][0], "com.heroicgameslauncher.hgl")
+        self.assertEqual(found["Amazon Games"][0], "com.heroicgameslauncher.hgl")
+        for store in ("Battle.net", "EA app", "Ubisoft Connect"):
+            self.assertEqual(found[store][0], "net.lutris.Lutris")
+
+    def test_spice_leads_to_remote_viewer(self):
+        spice = next(alt for alt in alternatives() if alt["windows"] == "SPICE")
+        self.assertEqual(spice["apps"], ["remote-viewer.desktop"])
+        self.assertCountEqual(spice["words"], ["virt-viewer for Windows", "remote viewer"])
+
+    def test_dj_software_leads_to_mixxx(self):
+        found = {alt["windows"]: alt for alt in alternatives()}
+        for name in ("rekordbox", "Serato DJ", "Virtual DJ", "Traktor"):
+            with self.subTest(name):
+                self.assertEqual(found[name]["apps"][0], "org.mixxx.Mixxx")
+        words = {w.lower() for name in found for w in [name] + found[name].get("words", [])
+                 if found[name]["apps"][0] == "org.mixxx.Mixxx"}
+        for typed in ("rekordbox", "serato", "virtual dj", "virtualdj", "traktor"):
+            self.assertIn(typed, words)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56">
+   <stop offset="0" stop-color="#515151" id="stop1" />
+   <stop offset="1" stop-color="#5d5d5d" id="stop2" />
+  </linearGradient>
+  <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="20">
+   <stop offset="0" stop-color="#FFFFFF" id="stop3" />
+   <stop offset="1" stop-color="#f2f2f2" id="stop4" />
+  </linearGradient>
+  <linearGradient id="linearGradient64" gradientUnits="userSpaceOnUse" gradientTransform="translate(814)" x1="0" y1="9" x2="0" y2="56">
+   <stop offset="0" stop-color="#515151" />
+   <stop offset="1" stop-color="#5d5d5d" />
+  </linearGradient>
+  <linearGradient id="linearGradient65" gradientUnits="userSpaceOnUse" gradientTransform="translate(814)" x1="0" y1="16" x2="0" y2="20">
+   <stop offset="0" stop-color="#FFFFFF" />
+   <stop offset="1" stop-color="#f2f2f2" />
+  </linearGradient>
+  <linearGradient id="linearGradient361" x1="818" y1="38" x2="874" y2="38" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2405" x="-0.012857143" y="-0.020000001" width="1.0257143" height="1.0455556">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2403" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2403" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2403" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2404" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2405" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4246" x="-0.034285714" y="-0.025531915" width="1.0685714" height="1.0897873">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4244" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4244" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4244" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4245" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4246" />
+  </filter>
+ </defs>
+ <g id="g3727" style="filter:url(#filter4246)" transform="translate(-814)">
+  <path d="m 818,13 a 4,4 0 0 1 4,-4 h 16 l 8,4 h 24 a 4,4 0 0 1 4,4 v 35 a 4,4 0 0 1 -4,4 h -48 a 4,4 0 0 1 -4,-4 z" fill="url(#g2)" id="path8-6-2" style="fill:url(#linearGradient64)" />
+  <path d="m 825,16 h 42 a 2,2 0 0 1 2,2 v 35 a 2,2 0 0 1 -2,2 h -42 a 2,2 0 0 1 -2,-2 V 18 a 2,2 0 0 1 2,-2 z" fill="url(#g3)" id="path9-2-7" style="fill:url(#linearGradient65)" />
+  <path id="path1-0" style="fill:url(#linearGradient361);filter:url(#filter2405)" d="m 846,20 -8,4 H 818 V 25.53125 31 32.53125 51.46875 52 a 4,4 0 0 0 4,4 h 48 a 4,4 0 0 0 4,-4 v -0.53125 -18.9375 -7 V 24 c 0,-2.209139 -1.79086,-4 -4,-4 h -8 z" />
+ </g>
+</svg>

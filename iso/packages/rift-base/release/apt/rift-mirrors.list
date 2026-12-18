@@ -1,0 +1,4 @@
+# Where the Rift packages come from, tried in this order (lowest
+# priority first). Both hold the same signed tree.
+https://dl.rift.example/apt/	priority:1
+https://riftos-linux.github.io/packages/	priority:2

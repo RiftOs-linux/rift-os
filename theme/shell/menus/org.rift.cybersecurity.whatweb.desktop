@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WhatWeb
+Name[fr]=WhatWeb
+Comment=Identify web technologies.
+Comment[fr]=Identification des technologies web.
+Exec=whatweb
+Icon=security-high
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

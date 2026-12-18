@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Rift OS"
+            }
+        ],
+        "Description": "The right-click menu of the desktop and the taskbar",
+        "Description[fr]": "Le menu du clic droit du Bureau et de la barre des tâches",
+        "Icon": "view-more-symbolic",
+        "License": "GPL-3.0-or-later",
+        "Name": "Rift menu",
+        "Name[fr]": "Menu Rift",
+        "Version": "1.0"
+    }
+}

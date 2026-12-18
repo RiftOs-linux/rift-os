@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.rift.settings.runner
+Exec=/usr/libexec/rift-settings/rift-settings-runner

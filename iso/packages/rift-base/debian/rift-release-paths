@@ -1,0 +1,364 @@
+# Which binary package ships each file of release/ (and the keyring), and
+# where it goes.
+#
+#   package   source   destination   [options]
+#
+# The source is relative to the top of rift-base: a file (the destination
+# is its full path), a folder (the destination is a folder and the tree
+# under it is kept) or a glob with * or [..] (the matching files go under
+# the destination folder, with their path below the glob's fixed part).
+# "?" in front of the source: the part that brings it is not written yet,
+# so the build skips it while it is missing (RIFT_PATHS_STRICT=1 makes
+# that an error).
+#
+# Options:
+#   divert     the destination belongs to another package: it is moved
+#              aside to <path>.ubuntu while ours is installed (one file only)
+#   no-start   a system unit that is enabled but never started or
+#              restarted when the package is installed or upgraded
+#
+# The first line that covers a file ships it, so a precise line goes
+# before a glob or folder line of the same folder. Every file under
+# release/ must be shipped by a line, or the build stops; tests/ folders,
+# README* and *.md files are never shipped. debian/rift_release.py reads
+# this file.
+
+# ---------------------------------------------------------------- keyring
+rift-archive-keyring  keyring/rift-archive-keyring.gpg  usr/share/keyrings/rift-archive-keyring.gpg
+rift-archive-keyring  release/apt/rift.sources          etc/apt/sources.list.d/rift.sources
+rift-archive-keyring  release/apt/rift-mirrors.list     etc/apt/mirrors/rift.list
+
+# ---------------------------------------------------------------- release
+# os-release and friends; rift-release.links puts them in place.
+rift-release  release/os-release   usr/lib/rift/os-release
+rift-release  release/lsb-release  usr/lib/rift/lsb-release
+rift-release  release/issue        usr/lib/rift/issue
+rift-release  release/issue.net    usr/lib/rift/issue.net
+rift-release  release/dpkg/rift    etc/dpkg/origins/rift
+rift-release  release/apt/mozilla.sources              etc/apt/sources.list.d/mozilla.sources
+rift-release  release/apt/rift-pins.pref               etc/apt/preferences.d/rift-pins.pref
+rift-release  release/apt/mozilla-archive-keyring.asc  usr/share/keyrings/mozilla-archive-keyring.asc
+# What python-apt knows about this system's sources. Without it,
+# add-apt-repository, software-properties and Synaptic's repository
+# dialog stop on NoDistroTemplateException before doing anything; in a
+# package, so an upgrade of python-apt cannot take it away.
+rift-release  release/python-apt/rift.info     usr/share/python-apt/templates/rift.info
+rift-release  release/python-apt/rift.mirrors  usr/share/python-apt/templates/rift.mirrors
+# GP-43: one Rift line instead of the help lines at a terminal sign-in.
+# Each file takes the place of the base system's script of the same name:
+# rift-release.links puts it there. Shipped in /etc it was a conffile over
+# base-files' own, and dpkg asked about it at configure.
+rift-release  release/identity/motd/*  usr/lib/rift/motd
+
+# ---------------------------------------------------------------- system
+rift-system  release/netplan/01-network-manager-all.yaml  etc/netplan/01-network-manager-all.yaml
+# Ubuntu's servers, in order. rift-ubuntu-mirrors writes ubuntu-nearby.list
+# and ubuntu-security-nearby.list from them (country mirror first) and
+# points ubuntu.sources at those; these two are never written on a machine.
+rift-system  release/apt/ubuntu-mirrors.list           etc/apt/mirrors/ubuntu.list
+rift-system  release/apt/ubuntu-security-mirrors.list  etc/apt/mirrors/ubuntu-security.list
+rift-system  release/apt/rift-timeouts.conf             etc/apt/apt.conf.d/60rift-timeouts
+rift-system  release/apt/rift-ubuntu-mirrors.conf       etc/apt/apt.conf.d/59rift-ubuntu-mirrors
+rift-system  release/apt/rift-ubuntu-mirrors           usr/libexec/rift-ubuntu-mirrors
+rift-system  release/updates/52rift-unattended-upgrades   etc/apt/apt.conf.d/52rift-unattended-upgrades
+rift-system  release/updates/21rift-periodic              etc/apt/apt.conf.d/21rift-periodic
+# fwupd and Ubuntu's upgrade guard leave memory when they have nothing to do
+rift-system  release/updates/fwupd.conf  var/etc/fwupd/fwupd.conf
+rift-system  release/updates/apt-daily-upgrade.service.d/rift-shutdown-guard.conf  usr/lib/systemd/system/apt-daily-upgrade.service.d/rift-shutdown-guard.conf
+rift-system  release/updates/unattended-upgrades.service.d/rift-on-demand.conf  usr/lib/systemd/system/unattended-upgrades.service.d/rift-on-demand.conf
+rift-system  release/snapshots/rift-snapshots-setup       usr/libexec/rift-snapshots-setup
+rift-system  release/snapshots/rift-snapshots.service     usr/lib/systemd/system/rift-snapshots.service
+rift-system  release/snapshots/rift-snapshots-daily       usr/libexec/rift-snapshots-daily
+rift-system  release/snapshots/rift-snapshots-daily.service  usr/lib/systemd/system/rift-snapshots-daily.service
+rift-system  release/snapshots/rift-snapshots-daily.timer    usr/lib/systemd/system/rift-snapshots-daily.timer
+rift-system  release/drivers/rift-drivers                 usr/libexec/rift-drivers
+rift-system  release/drivers/rift-drivers.service         usr/lib/systemd/system/rift-drivers.service
+rift-system  release/drivers/rift-drivers-check.service   usr/lib/systemd/system/rift-drivers-check.service
+rift-system  release/drivers/50-rift-drivers.rules        usr/share/polkit-1/rules.d/50-rift-drivers.rules
+rift-system  release/drivers/rift-flatpak-gl              usr/libexec/rift-flatpak-gl
+rift-system  release/drivers/rift-flatpak-gl.service      usr/lib/systemd/system/rift-flatpak-gl.service
+rift-system  release/drivers/rift-gpu-driver-changed      usr/libexec/rift-gpu-driver-changed
+rift-system  release/drivers/80rift-gpu-driver            etc/apt/apt.conf.d/80rift-gpu-driver
+rift-system  release/drivers/rift-hw-drivers              usr/libexec/rift-hw-drivers
+rift-system  release/drivers/rift-hw-drivers.service      usr/lib/systemd/system/rift-hw-drivers.service  no-start
+rift-system  release/drivers/70-rift-hw-drivers.rules     usr/lib/udev/rules.d/70-rift-hw-drivers.rules
+rift-system  release/drivers/rift-modules.index           usr/share/rift/drivers/rift-modules.index
+# Chromebooks: the top row through keyd, which only starts when a config
+# exists, and the Pixelbook's Search key. Nothing happens on other machines.
+rift-system  release/chromebook/rift-chromebook               usr/libexec/rift-chromebook
+rift-system  release/chromebook/rift-chromebook-keys.service  usr/lib/systemd/system/rift-chromebook-keys.service
+rift-system  release/chromebook/keyd.service.d/rift.conf      usr/lib/systemd/system/keyd.service.d/rift-chromebook.conf
+rift-system  release/chromebook/50-rift-keyd.quirks           usr/share/libinput/50-rift-keyd.quirks
+rift-system  release/chromebook/61-rift-chromebook.hwdb       usr/lib/udev/hwdb.d/61-rift-chromebook.hwdb
+rift-system  release/dualboot/rift-boot-windows           usr/libexec/rift-boot-windows
+rift-system  release/dualboot/rift-dualboot              usr/libexec/rift-dualboot
+rift-system  release/dualboot/rift-restart-to-windows     usr/bin/rift-restart-to-windows
+rift-system  release/dualboot/rift-dualboot.service       usr/lib/systemd/system/rift-dualboot.service
+rift-system  release/dualboot/rift-restart-to-windows.desktop  usr/share/rift/dualboot/rift-restart-to-windows.desktop
+rift-system  release/dualboot/org.rift.boot-windows.policy     usr/share/polkit-1/actions/org.rift.boot-windows.policy
+
+# Tuning (KP-3).
+rift-system  release/tuning/50-rift.conf           usr/lib/systemd/zram-generator.conf.d/50-rift.conf
+rift-system  release/tuning/90-rift.conf           usr/lib/sysctl.d/90-rift.conf
+rift-system  release/tuning/rift-ntsync.conf       usr/lib/modules-load.d/rift-ntsync.conf
+rift-system  release/tuning/rift-vmwgfx.conf       usr/lib/modprobe.d/rift-vmwgfx.conf
+rift-system  release/tuning/60-rift-laptop-wake.rules  usr/lib/udev/rules.d/60-rift-laptop-wake.rules
+rift-system  release/tuning/60-rift-ntsync.rules   usr/lib/udev/rules.d/60-rift-ntsync.rules
+rift-system  release/tuning/60-rift-iosched.rules  usr/lib/udev/rules.d/60-rift-iosched.rules
+rift-system  release/tuning/60-rift-usb-writeback.rules  usr/lib/udev/rules.d/60-rift-usb-writeback.rules
+rift-system  release/tuning/70-rift-serial.rules        usr/lib/udev/rules.d/70-rift-serial.rules
+rift-system  release/tuning/60-rift-powerdevil.conf  usr/lib/environment.d/60-rift-powerdevil.conf
+rift-system  release/tuning/rift-mglru.conf        usr/lib/tmpfiles.d/rift-mglru.conf
+rift-system  release/tuning/rift-min-free          usr/libexec/rift-min-free
+rift-system  release/tuning/rift-min-free.service  usr/lib/systemd/system/rift-min-free.service
+rift-system  release/tuning/rift-bbr3.service       usr/lib/systemd/system/rift-bbr3.service
+rift-system  ?release/tuning/rift-net.conf          usr/lib/modules-load.d/rift-net.conf
+rift-system  release/tuning/journald.conf          usr/lib/systemd/journald.conf.d/50-rift.conf
+# Weekly clean-up (V1.1): package cache, unused Flatpak runtimes, old crash
+# dumps and thumbnails; /var/tmp after a week through systemd-tmpfiles.
+rift-system  release/cleanup/rift-cleanup          usr/libexec/rift-cleanup
+rift-system  release/cleanup/rift-cleanup.service  usr/lib/systemd/system/rift-cleanup.service  no-start
+rift-system  release/cleanup/rift-cleanup.timer    usr/lib/systemd/system/rift-cleanup.timer
+rift-system  release/cleanup/rift-cleanup.conf     usr/lib/tmpfiles.d/rift-cleanup.conf
+
+# Sleep that never wakes up (point 135): marked before each sleep, judged
+# at the next start, turned off after two failures or on a known model.
+rift-system  release/sleep/rift-sleep-guard          usr/libexec/rift-sleep-guard
+rift-system  release/sleep/rift-sleep-guard.hook     usr/lib/systemd/system-sleep/rift-sleep-guard
+rift-system  release/sleep/rift-sleep-guard.service  usr/lib/systemd/system/rift-sleep-guard.service
+rift-system  release/sleep/no-sleep.list             usr/share/rift/sleep-guard/no-sleep.list
+rift-system  release/sleep/org.rift.sleep-guard.policy  usr/share/polkit-1/actions/org.rift.sleep-guard.policy
+
+# Longer battery life on a laptop: devices rest on battery and wake on the
+# charger (system), and Energy saver turns itself on and off (session).
+rift-system  release/power/rift-power-tune          usr/libexec/rift-power-tune
+rift-system  release/power/rift-power-tune.service  usr/lib/systemd/system/rift-power-tune.service
+rift-system  release/power/60-rift-power-source.rules  usr/lib/udev/rules.d/60-rift-power-source.rules
+rift-desktop  release/power/rift-energy-saver          usr/libexec/rift-energy-saver
+rift-desktop  release/power/rift-energy-saver.service  usr/lib/systemd/user/rift-energy-saver.service
+
+# GRUB of the installed system (IN-12). The wrapper takes the place of
+# update-grub (the stock one stays as update-grub.ubuntu); once
+# 30_rift_windows ships, the stock 30_os-prober is turned off by a
+# statoverride (rift-system.postinst).
+rift-system  release/grub/50-rift.cfg            etc/default/grub.d/50-rift.cfg
+rift-system  ?release/grub/01_rift_repair        etc/grub.d/01_rift_repair
+rift-system  release/grub/05_rift_boot_picture  etc/grub.d/05_rift_boot_picture
+rift-system  release/grub/11_rift_safe_graphics etc/grub.d/11_rift_safe_graphics
+rift-system  release/grub/09_rift_graphics      etc/grub.d/09_rift_graphics
+rift-system  release/grub/rift-amdfix.cfg       etc/default/grub.d/63-rift-amdfix.cfg
+rift-system  release/grub/rift-graphics-ok      usr/libexec/rift-graphics-ok
+rift-system  release/grub/rift-graphics-retry   usr/libexec/rift-graphics-retry
+rift-system  release/grub/rift-amd-dce          usr/libexec/rift-amd-dce
+rift-system  release/grub/rift-graphics-ok.service usr/lib/systemd/system/rift-graphics-ok.service  no-start
+rift-system  release/grub/rift-graphics-trial.service usr/lib/systemd/system/rift-graphics-trial.service
+rift-system  ?release/grub/30_rift_windows       etc/grub.d/30_rift_windows
+rift-system  release/grub/31_rift_menu_wait      etc/grub.d/31_rift_menu_wait
+rift-system  release/grub/32_rift_other_systems  etc/grub.d/32_rift_other_systems
+rift-system  release/grub/rift-update-grub       usr/sbin/update-grub  divert
+rift-system  release/grub/rift-grub-titles       usr/libexec/rift-grub-titles
+rift-system  release/grub/rift-boot-ok.service   usr/lib/systemd/system/rift-boot-ok.service  no-start
+
+# "Rift (more options)" and the recovery boot (GP-1).
+rift-system  release/recovery/grub.d/*                    etc/grub.d
+rift-system  release/recovery/rift-earlier-states          usr/libexec/rift-earlier-states
+rift-system  release/recovery/rift-snapshots-sort          usr/libexec/rift-snapshots-sort
+rift-system  release/recovery/rift-go-back-at-boot         usr/libexec/rift-go-back-at-boot
+rift-system  release/recovery/50-rift                      usr/lib/snapper/plugins/50-rift
+rift-system  release/recovery/rift-snapshots-changed.service  usr/lib/systemd/system/rift-snapshots-changed.service
+rift-system  release/recovery/rift-go-back-at-boot.service    usr/lib/systemd/system/rift-go-back-at-boot.service  no-start
+rift-system  ?release/recovery/rift-recovery.target       usr/lib/systemd/system/rift-recovery.target
+rift-system  ?release/recovery/rift-recovery-boot.service usr/lib/systemd/system/rift-recovery-boot.service  no-start
+
+# "Scanning and repairing drive" (GP-3).
+rift-system  release/fsck/systemd-fsck@.service.d  usr/lib/systemd/system/systemd-fsck@.service.d
+rift-system  release/boot/casper-md5check.service.d/rift-idle.conf  usr/lib/systemd/system/casper-md5check.service.d/rift-idle.conf
+rift-system  release/fsck/rift-fsck-message        usr/libexec/rift-fsck-message
+
+# Boot trim (KP-4): presets, unit drop-ins, initramfs settings.
+rift-system  release/boot/logind-rift.conf          usr/lib/systemd/logind.conf.d/50-rift.conf
+rift-system  release/boot/rift-greeter-back         usr/libexec/rift-greeter-back
+rift-system  release/boot/rift-greeter-back@.service  usr/lib/systemd/system/rift-greeter-back@.service  no-start
+rift-system  release/boot/rift-realpath             usr/share/initramfs-tools/hooks/rift-realpath
+rift-system  release/boot/rift-slim-initramfs       usr/share/initramfs-tools/hooks/rift-slim-initramfs
+rift-system  release/boot/intel-microcode          etc/default/intel-microcode  divert
+rift-system  release/boot/rift-update-screen        usr/share/initramfs-tools/scripts/init-bottom/rift-update-screen
+rift-system  release/boot/rift-binfmt-needed        usr/libexec/rift-binfmt-needed
+rift-system  release/boot/rift-wait-gpu             usr/libexec/rift-wait-gpu
+rift-system  ?release/boot/*.preset                usr/lib/systemd/system-preset
+rift-system  ?release/boot/initramfs-tools/conf.d  usr/share/initramfs-tools/conf.d
+rift-system  release/boot/*.d/*.conf               usr/lib/systemd/system
+
+# TPM bindings that follow kernel and firmware changes (KP-7, KP-9).
+rift-system  release/tpm/rift-tpm                usr/libexec/rift-tpm
+rift-system  release/tpm/rift-tpm-watch.path     usr/lib/systemd/system/rift-tpm-watch.path
+rift-system  release/tpm/rift-tpm-watch.service  usr/lib/systemd/system/rift-tpm-watch.service  no-start
+rift-system  release/tpm/rift-tpm-check.service  usr/lib/systemd/system/rift-tpm-check.service  no-start
+# Disk encryption turned on or off from Settings, with the PC on.
+rift-system  release/encryption/rift-encryption          usr/libexec/rift-encryption
+rift-system  release/encryption/rift-encryption.service  usr/lib/systemd/system/rift-encryption.service  no-start
+rift-system  release/encryption/initramfs-hook           usr/share/initramfs-tools/hooks/rift-encryption
+rift-system  release/encryption/initramfs-local-top      usr/share/initramfs-tools/scripts/local-top/rift-encryption
+rift-system  release/encryption/org.rift.encryption.policy  usr/share/polkit-1/actions/org.rift.encryption.policy
+
+# The firewall on by default, with private and public networks; what the
+# network may ask of the kernel; a private address per Wi-Fi network.
+rift-system  release/firewall/rift-network-profile     usr/libexec/rift-network-profile
+rift-system  release/firewall/rift-firewall-setup      usr/libexec/rift-firewall-setup
+rift-system  release/firewall/before.init              usr/share/rift/firewall/before.init
+rift-system  release/firewall/50-rift-network-profile  usr/lib/NetworkManager/dispatcher.d/50-rift-network-profile
+rift-system  release/network/90-rift-network.conf       usr/lib/sysctl.d/90-rift-network.conf
+rift-system  release/network/60-rift-wifi-privacy.conf  usr/lib/NetworkManager/conf.d/60-rift-wifi-privacy.conf
+rift-system  release/network/rift-wifi-keep-address    usr/libexec/rift-wifi-keep-address
+# Thunderbolt and USB4: a new device works at once while the screen is
+# unlocked, and waits while it is locked.
+rift-system  release/thunderbolt/rift-thunderbolt          usr/libexec/rift-thunderbolt
+rift-system  release/thunderbolt/rift-thunderbolt@.service usr/lib/systemd/system/rift-thunderbolt@.service  no-start
+rift-system  release/thunderbolt/61-rift-thunderbolt.rules usr/lib/udev/rules.d/61-rift-thunderbolt.rules
+
+# ---------------------------------------------------------------- kernel
+rift-kernel  release/kernel/rift-kernel-setup           usr/libexec/rift-kernel-setup
+rift-kernel  release/kernel/rift-kernel-finish.service  usr/lib/systemd/system/rift-kernel-finish.service
+rift-kernel  release/kernel/rift-tpm-status.service     usr/lib/systemd/system/rift-tpm-status.service
+rift-kernel  release/kernel/org.rift.kernel.policy      usr/share/polkit-1/actions/org.rift.kernel.policy
+rift-kernel  release/kernel/rift-boot.der               usr/share/rift/kernel/rift-boot.der
+rift-kernel  release/kernel/62-rift-eac.cfg             etc/default/grub.d/62-rift-eac.cfg
+rift-kernel  release/kernel/rift-eac-status            usr/bin/rift-eac-status
+
+# ---------------------------------------------------------------- Windows programs
+rift-windows-apps  release/windows/rift-run-windows                 usr/bin/rift-run-windows
+rift-windows-apps  release/windows/rift-run-windows.desktop         usr/share/applications/rift-run-windows.desktop
+rift-windows-apps  release/windows/mimeapps.list                    etc/xdg/mimeapps.list
+rift-windows-apps  release/windows/rift-windows.xml                 usr/share/mime/packages/rift-windows.xml
+rift-windows-apps  release/windows/profiles/*.profile               usr/share/rift/windows-profiles
+rift-windows-apps  release/windows/rift-windows-prepare             usr/libexec/rift-windows-prepare
+rift-windows-apps  release/windows/rift-windows-prepare.service     usr/lib/systemd/user/rift-windows-prepare.service
+rift-windows-apps  release/windows/rift-windows-prepare.timer       usr/lib/systemd/user/rift-windows-prepare.timer
+rift-windows-apps  release/windows/rift-windows-prepare.path        usr/lib/systemd/user/rift-windows-prepare.path
+# Every installed program, in a folder of the home (Windows programs).
+rift-windows-apps  release/windows/rift-windows-programs           usr/bin/rift-windows-programs
+# Double-click hub (SW-9).
+rift-windows-apps  ?release/windows/kiorc                           etc/xdg/kiorc
+rift-windows-apps  ?release/windows/icons/rift-windows-program.svg  usr/share/icons/hicolor/scalable/apps/rift-windows-program.svg
+# Ready space colours and clean-up (SW-12).
+rift-windows-apps  release/windows/rift-night.reg                  usr/share/rift/windows/rift-night.reg
+rift-windows-apps  release/windows/rift-day.reg                    usr/share/rift/windows/rift-day.reg
+rift-windows-apps  release/windows/rift-windows-cleanup            usr/libexec/rift-windows-cleanup
+# Windows command names typed in a terminal, last on the PATH; and which
+# profile each space runs with, for Settings.
+rift-windows-apps  release/windows/rift-windows-command   usr/lib/rift/windows/rift-windows-command
+rift-windows-apps  release/windows/rift-windows-commands.sh  etc/profile.d/rift-windows-commands.sh
+rift-windows-apps  release/windows/rift-windows-profile   usr/libexec/rift-windows-profile
+rift-windows-apps  release/windows/rift-windows-needs     usr/libexec/rift-windows-needs
+rift-windows-apps  release/windows/default.profile        usr/share/rift/windows/default.profile
+# Fonts and runtimes Windows programs expect (SW-13).
+rift-windows-apps  release/windows/rift-windows-components         usr/libexec/rift-windows-components
+rift-windows-apps  release/windows/redist-signers.txt              usr/share/rift/windows/redist-signers.txt
+rift-windows-apps  release/windows/org.rift.windows.components.policy  usr/share/polkit-1/actions/org.rift.windows.components.policy
+rift-windows-apps  release/windows/rift-windows-components.service  usr/lib/systemd/system/rift-windows-components.service  no-start
+rift-windows-apps  release/windows/rift-windows-components.timer    usr/lib/systemd/system/rift-windows-components.timer  no-start
+
+# ---------------------------------------------------------------- games
+# Game mode: scheduler while a game runs, quiet updates (KP-6).
+rift-gaming  release/gaming/gamemode.ini                        etc/gamemode.ini
+rift-gaming  release/gaming/rift-game-scheduler.service         usr/lib/systemd/system/rift-game-scheduler.service  no-start
+rift-gaming  release/gaming/rift-game-mode.service             usr/lib/systemd/user/rift-game-mode.service
+rift-gaming  release/gaming/rift-game-watch.service            usr/lib/systemd/user/rift-game-watch.service
+rift-gaming  release/gaming/rift-game-start                    usr/libexec/rift-game-start
+rift-gaming  release/gaming/rift-game-end                      usr/libexec/rift-game-end
+rift-gaming  release/gaming/rift-game-hold                     usr/libexec/rift-game-hold
+rift-gaming  release/gaming/rift-game-watch                    usr/libexec/rift-game-watch
+rift-gaming  release/gaming/game-mode.sh                       usr/lib/rift/gaming/game-mode.sh
+rift-gaming  release/gaming/50-rift-game-scheduler.rules        usr/share/polkit-1/rules.d/50-rift-game-scheduler.rules
+# Rift Proton itself is its own package (packages/rift-proton, GE-Proton
+# built by Rift), pulled in by rift-gaming; its benchmark stays here
+rift-gaming  release/proton/rift-proton-bench                  usr/bin/rift-proton-bench
+rift-gaming  release/proton/tools.tsv                          usr/share/rift/proton-bench/tools.tsv
+
+# ---------------------------------------------------------------- desktop
+# System notices in Rift words (GP-26). rift-restart-notice is the helper
+# every area calls, so it is on PATH.
+rift-desktop  release/notices/rift-restart-notice   usr/bin/rift-restart-notice
+rift-desktop  release/notices/rift-notices          usr/libexec/rift-notices
+rift-desktop  release/notices/rift-notices.service  usr/lib/systemd/user/rift-notices.service
+rift-desktop  release/notices/rift-notices.timer    usr/lib/systemd/user/rift-notices.timer
+rift-desktop  release/chromebook/rift-chromebook-sound-tip.service  usr/lib/systemd/user/rift-chromebook-sound-tip.service
+# these turn off popups of stock events system-wide
+rift-desktop  release/notices/*.notifyrc            etc/xdg
+
+# "<App> closed unexpectedly" (GP-29).
+rift-desktop  ?release/appcrash/rift-app-crash          usr/libexec/rift-app-crash
+rift-desktop  ?release/appcrash/rift-app-crash.service  usr/lib/systemd/user/rift-app-crash.service
+
+# "Rift restarted after a problem" (KP-12); its other files are data.
+rift-desktop  release/crash/rift-crash-notice          usr/libexec/rift-crash-notice
+rift-desktop  release/crash/rift-crash-notice.service  usr/lib/systemd/user/rift-crash-notice.service
+rift-desktop  release/crash                            usr/share/rift/crash
+rift-desktop  release/sleep/rift-sleep-notice.service  usr/lib/systemd/user/rift-sleep-notice.service
+
+# Your phone: ports for pairing when the firewall is on (GP-42).
+rift-desktop  ?release/phone/rift-phone  etc/ufw/applications.d/rift-phone
+# Finding PCs and NAS on the network: the replies they send back.
+rift-desktop  release/network/rift-network-discovery  etc/ufw/applications.d/rift-network-discovery
+
+# Start entries of stock apps: hidden from Start, or under a plain name.
+# The apps stay installed and run the same command.
+rift-desktop  release/identity/apps/*.desktop  usr/share/applications  divert
+
+# Account settings an older Rift wrote, moved once at sign-in.
+rift-desktop  release/kconf_update  usr/share/kconf_update
+
+# A new account's first desktop and folders (GP-45).
+rift-desktop  release/skel                    etc/skel
+rift-desktop  release/xdg/user-dirs.defaults  etc/xdg/user-dirs.defaults  divert
+# Light at idle (helpers that start only when they have something to do).
+rift-desktop  release/tuning/rift-start-if-needed  usr/libexec/rift-start-if-needed
+rift-desktop  release/tuning/rift-display-sanity  usr/libexec/rift-display-sanity
+rift-desktop  release/xdg/autostart/rift-display-sanity.desktop  etc/xdg/autostart/rift-display-sanity.desktop
+# Light mode on a PC with little memory (2 to 4 GB): effects and the file
+# index off at an account's first sign-in, and the Store and the Windows
+# space wait at start; rift-desktop.links makes it a system and a user
+# generator too. Nothing happens with 4 GB or more.
+rift-desktop  release/lightmode/rift-light-mode          usr/libexec/rift-light-mode
+rift-desktop  release/lightmode/rift-light-mode.service  usr/lib/systemd/user/rift-light-mode.service
+# A visible mouse pointer in a virtual machine: the desktop draws it
+# itself, because a virtual GPU's cursor plane is not shown in a console
+# or over SPICE. Read by the user manager, inherited by the session.
+rift-desktop  release/tuning/rift-vm-cursor  usr/lib/systemd/user-environment-generators/90-rift-vm-cursor
+# On AMD cards, until the kernel shows RGBA8888, the desktop and the
+# sign-in screen draw the pointer themselves (a black screen otherwise).
+# rift-desktop.links makes it a user-environment generator too.
+rift-system   release/tuning/rift-amd-cursor  usr/libexec/rift-amd-cursor
+rift-desktop  release/tuning/sddm-wayland-rift.conf  etc/sddm.conf.d/sddm-wayland-rift.conf
+rift-desktop  release/tuning/rift-amd-cursor-guard  usr/libexec/rift-amd-cursor-guard
+rift-desktop  release/xdg/autostart/org.kde.kdeconnect.daemon.desktop  etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop  divert
+rift-desktop  release/xdg/autostart/org.kde.kclockd-autostart.desktop  etc/xdg/autostart/org.kde.kclockd-autostart.desktop  divert
+rift-desktop  release/tuning/user/speech-dispatcher.service.d/rift-idle.conf  usr/lib/systemd/user/speech-dispatcher.service.d/rift-idle.conf
+rift-desktop  release/tuning/user/plasma-gmenudbusmenuproxy.service.d/rift-idle.conf  usr/lib/systemd/user/plasma-gmenudbusmenuproxy.service.d/rift-idle.conf
+rift-desktop  release/tuning/user/plasma-xembedsniproxy.service.d/rift-idle.conf  usr/lib/systemd/user/plasma-xembedsniproxy.service.d/rift-idle.conf
+rift-desktop  release/tuning/user/plasma-kaccess.service.d/rift-idle.conf  usr/lib/systemd/user/plasma-kaccess.service.d/rift-idle.conf
+# Ctrl+Win+Enter: the screen reader, with or without the accessibility
+# service running.
+rift-desktop  release/access/rift-screen-reader  usr/libexec/rift-screen-reader
+rift-desktop  release/access/org.rift.screen-reader.desktop  usr/share/kglobalaccel/org.rift.screen-reader.desktop
+rift-desktop  release/xdg                     etc/xdg
+
+# No smartcard check on the lock screen (pam_sss is not shipped).
+rift-desktop  release/pam/kde-smartcard  etc/pam.d/kde-smartcard
+
+# Firefox as Rift's browser (GP-46). Default prefs only, no policies.json:
+# a policy makes Firefox say the browser is managed by an organization.
+# Measured: this build reads /etc/firefox/defaults/pref, not /etc/firefox/syspref.js.
+rift-desktop  release/firefox/rift-defaults.js  etc/firefox/defaults/pref/rift-defaults.js
+
+# Rift Synth: General MIDI that is always there, running only while
+# something plays (Windows programs start it when they open it).
+rift-desktop  release/midi/rift-synth          usr/libexec/rift-synth
+rift-desktop  release/midi/rift-synth.service  usr/lib/systemd/user/rift-synth.service
+
+# Print to PDF: a printer that asks where to save the PDF.
+rift-desktop  release/print/rift-pdf                    usr/lib/cups/backend/rift-pdf
+rift-desktop  release/print/rift-pdf-save               usr/libexec/rift-pdf-save
+rift-desktop  release/print/rift-print-to-pdf           usr/libexec/rift-print-to-pdf
+rift-desktop  release/print/rift-print-to-pdf.service   usr/lib/systemd/system/rift-print-to-pdf.service
+rift-desktop  release/print/print-to-pdf.ppd            usr/share/rift/print-to-pdf.ppd

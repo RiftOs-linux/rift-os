@@ -1,0 +1,16 @@
+#!/bin/sh
+# What goes into rift-store, from what the build installed. A script, not
+# a list: a path shows up once the build makes it, so new parts of the
+# Store (user units, translations, launchers) need no edit here.
+set -e
+cd debian/tmp
+for path in usr/bin/rift-store usr/bin/plasma-discover usr/libexec/rift-store-* \
+        usr/share/applications/*.desktop \
+        usr/share/applications/mimeapps.list usr/share/rift-store usr/share/polkit-1 \
+        usr/lib/systemd/system/rift-store-* usr/lib/systemd/user/rift-store-* \
+        usr/share/locale usr/share/krunner usr/share/dbus-1 usr/share/knotifications6 \
+        etc/xdg/autostart/rift-store-*.desktop; do
+    if [ -e "$path" ]; then
+        echo "$path"
+    fi
+done

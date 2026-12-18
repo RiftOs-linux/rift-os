@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Rift tray defaults
+Exec=/usr/libexec/rift-tray-defaults
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

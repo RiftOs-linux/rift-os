@@ -1,0 +1,205 @@
+rift-files (25.12.3+rift20) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-files (25.12.3+raye20) resolute; urgency=medium
+
+  * Open and Save windows: Home, Gallery and This PC open real folders
+    instead of showing "Loading canceled".
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 10:20:00 -0000
+
+raye-files (25.12.3+raye19) resolute; urgency=medium
+
+  * File dialogs: messages wrap instead of being cut, and the window
+    behind no longer stays greyed.
+  * Home no longer freezes at startup when recent files sit on a network
+    share or behind a link to one.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 07:54:41 -0000
+
+raye-files (25.12.3+raye18) resolute; urgency=medium
+
+  * Internal disks are no longer shown as "USB Drive": the device decides,
+    not the folder it is mounted on.
+  * The system drive is named Raye instead of root, and the boot
+    partitions are no longer listed.
+  * A network share set to mount on use (like a NAS) stays listed after it
+    goes idle, and This PC and the sidebar never freeze waiting for it.
+  * Home opens at once, even when recent files are on a network share.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
+
+raye-files (25.12.3+raye17) resolute; urgency=medium
+
+  * Raye's additions to Files are now available in Spanish, German,
+    Brazilian Portuguese and Italian.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 07:30:00 +0000
+
+raye-files (25.12.3+raye16) resolute; urgency=medium
+
+  * The copy window's title no longer has a stray mark drawn over its
+    percentage.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
+
+raye-files (25.12.3+raye15) resolute; urgency=medium
+
+  * The Explorer no longer freezes when a network share or an automatic
+    mount is unreachable; those drives read "Unavailable".
+  * Copying to a USB stick shows the stick's real write speed and time left
+    while it finishes, with a steadier bar; the progress window has minimize
+    and close buttons.
+  * Updated logo.
+  * The file copy and move progress window now has a title bar you can drag,
+    with minimize and close buttons; closing it leaves the transfer running.
+    It keeps a fixed size on a solid background, so Super+arrow no longer
+    turns it into a see-through sheet.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
+
+raye-files (25.12.3+raye14) resolute; urgency=medium
+
+  * Home, This PC, Gallery and the dialogs share one engine, so more tabs
+    cost less memory.
+  * The "Do this for all current items" box no longer runs over the
+    buttons when its text wraps.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 16:00:00 +0000
+
+raye-files (25.12.3+raye13) resolute; urgency=medium
+
+  * Scrolling with the mouse wheel moves about three lines per notch
+    everywhere in the Explorer.
+  * Copies to a USB drive show what is really written and finish only once
+    the drive has everything ("Finishing writing").
+  * Folder options and Properties are laid out on cards; Folder options fits
+    small screens. Dialogs always grow to fit their content.
+  * French for "Click to open" and "This drive could not be opened.".
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
+
+raye-files (25.12.3+raye12) resolute; urgency=medium
+
+  * The light taskbar colour of the theme, in the Explorer's own windows too.
+  * French for "Click to open" and "This drive could not be opened.".
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 18 Nov 2026 13:31:51 +0000
+
+raye-files (25.12.3+raye11) resolute; urgency=medium
+
+  * Dialogs (Folder options, Properties...) move only by their title strip:
+    a click inside no longer drags the window away.
+  * Navigation pane: a folder with no sub-folder shows no expand arrow.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 14:36:39 +0000
+
+raye-files (25.12.3+raye10) resolute; urgency=high
+
+  * Every folder of the Raye drive is shown: no /.hidden list anymore.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 00:16:36 +0000
+
+raye-files (25.12.3+raye9) resolute; urgency=high
+
+  * This PC: USB sticks and disks that are plugged in but not mounted show
+    up, and open on click.
+  * This PC refreshes by itself when a drive is mounted or unmounted.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 00:05:49 +0000
+
+raye-files (25.12.3+raye8) resolute; urgency=high
+
+  * Details view: the column header (Name, Date modified, Type, Size) is now
+    opaque, so files no longer show through it when scrolling.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 18:15:00 +0000
+
+raye-files (25.12.3+raye7) resolute; urgency=high
+
+  * Navigation pane: clicking a USB stick, disk or optical drive that is
+    plugged in but not mounted now mounts it and opens it, and says why
+    if it cannot be opened.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 18:03:18 +0000
+
+raye-files (25.12.3+raye6) resolute; urgency=medium
+
+  * Map network drive: connect a shared folder (\\server\share) into a
+    folder of yours, as a guest or with a name and password kept in the
+    wallet, and reconnect it at sign-in. Disconnect from the right-click
+    menu.
+  * This PC lists the computers and NAS found on the network, and network
+    drives with their space, or Disconnected when they are offline.
+  * Network drives show up under This PC in the navigation pane and in
+    the address bar.
+  * Properties of a network drive or location say what it is: the shared
+    folder, the computer, SMB, the space. No more Local Disk or cifs.
+  * Right-click a drive in This PC for new tab, new window, pin, eject,
+    format, copy as path and properties.
+  * Recycle Bin gets Empty Recycle Bin, Restore all items and Restore the
+    selected items in the command bar, and Empty in the navigation pane.
+  * Right-click files and folders on Home and pictures in Gallery.
+  * Gallery's Collection can add any folder.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 13 Nov 2026 18:11:49 +0000
+
+raye-files (25.12.3+raye5) resolute; urgency=medium
+
+  * Files opens, extracts and makes archives with the Raye archive
+    engine: ZIP, 7z, RAR, tar and more open like folders, even with no
+    extension. Extract all, Extract here and Extract to; Compress to
+    ZIP, 7z or tar.zst; an Add to archive window with levels, methods,
+    dictionary, solid blocks, threads, split parts, AES-256 passwords,
+    update modes and saved profiles.
+  * A canceled archive operation says canceled, in American spelling.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:41:21 +0000
+
+raye-files (25.12.3+raye3) resolute; urgency=medium
+
+  * Files opens as a Windows-style window: tabs in the title row,
+    address row with search, command bar, navigation pane, Details and
+    Preview pane, and a status bar that says "12 items | 1 item selected
+    2.4 MB".
+  * New This PC (drives with usage bars, phones and cameras, network
+    locations) and Gallery (pictures and videos by month, rows that fill
+    the width, a Collection menu to pick its folders).
+  * The eight Windows views in View (Ctrl+Shift+1 to 8), Ctrl+1 to 9 to
+    switch tabs, and the File Explorer keys for search, address, panes,
+    new folder and full screen.
+  * New Properties dialog: General, Security in plain words, Details for
+    pictures, videos and music, and a drive page with its space and
+    Clean up. The full dialog stays behind Advanced settings.
+  * A new window and Meta+E open Home, and the places list is set up
+    like Quick access on first start.
+  * New offers Folder, Shortcut, Text document and Compressed (zipped)
+    folder, and a new file starts with its name ready to type. Column
+    headers are never cut.
+  * Files follows the new Raye Night and Day colours.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:51 +0000
+
+raye-files (25.12.3+raye2) resolute; urgency=medium
+
+  * Raye Open and Save dialogs for every app, with a search box, and they
+    keep their size.
+  * Address row, command bar, panes, tabs in the title row, archives and a
+    Home page.
+  * "Open with" lists the apps, opens at full size and has a Cancel button.
+  * Files asks for administrator permission the Windows way.
+  * A file name with quotes opens that file, and Save adds the extension
+    even when the folder name has a dot.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
+
+raye-files (25.12.3+raye1) resolute; urgency=medium
+
+  * Files: Dolphin 25.12.3 imported as the Raye file explorer, packaged as
+    raye-files (replaces dolphin and dolphin-data, uses the system
+    libdolphinvcs6).
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 30 Oct 2026 08:20:00 +0000

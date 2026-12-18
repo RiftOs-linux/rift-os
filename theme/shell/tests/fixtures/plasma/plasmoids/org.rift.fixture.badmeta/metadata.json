@@ -1,0 +1,8 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Description": "Metadata with mistakes",
+        "Id": "org.rift.fixture.other",
+        "Name": "Bad metadata"
+    }
+}

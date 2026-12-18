@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "riftos"
+            }
+        ],
+        "Id": "Rift-Ridge",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Ridge",
+        "Name[fr]": "Crêtes"
+    }
+}

@@ -1,0 +1,110 @@
+#!/bin/sh
+# Falls back to Plasma on X11 when Plasma on Wayland cannot start.
+#
+# When KWin cannot take the screen (a DRM or EGL failure, seen on NVIDIA and
+# hybrid laptops), the Wayland session ends a few seconds after sign-in and
+# the sign-in screen comes back: the PC looks broken. PAM runs this around
+# every sign-in made through SDDM:
+#
+#   session-guard pam      from pam_exec (PAM_TYPE, PAM_SERVICE, PAM_USER)
+#   session-guard notice   from the session's autostart, as the user
+#
+# A Plasma Wayland session that ends within 10 seconds makes the next
+# sign-in of that account open Plasma on X11 (desktop-session set
+# plasma-x11), once per boot so it can never loop. The failure is kept in
+# /var/lib (the account's /run/user goes away at sign-out); the X11 session
+# says why, once. A Wayland session that lives past 10 seconds clears it.
+# Whatever happens, PAM goes on: this always exits 0.
+set -u
+run=${RIFT_GUARD_RUN:-/run/rift-session-guard}
+state=${RIFT_GUARD_STATE:-/var/lib/rift-session-guard}
+helper=${RIFT_DESKTOP_SESSION:-/usr/libexec/rift-settings/desktop-session}
+notify=${RIFT_NOTIFY:-notify-send}
+systemctl=${RIFT_SYSTEMCTL:-systemctl}
+quick=10
+wait=${RIFT_GUARD_WAIT:-15}
+step=${RIFT_GUARD_WAIT_STEP:-0.5}
+
+now() { echo "${RIFT_GUARD_NOW:-$(date +%s)}"; }
+
+plasma_wayland() {
+    [ "${XDG_SESSION_TYPE:-}" = wayland ] || return 1
+    case ${XDG_SESSION_DESKTOP:-} in KDE|plasma|Plasma) return 0 ;; esac
+    return 1
+}
+
+# The failed session leaves its units running (seen on Rift: KSMServer
+# and graphical-session.target stay active, the portal waits for a
+# compositor that is gone), and Plasma on X11 started then is refused
+# ("Transaction for plasma-workspace-x11.target/start is destructive").
+# SDDM shows the sign-in screen once PAM is done: stop the account's
+# graphical session here and wait until it is stopped, at most $wait s.
+settle() {
+    timeout "$wait" "$systemctl" --user -M "$1@" stop graphical-session.target xdg-desktop-portal.service >/dev/null 2>&1
+    ticks=$(awk -v l="$wait" -v s="$step" 'BEGIN { n = (s > 0 ? int(l / s) : int(l)); print (n < 1 ? 1 : n) }')
+    i=0
+    while [ "$i" -lt "$ticks" ]; do
+        case $("$systemctl" --user -M "$1@" is-active graphical-session.target 2>/dev/null) in
+        active|activating|deactivating|reloading|refreshing) ;;
+        *) return 0 ;;
+        esac
+        sleep "$step"
+        i=$((i + 1))
+    done
+    return 0
+}
+
+pam() {
+    case ${PAM_SERVICE:-} in sddm|sddm-autologin) ;; *) return 0 ;; esac
+    user=${PAM_USER:-}
+    case $user in ''|*/*|.*) return 0 ;; esac
+    uid=$(id -u "$user" 2>/dev/null) || return 0
+    case ${PAM_TYPE:-} in
+    open_session)
+        # only Plasma on Wayland is timed; at close SDDM's PAM environment
+        # is not relied on: the time file says what the session was
+        rm -f "$run/$user.open"
+        plasma_wayland || return 0
+        mkdir -p -m 700 "$run" 2>/dev/null || return 0
+        # the notice reads the failure as the account: a time and a duration
+        mkdir -p "$state" 2>/dev/null && chmod 755 "$state" 2>/dev/null || return 0
+        now > "$run/$user.open"
+        ;;
+    close_session)
+        opened=$(cat "$run/$user.open" 2>/dev/null) || return 0
+        rm -f "$run/$user.open"
+        lived=$(( $(now) - opened ))
+        if [ "$lived" -ge "$quick" ]; then
+            rm -f "$state/$user"
+            return 0
+        fi
+        [ -e "$run/$user.switched" ] && return 0
+        : > "$run/$user.switched"
+        echo "$(now) $lived" > "$state/$user"
+        chmod 644 "$state/$user"
+        PKEXEC_UID=$uid "$helper" set plasma-x11 >/dev/null 2>&1
+        settle "$user"
+        ;;
+    esac
+    return 0
+}
+
+notice() {
+    [ "${XDG_SESSION_TYPE:-}" = x11 ] || return 0
+    user=${USER:-$(id -un)}
+    failure=$(cat "$state/$user" 2>/dev/null) || return 0
+    seen=${XDG_STATE_HOME:-$HOME/.local/state}/rift/session-fallback
+    [ "$(cat "$seen" 2>/dev/null)" = "$failure" ] && return 0
+    mkdir -p "${seen%/*}" && echo "$failure" > "$seen"
+    "$notify" --app-name=Rift --icon=dialog-information \
+        "Rift started Plasma on X11" \
+        "Plasma on Wayland stopped right after sign-in on this PC, so Rift opened the X11 session instead. You can go back to Wayland from Settings > Personalization > Desktop environment." \
+        >/dev/null 2>&1
+    return 0
+}
+
+case ${1:-} in
+pam) pam ;;
+notice) notice ;;
+esac
+exit 0

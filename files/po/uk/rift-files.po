@@ -1,0 +1,3219 @@
+# Ukrainian for Rift (rift-files).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-files\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "@action:inmenu %1 is a folder name"
+msgid "Extract to “%1/”"
+msgstr "Видобути до «%1/»"
+
+msgctxt "@action:inmenu"
+msgid "Options"
+msgstr "Параметри"
+
+msgctxt "@action:inmenu"
+msgid "Compact view"
+msgstr "Компактний вигляд"
+
+msgctxt "@action:inmenu"
+msgid "Text document"
+msgstr "Текстовий документ"
+
+msgctxt "@item the name of a new file, before .txt"
+msgid "New Text Document"
+msgstr "Новий текстовий документ"
+
+msgctxt "@item the name of a new archive, before .zip"
+msgid "New Compressed (zipped) Folder"
+msgstr "Нова стиснена папка (ZIP)"
+
+msgctxt "@action:inmenu"
+msgid "Shortcut"
+msgstr "Ярлик"
+
+msgctxt "@title:window"
+msgid "Choose what the shortcut opens"
+msgstr "Виберіть, що відкриватиме ярлик"
+
+msgctxt "@item %1 is the name of what a shortcut opens"
+msgid "%1 - Shortcut"
+msgstr "%1 — ярлик"
+
+msgctxt "@action"
+msgid "Search"
+msgstr "Пошук"
+
+msgctxt "@action"
+msgid "Edit the address"
+msgstr "Змінити адресу"
+
+msgctxt "@action:inmenu"
+msgid "Full screen"
+msgstr "На весь екран"
+
+msgid "Files is running as the administrator. Be careful with what you change."
+msgstr "Програму «Файли» запущено від імені адміністратора. Будьте обережні зі змінами."
+
+msgctxt "@info:status"
+msgid "Web pages open in your browser."
+msgstr "Вебсторінки відкриваються у вашому браузері."
+
+msgctxt "@info:status"
+msgid "Files can't show this location, so it opened in its own app."
+msgstr "«Файли» не можуть показати це розташування, тому його відкрито у власній програмі."
+
+msgctxt "@label column"
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgctxt "@label column"
+msgid "Date created"
+msgstr "Дата створення"
+
+msgctxt "@label column"
+msgid "Date accessed"
+msgstr "Дата доступу"
+
+msgctxt "@label column"
+msgid "Location"
+msgstr "Розташування"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Files, based on Dolphin"
+msgstr "Файли, на основі Dolphin"
+
+msgctxt "@info accessible name of the handle that resizes the search box"
+msgid "Resize the search box"
+msgstr "Змінити розмір поля пошуку"
+
+msgctxt "@action:button go to the previous location"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "@action:button go to the next location"
+msgid "Forward"
+msgstr "Вперед"
+
+msgctxt "@action:button go to the folder that holds this one"
+msgid "Up"
+msgstr "Вгору"
+
+msgctxt "@action:button load the folder again"
+msgid "Refresh"
+msgstr "Оновити"
+
+msgctxt "@action edit the address as text"
+msgid "Edit address"
+msgstr "Змінити адресу"
+
+msgctxt "@action:button opens the list of folders in a part of the address"
+msgid "Show folders"
+msgstr "Показати папки"
+
+msgctxt "@info in the folder list of the address"
+msgid "This folder can't be opened."
+msgstr "Цю папку не вдається відкрити."
+
+msgctxt "@info in the folder list of the address"
+msgid "No folders"
+msgstr "Немає папок"
+
+msgctxt "@info accessible name of the address box"
+msgid "Address"
+msgstr "Адреса"
+
+msgctxt "@action:button the hidden first parts of a long address"
+msgid "Earlier folders"
+msgstr "Попередні папки"
+
+msgctxt "@info"
+msgid "Files can't open this archive. It may have been moved, or you don't have permission to open it."
+msgstr "«Файли» не можуть відкрити цей архів. Можливо, його переміщено, або у вас немає дозволу на його відкриття."
+
+msgctxt "@info"
+msgid "Files can't open this file. It isn't a compressed folder, or it uses a format Files can't read."
+msgstr "«Файли» не можуть відкрити цей файл. Це не стиснена папка або він має формат, який «Файли» не можуть прочитати."
+
+msgctxt "@info"
+msgid "This compressed folder is damaged or incomplete."
+msgstr "Ця стиснена папка пошкоджена або неповна."
+
+msgctxt "@info"
+msgid "This archive is protected. Enter the password."
+msgstr "Цей архів захищено. Введіть пароль."
+
+msgctxt "@info"
+msgid "The password is incorrect. Try again."
+msgstr "Пароль неправильний. Спробуйте ще раз."
+
+msgctxt "@info"
+msgid "This archive can't be extracted safely. It tries to put files outside the destination folder."
+msgstr "Цей архів не можна безпечно видобути. Він намагається помістити файли за межі цільової папки."
+
+msgctxt "@info"
+msgid "This archive expands to much more than its size. Extracting it could fill your drive."
+msgstr "Розмір цього архіву після розпакування значно перевищує його поточний розмір. Видобування може заповнити диск."
+
+msgctxt "@info"
+msgid "The operation was canceled."
+msgstr "Операцію скасовано."
+
+msgctxt "@info"
+msgid "Files can't write here. The drive may be full, or you don't have permission."
+msgstr "«Файли» не можуть записувати сюди. Можливо, диск заповнений або у вас немає дозволу."
+
+msgctxt "@info"
+msgid "This item isn't in the archive any more."
+msgstr "Цього елемента більше немає в архіві."
+
+msgctxt "@info"
+msgid "Files can't do this with this kind of archive."
+msgstr "«Файли» не можуть виконати цю дію з таким типом архіву."
+
+msgctxt "@info"
+msgid "A part of this archive is missing. Put all its parts in the same folder and try again."
+msgstr "Частина цього архіву відсутня. Помістіть усі його частини в одну папку та спробуйте ще раз."
+
+msgctxt "@info"
+msgid "Files can't add to this archive."
+msgstr "«Файли» не можуть додавати файли до цього архіву."
+
+msgctxt "@info %1 is a format name: RAR, 7z, ISO"
+msgid "Files can't add to %1 archives."
+msgstr "«Файли» не можуть додавати файли до архівів %1."
+
+msgctxt "@title job"
+msgid "Extracting"
+msgstr "Видобування"
+
+msgctxt "The source of a job"
+msgid "From"
+msgstr "Звідки"
+
+msgctxt "The destination of a job"
+msgid "To"
+msgstr "Куди"
+
+msgctxt "@title job"
+msgid "Compressing"
+msgstr "Стиснення"
+
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 елемент"
+msgstr[1] "%1 елементи"
+msgstr[2] "%1 елементів"
+
+msgctxt "@item folder an archive without extension goes into"
+msgid "%1 (extracted)"
+msgstr "%1 (видобуто)"
+
+msgctxt "@info"
+msgid "Enter a folder to extract the files to."
+msgstr "Введіть папку, до якої потрібно видобути файли."
+
+msgctxt "@info"
+msgid "This folder can't be used. Choose another one."
+msgstr "Цю папку не можна використати. Виберіть іншу."
+
+msgctxt "@info"
+msgid "There's already a file with this name. Choose another folder."
+msgstr "Файл із такою назвою вже існує. Виберіть іншу папку."
+
+msgctxt "@info"
+msgid "You don't have permission to extract to this folder."
+msgstr "У вас немає дозволу на видобування до цієї папки."
+
+msgctxt "@item no compression"
+msgid "None"
+msgstr "Без стиснення"
+
+msgctxt "@item dictionary size picked by the level"
+msgid "Automatic (%1)"
+msgstr "Автоматично (%1)"
+
+msgctxt "@item picked by the level"
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgctxt "@item solid block size"
+msgid "Not solid"
+msgstr "Неперервний блок вимкнено"
+
+msgctxt "@item solid block size"
+msgid "One block"
+msgstr "Один блок"
+
+msgctxt "@item one per processor"
+msgid "Automatic (%1)"
+msgstr "Автоматично (%1)"
+
+msgctxt "@info %2 is a size"
+msgid "%2 in %1 file"
+msgid_plural "%2 in %1 files"
+msgstr[0] "%2 у %1 файлі"
+msgstr[1] "%2 у %1 файлах"
+msgstr[2] "%2 у %1 файлах"
+
+msgctxt "@info %1 is what is compressed, %2 and %3 sizes"
+msgid "%1 · about %2 of memory to compress, %3 to open"
+msgstr "%1 · приблизно %2 пам'яті для стиснення, %3 для відкриття"
+
+msgctxt "@info"
+msgid "Enter a name for the archive."
+msgstr "Введіть назву архіву."
+
+msgctxt "@info"
+msgid "This name can't be used. Choose another one."
+msgstr "Цю назву не можна використати. Виберіть іншу."
+
+msgctxt "@info"
+msgid "This folder doesn't exist."
+msgstr "Цієї папки не існує."
+
+msgctxt "@info"
+msgid "You don't have permission to save in this folder."
+msgstr "У вас немає дозволу на збереження в цій папці."
+
+msgctxt "@info"
+msgid "There's already a file with this name."
+msgstr "Файл із такою назвою вже існує."
+
+msgctxt "@info"
+msgid "The passwords don't match."
+msgstr "Паролі не збігаються."
+
+msgctxt "@info"
+msgid "Enter a part size like 250 MB."
+msgstr "Введіть розмір частини, наприклад 250 МБ."
+
+msgctxt "@info"
+msgid "An archive split into parts can't be updated. Create a new one."
+msgstr "Архів, розділений на частини, не можна оновити. Створіть новий."
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "@title:window"
+msgid "Select a folder"
+msgstr "Виберіть папку"
+
+msgctxt "@title:window"
+msgid "Can't extract the files"
+msgstr "Не вдається видобути файли"
+
+msgctxt "@title:window"
+msgid "Can't create the archive"
+msgstr "Не вдається створити архів"
+
+msgctxt "@title:window"
+msgid "Extract compressed (zipped) folders"
+msgstr "Видобування стиснених папок (ZIP)"
+
+msgctxt "@action:button"
+msgid "Extract"
+msgstr "Видобути"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgctxt "@title:window"
+msgid "Add to archive"
+msgstr "Додати до архіву"
+
+msgctxt "@action:button"
+msgid "Create"
+msgstr "Створити"
+
+msgctxt "@title:window"
+msgid "Enter password"
+msgstr "Введіть пароль"
+
+msgctxt "@title:window"
+msgid "Extract anyway?"
+msgstr "Усе одно видобути?"
+
+msgctxt "@action:button"
+msgid "Extract anyway"
+msgstr "Усе одно видобути"
+
+msgctxt "@info accessible name of the command bar"
+msgid "Commands"
+msgstr "Команди"
+
+msgctxt "@action:button make a new folder or file"
+msgid "New"
+msgstr "Створити"
+
+msgctxt "@action:button"
+msgid "Cut"
+msgstr "Вирізати"
+
+msgctxt "@action:button"
+msgid "Copy"
+msgstr "Копіювати"
+
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Вставити"
+
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgctxt "@action:button"
+msgid "Share"
+msgstr "Поділитися"
+
+msgctxt "@action:button send to the Recycle Bin"
+msgid "Delete"
+msgstr "Видалити"
+
+msgctxt "@action:button sort the items"
+msgid "Sort"
+msgstr "Сортування"
+
+msgctxt "@action:button how the items are shown"
+msgid "View"
+msgstr "Вигляд"
+
+msgctxt "@action:button more commands"
+msgid "See more"
+msgstr "Ще"
+
+msgctxt "@action:button show or hide the details pane"
+msgid "Details"
+msgstr "Відомості"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Скасувати"
+
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Повторити"
+
+msgctxt "@action:inmenu add the folder to the navigation pane"
+msgid "Pin to Quick access"
+msgstr "Закріпити на панелі швидкого доступу"
+
+msgctxt "@action:inmenu"
+msgid "Select all"
+msgstr "Виділити все"
+
+msgctxt "@action:inmenu"
+msgid "Select none"
+msgstr "Зняти виділення"
+
+msgctxt "@action:inmenu"
+msgid "Invert selection"
+msgstr "Інвертувати виділення"
+
+msgctxt "@action:inmenu"
+msgid "Properties"
+msgstr "Властивості"
+
+msgctxt "@action:inmenu folder options"
+msgid "Options"
+msgstr "Параметри"
+
+msgctxt "@action:inmenu"
+msgid "Open in Terminal"
+msgstr "Відкрити в терміналі"
+
+msgctxt "@action:inmenu sort by"
+msgid "Name"
+msgstr "Ім'я"
+
+msgctxt "@action:inmenu sort by"
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgctxt "@action:inmenu sort by"
+msgid "Type"
+msgstr "Тип"
+
+msgctxt "@action:inmenu sort by"
+msgid "Size"
+msgstr "Розмір"
+
+msgctxt "@action:inmenu other ways to sort"
+msgid "More"
+msgstr "Більше"
+
+msgctxt "@action:inmenu sort order"
+msgid "Ascending"
+msgstr "За зростанням"
+
+msgctxt "@action:inmenu sort order"
+msgid "Descending"
+msgstr "За спаданням"
+
+msgctxt "@action:inmenu"
+msgid "Group by"
+msgstr "Групувати за"
+
+msgctxt "@action:inmenu no groups"
+msgid "(None)"
+msgstr "(Немає)"
+
+msgctxt "@action:inmenu view mode"
+msgid "Extra large icons"
+msgstr "Величезні піктограми"
+
+msgctxt "@action:inmenu view mode"
+msgid "Large icons"
+msgstr "Великі піктограми"
+
+msgctxt "@action:inmenu view mode"
+msgid "Medium icons"
+msgstr "Середні піктограми"
+
+msgctxt "@action:inmenu view mode"
+msgid "Small icons"
+msgstr "Дрібні піктограми"
+
+msgctxt "@action:inmenu view mode"
+msgid "List"
+msgstr "Список"
+
+msgctxt "@action:inmenu view mode"
+msgid "Details"
+msgstr "Таблиця"
+
+msgctxt "@action:inmenu view mode"
+msgid "Tiles"
+msgstr "Плитка"
+
+msgctxt "@action:inmenu view mode"
+msgid "Content"
+msgstr "Вміст"
+
+msgctxt "@action:inmenu view mode"
+msgid "Icons"
+msgstr "Піктограми"
+
+msgctxt "@action:inmenu less space between items"
+msgid "Compact view"
+msgstr "Компактний вигляд"
+
+msgctxt "@action:inmenu show or hide parts of the window"
+msgid "Show"
+msgstr "Показати"
+
+msgctxt "@action:inmenu"
+msgid "Navigation pane"
+msgstr "Область навігації"
+
+msgctxt "@action:inmenu"
+msgid "Details pane"
+msgstr "Область відомостей"
+
+msgctxt "@action:inmenu"
+msgid "Preview pane"
+msgstr "Область попереднього перегляду"
+
+msgctxt "@action:inmenu"
+msgid "Item check boxes"
+msgstr "Прапорці елементів"
+
+msgctxt "@action:inmenu"
+msgid "File name extensions"
+msgstr "Розширення імен файлів"
+
+msgctxt "@action:inmenu"
+msgid "Hidden items"
+msgstr "Приховані елементи"
+
+msgctxt "@action:inmenu a new shortcut to a file"
+msgid "Shortcut"
+msgstr "Ярлик"
+
+msgctxt "@action:inmenu a new folder"
+msgid "Folder"
+msgstr "Папка"
+
+msgctxt "@action:inmenu a new empty text file"
+msgid "Text document"
+msgstr "Текстовий документ"
+
+msgctxt "@action:inmenu"
+msgid "Compressed (zipped) folder"
+msgstr "Стиснена папка (ZIP)"
+
+msgctxt "@action:button"
+msgid "Empty Recycle Bin"
+msgstr "Очистити кошик"
+
+msgctxt "@action:button"
+msgid "Restore all items"
+msgstr "Відновити всі елементи"
+
+msgctxt "@action:button"
+msgid "Restore the selected items"
+msgstr "Відновити вибрані елементи"
+
+msgctxt "@action:button"
+msgid "Map network drive"
+msgstr "Підключити мережевий диск"
+
+msgctxt "@action:button open the Settings app"
+msgid "Open Settings"
+msgstr "Відкрити Параметри"
+
+msgctxt "@action:button use the selected picture as the desktop background"
+msgid "Set as background"
+msgstr "Зробити фоновим зображенням робочого столу"
+
+msgctxt "@action:button"
+msgid "Rotate left"
+msgstr "Повернути ліворуч"
+
+msgctxt "@action:button"
+msgid "Rotate right"
+msgstr "Повернути праворуч"
+
+msgctxt "@action:button eject a drive or disc"
+msgid "Eject"
+msgstr "Витягти"
+
+msgctxt "@action:button erase a drive and prepare it"
+msgid "Format"
+msgstr "Форматувати"
+
+msgctxt "@title:window"
+msgid "File access"
+msgstr "Доступ до файлу"
+
+msgctxt "@title:window"
+msgid "Folder access"
+msgstr "Доступ до папки"
+
+msgctxt "@info"
+msgid "You don't currently have permission to access this folder.\n\nSelect Continue to get access."
+msgstr "Зараз у вас немає дозволу на доступ до цієї папки.\n\nНатисніть «Продовжити», щоб отримати доступ."
+
+msgctxt "@info"
+msgid "You don't currently have permission to access this file.\n\nSelect Continue to get access."
+msgstr "Зараз у вас немає дозволу на доступ до цього файлу.\n\nНатисніть «Продовжити», щоб отримати доступ."
+
+msgctxt "@action:button"
+msgid "Continue"
+msgstr "Продовжити"
+
+msgctxt "@action:button"
+msgid "Skip"
+msgstr "Пропустити"
+
+msgctxt "@title:window"
+msgid "File Access Denied"
+msgstr "У доступі до файлу відмовлено"
+
+msgctxt "@title:window"
+msgid "Folder Access Denied"
+msgstr "У доступі до папки відмовлено"
+
+msgctxt "@title:window"
+msgid "Destination Folder Access Denied"
+msgstr "У доступі до цільової папки відмовлено"
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to copy to this folder."
+msgstr "Для копіювання до цієї папки потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to move to this folder."
+msgstr "Для переміщення до цієї папки потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create a link in this folder."
+msgstr "Для створення посилання в цій папці потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create this folder."
+msgstr "Для створення цієї папки потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete these items."
+msgstr "Для видалення цих елементів потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this folder."
+msgstr "Для видалення цієї папки потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this file."
+msgstr "Для видалення цього файлу потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this folder."
+msgstr "Для перейменування цієї папки потрібно надати дозвіл адміністратора."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this file."
+msgstr "Для перейменування цього файлу потрібно надати дозвіл адміністратора."
+
+msgctxt "@title:window"
+msgid "Delete file"
+msgstr "Видалити файл"
+
+msgctxt "@title:window"
+msgid "Delete folder"
+msgstr "Видалити папку"
+
+msgctxt "@title:window"
+msgid "Delete multiple items"
+msgstr "Видалити кілька елементів"
+
+msgctxt "@action:button"
+msgid "Yes"
+msgstr "Так"
+
+msgctxt "@info"
+msgid "Are you sure you want to move this folder to the Recycle Bin?"
+msgstr "Ви впевнені, що хочете перемістити цю папку до кошика?"
+
+msgctxt "@info"
+msgid "Are you sure you want to move this file to the Recycle Bin?"
+msgstr "Ви впевнені, що хочете перемістити цей файл до кошика?"
+
+msgctxt "@info"
+msgid "Are you sure you want to move this item to the Recycle Bin?"
+msgid_plural "Are you sure you want to move these %1 items to the Recycle Bin?"
+msgstr[0] "Ви впевнені, що хочете перемістити цей елемент до кошика?"
+msgstr[1] "Ви впевнені, що хочете перемістити ці %1 елементи до кошика?"
+msgstr[2] "Ви впевнені, що хочете перемістити ці %1 елементів до кошика?"
+
+msgctxt "@info"
+msgid "This item is too big for the Recycle Bin. Do you want to permanently delete it?"
+msgid_plural "These %1 items are too big for the Recycle Bin. Do you want to permanently delete them?"
+msgstr[0] "Цей елемент занадто великий для кошика. Видалити його назавжди?"
+msgstr[1] "Ці %1 елементи занадто великі для кошика. Видалити їх назавжди?"
+msgstr[2] "Ці %1 елементів занадто великі для кошика. Видалити їх назавжди?"
+
+msgctxt "@info"
+msgid "This item can't be moved to the Recycle Bin. Do you want to permanently delete it?"
+msgid_plural "These %1 items can't be moved to the Recycle Bin. Do you want to permanently delete them?"
+msgstr[0] "Цей елемент не можна перемістити до кошика. Видалити його назавжди?"
+msgstr[1] "Ці %1 елементи не можна перемістити до кошика. Видалити їх назавжди?"
+msgstr[2] "Ці %1 елементів не можна перемістити до кошика. Видалити їх назавжди?"
+
+msgctxt "@title:window"
+msgid "Empty Recycle Bin"
+msgstr "Очистити кошик"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this item?"
+msgid_plural "Are you sure you want to permanently delete these %1 items?"
+msgstr[0] "Ви впевнені, що хочете назавжди видалити цей елемент?"
+msgstr[1] "Ви впевнені, що хочете назавжди видалити ці %1 елементи?"
+msgstr[2] "Ви впевнені, що хочете назавжди видалити ці %1 елементів?"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete everything in the Recycle Bin?"
+msgstr "Ви впевнені, що хочете назавжди видалити все з кошика?"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this folder?"
+msgstr "Ви впевнені, що хочете назавжди видалити цю папку?"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this file?"
+msgstr "Ви впевнені, що хочете назавжди видалити цей файл?"
+
+msgctxt "@title:window"
+msgid "Merge folders"
+msgstr "Об'єднати папки"
+
+msgctxt "@title:window"
+msgid "Replace or skip files"
+msgstr "Замінити або пропустити файли"
+
+msgctxt "@label item type"
+msgid "File folder"
+msgstr "Папка з файлами"
+
+msgctxt "@action:button"
+msgid "No"
+msgstr "Ні"
+
+msgctxt "@title:window"
+msgid "Something went wrong"
+msgstr "Щось пішло не так"
+
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Спробувати ще раз"
+
+msgctxt "@title:window"
+msgid "Files"
+msgstr "Файли"
+
+msgctxt "@info"
+msgid "Copying %1 item from %2 to %3"
+msgid_plural "Copying %1 items from %2 to %3"
+msgstr[0] "Копіювання %1 елемента з %2 до %3"
+msgstr[1] "Копіювання %1 елементів з %2 до %3"
+msgstr[2] "Копіювання %1 елементів з %2 до %3"
+
+msgctxt "@info"
+msgid "Copying %1 item to %2"
+msgid_plural "Copying %1 items to %2"
+msgstr[0] "Копіювання %1 елемента до %2"
+msgstr[1] "Копіювання %1 елементів до %2"
+msgstr[2] "Копіювання %1 елементів до %2"
+
+msgctxt "@info"
+msgid "Copying %1 item"
+msgid_plural "Copying %1 items"
+msgstr[0] "Копіювання %1 елемента"
+msgstr[1] "Копіювання %1 елементів"
+msgstr[2] "Копіювання %1 елементів"
+
+msgctxt "@info"
+msgid "Moving %1 item from %2 to %3"
+msgid_plural "Moving %1 items from %2 to %3"
+msgstr[0] "Переміщення %1 елемента з %2 до %3"
+msgstr[1] "Переміщення %1 елементів з %2 до %3"
+msgstr[2] "Переміщення %1 елементів з %2 до %3"
+
+msgctxt "@info"
+msgid "Moving %1 item to %2"
+msgid_plural "Moving %1 items to %2"
+msgstr[0] "Переміщення %1 елемента до %2"
+msgstr[1] "Переміщення %1 елементів до %2"
+msgstr[2] "Переміщення %1 елементів до %2"
+
+msgctxt "@info"
+msgid "Moving %1 item"
+msgid_plural "Moving %1 items"
+msgstr[0] "Переміщення %1 елемента"
+msgstr[1] "Переміщення %1 елементів"
+msgstr[2] "Переміщення %1 елементів"
+
+msgctxt "@info"
+msgid "Creating %1 shortcut in %2"
+msgid_plural "Creating %1 shortcuts in %2"
+msgstr[0] "Створення %1 ярлика в %2"
+msgstr[1] "Створення %1 ярликів у %2"
+msgstr[2] "Створення %1 ярликів у %2"
+
+msgctxt "@info"
+msgid "Creating %1 shortcut"
+msgid_plural "Creating %1 shortcuts"
+msgstr[0] "Створення %1 ярлика"
+msgstr[1] "Створення %1 ярликів"
+msgstr[2] "Створення %1 ярликів"
+
+msgctxt "@info"
+msgid "Deleting %1 item from %2"
+msgid_plural "Deleting %1 items from %2"
+msgstr[0] "Видалення %1 елемента з %2"
+msgstr[1] "Видалення %1 елементів з %2"
+msgstr[2] "Видалення %1 елементів з %2"
+
+msgctxt "@info"
+msgid "Deleting %1 item"
+msgid_plural "Deleting %1 items"
+msgstr[0] "Видалення %1 елемента"
+msgstr[1] "Видалення %1 елементів"
+msgstr[2] "Видалення %1 елементів"
+
+msgctxt "@info"
+msgid "Permanently deleting %1 item from %2"
+msgid_plural "Permanently deleting %1 items from %2"
+msgstr[0] "Остаточне видалення %1 елемента з %2"
+msgstr[1] "Остаточне видалення %1 елементів з %2"
+msgstr[2] "Остаточне видалення %1 елементів з %2"
+
+msgctxt "@info"
+msgid "Permanently deleting %1 item"
+msgid_plural "Permanently deleting %1 items"
+msgstr[0] "Остаточне видалення %1 елемента"
+msgstr[1] "Остаточне видалення %1 елементів"
+msgstr[2] "Остаточне видалення %1 елементів"
+
+msgctxt "@info"
+msgid "Working on your files"
+msgstr "Обробка ваших файлів"
+
+msgctxt "@label the trash"
+msgid "Recycle Bin"
+msgstr "Кошик"
+
+msgctxt "@label the home folder"
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@label the whole computer"
+msgid "This PC"
+msgstr "Цей ПК"
+
+msgctxt "@info items left, then their size"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info progress"
+msgid "Paused - %1% complete"
+msgstr "Призупинено — виконано %1%"
+
+msgctxt "@info progress, the copy is over and the drive is still being written"
+msgid "Finishing writing - %1% complete"
+msgstr "Завершення запису — виконано %1%"
+
+msgctxt "@info progress"
+msgid "%1% complete"
+msgstr "Виконано %1%"
+
+msgctxt "@info"
+msgid "Speed: %1"
+msgstr "Швидкість: %1"
+
+msgctxt "@title:window progress of file operations"
+msgid "%1% complete"
+msgstr "Виконано %1%"
+
+msgctxt "@info speed of a copy, %1 is like 112 MB"
+msgid "%1/s"
+msgstr "%1/с"
+
+msgctxt "@info time left"
+msgid "Calculating…"
+msgstr "Обчислення…"
+
+msgctxt "@info time left"
+msgid "A few seconds"
+msgstr "Кілька секунд"
+
+msgctxt "@info time left"
+msgid "About %1 second"
+msgid_plural "About %1 seconds"
+msgstr[0] "Приблизно %1 секунда"
+msgstr[1] "Приблизно %1 секунди"
+msgstr[2] "Приблизно %1 секунд"
+
+msgctxt "@info time left"
+msgid "About %1 minute"
+msgid_plural "About %1 minutes"
+msgstr[0] "Приблизно %1 хвилина"
+msgstr[1] "Приблизно %1 хвилини"
+msgstr[2] "Приблизно %1 хвилин"
+
+msgctxt "@info time left"
+msgid "About %1 hour"
+msgid_plural "About %1 hours"
+msgstr[0] "Приблизно %1 година"
+msgstr[1] "Приблизно %1 години"
+msgstr[2] "Приблизно %1 годин"
+
+msgctxt "@info"
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 година"
+msgstr[1] "%1 години"
+msgstr[2] "%1 годин"
+
+msgctxt "@info"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 хвилина"
+msgstr[1] "%1 хвилини"
+msgstr[2] "%1 хвилин"
+
+msgctxt "@info time left, %1 hours and %2 minutes"
+msgid "About %1 and %2"
+msgstr "Приблизно %1 і %2"
+
+msgctxt "@info %1 is a file name"
+msgid "Deleted %1"
+msgstr "Видалено: %1"
+
+msgctxt "@info"
+msgid "Deleted %1 item"
+msgid_plural "Deleted %1 items"
+msgstr[0] "Видалено %1 елемент"
+msgstr[1] "Видалено %1 елементи"
+msgstr[2] "Видалено %1 елементів"
+
+msgctxt "@action:button"
+msgid "Undo"
+msgstr "Скасувати"
+
+msgctxt "@title:window"
+msgid "Protected archive"
+msgstr "Захищений архів"
+
+msgctxt "@label the archive a password is asked for"
+msgid "Archive:"
+msgstr "Архів:"
+
+msgctxt "@info"
+msgid "Files can't change a protected archive."
+msgstr "«Файли» не можуть змінювати захищений архів."
+
+msgctxt "@label the page with the drives and folders of the computer"
+msgid "This PC"
+msgstr "Цей ПК"
+
+msgctxt "@label Files' start page"
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@label the page with all pictures"
+msgid "Gallery"
+msgstr "Галерея"
+
+msgctxt "@label computers and shared folders on the network"
+msgid "Network"
+msgstr "Мережа"
+
+msgctxt "@label recently used files"
+msgid "Recent"
+msgstr "Нещодавні"
+
+msgctxt "@label a drive with no name"
+msgid "Local Disk"
+msgstr "Локальний диск"
+
+msgctxt "@label a USB stick or disk with no name"
+msgid "USB Drive"
+msgstr "USB-накопичувач"
+
+msgctxt "@label known folder"
+msgid "Desktop"
+msgstr "Робочий стіл"
+
+msgctxt "@label known folder"
+msgid "Documents"
+msgstr "Документи"
+
+msgctxt "@label known folder"
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgctxt "@label known folder"
+msgid "Music"
+msgstr "Музика"
+
+msgctxt "@label known folder"
+msgid "Pictures"
+msgstr "Зображення"
+
+msgctxt "@label known folder"
+msgid "Videos"
+msgstr "Відео"
+
+msgctxt "@label the drive Rift is installed on"
+msgid "Rift"
+msgstr "Rift"
+
+msgctxt "@label phones and cameras plugged into the computer"
+msgid "Phones and cameras"
+msgstr "Телефони та камери"
+
+msgctxt "@label the results of a search"
+msgid "Search results"
+msgstr "Результати пошуку"
+
+msgctxt "@label %1 is the folder searched"
+msgid "Search results in %1"
+msgstr "Результати пошуку в %1"
+
+msgctxt "@action:inmenu"
+msgid "Cut"
+msgstr "Вирізати"
+
+msgctxt "@action:inmenu"
+msgid "Copy"
+msgstr "Копіювати"
+
+msgctxt "@action:inmenu"
+msgid "Paste"
+msgstr "Вставити"
+
+msgctxt "@action:inmenu"
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgctxt "@action:inmenu"
+msgid "Share"
+msgstr "Поділитися"
+
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Видалити"
+
+msgctxt "@action:inmenu"
+msgid "Open"
+msgstr "Відкрити"
+
+msgctxt "@action:inmenu"
+msgid "Open with"
+msgstr "Відкрити за допомогою"
+
+msgctxt "@action:inmenu"
+msgid "Open in new tab"
+msgstr "Відкрити в новій вкладці"
+
+msgctxt "@action:inmenu"
+msgid "Open in new window"
+msgstr "Відкрити в новому вікні"
+
+msgctxt "@action:inmenu"
+msgid "Open file location"
+msgstr "Відкрити розташування файлу"
+
+msgctxt "@action:inmenu"
+msgid "Pin to Quick access"
+msgstr "Закріпити на панелі швидкого доступу"
+
+msgctxt "@action:inmenu"
+msgid "Map network drive…"
+msgstr "Підключити мережевий диск…"
+
+msgctxt "@action:inmenu remove a network drive"
+msgid "Disconnect"
+msgstr "Відключити"
+
+msgctxt "@action:inmenu"
+msgid "Add to Favorites"
+msgstr "Додати до вибраного"
+
+msgctxt "@action:inmenu"
+msgid "Compress to"
+msgstr "Стиснути до"
+
+msgctxt "@action:inmenu compress to"
+msgid "ZIP file"
+msgstr "Файл ZIP"
+
+msgctxt "@action:inmenu compress to"
+msgid "7z file"
+msgstr "Файл 7z"
+
+msgctxt "@action:inmenu compress to"
+msgid "tar.zst file"
+msgstr "Файл tar.zst"
+
+msgctxt "@action:inmenu compress to"
+msgid "Additional options…"
+msgstr "Додаткові параметри…"
+
+msgctxt "@action:inmenu"
+msgid "Extract all…"
+msgstr "Видобути все…"
+
+msgctxt "@action:inmenu"
+msgid "Extract here"
+msgstr "Видобути сюди"
+
+msgctxt "@action:inmenu"
+msgid "Extract to a new folder"
+msgstr "Видобути до нової папки"
+
+msgctxt "@action:inmenu"
+msgid "Set as desktop background"
+msgstr "Зробити фоновим зображенням робочого столу"
+
+msgctxt "@action:inmenu"
+msgid "Rotate right"
+msgstr "Повернути праворуч"
+
+msgctxt "@action:inmenu"
+msgid "Rotate left"
+msgstr "Повернути ліворуч"
+
+msgctxt "@action:inmenu"
+msgid "Copy as path"
+msgstr "Копіювати як шлях"
+
+msgctxt "@action:inmenu"
+msgid "Create shortcut"
+msgstr "Створити ярлик"
+
+msgctxt "@action:inmenu eject a drive or disc"
+msgid "Eject"
+msgstr "Витягти"
+
+msgctxt "@action:inmenu erase a drive and prepare it"
+msgid "Format…"
+msgstr "Форматувати…"
+
+msgctxt "@action:inmenu put back from the Recycle Bin"
+msgid "Restore"
+msgstr "Відновити"
+
+msgctxt "@action:inmenu"
+msgid "Empty Recycle Bin"
+msgstr "Очистити кошик"
+
+msgctxt "@action:inmenu"
+msgid "View"
+msgstr "Вигляд"
+
+msgctxt "@action:inmenu"
+msgid "Sort by"
+msgstr "Сортувати за"
+
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr "Оновити"
+
+msgctxt "@action:inmenu create a new item"
+msgid "New"
+msgstr "Створити"
+
+msgctxt "@action:inmenu"
+msgid "Show more options"
+msgstr "Показати додаткові параметри"
+
+msgctxt "@action:inmenu open with"
+msgid "Choose another app"
+msgstr "Вибрати іншу програму"
+
+msgctxt "@action:inmenu"
+msgid "Open as administrator"
+msgstr "Відкрити від імені адміністратора"
+
+msgctxt "@action:inmenu"
+msgid "Unpin from Quick access"
+msgstr "Відкріпити від панелі швидкого доступу"
+
+msgctxt "@action:inmenu"
+msgid "Remove from Favorites"
+msgstr "Видалити з вибраного"
+
+msgctxt "@action:inmenu group by"
+msgid "(None)"
+msgstr "(Немає)"
+
+msgctxt "@action:inmenu group by"
+msgid "Name"
+msgstr "Ім'я"
+
+msgctxt "@action:inmenu group by"
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgctxt "@action:inmenu group by"
+msgid "Type"
+msgstr "Тип"
+
+msgctxt "@action:inmenu group by"
+msgid "Size"
+msgstr "Розмір"
+
+msgctxt "@item the name of a new shortcut, %1 is the item's name"
+msgid "%1 - Shortcut"
+msgstr "%1 — ярлик"
+
+msgctxt "@item navigation pane"
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@item navigation pane"
+msgid "Gallery"
+msgstr "Галерея"
+
+msgctxt "@item navigation pane"
+msgid "This PC"
+msgstr "Цей ПК"
+
+msgctxt "@item navigation pane"
+msgid "Network"
+msgstr "Мережа"
+
+msgctxt "@item navigation pane"
+msgid "Recycle Bin"
+msgstr "Кошик"
+
+msgctxt "@info:accessible"
+msgid "Navigation pane"
+msgstr "Область навігації"
+
+msgctxt "@action:inmenu"
+msgid "Eject"
+msgstr "Витягти"
+
+msgctxt "@item the system drive"
+msgid "Rift"
+msgstr "Rift"
+
+msgctxt "@item a removable drive with no name"
+msgid "USB Drive"
+msgstr "USB-накопичувач"
+
+msgctxt "@info"
+msgid "Type the folder as \\\\server\\share."
+msgstr "Введіть папку у форматі \\\\сервер\\спільний_ресурс."
+
+msgctxt "@info"
+msgid "Pick a folder inside your home folder."
+msgstr "Виберіть папку у вашій домашній папці."
+
+msgctxt "@info"
+msgid "%1 already has files in it. Pick an empty folder."
+msgstr "У %1 вже є файли. Виберіть порожню папку."
+
+msgctxt "@info"
+msgid "%1 needs a user name and password."
+msgstr "%1 вимагає ім'я користувача та пароль."
+
+msgctxt "@title:window"
+msgid "Map network drive"
+msgstr "Підключення мережевого диска"
+
+msgctxt "@action:button connect the network drive"
+msgid "Finish"
+msgstr "Готово"
+
+msgctxt "@action:button busy connecting"
+msgid "Connecting…"
+msgstr "Підключення…"
+
+msgctxt "@title:window"
+msgid "Choose where the drive goes"
+msgstr "Виберіть розташування диска"
+
+msgctxt "@info"
+msgid "The user name or password for %1 is not right."
+msgstr "Неправильне ім'я користувача або пароль для %1."
+
+msgctxt "@info"
+msgid "%1 has no shared folder with that name."
+msgstr "У %1 немає спільної папки з такою назвою."
+
+msgctxt "@info"
+msgid "Can't reach %1. Check the name and that the computer is on."
+msgstr "Не вдається зв'язатися з %1. Перевірте назву та переконайтеся, що комп'ютер увімкнено."
+
+msgctxt "@info"
+msgid "The drive needs an empty folder of yours, in your home folder."
+msgstr "Для диска потрібна ваша порожня папка у вашій домашній папці."
+
+msgctxt "@info"
+msgid "You aren't allowed to connect network drives."
+msgstr "У вас немає дозволу на підключення мережевих дисків."
+
+msgctxt "@info"
+msgid "Couldn't connect to %1."
+msgstr "Не вдалося підключитися до %1."
+
+msgctxt "@info"
+msgid "Couldn't disconnect %1. Close the files that are open on it, then try again."
+msgstr "Не вдалося відключити %1. Закрийте відкриті на ньому файли та повторіть спробу."
+
+msgctxt "@title notification"
+msgid "Couldn't reconnect all network drives"
+msgstr "Не вдалося повторно підключити всі мережеві диски"
+
+msgctxt "@info notification"
+msgid "%2 isn't connected. Open Files to connect it again."
+msgid_plural "%2 aren't connected. Open Files to connect them again."
+msgstr[0] "%2 не підключено. Відкрийте «Файли», щоб підключити його знову."
+msgstr[1] "%2 не підключені. Відкрийте «Файли», щоб підключити їх знову."
+msgstr[2] "%2 не підключені. Відкрийте «Файли», щоб підключити їх знову."
+
+msgctxt "@title:window"
+msgid "Select an app to open this .%1 file"
+msgstr "Виберіть програму для відкриття цього файлу .%1"
+
+msgctxt "@title:window"
+msgid "Select an app to open this file"
+msgstr "Виберіть програму для відкриття цього файлу"
+
+msgctxt "@action:button"
+msgid "Always"
+msgstr "Завжди"
+
+msgctxt "@action:button"
+msgid "Just once"
+msgstr "Лише один раз"
+
+msgctxt "@title:window"
+msgid "Look for an app on this PC"
+msgstr "Знайти програму на цьому ПК"
+
+msgctxt "@title:window"
+msgid "Folder options"
+msgstr "Параметри папок"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Застосувати"
+
+msgctxt "@title the Home page of Files"
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@title the Gallery page of Files"
+msgid "Gallery"
+msgstr "Галерея"
+
+msgctxt "@title the This PC page of Files"
+msgid "This PC"
+msgstr "Цей ПК"
+
+msgctxt "@title:window"
+msgid "Add a folder to Gallery"
+msgstr "Додати папку до галереї"
+
+msgctxt "@info drive space under its name"
+msgid "%1 free of %2"
+msgstr "Вільно %1 із %2"
+
+msgctxt "@item a shared folder, then the computer it is on"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info a network drive that is not connected right now"
+msgid "Disconnected"
+msgstr "Відключено"
+
+msgctxt "@info a network drive that does not answer"
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgctxt "@info a USB drive that is plugged in but not opened yet"
+msgid "Click to open"
+msgstr "Натисніть, щоб відкрити"
+
+msgctxt "@title section of This PC"
+msgid "Phones and cameras"
+msgstr "Телефони та камери"
+
+msgctxt "@title section of This PC"
+msgid "Network locations"
+msgstr "Мережеві розташування"
+
+msgctxt "@title section of This PC"
+msgid "Computers on the network"
+msgstr "Комп'ютери в мережі"
+
+msgctxt "@title section of This PC"
+msgid "Devices and drives"
+msgstr "Пристрої та диски"
+
+msgctxt "@info"
+msgid "This drive could not be opened."
+msgstr "Цей диск не вдалося відкрити."
+
+msgctxt "@title:window"
+msgid "Confirm Save As"
+msgstr "Підтвердження збереження як"
+
+msgctxt "@info %1 is a file name"
+msgid "%1 already exists. Do you want to replace it?"
+msgstr "%1 вже існує. Замінити його?"
+
+msgctxt "@info"
+msgid "%1 file already exists. Do you want to replace it?"
+msgid_plural "%1 files already exist. Do you want to replace them?"
+msgstr[0] "%1 файл уже існує. Замінити його?"
+msgstr[1] "%1 файли вже існують. Замінити їх?"
+msgstr[2] "%1 файлів уже існують. Замінити їх?"
+
+msgctxt "@action:button replace the file"
+msgid "Yes"
+msgstr "Так"
+
+msgctxt "@action:button keep the file"
+msgid "No"
+msgstr "Ні"
+
+msgctxt "@title:window"
+msgid "Open"
+msgstr "Відкриття"
+
+msgctxt "@title:window"
+msgid "Select folder"
+msgstr "Вибір папки"
+
+msgctxt "@title:window"
+msgid "Save as"
+msgstr "Збереження як"
+
+msgctxt "@info:placeholder"
+msgid "Search this folder"
+msgstr "Пошук у цій папці"
+
+msgctxt "@action:button"
+msgid "New folder"
+msgstr "Створити папку"
+
+msgctxt "@action:button how the files are shown"
+msgid "View"
+msgstr "Вигляд"
+
+msgctxt "@label:textbox"
+msgid "File name:"
+msgstr "Ім'я файлу:"
+
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr "Папка:"
+
+msgctxt "@info"
+msgid "%1 file will be saved in the folder on screen."
+msgid_plural "%1 files will be saved in the folder on screen."
+msgstr[0] "%1 файл буде збережено в папці на екрані."
+msgstr[1] "%1 файли буде збережено в папці на екрані."
+msgstr[2] "%1 файлів буде збережено в папці на екрані."
+
+msgctxt "@label:listbox"
+msgid "Save as type:"
+msgstr "Тип файлу:"
+
+msgctxt "@label:listbox"
+msgid "Type of file:"
+msgstr "Тип файлу:"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Відкрити"
+
+msgctxt "@action:button"
+msgid "Select folder"
+msgstr "Вибрати папку"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Зберегти"
+
+msgctxt "@info"
+msgid "Choose a file on this PC."
+msgstr "Виберіть файл на цьому ПК."
+
+msgctxt "@info %1 is a file name"
+msgid "%1\nFile not found. Check the file name and try again."
+msgstr "%1\nФайл не знайдено. Перевірте ім'я файлу та повторіть спробу."
+
+msgctxt "@info"
+msgid "Choose one file."
+msgstr "Виберіть один файл."
+
+msgctxt "@info"
+msgid "Choose one folder."
+msgstr "Виберіть одну папку."
+
+msgctxt "@info"
+msgid "Choose a folder on this PC."
+msgstr "Виберіть папку на цьому ПК."
+
+msgctxt "@info %1 is a folder name"
+msgid "%1\nFolder not found. Check the name and try again."
+msgstr "%1\nПапку не знайдено. Перевірте назву та повторіть спробу."
+
+msgctxt "@info %1 is a folder"
+msgid "%1\nFolder not found. Check the name and try again."
+msgstr "%1\nПапку не знайдено. Перевірте назву та повторіть спробу."
+
+msgctxt "@title:window"
+msgid "New folder"
+msgstr "Створити папку"
+
+msgctxt "@item:intext the name a new folder starts with"
+msgid "New folder"
+msgstr "Нова папка"
+
+msgctxt "@title the part of the system that shows Open and Save dialogs"
+msgid "File dialogs"
+msgstr "Діалоги файлів"
+
+msgctxt "@info:shell"
+msgid "Ask which app opens these files, then open them."
+msgstr "Запитувати, якою програмою відкривати ці файли, перед їх відкриттям."
+
+msgctxt "@info:shell"
+msgid "Files to open."
+msgstr "Файли для відкриття."
+
+msgctxt "@item:inlistbox a file type and its name patterns"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@item size, then the exact count of bytes"
+msgid "%1 (%2 bytes)"
+msgstr "%1 (%2 байт)"
+
+msgctxt "@item a range of dates"
+msgid "%1 – %2"
+msgstr "%1 – %2"
+
+msgctxt "@label details pane"
+msgid "Type"
+msgstr "Тип"
+
+msgctxt "@label details pane"
+msgid "Size"
+msgstr "Розмір"
+
+msgctxt "@label details pane"
+msgid "Location"
+msgstr "Розташування"
+
+msgctxt "@label details pane"
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgctxt "@label details pane"
+msgid "Date created"
+msgstr "Дата створення"
+
+msgctxt "@label details pane"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "Вибрано %1 елемент"
+msgstr[1] "Вибрано %1 елементи"
+msgstr[2] "Вибрано %1 елементів"
+
+msgctxt "@label details pane, the size of every selected file"
+msgid "Total size"
+msgstr "Загальний розмір"
+
+msgctxt "@item width × height in pixels"
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+msgctxt "@label details pane"
+msgid "Dimensions"
+msgstr "Розміри"
+
+msgctxt "@title details pane"
+msgid "Properties"
+msgstr "Властивості"
+
+msgctxt "@info font sample, a sentence with every letter"
+msgid "The quick brown fox jumps over the lazy dog. 1234567890"
+msgstr "Жебракують філософи при ґанку церкви в Гадячі, ще й шатро їхнє п'яне знаємо. 1234567890"
+
+msgctxt "@info preview pane"
+msgid "Select a file to preview."
+msgstr "Виберіть файл для попереднього перегляду."
+
+msgctxt "@info preview pane"
+msgid "No preview available."
+msgstr "Попередній перегляд недоступний."
+
+msgctxt "@info file size"
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 байт"
+msgstr[1] "%1 байти"
+msgstr[2] "%1 байтів"
+
+msgctxt "@label owner of a file: the person using the computer"
+msgid "You"
+msgstr "Ви"
+
+msgctxt "@label owner of a file: the system"
+msgid "System"
+msgstr "Система"
+
+msgctxt "@info size of a file, then its exact size"
+msgid "%2 (%3 byte)"
+msgid_plural "%2 (%3 bytes)"
+msgstr[0] "%2 (%3 байт)"
+msgstr[1] "%2 (%3 байти)"
+msgstr[2] "%2 (%3 байтів)"
+
+msgctxt "@info what a folder holds, e.g. 12 files, 3 folders"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 файл"
+msgstr[1] "%1 файли"
+msgstr[2] "%1 файлів"
+
+msgctxt "@info"
+msgid "%1 folder"
+msgid_plural "%1 folders"
+msgstr[0] "%1 папка"
+msgstr[1] "%1 папки"
+msgstr[2] "%1 папок"
+
+msgctxt "@info a date then a time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@label size of a picture or video in pixels"
+msgid "Dimensions"
+msgstr "Розміри"
+
+msgctxt "@info width x height"
+msgid "%1 x %2"
+msgstr "%1 × %2"
+
+msgctxt "@info type of a drive"
+msgid "Local Disk"
+msgstr "Локальний диск"
+
+msgctxt "@info type of a folder"
+msgid "File folder"
+msgstr "Папка з файлами"
+
+msgctxt "@info file type, then its extension"
+msgid "%1 (.%2)"
+msgstr "%1 (.%2)"
+
+msgctxt "@info several files chosen"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 елемент"
+msgstr[1] "%1 елементи"
+msgstr[2] "%1 елементів"
+
+msgctxt "@info type of several items"
+msgid "Several types"
+msgstr "Кілька типів"
+
+msgctxt "@info items from different folders"
+msgid "Several locations"
+msgstr "Кілька розташувань"
+
+msgctxt "@info type of a shared folder connected as a drive"
+msgid "Network drive"
+msgstr "Мережевий диск"
+
+msgctxt "@info connected without a user name"
+msgid "Guest"
+msgstr "Гість"
+
+msgctxt "@info type of a computer seen on the network"
+msgid "Computer on the network"
+msgstr "Комп'ютер у мережі"
+
+msgctxt "@info type of a shared folder not connected as a drive"
+msgid "Network location"
+msgstr "Мережеве розташування"
+
+msgctxt "@info"
+msgid "You can't change who can open \"%1\"."
+msgstr "Ви не можете змінювати, хто може відкривати «%1»."
+
+msgctxt "@info"
+msgid "A file name can't be empty or contain /."
+msgstr "Ім'я файлу не може бути порожнім або містити /."
+
+msgctxt "@info"
+msgid "There is already a file named \"%1\" here."
+msgstr "Тут уже є файл з іменем «%1»."
+
+msgctxt "@info"
+msgid "\"%1\" could not be renamed."
+msgstr "Не вдалося перейменувати «%1»."
+
+msgctxt "@info"
+msgid "\"%1\" could not be hidden."
+msgstr "Не вдалося приховати «%1»."
+
+msgctxt "@title:window, %1 is a file name"
+msgid "%1 Properties"
+msgstr "Властивості: %1"
+
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Пароль"
+
+msgctxt "@label archive file name"
+msgid "Name"
+msgstr "Ім'я"
+
+msgctxt "@label the folder an archive is saved in"
+msgid "Save in"
+msgstr "Зберегти в"
+
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr "Огляд…"
+
+msgctxt "@label archive format"
+msgid "Format"
+msgstr "Формат"
+
+msgctxt "@info"
+msgid "RAR archives open in Files but can't be made: the format is closed. 7z packs as tightly."
+msgstr "Архіви RAR відкриваються у «Файлах», але не створюються: формат закритий. 7z стискає так само щільно."
+
+msgctxt "@label compression level"
+msgid "Level"
+msgstr "Рівень"
+
+msgctxt "@item compression level"
+msgid "Fastest"
+msgstr "Найшвидший"
+
+msgctxt "@item compression level"
+msgid "Store"
+msgstr "Без стиснення"
+
+msgctxt "@item compression level"
+msgid "Fast"
+msgstr "Швидкий"
+
+msgctxt "@item compression level"
+msgid "Normal"
+msgstr "Звичайний"
+
+msgctxt "@item compression level"
+msgid "Maximum"
+msgstr "Максимальний"
+
+msgctxt "@item compression level"
+msgid "Ultra"
+msgstr "Ультра"
+
+msgctxt "@label"
+msgid "Password"
+msgstr "Пароль"
+
+msgctxt "@info:placeholder"
+msgid "No password"
+msgstr "Без пароля"
+
+msgctxt "@info:placeholder"
+msgid "tar can't be protected"
+msgstr "tar не можна захистити паролем"
+
+msgctxt "@info:placeholder"
+msgid "Type it again"
+msgstr "Введіть іще раз"
+
+msgctxt "@label"
+msgid "Confirm password"
+msgstr "Підтвердьте пароль"
+
+msgctxt "@option:check"
+msgid "Hide file names too (AES-256)"
+msgstr "Також приховати імена файлів (AES-256)"
+
+msgctxt "@action:button"
+msgid "Advanced options ⌄"
+msgstr "Додаткові параметри ⌄"
+
+msgctxt "@action:button"
+msgid "Fewer options ⌃"
+msgstr "Менше параметрів ⌃"
+
+msgctxt "@label compression of a tar"
+msgid "Compression"
+msgstr "Стиснення"
+
+msgctxt "@label compression method"
+msgid "Method"
+msgstr "Метод"
+
+msgctxt "@label"
+msgid "Dictionary"
+msgstr "Словник"
+
+msgctxt "@label compression word size"
+msgid "Word size"
+msgstr "Розмір слова"
+
+msgctxt "@label"
+msgid "Solid blocks"
+msgstr "Неперервні блоки"
+
+msgctxt "@label processor threads"
+msgid "Threads"
+msgstr "Потоки"
+
+msgctxt "@label"
+msgid "Split into parts"
+msgstr "Розділити на частини"
+
+msgctxt "@item part size"
+msgid "700 MB (CD)"
+msgstr "700 МБ (CD)"
+
+msgctxt "@item no split"
+msgid "Don't split"
+msgstr "Не розділяти"
+
+msgctxt "@item part size"
+msgid "4 GB (FAT32 drive)"
+msgstr "4 ГБ (диск FAT32)"
+
+msgctxt "@item part size"
+msgid "Other size…"
+msgstr "Інший розмір…"
+
+msgctxt "@label what to do with an existing archive"
+msgid "If it exists"
+msgstr "Якщо існує"
+
+msgctxt "@item"
+msgid "Add and replace files"
+msgstr "Додати й замінити файли"
+
+msgctxt "@item"
+msgid "Make a new archive"
+msgstr "Створити новий архів"
+
+msgctxt "@item"
+msgid "Add newer files only"
+msgstr "Додавати лише новіші файли"
+
+msgctxt "@item"
+msgid "Synchronize"
+msgstr "Синхронізувати"
+
+msgctxt "@label zip encryption"
+msgid "Encryption"
+msgstr "Шифрування"
+
+msgctxt "@label size of each part"
+msgid "Part size"
+msgstr "Розмір частини"
+
+msgctxt "@info:placeholder an example part size"
+msgid "250 MB"
+msgstr "250 МБ"
+
+msgctxt "@item zip encryption"
+msgid "ZipCrypto (opens in Windows)"
+msgstr "ZipCrypto (відкривається у Windows)"
+
+msgctxt "@label file name patterns to leave out"
+msgid "Leave out"
+msgstr "Виключити"
+
+msgctxt "@option:check"
+msgid "Delete the files after (to the Recycle Bin)"
+msgstr "Видалити файли після архівування (до кошика)"
+
+msgctxt "@option:check"
+msgid "Keep symbolic links"
+msgstr "Зберігати символічні посилання"
+
+msgctxt "@option:check"
+msgid "Store last opened time"
+msgstr "Зберігати час останнього відкриття"
+
+msgctxt "@option:check"
+msgid "Store creation time"
+msgstr "Зберігати час створення"
+
+msgctxt "@label saved settings"
+msgid "Profile"
+msgstr "Профіль"
+
+msgctxt "@item no saved profile picked"
+msgid "—"
+msgstr "—"
+
+msgctxt "@info:placeholder"
+msgid "Name for these settings"
+msgstr "Назва для цих параметрів"
+
+msgctxt "@label"
+msgid "Profile name"
+msgstr "Назва профілю"
+
+msgctxt "@label"
+msgid "Files will be extracted to this folder:"
+msgstr "Файли буде видобуто до цієї папки:"
+
+msgctxt "@info:placeholder"
+msgid "Folder"
+msgstr "Папка"
+
+msgctxt "@option:check"
+msgid "Show extracted files when complete"
+msgstr "Показати видобуті файли після завершення"
+
+msgctxt "@action:button the menu part of a split button"
+msgid "More options"
+msgstr "Додаткові параметри"
+
+msgctxt "@action:button folders shown in Gallery"
+msgid "Collection"
+msgstr "Колекція"
+
+msgctxt "@action:inmenu add a folder to Gallery"
+msgid "Add a folder…"
+msgstr "Додати папку…"
+
+msgctxt "@info empty Gallery"
+msgid "Pictures and videos you save in Pictures will show here."
+msgstr "Зображення та відео, які ви збережете в папці «Зображення», з'являться тут."
+
+msgctxt "@action:button"
+msgid "Pin to Quick access"
+msgstr "Закріпити на панелі швидкого доступу"
+
+msgctxt "@action:button"
+msgid "Unpin from Quick access"
+msgstr "Відкріпити від панелі швидкого доступу"
+
+msgctxt "@action:button"
+msgid "Open file location"
+msgstr "Відкрити розташування файлу"
+
+msgctxt "@action:button"
+msgid "Add to Favorites"
+msgstr "Додати до вибраного"
+
+msgctxt "@action:button"
+msgid "Remove from Favorites"
+msgstr "Видалити з вибраного"
+
+msgctxt "@title:group files to go back to"
+msgid "Continue"
+msgstr "Продовжити"
+
+msgctxt "@title:group"
+msgid "Quick access"
+msgstr "Швидкий доступ"
+
+msgctxt "@action:button"
+msgid "Show less"
+msgstr "Показати менше"
+
+msgctxt "@action:button"
+msgid "Show more"
+msgstr "Показати більше"
+
+msgctxt "@info"
+msgid "Pin folders here to get to them quickly."
+msgstr "Закріпіть тут папки для швидкого переходу до них."
+
+msgctxt "@title:tab"
+msgid "Recent"
+msgstr "Нещодавні"
+
+msgctxt "@title:tab"
+msgid "Favorites"
+msgstr "Вибране"
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Ім'я"
+
+msgctxt "@title:column"
+msgid "Date accessed"
+msgstr "Дата доступу"
+
+msgctxt "@title:column"
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgctxt "@title:column"
+msgid "Location"
+msgstr "Розташування"
+
+msgctxt "@info"
+msgid "Files you open will show here."
+msgstr "Файли, які ви відкриваєте, з'являться тут."
+
+msgctxt "@info"
+msgid "Files you add to Favorites will show here."
+msgstr "Файли, які ви додаєте до вибраного, з'являться тут."
+
+msgctxt "@info"
+msgid "The destination already has a folder named \"%1\"."
+msgstr "У місці призначення вже є папка з назвою «%1»."
+
+msgctxt "@info"
+msgid "The source and destination file names are the same."
+msgstr "Вихідне та цільове імена файлу однакові."
+
+msgctxt "@info"
+msgid "The destination already has a file named \"%1\"."
+msgstr "У місці призначення вже є файл з іменем «%1»."
+
+msgctxt "@info"
+msgid "If files in it have the same names, you'll be asked about each of them. Merge the folders?"
+msgstr "Якщо файли в ній мають однакові імена, система запитає про кожен із них. Об'єднати папки?"
+
+msgctxt "@info"
+msgid "Files go into the folder that is already there"
+msgstr "Файли потраплять до папки, яка вже там є"
+
+msgctxt "@action:button"
+msgid "Merge the folders"
+msgstr "Об'єднати папки"
+
+msgctxt "@info"
+msgid "Leave both folders as they are"
+msgstr "Залишити обидві папки як є"
+
+msgctxt "@action:button"
+msgid "Skip this folder"
+msgstr "Пропустити цю папку"
+
+msgctxt "@action:button"
+msgid "Replace the file in the destination"
+msgstr "Замінити файл у місці призначення"
+
+msgctxt "@info"
+msgid "Leave the file in the destination as it is"
+msgstr "Залишити файл у місці призначення без змін"
+
+msgctxt "@action:button"
+msgid "Skip this file"
+msgstr "Пропустити цей файл"
+
+msgctxt "@info"
+msgid "Choose which files to keep"
+msgstr "Виберіть, які файли залишити"
+
+msgctxt "@action:button"
+msgid "Compare info for both files"
+msgstr "Порівняти відомості для обох файлів"
+
+msgctxt "@title:column"
+msgid "Files from %1"
+msgstr "Файли з %1"
+
+msgctxt "@title:column"
+msgid "Files to copy"
+msgstr "Файли для копіювання"
+
+msgctxt "@title:column"
+msgid "Files already in %1"
+msgstr "Файли, що вже є в %1"
+
+msgctxt "@title:column"
+msgid "Files already there"
+msgstr "Файли, що вже є там"
+
+msgctxt "@info"
+msgid "Newer"
+msgstr "Новіший"
+
+msgctxt "@option:check"
+msgid "Do this for all current items"
+msgstr "Виконати це для всіх поточних елементів"
+
+msgctxt "@label"
+msgid "Type: %1"
+msgstr "Тип: %1"
+
+msgctxt "@label"
+msgid "Size: %1"
+msgstr "Розмір: %1"
+
+msgctxt "@label"
+msgid "Date modified: %1"
+msgstr "Дата зміни: %1"
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Пауза"
+
+msgctxt "@action:button"
+msgid "Resume"
+msgstr "Продовжити"
+
+msgctxt "@label"
+msgid "Name:"
+msgstr "Ім'я:"
+
+msgctxt "@label"
+msgid "Time remaining:"
+msgstr "Залишилося часу:"
+
+msgctxt "@label"
+msgid "Items remaining:"
+msgstr "Залишилося елементів:"
+
+msgctxt "@info"
+msgid "The files are being written to the drive. Don't remove it until this is done."
+msgstr "Файли записуються на диск. Не виймайте його до завершення."
+
+msgctxt "@action:button"
+msgid "Fewer details"
+msgstr "Менше подробиць"
+
+msgctxt "@action:button"
+msgid "More details"
+msgstr "Детальніше"
+
+msgctxt "@info"
+msgid "Pick the shared folder and where it shows up. You'll find it in This PC and in the navigation pane."
+msgstr "Виберіть спільну папку та місце її відображення. Ви знайдете її в розділі «Цей ПК» та в області навігації."
+
+msgctxt "@label shared folder on another computer"
+msgid "Folder:"
+msgstr "Папка:"
+
+msgctxt "@info:placeholder a shared folder"
+msgid "\\\\server\\share"
+msgstr "\\\\сервер\\спільний_ресурс"
+
+msgctxt "@info example of a shared folder"
+msgid "Example: \\\\server\\share"
+msgstr "Приклад: \\\\сервер\\спільний_ресурс"
+
+msgctxt "@label name of the drive"
+msgid "Name:"
+msgstr "Назва:"
+
+msgctxt "@label where the drive shows up"
+msgid "Location:"
+msgstr "Розташування:"
+
+msgctxt "@action:button pick another folder"
+msgid "Browse…"
+msgstr "Огляд…"
+
+msgctxt "@option:check"
+msgid "Reconnect at sign-in"
+msgstr "Відновлювати підключення під час входу"
+
+msgctxt "@option:check"
+msgid "Connect using different credentials"
+msgstr "Підключатися з іншими обліковими даними"
+
+msgctxt "@label"
+msgid "User name:"
+msgstr "Ім'я користувача:"
+
+msgctxt "@info:placeholder"
+msgid "name or DOMAIN\\name"
+msgstr "ім'я або ДОМЕН\\ім'я"
+
+msgctxt "@label"
+msgid "Password:"
+msgstr "Пароль:"
+
+msgctxt "@option:check keep the password in the wallet"
+msgid "Remember my credentials"
+msgstr "Запам'ятати мої облікові дані"
+
+msgctxt "@title:group"
+msgid "Apps on this PC"
+msgstr "Програми на цьому ПК"
+
+msgctxt "@title:group"
+msgid "Recommended apps"
+msgstr "Рекомендовані програми"
+
+msgctxt "@info"
+msgid "No app on this PC opens this kind of file."
+msgstr "Жодна програма на цьому ПК не відкриває цей тип файлів."
+
+msgctxt "@title:group"
+msgid "More apps"
+msgstr "Інші програми"
+
+msgctxt "@info the app now used for this type"
+msgid "Current default"
+msgstr "Поточна типова"
+
+msgctxt "@action:button"
+msgid "Look for an app on this PC"
+msgstr "Знайти програму на цьому ПК"
+
+msgctxt "@action:button"
+msgid "Find an app in the Store"
+msgstr "Знайти програму в магазині"
+
+msgctxt "@title:tab"
+msgid "General"
+msgstr "Загальні"
+
+msgctxt "@title:tab"
+msgid "Search"
+msgstr "Пошук"
+
+msgctxt "@title:tab"
+msgid "View"
+msgstr "Вигляд"
+
+msgctxt "@title:group"
+msgid "Open Files to"
+msgstr "Відкривати «Файли» в"
+
+msgctxt "@option:radio"
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@option:radio"
+msgid "This PC"
+msgstr "Цей ПК"
+
+msgctxt "@title:group"
+msgid "Browse folders"
+msgstr "Огляд папок"
+
+msgctxt "@option:radio"
+msgid "Open each folder in the same window"
+msgstr "Відкривати кожну папку в тому самому вікні"
+
+msgctxt "@option:radio"
+msgid "Open each folder in its own window"
+msgstr "Відкривати кожну папку в окремому вікні"
+
+msgctxt "@title:group"
+msgid "Click items as follows"
+msgstr "Клацання елементів"
+
+msgctxt "@option:radio"
+msgid "Single-click to open an item (point to select)"
+msgstr "Відкривати одинарним клацанням (виділяти наведенням)"
+
+msgctxt "@option:radio"
+msgid "Double-click to open an item (single-click to select)"
+msgstr "Відкривати подвійним клацанням (виділяти одинарним)"
+
+msgctxt "@title:group"
+msgid "Privacy"
+msgstr "Конфіденційність"
+
+msgctxt "@option:check"
+msgid "Show recently used files"
+msgstr "Показувати нещодавно використані файли"
+
+msgctxt "@option:check"
+msgid "Show frequently used folders"
+msgstr "Показувати часто використовувані папки"
+
+msgctxt "@option:check"
+msgid "Show files from Favorites"
+msgstr "Показувати файли з вибраного"
+
+msgctxt "@label"
+msgid "Clear Files history"
+msgstr "Очистити журнал «Файлів»"
+
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Очистити"
+
+msgctxt "@info the history is gone"
+msgid "Cleared"
+msgstr "Очищено"
+
+msgctxt "@action:button"
+msgid "Restore defaults"
+msgstr "Відновити типові"
+
+msgctxt "@title:group"
+msgid "Folder views"
+msgstr "Подання папок"
+
+msgctxt "@info"
+msgid "Folders you changed keep their own view. Reset folders to give them all the default view again."
+msgstr "Папки, вигляд яких ви змінили, зберігають власні параметри. Скиньте папки, щоб знову застосувати до всіх типовий вигляд."
+
+msgctxt "@action:button"
+msgid "Reset folders"
+msgstr "Скинути вигляд папок"
+
+msgctxt "@info the folders were reset"
+msgid "Folders reset"
+msgstr "Папки скинуто"
+
+msgctxt "@title:group"
+msgid "Advanced settings"
+msgstr "Додаткові параметри"
+
+msgctxt "@option:check"
+msgid "Always show icons, never thumbnails"
+msgstr "Завжди показувати піктограми, ніколи не показувати ескізи"
+
+msgctxt "@option:check"
+msgid "Show hidden files and folders"
+msgstr "Показувати приховані файли й папки"
+
+msgctxt "@option:check"
+msgid "Hide extensions for known file types"
+msgstr "Приховувати розширення для відомих типів файлів"
+
+msgctxt "@option:check"
+msgid "Show status bar"
+msgstr "Показувати рядок стану"
+
+msgctxt "@option:check"
+msgid "Decrease space between items (compact view)"
+msgstr "Зменшити відстань між елементами (компактний вигляд)"
+
+msgctxt "@option:check"
+msgid "Use check boxes to select items"
+msgstr "Використовувати прапорці для виділення елементів"
+
+msgctxt "@title:group"
+msgid "Navigation pane"
+msgstr "Область навігації"
+
+msgctxt "@option:check"
+msgid "Show all folders"
+msgstr "Показувати всі папки"
+
+msgctxt "@option:check"
+msgid "Expand to open folder"
+msgstr "Розгортати до відкритої папки"
+
+msgctxt "@title:group"
+msgid "When searching"
+msgstr "Під час пошуку"
+
+msgctxt "@option:check"
+msgid "Search file contents as well as names"
+msgstr "Шукати також у вмісті файлів, а не лише в іменах"
+
+msgctxt "@info"
+msgid "Searches take longer to get ready when file contents are included."
+msgstr "Підготовка пошуку триває довше, якщо включено вміст файлів."
+
+msgctxt "@action:button"
+msgid "Search settings"
+msgstr "Параметри пошуку"
+
+msgctxt "@title:tab"
+msgid "Security"
+msgstr "Безпека"
+
+msgctxt "@title:tab"
+msgid "Details"
+msgstr "Подробиці"
+
+msgctxt "@label"
+msgid "Name"
+msgstr "Ім'я"
+
+msgctxt "@label"
+msgid "Opens with:"
+msgstr "Відкривати за допомогою:"
+
+msgctxt "@info no app opens this file"
+msgid "No app chosen"
+msgstr "Програму не вибрано"
+
+msgctxt "@action:button choose the app that opens a file"
+msgid "Change…"
+msgstr "Змінити…"
+
+msgctxt "@label"
+msgid "Location:"
+msgstr "Розташування:"
+
+msgctxt "@label"
+msgid "Size:"
+msgstr "Розмір:"
+
+msgctxt "@info still counting"
+msgid "Counting…"
+msgstr "Підрахунок…"
+
+msgctxt "@label"
+msgid "Size on disk:"
+msgstr "На диску:"
+
+msgctxt "@label"
+msgid "Contains:"
+msgstr "Містить:"
+
+msgctxt "@label"
+msgid "Created:"
+msgstr "Створено:"
+
+msgctxt "@label"
+msgid "Modified:"
+msgstr "Змінено:"
+
+msgctxt "@label"
+msgid "Accessed:"
+msgstr "Відкрито:"
+
+msgctxt "@label"
+msgid "Attributes:"
+msgstr "Атрибути:"
+
+msgctxt "@option:check file attribute"
+msgid "Read-only"
+msgstr "Лише для читання"
+
+msgctxt "@option:check file attribute"
+msgid "Hidden"
+msgstr "Прихований"
+
+msgctxt "@label"
+msgid "File system:"
+msgstr "Файлова система:"
+
+msgctxt "@label computer a share is on"
+msgid "Computer:"
+msgstr "Комп'ютер:"
+
+msgctxt "@label network protocol"
+msgid "Connected through:"
+msgstr "Підключено через:"
+
+msgctxt "@label user name used for a share"
+msgid "Signed in as:"
+msgstr "Вхід виконано як:"
+
+msgctxt "@label folder a network drive is in"
+msgid "Shown in:"
+msgstr "Показано в:"
+
+msgctxt "@label drive space"
+msgid "Used space:"
+msgstr "Зайнято:"
+
+msgctxt "@label drive space"
+msgid "Free space:"
+msgstr "Вільно:"
+
+msgctxt "@label drive space"
+msgid "Capacity:"
+msgstr "Місткість:"
+
+msgctxt "@info"
+msgid "Free up space by removing temporary files, old updates and restore points you no longer need."
+msgstr "Звільніть місце, видаливши тимчасові файли, старі оновлення та точки відновлення, які вам більше не потрібні."
+
+msgctxt "@action:button free up space on a drive"
+msgid "Clean up"
+msgstr "Очистити"
+
+msgctxt "@label"
+msgid "Owner:"
+msgstr "Власник:"
+
+msgctxt "@label"
+msgid "Group:"
+msgstr "Група:"
+
+msgctxt "@title"
+msgid "Who can open this folder"
+msgstr "Хто може відкривати цю папку"
+
+msgctxt "@title"
+msgid "Who can open this file"
+msgstr "Хто може відкривати цей файл"
+
+msgctxt "@label permission for the owner"
+msgid "Owner (%1)"
+msgstr "Власник (%1)"
+
+msgctxt "@label permission for the group"
+msgid "Group (%1)"
+msgstr "Група (%1)"
+
+msgctxt "@label permission for everyone else"
+msgid "Everyone else"
+msgstr "Усі інші"
+
+msgctxt "@option permission"
+msgid "None"
+msgstr "Немає"
+
+msgctxt "@option permission"
+msgid "Read"
+msgstr "Читання"
+
+msgctxt "@option permission"
+msgid "Read and write"
+msgstr "Читання та запис"
+
+msgctxt "@info"
+msgid "Only the owner can change who can open this."
+msgstr "Лише власник може змінювати, хто може це відкривати."
+
+msgctxt "@action:button the full permissions dialog"
+msgid "Advanced settings…"
+msgstr "Додаткові параметри…"
+
+msgctxt "@title the targets of the share flyout"
+msgid "Share with"
+msgstr "Поділитися з"
+
+msgctxt "@action:button every share target, in a list"
+msgid "More options"
+msgstr "Додаткові параметри"
+
+msgctxt "@action:button back to the share row"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "@title every share target"
+msgid "More options"
+msgstr "Додаткові параметри"
+
+msgctxt "@info %1 is the reason"
+msgid "Couldn't share. %1"
+msgstr "Не вдалося поділитися. %1"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "@info This PC with no drive"
+msgid "No drives found."
+msgstr "Дисків не знайдено."
+
+msgctxt "@label"
+msgid "Recent searches"
+msgstr "Нещодавні пошукові запити"
+
+msgctxt "@title"
+msgid "Recent searches"
+msgstr "Нещодавні пошукові запити"
+
+msgctxt "@action:inmenu"
+msgid "Clear search history"
+msgstr "Очистити історію пошуку"
+
+msgctxt "@label the search box"
+msgid "Search"
+msgstr "Пошук"
+
+msgctxt "@action:button the search options menu"
+msgid "Search options"
+msgstr "Параметри пошуку"
+
+msgctxt "@action:button"
+msgid "Close search"
+msgstr "Закрити пошук"
+
+msgctxt "@title:menu"
+msgid "Search options"
+msgstr "Параметри пошуку"
+
+msgctxt "@title:menu"
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgctxt "@action:inmenu date modified"
+msgid "Any time"
+msgstr "Будь-коли"
+
+msgctxt "@action:inmenu date modified"
+msgid "Today"
+msgstr "Сьогодні"
+
+msgctxt "@action:inmenu date modified"
+msgid "Yesterday"
+msgstr "Учора"
+
+msgctxt "@action:inmenu date modified"
+msgid "This week"
+msgstr "Цього тижня"
+
+msgctxt "@action:inmenu date modified"
+msgid "Last week"
+msgstr "Минулого тижня"
+
+msgctxt "@action:inmenu date modified"
+msgid "This month"
+msgstr "Цього місяця"
+
+msgctxt "@action:inmenu date modified"
+msgid "Last month"
+msgstr "Минулого місяця"
+
+msgctxt "@action:inmenu date modified"
+msgid "This year"
+msgstr "Цього року"
+
+msgctxt "@action:inmenu date modified"
+msgid "Last year"
+msgstr "Минулого року"
+
+msgctxt "@title:menu file kind"
+msgid "Kind"
+msgstr "Тип"
+
+msgctxt "@action:inmenu file kind"
+msgid "Any kind"
+msgstr "Будь-який тип"
+
+msgctxt "@action:inmenu file kind"
+msgid "Folder"
+msgstr "Папка"
+
+msgctxt "@action:inmenu file kind"
+msgid "Document"
+msgstr "Документ"
+
+msgctxt "@action:inmenu file kind"
+msgid "Picture"
+msgstr "Зображення"
+
+msgctxt "@action:inmenu file kind"
+msgid "Music"
+msgstr "Музика"
+
+msgctxt "@action:inmenu file kind"
+msgid "Video"
+msgstr "Відео"
+
+msgctxt "@action:inmenu file kind"
+msgid "Compressed folder"
+msgstr "Стиснена папка"
+
+msgctxt "@title:menu file size"
+msgid "Size"
+msgstr "Розмір"
+
+msgctxt "@action:inmenu file size"
+msgid "Any size"
+msgstr "Будь-який розмір"
+
+msgctxt "@action:inmenu file size"
+msgid "Empty (0 KB)"
+msgstr "Порожній (0 КБ)"
+
+msgctxt "@action:inmenu file size"
+msgid "Tiny (0 – 16 KB)"
+msgstr "Крихітний (0 – 16 КБ)"
+
+msgctxt "@action:inmenu file size"
+msgid "Small (16 KB – 1 MB)"
+msgstr "Малий (16 КБ – 1 МБ)"
+
+msgctxt "@action:inmenu file size"
+msgid "Medium (1 – 128 MB)"
+msgstr "Середній (1 – 128 МБ)"
+
+msgctxt "@action:inmenu file size"
+msgid "Large (128 MB – 1 GB)"
+msgstr "Великий (128 МБ – 1 ГБ)"
+
+msgctxt "@action:inmenu file size"
+msgid "Huge (1 – 4 GB)"
+msgstr "Величезний (1 – 4 ГБ)"
+
+msgctxt "@action:inmenu file size"
+msgid "Gigantic (> 4 GB)"
+msgstr "Гігантський (> 4 ГБ)"
+
+msgctxt "@action:inmenu"
+msgid "Search file contents"
+msgstr "Шукати у вмісті файлів"
+
+msgctxt "@action:inmenu where to search"
+msgid "Current folder"
+msgstr "Поточна папка"
+
+msgctxt "@action:inmenu where to search"
+msgid "All subfolders"
+msgstr "Усі підпапки"
+
+msgctxt "@info:placeholder the search box"
+msgid "Search"
+msgstr "Пошук"
+
+msgctxt "@info:placeholder the search box, %1 is the folder"
+msgid "Search %1"
+msgstr "Пошук у %1"
+
+msgctxt "@info"
+msgid "Sharing isn't available right now."
+msgstr "Спільний доступ зараз недоступний."
+
+msgctxt "@info the files being shared"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 елемент"
+msgstr[1] "%1 елементи"
+msgstr[2] "%1 елементів"
+
+msgctxt "@action:button share target: copy the files"
+msgid "Copy"
+msgstr "Копіювати"
+
+msgctxt "@action:button share target: copy the address of network files"
+msgid "Copy link"
+msgstr "Копіювати посилання"
+
+msgctxt "@action:button share target: a phone or computer paired with this one"
+msgid "Nearby devices"
+msgstr "Пристрої поблизу"
+
+msgctxt "@action:button share target"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@action:button share target: the mail app"
+msgid "Email"
+msgstr "Електронна пошта"
+
+msgctxt "@action:button share target: save a copy somewhere else"
+msgid "Save a copy"
+msgstr "Зберегти копію"
+
+msgctxt "@action:button share target"
+msgid "QR code"
+msgstr "QR-код"
+
+msgctxt "@info:tooltip"
+msgid "Close tab (Ctrl+W)"
+msgstr "Закрити вкладку (Ctrl+W)"
+
+msgctxt "@action:button"
+msgid "Close tab"
+msgstr "Закрити вкладку"
+
+msgctxt "@action:inmenu"
+msgid "Close tab"
+msgstr "Закрити вкладку"
+
+msgctxt "@action:inmenu"
+msgid "Close other tabs"
+msgstr "Закрити інші вкладки"
+
+msgctxt "@action:inmenu"
+msgid "Close tabs to the right"
+msgstr "Закрити вкладки праворуч"
+
+msgctxt "@action:inmenu"
+msgid "Duplicate tab"
+msgstr "Дублювати вкладку"
+
+msgctxt "@action:inmenu"
+msgid "Move tab to new window"
+msgstr "Перемістити вкладку в нове вікно"
+
+msgctxt "@action:button"
+msgid "New tab"
+msgstr "Нова вкладка"
+
+msgctxt "@info:tooltip"
+msgid "New tab (Ctrl+T)"
+msgstr "Нова вкладка (Ctrl+T)"
+
+msgctxt "@action:button"
+msgid "Minimize"
+msgstr "Згорнути"
+
+msgctxt "@action:button"
+msgid "Maximize"
+msgstr "Розгорнути"
+
+msgctxt "@action:button"
+msgid "Restore down"
+msgstr "Відновити"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Закрити"
+
+msgctxt "@item file size in whole kilobytes"
+msgid "%1 KB"
+msgstr "%1 КБ"
+
+msgctxt "@item file type"
+msgid "File folder"
+msgstr "Папка з файлами"
+
+msgctxt "@item file type"
+msgid "Text document"
+msgstr "Текстовий документ"
+
+msgctxt "@item file type"
+msgid "Log file"
+msgstr "Файл журналу"
+
+msgctxt "@item file type"
+msgid "Markdown file"
+msgstr "Файл Markdown"
+
+msgctxt "@item file type"
+msgid "CSV file"
+msgstr "Файл CSV"
+
+msgctxt "@item file type"
+msgid "HTML document"
+msgstr "Документ HTML"
+
+msgctxt "@item file type"
+msgid "CSS file"
+msgstr "Файл CSS"
+
+msgctxt "@item file type"
+msgid "JavaScript file"
+msgstr "Файл JavaScript"
+
+msgctxt "@item file type"
+msgid "JSON file"
+msgstr "Файл JSON"
+
+msgctxt "@item file type"
+msgid "XML document"
+msgstr "Документ XML"
+
+msgctxt "@item file type"
+msgid "YAML file"
+msgstr "Файл YAML"
+
+msgctxt "@item file type"
+msgid "Python file"
+msgstr "Файл Python"
+
+msgctxt "@item file type"
+msgid "C source file"
+msgstr "Файл вихідного коду C"
+
+msgctxt "@item file type"
+msgid "C++ source file"
+msgstr "Файл вихідного коду C++"
+
+msgctxt "@item file type"
+msgid "C header file"
+msgstr "Заголовний файл C"
+
+msgctxt "@item file type"
+msgid "C++ header file"
+msgstr "Заголовний файл C++"
+
+msgctxt "@item file type"
+msgid "Rich text document"
+msgstr "Документ RTF"
+
+msgctxt "@item file type"
+msgid "Calendar file"
+msgstr "Файл календаря"
+
+msgctxt "@item file type"
+msgid "Contact file"
+msgstr "Файл контакту"
+
+msgctxt "@item file type"
+msgid "PNG file"
+msgstr "Файл PNG"
+
+msgctxt "@item file type"
+msgid "JPG file"
+msgstr "Файл JPG"
+
+msgctxt "@item file type"
+msgid "GIF file"
+msgstr "Файл GIF"
+
+msgctxt "@item file type"
+msgid "Bitmap image"
+msgstr "Растрове зображення BMP"
+
+msgctxt "@item file type"
+msgid "WEBP file"
+msgstr "Файл WEBP"
+
+msgctxt "@item file type"
+msgid "AVIF file"
+msgstr "Файл AVIF"
+
+msgctxt "@item file type"
+msgid "HEIC file"
+msgstr "Файл HEIC"
+
+msgctxt "@item file type"
+msgid "TIFF file"
+msgstr "Файл TIFF"
+
+msgctxt "@item file type"
+msgid "SVG document"
+msgstr "Документ SVG"
+
+msgctxt "@item file type"
+msgid "Icon"
+msgstr "Піктограма"
+
+msgctxt "@item file type"
+msgid "PSD file"
+msgstr "Файл PSD"
+
+msgctxt "@item file type"
+msgid "MP3 file"
+msgstr "Файл MP3"
+
+msgctxt "@item file type"
+msgid "FLAC file"
+msgstr "Файл FLAC"
+
+msgctxt "@item file type"
+msgid "WAV file"
+msgstr "Файл WAV"
+
+msgctxt "@item file type"
+msgid "OGG file"
+msgstr "Файл OGG"
+
+msgctxt "@item file type"
+msgid "OPUS file"
+msgstr "Файл OPUS"
+
+msgctxt "@item file type"
+msgid "M4A file"
+msgstr "Файл M4A"
+
+msgctxt "@item file type"
+msgid "AAC file"
+msgstr "Файл AAC"
+
+msgctxt "@item file type"
+msgid "MP4 file"
+msgstr "Файл MP4"
+
+msgctxt "@item file type"
+msgid "MKV file"
+msgstr "Файл MKV"
+
+msgctxt "@item file type"
+msgid "WEBM file"
+msgstr "Файл WEBM"
+
+msgctxt "@item file type"
+msgid "MOV file"
+msgstr "Файл MOV"
+
+msgctxt "@item file type"
+msgid "AVI file"
+msgstr "Файл AVI"
+
+msgctxt "@item file type"
+msgid "PDF document"
+msgstr "Документ PDF"
+
+msgctxt "@item file type"
+msgid "EPUB book"
+msgstr "Книга EPUB"
+
+msgctxt "@item file type"
+msgid "Word document"
+msgstr "Документ Word"
+
+msgctxt "@item file type"
+msgid "Word 97-2003 document"
+msgstr "Документ Word 97–2003"
+
+msgctxt "@item file type"
+msgid "Excel worksheet"
+msgstr "Аркуш Excel"
+
+msgctxt "@item file type"
+msgid "Excel 97-2003 worksheet"
+msgstr "Аркуш Excel 97–2003"
+
+msgctxt "@item file type"
+msgid "PowerPoint presentation"
+msgstr "Презентація PowerPoint"
+
+msgctxt "@item file type"
+msgid "PowerPoint 97-2003 presentation"
+msgstr "Презентація PowerPoint 97–2003"
+
+msgctxt "@item file type"
+msgid "OpenDocument text"
+msgstr "Текст OpenDocument"
+
+msgctxt "@item file type"
+msgid "OpenDocument spreadsheet"
+msgstr "Електронна таблиця OpenDocument"
+
+msgctxt "@item file type"
+msgid "OpenDocument presentation"
+msgstr "Презентація OpenDocument"
+
+msgctxt "@item file type"
+msgid "Compressed (zipped) folder"
+msgstr "Стиснена папка (ZIP)"
+
+msgctxt "@item file type"
+msgid "7Z archive"
+msgstr "Архів 7Z"
+
+msgctxt "@item file type"
+msgid "RAR archive"
+msgstr "Архів RAR"
+
+msgctxt "@item file type"
+msgid "TAR archive"
+msgstr "Архів TAR"
+
+msgctxt "@item file type"
+msgid "TAR.GZ archive"
+msgstr "Архів TAR.GZ"
+
+msgctxt "@item file type"
+msgid "TAR.XZ archive"
+msgstr "Архів TAR.XZ"
+
+msgctxt "@item file type"
+msgid "TAR.BZ2 archive"
+msgstr "Архів TAR.BZ2"
+
+msgctxt "@item file type"
+msgid "TAR.ZST archive"
+msgstr "Архів TAR.ZST"
+
+msgctxt "@item file type"
+msgid "GZ archive"
+msgstr "Архів GZ"
+
+msgctxt "@item file type"
+msgid "Disc image file"
+msgstr "Файл образу диска"
+
+msgctxt "@item file type"
+msgid "Application"
+msgstr "Програма"
+
+msgctxt "@item file type"
+msgid "Windows Installer package"
+msgstr "Пакет інсталятора Windows"
+
+msgctxt "@item file type"
+msgid "Application extension"
+msgstr "Розширення програми"
+
+msgctxt "@item file type"
+msgid "Windows batch file"
+msgstr "Пакетний файл Windows"
+
+msgctxt "@item file type"
+msgid "Shell script"
+msgstr "Сценарій оболонки"
+
+msgctxt "@item file type"
+msgid "Shortcut"
+msgstr "Ярлик"
+
+msgctxt "@item file type"
+msgid "Software package"
+msgstr "Пакет програмного забезпечення"
+
+msgctxt "@item file type"
+msgid "JAR file"
+msgstr "Файл JAR"
+
+msgctxt "@item file type"
+msgid "SQLite database"
+msgstr "База даних SQLite"
+
+msgctxt "@item file type"
+msgid "TrueType font file"
+msgstr "Файл шрифту TrueType"
+
+msgctxt "@item file type"
+msgid "OpenType font file"
+msgstr "Файл шрифту OpenType"
+
+msgctxt "@item file type"
+msgid "Web font file"
+msgstr "Файл вебшрифту"
+
+msgctxt "@info:tooltip a command and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info:tooltip the menu part of a split button"
+msgid "More options"
+msgstr "Додаткові параметри"
+
+msgctxt "@info accessible text of a drive usage bar"
+msgid "%1 % used"
+msgstr "Використано %1 %"
+
+msgctxt "@title:group date"
+msgid "Today"
+msgstr "Сьогодні"
+
+msgctxt "@title:group date"
+msgid "Yesterday"
+msgstr "Учора"
+
+msgctxt "@title:group date"
+msgid "Earlier this week"
+msgstr "Раніше цього тижня"
+
+msgctxt "@title:group date"
+msgid "Last week"
+msgstr "Минулого тижня"
+
+msgctxt "@title:group date"
+msgid "Earlier this month"
+msgstr "Раніше цього місяця"
+
+msgctxt "@title:group date"
+msgid "Last month"
+msgstr "Минулого місяця"
+
+msgctxt "@title:group date"
+msgid "Earlier this year"
+msgstr "Раніше цього року"
+
+msgctxt "@title:group date"
+msgid "A long time ago"
+msgstr "Дуже давно"
+
+msgctxt "@title:group date"
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgctxt "@title:group date"
+msgid "Later this week"
+msgstr "Пізніше цього тижня"
+
+msgctxt "@title:group date"
+msgid "Next week"
+msgstr "Наступного тижня"
+
+msgctxt "@title:group date"
+msgid "Later this month"
+msgstr "Пізніше цього місяця"
+
+msgctxt "@title:group date"
+msgid "Next month"
+msgstr "Наступного місяця"
+
+msgctxt "@title:group date"
+msgid "Later this year"
+msgstr "Пізніше цього року"
+
+msgctxt "@title:group date"
+msgid "A long time from now"
+msgstr "У далекому майбутньому"
+
+msgctxt "@action:button status bar"
+msgid "Details"
+msgstr "Відомості"
+
+msgctxt "@action:button status bar"
+msgid "Large icons"
+msgstr "Великі піктограми"
+
+msgctxt "@info:status"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 елемент"
+msgstr[1] "%1 елементи"
+msgstr[2] "%1 елементів"
+
+msgctxt "@info:status"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "Вибрано %1 елемент"
+msgstr[1] "Вибрано %1 елементи"
+msgstr[2] "Вибрано %1 елементів"
+
+msgctxt "@info:status size of empty files"
+msgid "0 bytes"
+msgstr "0 байтів"
+
+msgctxt "@info:status %1 is '3 items selected', %2 a size"
+msgid "%1  %2"
+msgstr "%1  %2"
+
+msgid "No items match your search."
+msgstr "Жоден елемент не відповідає вашому запиту."
+
+msgid "This folder is empty."
+msgstr "Ця папка порожня."

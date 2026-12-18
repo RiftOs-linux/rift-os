@@ -1,0 +1,259 @@
+#!/bin/sh
+# The two versions of Plasma one account can sign in to: Rift's, and KDE
+# Plasma as KDE ships it ("standard"). Both read the same ~/.config, so the
+# files that give a desktop its shape and look -- taskbar, colours,
+# shortcuts, the updates already run on them -- are kept one set per
+# version: the set of the version left is moved, whole, into
+# ~/.local/share/rift/desktops/<version>, and the other one's comes back.
+#
+#   rift-desktop-profile use rift|standard   put that version's files in place
+#   rift-desktop-profile mirror DIR           DIR: /etc/xdg without Rift's look
+#   rift-desktop-profile data DIR             DIR: what the standard version shows
+#                                             first among the system's data
+#
+# Run at sign-in, before Plasma reads a file. A switch cut short (power
+# lost) is finished from its journal at the next sign-in. Never while
+# another session of the account is open: its Plasma has the files open.
+set -u
+
+cfg=${XDG_CONFIG_HOME:-${HOME:-}/.config}
+state=${XDG_STATE_HOME:-${HOME:-}/.local/state}
+store=${XDG_DATA_HOME:-${HOME:-}/.local/share}/rift/desktops
+xdg=${RIFT_XDG_DIR:-/etc/xdg}
+loginctl=${RIFT_LOGINCTL:-loginctl}
+me=${RIFT_TEST_UID:-$(id -u)}
+updates=${RIFT_SHELL_UPDATES:-/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates}
+sycoca=${RIFT_KBUILDSYCOCA:-kbuildsycoca6}
+apps=${RIFT_APPS_DIR:-/usr/share/applications}
+runners=${RIFT_RUNNERS_DIR:-/usr/share/krunner/dbusplugins}
+shellpkg=${RIFT_SHELL_PACKAGE:-/usr/share/plasma/shells/org.kde.plasma.desktop}
+osd=${RIFT_OSD_DIR:-$(ls -d /usr/lib/*/qt6/qml/org/kde/plasma/workspace/osd 2>/dev/null | head -1)}
+kde_dolphin=${RIFT_KDE_DOLPHIN_ENTRY:-/usr/lib/rift/kde-dolphin/share/applications/org.kde.dolphin.desktop}
+kde_settings=${RIFT_KDE_SETTINGS_ENTRY:-/usr/share/rift-settings/kde/systemsettings.desktop}
+
+FILES="kdeglobals kdedefaults kwinrc kwinrulesrc plasmarc plasmashellrc
+plasma-org.kde.plasma.desktop-appletsrc ksplashrc kcminputrc kglobalshortcutsrc
+kconf_updaterc konsolerc breezerc riftshellrc gtk-3.0/settings.ini
+gtk-4.0/settings.ini xsettingsd rift-standard-defaults dolphinrc
+state/dolphinstaterc"
+
+# What Rift's look packages put in /etc/xdg is hidden from the standard
+# version, except what keeps the PC quiet, locked and saving power. Rift
+# Files' too: KDE's Dolphin and KDE's file dialogs read none of it; and
+# the names Rift gives KDE's apps ("Terminal" for Konsole...).
+LOOK="rift-theme rift-shell rift-style rift-icon-theme rift-cursor-theme rift-sound-theme rift-files
+rift-app-identity"
+KEEP="kded5rc ksmserverrc kscreenlockerrc powerdevilrc kcm-about-distrorc fastfetch/config.jsonc"
+
+die() { echo "rift-desktop-profile: $2" >&2; exit "$1"; }
+
+at() { # where a name of FILES lives: state/<name> under XDG_STATE_HOME
+    case $1 in state/*) echo "$state/${1#state/}" ;; *) echo "$cfg/$1" ;; esac
+}
+
+put() { # move a file or folder, replacing what is there
+    mkdir -p "${2%/*}" && rm -rf "$2" && mv "$1" "$2"
+}
+
+step() { # from to phase: the journal, replaced in one step
+    printf '%s %s %s\n' "$1" "$2" "$3" > "$store/.switching.new" &&
+        mv -f "$store/.switching.new" "$store/switching"
+}
+
+save() { # from: this version's files leave ~/.config
+    mkdir -p "$store/$1.new" || return 1
+    for p in $FILES; do
+        f=$(at "$p")
+        [ -e "$f" ] || [ -L "$f" ] || continue
+        put "$f" "$store/$1.new/$p" || return 1
+    done
+}
+
+commit() { # from: what was saved becomes this version's set
+    if [ -d "$store/$1.new" ]; then
+        rm -rf "$store/$1.old"
+        if [ -d "$store/$1" ]; then mv "$store/$1" "$store/$1.old" || return 1; fi
+        mv "$store/$1.new" "$store/$1" || return 1
+    fi
+    rm -rf "$store/$1.old"
+}
+
+restore() { # to: its set comes back (none the first time: KDE's defaults)
+    [ -d "$store/$1" ] || return 0
+    for p in $FILES; do
+        [ -e "$store/$1/$p" ] || [ -L "$store/$1/$p" ] || continue
+        put "$store/$1/$p" "$(at "$p")" || return 1
+    done
+    rm -rf "$store/$1"
+}
+
+run() { # from to phase
+    if [ "$3" = save ]; then
+        step "$1" "$2" save && save "$1" && step "$1" "$2" commit || return 1
+        set -- "$1" "$2" commit
+    fi
+    if [ "$3" = commit ]; then
+        commit "$1" && step "$1" "$2" restore || return 1
+    fi
+    restore "$2" || return 1
+    printf '%s\n' "$2" > "$store/.current.new" && mv -f "$store/.current.new" "$store/current" &&
+        rm -f "$store/switching"
+}
+
+# The app menu is cached per account and the cache does not notice that
+# the menu file changed: built again for the version now in place, with
+# the menu name Plasma's start-up sets (and the caller's /etc/xdg view)
+rebuild_menu() {
+    command -v "$sycoca" > /dev/null 2>&1 || return 0
+    XDG_MENU_PREFIX=rift- "$sycoca" --noincremental > /dev/null 2>&1 || :
+}
+
+other_session() { # another session of this account, open on a screen
+    $loginctl list-sessions --no-legend 2>/dev/null | while read -r id user _; do
+        [ "$user" = "$me" ] && [ "$id" != "${XDG_SESSION_ID:-}" ] || continue
+        info=$($loginctl show-session "$id" -p Type -p State 2>/dev/null)
+        echo "$info" | grep -qxE 'Type=(wayland|x11)' && echo "$info" | grep -qxE 'State=(active|online)' && echo "$id"
+    done | grep -q .
+}
+
+# Plasma's own update scripts of Rift are for Rift's taskbar: the standard
+# version records them as run, so they never touch KDE's
+skip_updates() {
+    list=
+    for s in "$updates"/rift_*.js; do [ -f "$s" ] && list=$list${list:+,}$s; done
+    [ -n "$list" ] || return 0
+    f=$cfg/plasmashellrc
+    [ -f "$f" ] || : > "$f" || return 1
+    awk -v add="$list" '
+        function merge(   n, a, i, have) {
+            have = "," value ","; n = split(add, a, ",")
+            for (i = 1; i <= n; i++) if (index(have, "," a[i] ",") == 0) value = value (value == "" ? "" : ",") a[i]
+            print "performed=" value; done = 1
+        }
+        /^\[/ { if (inside && !done) merge(); inside = ($0 == "[Updates]"); if (inside) seen = 1; print; next }
+        inside && /^performed=/ { value = substr($0, 11); merge(); next }
+        { print }
+        END { if (inside && !done) merge(); else if (!seen) { if (NR > 0) print ""; print "[Updates]"; merge() } }
+    ' "$f" > "$f.rift-new" && mv -f "$f.rift-new" "$f"
+}
+
+# DIR: links to everything in /etc/xdg but the files of Rift's look; a
+# folder holding one of them is made again with links to the rest
+link_tree() { # folder relative to $xdg, "" for the top
+    for e in "$xdg${1:+/$1}"/* "$xdg${1:+/$1}"/.[!.]*; do
+        [ -e "$e" ] || [ -L "$e" ] || continue
+        r=${1:+$1/}${e##*/}
+        if [ -d "$e" ] && [ ! -L "$e" ] && awk -v p="$r/" 'index($0, p) == 1 { f = 1 } END { exit !f }' "$hide"; then
+            mkdir "$out/$r" && ( link_tree "$r" ) || return 1
+        elif ! awk -v p="$r" '$0 == p { f = 1 } END { exit !f }' "$hide"; then
+            ln -s "$e" "$out/$r" || return 1
+        fi
+    done
+}
+
+mirror() { # dir
+    case $1 in /*) ;; *) die 2 "mirror needs a full path" ;; esac
+    hide=$(mktemp) || return 1
+    if [ -n "${RIFT_LOOK_FILES:-}" ]; then cat "$RIFT_LOOK_FILES"; else
+        # shellcheck disable=SC2086
+        dpkg-query -L $LOOK 2>/dev/null | sed -n "s|^$xdg/||p"
+    fi | while read -r p; do
+        case " $KEEP " in *" $p "*) ;; *) [ -d "$xdg/$p" ] || echo "$p" ;; esac
+    done > "$hide"
+    out=$1.new
+    rm -rf "$out" && mkdir -p "$out" && link_tree "" || { rm -f "$hide"; rm -rf "$out"; return 1; }
+    rm -f "$hide"
+    # the session asks Plasma for rift-applications.menu (its name is set
+    # in Plasma's code): here that name is KDE's own menu
+    if [ -f "$xdg/menus/plasma-applications.menu" ]; then
+        mkdir -p "$out/menus" && rm -f "$out/menus/rift-applications.menu" &&
+            ln -s "$xdg/menus/plasma-applications.menu" "$out/menus/rift-applications.menu"
+    fi
+    rm -rf "$1.old"
+    if [ -e "$1" ]; then mv "$1" "$1.old" || return 1; fi
+    mv "$out" "$1" && rm -rf "$1.old"
+}
+
+# A folder as KDE ships it: where Rift's package put its own file in place
+# of Plasma's, Plasma's (kept beside it as <name>.plasma) takes the name back.
+# Copies, not links: KPackage refuses a file that resolves outside its package.
+kde_tree() { # src dst
+    find "$1" -name '*.plasma' | grep -q . || return 0
+    mkdir -p "${2%/*}" && cp -rL "$1" "$2" || return 1
+    find "$2" -name '*.plasma' | while read -r f; do mv -f "$f" "${f%.plasma}" || exit 1; done
+}
+
+# DIR, first among the data folders of the standard version: KDE's Dolphin
+# and System Settings in the menu, Rift's own apps out of it (Rift Store and
+# Rift Community stay), Plasma's own name on its notifications, and KDE's
+# lock screen and volume and brightness displays.
+data() { # dir
+    case $1 in /*) ;; *) die 2 "data needs a full path" ;; esac
+    out=$1.new
+    rm -rf "$out" && mkdir -p "$out/applications" || return 1
+    [ -f "$kde_dolphin" ] && ln -s "$kde_dolphin" "$out/applications/org.kde.dolphin.desktop"
+    [ -f "$kde_settings" ] && ln -s "$kde_settings" "$out/applications/systemsettings.desktop"
+    for f in "$apps"/org.rift.*.desktop "$apps"/rift-first-run.desktop; do
+        [ -f "$f" ] || continue
+        case ${f##*/} in org.rift.store*.desktop) continue ;; esac
+        grep -qix 'NoDisplay=true' "$f" && continue
+        # a whole entry marked NoDisplay: it stands in for Rift's. Hidden or a
+        # broken entry would not: the system's own is then shown in its place
+        sed '/^\[Desktop Entry\]/a NoDisplay=true' "$f" > "$out/applications/${f##*/}"
+    done
+    # and Rift's own search results (Rift Store's stay)
+    for f in "$runners"/org.rift.*.desktop; do
+        [ -f "$f" ] || continue
+        case ${f##*/} in org.rift.store*.desktop) continue ;; esac
+        mkdir -p "$out/krunner/dbusplugins" || return 1
+        sed -e '/^X-KDE-PluginInfo-EnabledByDefault=/d' \
+            -e '/^\[Desktop Entry\]/a X-KDE-PluginInfo-EnabledByDefault=false' "$f" > "$out/krunner/dbusplugins/${f##*/}"
+    done
+    if [ -f "$apps/org.kde.plasmashell.desktop" ]; then
+        sed -e '/^Name\[/d' -e 's/^Name=.*/Name=Plasma/' -e 's/^Icon=.*/Icon=plasma/' \
+            "$apps/org.kde.plasmashell.desktop" > "$out/applications/org.kde.plasmashell.desktop"
+    fi
+    kde_tree "$shellpkg" "$out/plasma/shells/${shellpkg##*/}" || return 1
+    if [ -n "$osd" ]; then
+        kde_tree "$osd" "$out/qml/org/kde/plasma/workspace/osd" || return 1
+    fi
+    rm -rf "$1.old"
+    if [ -e "$1" ]; then mv "$1" "$1.old" || return 1; fi
+    mv "$out" "$1" && rm -rf "$1.old"
+}
+
+case ${1:-} in
+use)
+    [ $# -eq 2 ] || die 2 "usage: rift-desktop-profile use rift|standard"
+    case $2 in rift|standard) ;; *) die 2 "no version called $2" ;; esac
+    [ "$me" != 0 ] && [ -n "${HOME:-}" ] || die 2 "not for the root account, nor without a home"
+    mkdir -p "$store" && [ ! -L "$store" ] || die 1 "cannot use $store"
+    exec 9> "$store/.lock" && flock -w 30 9 || die 1 "another sign-in of this account is switching"
+    if [ -f "$store/switching" ]; then
+        read -r from to phase < "$store/switching"
+        case "$from $to" in "rift standard"|"standard rift") ;; *) die 1 "unknown journal, left as it is" ;; esac
+        case $phase in save|commit|restore) ;; *) die 1 "unknown step $phase in the journal" ;; esac
+        run "$from" "$to" "$phase" || die 1 "the switch to $to could not be finished"
+    fi
+    cur=$(cat "$store/current" 2>/dev/null)
+    [ "$cur" = standard ] || cur=rift
+    if [ "$cur" != "$2" ]; then
+        other_session && die 3 "another session of this account is open"
+        run "$cur" "$2" save || die 1 "could not switch to $2"
+        rebuild_menu
+    fi
+    if [ "$2" = standard ]; then skip_updates || die 1 "cannot write $cfg/plasmashellrc"; fi
+    ;;
+mirror)
+    [ $# -eq 2 ] || die 2 "usage: rift-desktop-profile mirror DIR"
+    mirror "$2" || die 1 "cannot make $2"
+    ;;
+data)
+    [ $# -eq 2 ] || die 2 "usage: rift-desktop-profile data DIR"
+    data "$2" || die 1 "cannot make $2"
+    ;;
+*)
+    die 2 "usage: rift-desktop-profile use rift|standard | mirror DIR | data DIR"
+    ;;
+esac
+exit 0

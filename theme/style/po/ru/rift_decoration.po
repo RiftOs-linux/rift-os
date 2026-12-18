@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_decoration\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "New Exception - Rift Style Settings"
+msgstr "Новое исключение — Параметры стиля Rift"
+
+msgid "Edit Exception - Rift Style Settings"
+msgstr "Изменение исключения — Параметры стиля Rift"
+
+msgid "Question - Rift Style Settings"
+msgstr "Вопрос — Параметры стиля Rift"
+
+msgid "Remove selected exception?"
+msgstr "Удалить выбранное исключение?"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Warning - Rift Style Settings"
+msgstr "Предупреждение — Параметры стиля Rift"
+
+msgid "Regular Expression syntax is incorrect"
+msgstr "Неверный синтаксис регулярного выражения"
+
+msgid "Exception Type"
+msgstr "Тип исключения"
+
+msgid "Regular Expression"
+msgstr "Регулярное выражение"
+
+msgid "Window Title"
+msgstr "Заголовок окна"
+
+msgid "Window Class Name"
+msgstr "Имя класса окна"
+
+msgid "Enable/disable this exception"
+msgstr "Включить или отключить это исключение"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Tit&le alignment:"
+msgstr "Выравнивание &заголовка:"
+
+msgid "Left"
+msgstr "По левому краю"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Center (Full Width)"
+msgstr "По центру (во всю ширину)"
+
+msgid "Right"
+msgstr "По правому краю"
+
+msgid "B&utton size:"
+msgstr "Размер &кнопок:"
+
+msgid "Tiny"
+msgstr "Крошечные"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Small"
+msgstr "Маленькие"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Medium"
+msgstr "Средние"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Large"
+msgstr "Крупные"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Very Large"
+msgstr "Очень крупные"
+
+msgid "Draw a circle around close button"
+msgstr "Рисовать круг вокруг кнопки закрытия"
+
+msgid "Draw border on maximized and tiled windows"
+msgstr "Рисовать рамку у развёрнутых и мозаичных окон"
+
+msgid "This setting will allow you to resize from window edges touching screen edges. Scrollbars and window close buttons will shift positions and will not touch screen edges."
+msgstr "Этот параметр позволяет изменять размер окон за края, касающиеся границ экрана. Полосы прокрутки и кнопки закрытия окон будут смещены и не будут касаться границ экрана."
+
+msgid "Draw titlebar background gradient"
+msgstr "Рисовать градиент фона заголовка окна"
+
+msgid "Round bottom corners of windows with no borders"
+msgstr "Скруглять нижние углы окон без рамок"
+
+msgid "Shadows and Outline"
+msgstr "Тени и контур"
+
+msgid "Shadow size:"
+msgstr "Размер тени:"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "None"
+msgstr "Нет"
+
+msgctxt "strength of the shadow (from transparent to opaque)"
+msgid "Shadow strength:"
+msgstr "Интенсивность тени:"
+
+msgid "%"
+msgstr "%"
+
+msgid "Shadow color:"
+msgstr "Цвет тени:"
+
+msgid "Draw window outline"
+msgstr "Рисовать контур окна"
+
+msgid "Window-Specific Overrides"
+msgstr "Особые параметры для отдельных окон"
+
+msgid "Dialog"
+msgstr "Диалоговое окно"
+
+msgid "Window Identification"
+msgstr "Определение окна"
+
+msgid "&Matching window property: "
+msgstr "&Сопоставляемое свойство окна: "
+
+msgid "Regular expression &to match: "
+msgstr "&Регулярное выражение для сопоставления: "
+
+msgid "Detect Window Properties…"
+msgstr "Определить свойства окна…"
+
+msgid "Decoration Options"
+msgstr "Параметры оформления"
+
+msgid "Border size:"
+msgstr "Размер рамки:"
+
+msgid "Hide window title bar"
+msgstr "Скрыть заголовок окна"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "No Border"
+msgstr "Без рамки"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "No Side Borders"
+msgstr "Без боковых рамок"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Tiny"
+msgstr "Крошечная"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Normal"
+msgstr "Обычная"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Large"
+msgstr "Широкая"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Very Large"
+msgstr "Очень широкая"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Huge"
+msgstr "Огромная"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Very Huge"
+msgstr "Чрезвычайно большая"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Oversized"
+msgstr "Максимальная"
+
+msgid "Move Up"
+msgstr "Переместить вверх"
+
+msgid "Move Down"
+msgstr "Переместить вниз"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Edit"
+msgstr "Изменить"

@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_devices\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Safely Remove Hardware and Eject Media"
+msgstr "Безопасное извлечение устройств и дисков"
+
+msgid "No devices to eject"
+msgstr "Нет устройств для извлечения"
+
+msgctxt "@info a kind of device"
+msgid "USB drive"
+msgstr "USB-накопитель"
+
+msgctxt "@info a kind of device"
+msgid "Memory card"
+msgstr "Карта памяти"
+
+msgctxt "@info a kind of device"
+msgid "Disc"
+msgstr "Диск"
+
+msgctxt "@info a kind of device"
+msgid "Removable drive"
+msgstr "Съёмный диск"
+
+msgctxt "@info size and kind of a device: 7.5 GB USB drive"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "@action:inmenu"
+msgid "Eject %1"
+msgstr "Извлечь %1"
+
+msgctxt "@action:inmenu"
+msgid "Open %1 in Files"
+msgstr "Открыть %1 в приложении «Файлы»"
+
+msgctxt "@action:inmenu"
+msgid "Open in Files"
+msgstr "Открыть в приложении «Файлы»"
+
+msgctxt "@title notification"
+msgid "Safe to remove hardware"
+msgstr "Оборудование может быть извлечено"
+
+msgctxt "@info notification"
+msgid "The '%1' device can now be safely removed from the computer."
+msgstr "Устройство «%1» теперь можно безопасно извлечь из компьютера."
+
+msgctxt "@title notification"
+msgid "Problem ejecting USB device"
+msgstr "Не удалось извлечь USB-устройство"
+
+msgctxt "@title notification"
+msgid "Problem ejecting memory card"
+msgstr "Не удалось извлечь карту памяти"
+
+msgctxt "@title notification"
+msgid "Problem ejecting disc"
+msgstr "Не удалось извлечь диск"
+
+msgctxt "@title notification"
+msgid "Problem ejecting device"
+msgstr "Не удалось извлечь устройство"
+
+msgctxt "@info notification"
+msgid "This device is currently in use. Close any programs or windows that might be using the device, and then try again."
+msgstr "Это устройство сейчас используется. Закройте все программы и окна, которые могут использовать это устройство, и повторите попытку."
+
+msgctxt "@info notification: the apps keeping a device busy"
+msgid "In use by: %1"
+msgstr "Используется: %1"
+
+msgctxt "@title notification: a USB drive was plugged in"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info notification"
+msgid "Select to choose what happens with removable drives."
+msgstr "Нажмите, чтобы выбрать действие для съёмных дисков."
+
+msgctxt "@action:button notification"
+msgid "Open folder to view files"
+msgstr "Открыть папку для просмотра файлов"
+
+msgctxt "@action:button notification"
+msgid "Take no action"
+msgstr "Не выполнять никаких действий"
+
+msgctxt "@title notification source"
+msgid "Devices"
+msgstr "Устройства"

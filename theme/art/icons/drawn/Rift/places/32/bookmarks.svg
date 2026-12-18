@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="linearGradient384" x1="93.081345" y1="21.892727" x2="114.55306" y2="43.364445" gradientUnits="userSpaceOnUse" gradientTransform="translate(-71.817202,-0.62858529)">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2451" x="-0.063229455" y="-0.042485673" width="1.1264589" height="1.1093121">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2449" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2449" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2449" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2450" />
+   <feComposite result="fbSourceGraphic" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2451" />
+   <feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix4208" />
+   <feFlood id="feFlood4208" result="flood" in="fbSourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" />
+   <feGaussianBlur id="feGaussianBlur4208" result="blur" in="fbSourceGraphic" stdDeviation="0.500000" />
+   <feOffset id="feOffset4208" result="offset" in="blur" dx="0.000000" dy="0.900000" />
+   <feComposite id="feComposite4209" result="comp1" operator="in" in="flood" in2="offset" />
+   <feComposite id="feComposite4210" result="comp2" operator="over" in="fbSourceGraphic" in2="comp1" />
+  </filter>
+ </defs>
+ <path d="m 20.817203,9.4041477 h 22.365595 a 4,4 0 0 1 4,4.0000003 v 39.235369 a 1.9563356,1.9563356 0 0 1 -3.15741,1.544238 l -8.86798,-6.897317 a 5.1428578,5.1428578 0 0 0 -6.31482,1e-6 l -8.867976,6.897315 A 1.9563352,1.9563352 0 0 1 16.817203,52.639517 V 13.404148 a 4,4 0 0 1 4,-4.0000003 z" fill="url(#g2)" id="path4" style="fill:url(#linearGradient384);fill-opacity:1;stroke-width:1;filter:url(#filter2451)" />
+</svg>

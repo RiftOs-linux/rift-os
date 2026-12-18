@@ -1,0 +1,19 @@
+#!/bin/sh
+# Keep every Rift mirror level with GitHub.
+#
+# mirror-sync.py pushes GitHub's published refs (main, dev, hotfix/*, tags) to
+# Codeberg, GitLab and the lab's Forgejo. It is cheap when nothing moved -- a
+# fetch and three ls-remote -- so it can run often. publish-git-mirror.py
+# rebuilds the R2 mirror from the same GitHub-backed bare copies and re-uploads,
+# which is not cheap: it runs only when mirror-sync actually pushed something.
+set -u
+log=/var/log/rift-mirror.log
+here=$(dirname "$(readlink -f "$0")")
+out=$(python3 -I "$here/mirror-sync.py" 2>&1); rc=$?
+printf '%s  mirror-sync rc=%s\n%s\n' "$(date -Is)" "$rc" "$out" >> "$log"
+if printf '%s' "$out" | grep -q 'pushed'; then
+    o2=$(python3 -I "$here/publish-git-mirror.py" 2>&1); rc2=$?
+    printf '%s  publish-git-mirror rc=%s %s\n' "$(date -Is)" "$rc2" "$o2" >> "$log"
+    [ "$rc2" -eq 0 ] || rc=$rc2
+fi
+exit $rc

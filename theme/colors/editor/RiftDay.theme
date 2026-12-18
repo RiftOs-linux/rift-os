@@ -1,0 +1,292 @@
+{
+    "editor-colors": {
+        "BackgroundColor": "#fbfbfb",
+        "BracketMatching": "#c1c1c1",
+        "CodeFolding": "#dedede",
+        "CurrentLine": "#ffffff",
+        "CurrentLineNumber": "#161616",
+        "IconBorder": "#fbfbfb",
+        "IndentationLine": "#e0e0e0",
+        "LineNumbers": "#8e8e8e",
+        "MarkBookmark": "#6b6b6b",
+        "MarkBreakpointActive": "#c4264b",
+        "MarkBreakpointDisabled": "#e29bac",
+        "MarkBreakpointReached": "#945e00",
+        "MarkError": "#c4264b",
+        "MarkExecution": "#535353",
+        "MarkWarning": "#945e00",
+        "ModifiedLines": "#945e00",
+        "ReplaceHighlight": "#a8cebc",
+        "SavedLines": "#0e7a47",
+        "SearchHighlight": "#d7c4a3",
+        "Separator": "#d9d9d9",
+        "SpellChecking": "#c4264b",
+        "TabMarker": "#cdcdcd",
+        "TemplateBackground": "#ffffff",
+        "TemplateFocusedPlaceholder": "#c1c1c1",
+        "TemplatePlaceholder": "#dbdbdb",
+        "TemplateReadOnlyPlaceholder": "#efccd4",
+        "TextSelection": "#6b6b6b",
+        "WordWrapMarker": "#e0e0e0"
+    },
+    "metadata": {
+        "copyright": [
+            "SPDX-FileCopyrightText: Rift OS"
+        ],
+        "license": "SPDX-License-Identifier: CC-BY-SA-4.0",
+        "name": "Rift Day",
+        "revision": 1
+    },
+    "text-styles": {
+        "Alert": {
+            "background-color": "#f1d5db",
+            "bold": true,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#c4264b",
+            "underline": false
+        },
+        "Annotation": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#505050",
+            "underline": false
+        },
+        "Attribute": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#2f5fc9",
+            "underline": false
+        },
+        "BaseN": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#9a6200",
+            "underline": false
+        },
+        "BuiltIn": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#505050",
+            "underline": false
+        },
+        "Char": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#c4264b",
+            "underline": false
+        },
+        "Comment": {
+            "bold": false,
+            "italic": true,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#858585",
+            "underline": false
+        },
+        "CommentVar": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#505050",
+            "underline": false
+        },
+        "Constant": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#7e5000",
+            "underline": false
+        },
+        "ControlFlow": {
+            "bold": true,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#626262",
+            "underline": false
+        },
+        "DataType": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#0b7480",
+            "underline": false
+        },
+        "DecVal": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#9a6200",
+            "underline": false
+        },
+        "Documentation": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#858585",
+            "underline": false
+        },
+        "Error": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#c4264b",
+            "underline": true
+        },
+        "Extension": {
+            "bold": true,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#274ea5",
+            "underline": false
+        },
+        "Float": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#9a6200",
+            "underline": false
+        },
+        "Function": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#2f5fc9",
+            "underline": false
+        },
+        "Import": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#095f69",
+            "underline": false
+        },
+        "Information": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#0e7a47",
+            "underline": false
+        },
+        "Keyword": {
+            "bold": true,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#626262",
+            "underline": false
+        },
+        "Normal": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#161616",
+            "underline": false
+        },
+        "Operator": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#161616",
+            "underline": false
+        },
+        "Others": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#0b663b",
+            "underline": false
+        },
+        "Preprocessor": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#7e5000",
+            "underline": false
+        },
+        "RegionMarker": {
+            "background-color": "#dce4f4",
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#2f5fc9",
+            "underline": false
+        },
+        "SpecialChar": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#a11f3e",
+            "underline": false
+        },
+        "SpecialString": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#c4264b",
+            "underline": false
+        },
+        "String": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#0e7c48",
+            "underline": false
+        },
+        "Variable": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#0b7480",
+            "underline": false
+        },
+        "VerbatimString": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#0b663b",
+            "underline": false
+        },
+        "Warning": {
+            "bold": false,
+            "italic": false,
+            "selected-text-color": "#ffffff",
+            "strike-through": false,
+            "text-color": "#945e00",
+            "underline": false
+        }
+    }
+}

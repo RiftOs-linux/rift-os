@@ -1,0 +1,925 @@
+# Russian for Rift (clock).
+msgid ""
+msgstr ""
+"Project-Id-Version: clock\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "@action:button"
+msgid "Delete alarm"
+msgstr "Удалить будильник"
+
+msgctxt "@info:tooltip"
+msgid "Alarm on"
+msgstr "Будильник включён"
+
+msgctxt "@info alarm with no name"
+msgid "Alarm"
+msgstr "Будильник"
+
+msgctxt "@info alarm that rings once"
+msgid "Only once"
+msgstr "Один раз"
+
+msgctxt "@item snooze"
+msgid "Off"
+msgstr "Выкл."
+
+msgctxt "@item snooze"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 минута"
+msgstr[1] "%1 минуты"
+msgstr[2] "%1 минут"
+
+msgctxt "@item snooze"
+msgid "1 hour"
+msgstr "1 час"
+
+msgctxt "@title:window"
+msgid "Add new alarm"
+msgstr "Новый будильник"
+
+msgctxt "@title:window"
+msgid "Edit alarm"
+msgstr "Изменить будильник"
+
+msgctxt "@label"
+msgid "Hour"
+msgstr "Часы"
+
+msgctxt "@label"
+msgid "Minute"
+msgstr "Минуты"
+
+msgctxt "@label"
+msgid "AM or PM"
+msgstr "AM или PM"
+
+msgctxt "@info:placeholder"
+msgid "Alarm name"
+msgstr "Название будильника"
+
+msgctxt "@option:check"
+msgid "Repeat alarm"
+msgstr "Повторять"
+
+msgctxt "@label"
+msgid "Alarm sound"
+msgstr "Мелодия"
+
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Стоп"
+
+msgctxt "@action:button"
+msgid "Play the sound"
+msgstr "Воспроизвести звук"
+
+msgctxt "@label"
+msgid "Snooze time"
+msgstr "Повтор сигнала"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Сохранить"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Отмена"
+
+msgctxt "@info"
+msgid "Alarms wake your PC from sleep."
+msgstr "Будильники выводят компьютер из спящего режима."
+
+msgctxt "@info"
+msgid "They do not ring when it is shut down. An alarm missed then shows as a notification when you sign in."
+msgstr "Они не срабатывают, если компьютер выключен. Пропущенный будильник появится в виде уведомления после входа в систему."
+
+msgctxt "@info"
+msgid "This PC can't wake from sleep for alarms."
+msgstr "Этот компьютер не может выходить из спящего режима по будильнику."
+
+msgctxt "@info"
+msgid "Alarms only ring while it is on. An alarm missed while it slept shows as a notification when it wakes."
+msgstr "Будильники срабатывают только при включённом компьютере. Пропущенный во время сна будильник появится в виде уведомления после пробуждения."
+
+msgctxt "@info"
+msgid "No alarms yet"
+msgstr "Пока нет будильников"
+
+msgctxt "@info"
+msgid "Select + to set one."
+msgstr "Нажмите +, чтобы добавить будильник."
+
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Готово"
+
+msgctxt "@action:button"
+msgid "Edit alarms"
+msgstr "Изменить будильники"
+
+msgctxt "@action:button"
+msgid "Add an alarm"
+msgstr "Добавить будильник"
+
+msgctxt "@action:button"
+msgid "Remove city"
+msgstr "Удалить город"
+
+msgctxt "@title:window"
+msgid "Add a new city"
+msgstr "Добавить город"
+
+msgctxt "@info:placeholder"
+msgid "Enter a city or a country"
+msgstr "Введите город или страну"
+
+msgctxt "@info"
+msgid "No city found"
+msgstr "Город не найден"
+
+msgid "Clock"
+msgstr "Часы"
+
+msgctxt "@title:tab"
+msgid "Timer"
+msgstr "Таймер"
+
+msgctxt "@title:tab"
+msgid "Alarm"
+msgstr "Будильник"
+
+msgctxt "@title:tab"
+msgid "Stopwatch"
+msgstr "Секундомер"
+
+msgctxt "@title:tab"
+msgid "World clock"
+msgstr "Мировое время"
+
+msgctxt "@info:tooltip"
+msgid "Close navigation"
+msgstr "Скрыть навигацию"
+
+msgctxt "@info:tooltip"
+msgid "Open navigation"
+msgstr "Открыть навигацию"
+
+msgctxt "@label short for hours"
+msgid "hr"
+msgstr "ч"
+
+msgctxt "@label short for minutes"
+msgid "min"
+msgstr "мин"
+
+msgctxt "@label short for seconds"
+msgid "sec"
+msgstr "сек"
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Пауза"
+
+msgctxt "@action:button"
+msgid "Start"
+msgstr "Старт"
+
+msgctxt "@action:button stopwatch"
+msgid "Lap"
+msgstr "Круг"
+
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Сброс"
+
+msgctxt "@title:column"
+msgid "Laps"
+msgstr "Круги"
+
+msgctxt "@title:column"
+msgid "Time"
+msgstr "Время"
+
+msgctxt "@title:column"
+msgid "Total"
+msgstr "Всего"
+
+msgctxt "@info lap"
+msgid "Fastest"
+msgstr "Быстрейший"
+
+msgctxt "@info lap"
+msgid "Slowest"
+msgstr "Медленнейший"
+
+msgctxt "@action:button"
+msgid "Delete timer"
+msgstr "Удалить таймер"
+
+msgctxt "@info"
+msgid "Time's up"
+msgstr "Время вышло"
+
+msgctxt "@info time a timer ends"
+msgid "Ends at %1"
+msgstr "Завершится в %1"
+
+msgctxt "@info"
+msgid "Paused"
+msgstr "На паузе"
+
+msgctxt "@title:window"
+msgid "Add new timer"
+msgstr "Новый таймер"
+
+msgctxt "@title:window"
+msgid "Edit timer"
+msgstr "Изменить таймер"
+
+msgctxt "@info:placeholder"
+msgid "Timer name"
+msgstr "Название таймера"
+
+msgctxt "@info timer length"
+msgid "%1 hr"
+msgid_plural "%1 hr"
+msgstr[0] "%1 ч"
+msgstr[1] "%1 ч"
+msgstr[2] "%1 ч"
+
+msgctxt "@info timer length"
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 мин"
+msgstr[1] "%1 мин"
+msgstr[2] "%1 мин"
+
+msgctxt "@info timer length"
+msgid "%1 sec"
+msgid_plural "%1 sec"
+msgstr[0] "%1 сек"
+msgstr[1] "%1 сек"
+msgstr[2] "%1 сек"
+
+msgctxt "@info"
+msgid "No timers yet"
+msgstr "Пока нет таймеров"
+
+msgctxt "@info"
+msgid "Select + to add one."
+msgstr "Нажмите +, чтобы добавить таймер."
+
+msgctxt "@action:button"
+msgid "Edit timers"
+msgstr "Изменить таймеры"
+
+msgctxt "@action:button"
+msgid "Add new timer"
+msgstr "Добавить таймер"
+
+msgctxt "@title"
+msgid "Local time"
+msgstr "Местное время"
+
+msgctxt "@info date format, QDate pattern"
+msgid "dddd, MMMM d, yyyy"
+msgstr "dddd, d MMMM yyyy"
+
+msgctxt "@info day, then how far: Today, 6 hours ahead"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info"
+msgid "Select + to see the time in another city."
+msgstr "Нажмите +, чтобы узнать время в другом городе."
+
+msgctxt "@action:button"
+msgid "Edit cities"
+msgstr "Изменить города"
+
+msgctxt "@action:button"
+msgid "Add a city"
+msgstr "Добавить город"
+
+msgctxt "@item city"
+msgid "Honolulu"
+msgstr "Гонолулу"
+
+msgctxt "@item city"
+msgid "Anchorage"
+msgstr "Анкоридж"
+
+msgctxt "@item city"
+msgid "Vancouver"
+msgstr "Ванкувер"
+
+msgctxt "@item city"
+msgid "Los Angeles"
+msgstr "Лос-Анджелес"
+
+msgctxt "@item city"
+msgid "San Francisco"
+msgstr "Сан-Франциско"
+
+msgctxt "@item city"
+msgid "Seattle"
+msgstr "Сиэтл"
+
+msgctxt "@item city"
+msgid "Phoenix"
+msgstr "Финикс"
+
+msgctxt "@item city"
+msgid "Denver"
+msgstr "Денвер"
+
+msgctxt "@item city"
+msgid "Edmonton"
+msgstr "Эдмонтон"
+
+msgctxt "@item city"
+msgid "Calgary"
+msgstr "Калгари"
+
+msgctxt "@item city"
+msgid "Regina"
+msgstr "Реджайна"
+
+msgctxt "@item city"
+msgid "Winnipeg"
+msgstr "Виннипег"
+
+msgctxt "@item city"
+msgid "Chicago"
+msgstr "Чикаго"
+
+msgctxt "@item city"
+msgid "Dallas"
+msgstr "Даллас"
+
+msgctxt "@item city"
+msgid "Houston"
+msgstr "Хьюстон"
+
+msgctxt "@item city"
+msgid "Mexico City"
+msgstr "Мехико"
+
+msgctxt "@item city"
+msgid "Toronto"
+msgstr "Торонто"
+
+msgctxt "@item city"
+msgid "Ottawa"
+msgstr "Оттава"
+
+msgctxt "@item city"
+msgid "Montreal"
+msgstr "Монреаль"
+
+msgctxt "@item city"
+msgid "Quebec City"
+msgstr "Квебек"
+
+msgctxt "@item city"
+msgid "New York"
+msgstr "Нью-Йорк"
+
+msgctxt "@item city"
+msgid "Washington"
+msgstr "Вашингтон"
+
+msgctxt "@item city"
+msgid "Boston"
+msgstr "Бостон"
+
+msgctxt "@item city"
+msgid "Miami"
+msgstr "Майами"
+
+msgctxt "@item city"
+msgid "Atlanta"
+msgstr "Атланта"
+
+msgctxt "@item city"
+msgid "Halifax"
+msgstr "Галифакс"
+
+msgctxt "@item city"
+msgid "Moncton"
+msgstr "Монктон"
+
+msgctxt "@item city"
+msgid "St. John's"
+msgstr "Сент-Джонс"
+
+msgctxt "@item city"
+msgid "Havana"
+msgstr "Гавана"
+
+msgctxt "@item city"
+msgid "Port-au-Prince"
+msgstr "Порт-о-Пренс"
+
+msgctxt "@item city"
+msgid "San Juan"
+msgstr "Сан-Хуан"
+
+msgctxt "@item city"
+msgid "Fort-de-France"
+msgstr "Фор-де-Франс"
+
+msgctxt "@item city"
+msgid "Pointe-à-Pitre"
+msgstr "Пуэнт-а-Питр"
+
+msgctxt "@item city"
+msgid "Bogotá"
+msgstr "Богота"
+
+msgctxt "@item city"
+msgid "Lima"
+msgstr "Лима"
+
+msgctxt "@item city"
+msgid "Caracas"
+msgstr "Каракас"
+
+msgctxt "@item city"
+msgid "Cayenne"
+msgstr "Кайенна"
+
+msgctxt "@item city"
+msgid "Santiago"
+msgstr "Сантьяго"
+
+msgctxt "@item city"
+msgid "Buenos Aires"
+msgstr "Буэнос-Айрес"
+
+msgctxt "@item city"
+msgid "São Paulo"
+msgstr "Сан-Паулу"
+
+msgctxt "@item city"
+msgid "Rio de Janeiro"
+msgstr "Рио-де-Жанейро"
+
+msgctxt "@item city"
+msgid "Reykjavik"
+msgstr "Рейкьявик"
+
+msgctxt "@item city"
+msgid "Dublin"
+msgstr "Дублин"
+
+msgctxt "@item city"
+msgid "London"
+msgstr "Лондон"
+
+msgctxt "@item city"
+msgid "Lisbon"
+msgstr "Лиссабон"
+
+msgctxt "@item city"
+msgid "Paris"
+msgstr "Париж"
+
+msgctxt "@item city"
+msgid "Lyon"
+msgstr "Лион"
+
+msgctxt "@item city"
+msgid "Marseille"
+msgstr "Марсель"
+
+msgctxt "@item city"
+msgid "Brussels"
+msgstr "Брюссель"
+
+msgctxt "@item city"
+msgid "Luxembourg"
+msgstr "Люксембург"
+
+msgctxt "@item city"
+msgid "Amsterdam"
+msgstr "Амстердам"
+
+msgctxt "@item city"
+msgid "Zurich"
+msgstr "Цюрих"
+
+msgctxt "@item city"
+msgid "Geneva"
+msgstr "Женева"
+
+msgctxt "@item city"
+msgid "Berlin"
+msgstr "Берлин"
+
+msgctxt "@item city"
+msgid "Madrid"
+msgstr "Мадрид"
+
+msgctxt "@item city"
+msgid "Barcelona"
+msgstr "Барселона"
+
+msgctxt "@item city"
+msgid "Rome"
+msgstr "Рим"
+
+msgctxt "@item city"
+msgid "Vienna"
+msgstr "Вена"
+
+msgctxt "@item city"
+msgid "Prague"
+msgstr "Прага"
+
+msgctxt "@item city"
+msgid "Warsaw"
+msgstr "Варшава"
+
+msgctxt "@item city"
+msgid "Copenhagen"
+msgstr "Копенгаген"
+
+msgctxt "@item city"
+msgid "Oslo"
+msgstr "Осло"
+
+msgctxt "@item city"
+msgid "Stockholm"
+msgstr "Стокгольм"
+
+msgctxt "@item city"
+msgid "Helsinki"
+msgstr "Хельсинки"
+
+msgctxt "@item city"
+msgid "Athens"
+msgstr "Афины"
+
+msgctxt "@item city"
+msgid "Bucharest"
+msgstr "Бухарест"
+
+msgctxt "@item city"
+msgid "Kyiv"
+msgstr "Киев"
+
+msgctxt "@item city"
+msgid "Istanbul"
+msgstr "Стамбул"
+
+msgctxt "@item city"
+msgid "Moscow"
+msgstr "Москва"
+
+msgctxt "@item city"
+msgid "Casablanca"
+msgstr "Касабланка"
+
+msgctxt "@item city"
+msgid "Algiers"
+msgstr "Алжир"
+
+msgctxt "@item city"
+msgid "Tunis"
+msgstr "Тунис"
+
+msgctxt "@item city"
+msgid "Dakar"
+msgstr "Дакар"
+
+msgctxt "@item city"
+msgid "Abidjan"
+msgstr "Абиджан"
+
+msgctxt "@item city"
+msgid "Lagos"
+msgstr "Лагос"
+
+msgctxt "@item city"
+msgid "Kinshasa"
+msgstr "Киншаса"
+
+msgctxt "@item city"
+msgid "Cairo"
+msgstr "Каир"
+
+msgctxt "@item city"
+msgid "Nairobi"
+msgstr "Найроби"
+
+msgctxt "@item city"
+msgid "Johannesburg"
+msgstr "Йоханнесбург"
+
+msgctxt "@item city"
+msgid "Saint-Denis"
+msgstr "Сен-Дени"
+
+msgctxt "@item city"
+msgid "Antananarivo"
+msgstr "Антананариву"
+
+msgctxt "@item city"
+msgid "Jerusalem"
+msgstr "Иерусалим"
+
+msgctxt "@item city"
+msgid "Beirut"
+msgstr "Бейрут"
+
+msgctxt "@item city"
+msgid "Riyadh"
+msgstr "Эр-Рияд"
+
+msgctxt "@item city"
+msgid "Tehran"
+msgstr "Тегеран"
+
+msgctxt "@item city"
+msgid "Dubai"
+msgstr "Дубай"
+
+msgctxt "@item city"
+msgid "Karachi"
+msgstr "Карачи"
+
+msgctxt "@item city"
+msgid "New Delhi"
+msgstr "Нью-Дели"
+
+msgctxt "@item city"
+msgid "Mumbai"
+msgstr "Мумбаи"
+
+msgctxt "@item city"
+msgid "Kathmandu"
+msgstr "Катманду"
+
+msgctxt "@item city"
+msgid "Dhaka"
+msgstr "Дакка"
+
+msgctxt "@item city"
+msgid "Bangkok"
+msgstr "Бангкок"
+
+msgctxt "@item city"
+msgid "Hanoi"
+msgstr "Ханой"
+
+msgctxt "@item city"
+msgid "Ho Chi Minh City"
+msgstr "Хошимин"
+
+msgctxt "@item city"
+msgid "Jakarta"
+msgstr "Джакарта"
+
+msgctxt "@item city"
+msgid "Singapore"
+msgstr "Сингапур"
+
+msgctxt "@item city"
+msgid "Kuala Lumpur"
+msgstr "Куала-Лумпур"
+
+msgctxt "@item city"
+msgid "Manila"
+msgstr "Манила"
+
+msgctxt "@item city"
+msgid "Hong Kong"
+msgstr "Гонконг"
+
+msgctxt "@item city"
+msgid "Beijing"
+msgstr "Пекин"
+
+msgctxt "@item city"
+msgid "Shanghai"
+msgstr "Шанхай"
+
+msgctxt "@item city"
+msgid "Taipei"
+msgstr "Тайбэй"
+
+msgctxt "@item city"
+msgid "Seoul"
+msgstr "Сеул"
+
+msgctxt "@item city"
+msgid "Tokyo"
+msgstr "Токио"
+
+msgctxt "@item city"
+msgid "Perth"
+msgstr "Перт"
+
+msgctxt "@item city"
+msgid "Darwin"
+msgstr "Дарвин"
+
+msgctxt "@item city"
+msgid "Adelaide"
+msgstr "Аделаида"
+
+msgctxt "@item city"
+msgid "Brisbane"
+msgstr "Брисбен"
+
+msgctxt "@item city"
+msgid "Sydney"
+msgstr "Сидней"
+
+msgctxt "@item city"
+msgid "Melbourne"
+msgstr "Мельбурн"
+
+msgctxt "@item city"
+msgid "Nouméa"
+msgstr "Нумеа"
+
+msgctxt "@item city"
+msgid "Papeete"
+msgstr "Папеэте"
+
+msgctxt "@item city"
+msgid "Auckland"
+msgstr "Окленд"
+
+msgctxt "@item city"
+msgid "Suva"
+msgstr "Сува"
+
+msgctxt "@item alarm sound"
+msgid "Chimes"
+msgstr "Колокольчики"
+
+msgctxt "@item alarm sound"
+msgid "Marimba"
+msgstr "Маримба"
+
+msgctxt "@item alarm sound"
+msgid "Pulse"
+msgstr "Пульс"
+
+msgctxt "@item alarm sound"
+msgid "Dawn"
+msgstr "Рассвет"
+
+msgctxt "@item alarm sound"
+msgid "Glow"
+msgstr "Сияние"
+
+msgctxt "@info city, country"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info part of: Rings in…"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 день"
+msgstr[1] "%1 дня"
+msgstr[2] "%1 дней"
+
+msgctxt "@info part of: Rings in…"
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 час"
+msgstr[1] "%1 часа"
+msgstr[2] "%1 часов"
+
+msgctxt "@info part of: Rings in…"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 минуту"
+msgstr[1] "%1 минуты"
+msgstr[2] "%1 минут"
+
+msgctxt "@info"
+msgid "Rings in less than a minute"
+msgstr "Прозвонит меньше чем через минуту"
+
+msgctxt "@info %1 is a length of time"
+msgid "Rings in %1"
+msgstr "Прозвонит через %1"
+
+msgctxt "@info %1 and %2 are lengths of time"
+msgid "Rings in %1, %2"
+msgstr "Прозвонит через %1, %2"
+
+msgctxt "@info"
+msgid "Snoozed until %1"
+msgstr "Отложено до %1"
+
+msgctxt "@info"
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgctxt "@info"
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgctxt "@info"
+msgid "Today"
+msgstr "Сегодня"
+
+msgctxt "@info"
+msgid "Same time"
+msgstr "То же время"
+
+msgctxt "@info"
+msgid "%1 hour ahead"
+msgid_plural "%1 hours ahead"
+msgstr[0] "На %1 час вперёд"
+msgstr[1] "На %1 часа вперёд"
+msgstr[2] "На %1 часов вперёд"
+
+msgctxt "@info"
+msgid "%1 hour behind"
+msgid_plural "%1 hours behind"
+msgstr[0] "На %1 час назад"
+msgstr[1] "На %1 часа назад"
+msgstr[2] "На %1 часов назад"
+
+msgctxt "@info hours and minutes"
+msgid "%1 h %2 min ahead"
+msgstr "На %1 ч %2 мин вперёд"
+
+msgctxt "@info hours and minutes"
+msgid "%1 h %2 min behind"
+msgstr "На %1 ч %2 мин назад"
+
+msgctxt "@info"
+msgid "Could not save the alarms: %1"
+msgstr "Не удалось сохранить будильники: %1"
+
+msgctxt "@info"
+msgid "Could not save the timers: %1"
+msgstr "Не удалось сохранить таймеры: %1"
+
+msgctxt "@info timer length"
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 час"
+msgstr[1] "%1 часа"
+msgstr[2] "%1 часов"
+
+msgctxt "@title"
+msgid "Timer"
+msgstr "Таймер"
+
+msgctxt "@info"
+msgid "Timer ended at %1"
+msgstr "Таймер сработал в %1"
+
+msgctxt "@info timer length"
+msgid "Time's up: %1"
+msgstr "Время вышло: %1"
+
+msgctxt "@action:button"
+msgid "Restart"
+msgstr "Запустить снова"
+
+msgctxt "@action:button"
+msgid "Dismiss"
+msgstr "Закрыть"
+
+msgctxt "@title"
+msgid "Alarm"
+msgstr "Будильник"
+
+msgctxt "@title"
+msgid "Missed alarm"
+msgstr "Пропущенный будильник"
+
+msgctxt "@info alarm name, time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@action:button"
+msgid "Snooze %1 min"
+msgid_plural "Snooze %1 min"
+msgstr[0] "Отложить на %1 мин"
+msgstr[1] "Отложить на %1 мин"
+msgstr[2] "Отложить на %1 мин"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Открыть"
+
+msgctxt "@title"
+msgid "Clock"
+msgstr "Часы"

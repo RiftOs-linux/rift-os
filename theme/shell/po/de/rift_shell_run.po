@@ -1,0 +1,46 @@
+# German for Rift (rift_shell_run).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_run\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Run"
+msgstr "Ausführen"
+
+msgid "Type the name of a program, folder, document or Internet resource, and Rift will open it for you."
+msgstr "Geben Sie den Namen eines Programms, Ordners, Dokuments oder einer Internetressource ein, und Rift öffnet es."
+
+msgid "Open:"
+msgstr "Öffnen:"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Browse…"
+msgstr "Durchsuchen…"
+
+msgid "Browse"
+msgstr "Durchsuchen"
+
+msgid "All files (*)"
+msgstr "Alle Dateien (*)"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Show recent"
+msgstr "Zuletzt verwendete anzeigen"
+
+msgid "Rift can't find \"%1\". Make sure you typed the name correctly, and then try again."
+msgstr "„%1“ wurde nicht gefunden. Vergewissern Sie sich, dass der Name richtig geschrieben ist, und versuchen Sie es erneut."
+
+msgid "Rift couldn't open \"%1\". %2"
+msgstr "„%1“ konnte nicht geöffnet werden. %2"
+

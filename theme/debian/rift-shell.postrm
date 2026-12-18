@@ -1,0 +1,24 @@
+#!/bin/sh
+# Give Plasma its own on-screen displays and lock screen back: every
+# file rift-shell moved aside there, whatever the version that did it.
+set -e
+
+QML=/usr/lib/#DEB_HOST_MULTIARCH#/qt6/qml/org/kde/plasma/workspace/osd
+LOCK=/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen
+
+case "$1" in
+    remove|purge|disappear|abort-install)
+        dpkg-divert --list --package rift-shell | while read -r _ _ file _; do
+            case "$file" in
+                "$QML"/*|"$LOCK"/*) ;;
+                *) continue ;;
+            esac
+            dpkg-divert --package rift-shell --remove --rename \
+                --divert "$file.plasma" "$file"
+        done
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

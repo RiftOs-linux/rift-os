@@ -1,0 +1,138 @@
+//! Rift Community: the chat of Rift OS. Channels, live messages, roles,
+//! moderation and friends, signed in with the Rift account.
+
+pub mod auth;
+pub mod calls;
+pub mod chat;
+pub mod config;
+pub mod error;
+pub mod friends;
+pub mod hub;
+mod matrix;
+pub mod moderation;
+pub mod ratelimit;
+pub mod server_admin;
+pub mod text;
+pub mod ticket;
+pub mod web;
+pub mod ws;
+
+use std::sync::Arc;
+
+use axum::extract::{DefaultBodyLimit, Request, State};
+use axum::http::{header, HeaderValue, Method, StatusCode};
+use axum::middleware::{self, Next};
+use axum::response::{IntoResponse, Response};
+use axum::routing::{delete, get, post, put};
+use axum::Router;
+use sqlx::PgPool;
+use tower_http::set_header::SetResponseHeaderLayer;
+
+pub use config::Config;
+
+pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
+
+const BODY_LIMIT: usize = 16 * 1024;
+
+pub struct AppState {
+    pub db: PgPool,
+    pub config: Config,
+    pub limits: ratelimit::Limits,
+    pub hub: hub::Hub,
+    pub calls: calls::CallHub,
+}
+
+pub type Shared = Arc<AppState>;
+
+impl AppState {
+    pub fn new(db: PgPool, config: Config) -> Shared {
+        Arc::new(AppState {
+            db,
+            config,
+            limits: Default::default(),
+            hub: Default::default(),
+            calls: Default::default(),
+        })
+    }
+}
+
+/// A write sent from another site is refused before anything reads it.
+async fn same_origin(State(app): State<Shared>, req: Request, next: Next) -> Response {
+    if !matches!(*req.method(), Method::GET | Method::HEAD) {
+        if let Some(o) = req.headers().get(header::ORIGIN) {
+            if o.as_bytes() != app.config.base_url.as_bytes() {
+                return StatusCode::FORBIDDEN.into_response();
+            }
+        }
+    }
+    let api = req.uri().path().starts_with("/api/");
+    let mut res = next.run(req).await;
+    if api {
+        res.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    }
+    res
+}
+
+pub fn router(state: Shared) -> Router {
+    let h = |name: &'static str, v: &'static str| {
+        SetResponseHeaderLayer::overriding(header::HeaderName::from_static(name), HeaderValue::from_static(v))
+    };
+    let mut routes = Router::new();
+    if state.config.matrix_key.is_some() {
+        routes = routes
+            .route("/api/matrix/token", post(matrix::token))
+            .route("/api/matrix/sync-profile", post(matrix::sync_profile))
+            .route("/api/server/state", get(server_admin::get_state))
+            .route("/api/server/roles", post(server_admin::create_role))
+            .route("/api/server/roles/{id}", put(server_admin::update_role).delete(server_admin::delete_role))
+            .route("/api/server/members/{account_id}/roles", put(server_admin::set_member_roles))
+            .route("/api/server/categories", post(server_admin::create_category))
+            .route("/api/server/channels", post(server_admin::create_channel))
+            .route("/api/server/channels/{room_id}", put(server_admin::update_channel).delete(server_admin::delete_channel))
+            .route("/api/dm/members", get(calls::dm_members))
+            .route("/api/dm/list", get(calls::dm_list))
+            .route("/api/dm/open", post(calls::dm_open))
+            .route("/api/call/active", get(calls::active_calls))
+            .route("/api/call/ws", get(calls::call_ws));
+    }
+    routes
+        .route("/api/auth/state", post(auth::issue_state))
+        .route("/api/auth/ticket", post(auth::exchange))
+        .route("/api/auth/signout", post(auth::signout))
+        .route("/api/me", get(auth::me))
+        .route("/api/stats", get(matrix::stats))
+        .route("/api/ws", get(ws::upgrade))
+        .route("/api/channels", get(chat::channels).post(chat::create_channel))
+        .route("/api/channels/{id}/messages", get(chat::history).post(chat::post_message))
+        .route("/api/messages/{id}", delete(chat::delete_message))
+        .route("/api/messages/{id}/report", post(chat::report))
+        .route("/api/users", get(chat::search_users))
+        .route("/api/users/{id}", get(chat::user))
+        .route("/api/friends", get(friends::list))
+        .route("/api/friends/requests", post(friends::request))
+        .route("/api/friends/requests/{id}/accept", post(friends::accept))
+        .route("/api/friends/requests/{id}", delete(friends::drop_request))
+        .route("/api/friends/{id}", delete(friends::remove))
+        .route("/api/mod/users/{id}/mute", post(moderation::mute))
+        .route("/api/mod/users/{id}/unmute", post(moderation::unmute))
+        .route("/api/mod/users/{id}/ban", post(moderation::ban))
+        .route("/api/mod/users/{id}/unban", post(moderation::unban))
+        // No role route: roles come from the Rift account, in the sign-in ticket.
+        .route("/api/mod/reports", get(moderation::reports))
+        .route("/api/mod/reports/{id}", post(moderation::handle_report))
+        .route("/api/mod/log", get(moderation::mod_log))
+        .route("/auth/start", get(auth::start))
+        .route("/auth/callback", get(web::index))
+        .route("/", get(web::index))
+        .route("/static/app.js", get(web::script))
+        .route("/static/app.css", get(web::style))
+        .route("/static/logo.png", get(web::logo))
+        .route("/healthz", get(|| async { "ok" }))
+        .layer(middleware::from_fn_with_state(state.clone(), same_origin))
+        .layer(DefaultBodyLimit::max(BODY_LIMIT))
+        .layer(h("content-security-policy", web::CSP))
+        .layer(h("x-content-type-options", "nosniff"))
+        .layer(h("referrer-policy", "no-referrer"))
+        .layer(h("x-frame-options", "DENY"))
+        .with_state(state)
+}

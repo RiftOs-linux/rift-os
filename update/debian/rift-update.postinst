@@ -1,0 +1,40 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# An older notify or progress unit can be left failed by its start limit while
+# this very install rewrites the state: reload each running user manager and
+# start the watches again, or the "Updates are ready" notice would not come.
+if [ "$1" = configure ]; then
+    # an older Rift Update that installed part of a Rift source in use (0.5
+    # to 1.0 Beta) left some PCs without a sign-in screen: the rest installs
+    # at their next start, whatever start that is. Never waits, never fails.
+    timeout 60 "${RIFT_UPDATE:-/usr/libexec/rift-update}" arm-if-split >/dev/null 2>&1 || true
+    # the same call arms the fix of a release known to break a PC; when this
+    # install holds the state (an install in use), a check a minute and a
+    # half later does it instead. Never waits, never fails.
+    if [ -d "${RIFT_SYSTEMD_RUN:-/run/systemd/system}" ] && [ ! -e /system-update ]; then
+        systemd-run --no-block --quiet --on-active=90 --unit=rift-update-after-upgrade \
+            systemctl start --no-block rift-update.service >/dev/null 2>&1 || true
+    fi
+    # debhelper reloads systemd before it enables rift-update-shutdown-screen:
+    # one more, or the restart right after this upgrade does not run it
+    if [ -d "${RIFT_SYSTEMD_RUN:-/run/systemd/system}" ]; then
+        systemctl --system daemon-reload >/dev/null 2>&1 || true
+    fi
+    runtime=${RIFT_USER_RUNTIME:-/run/user}
+    for dir in "$runtime"/*; do
+        [ -S "$dir/systemd/private" ] || continue
+        user=$(getent passwd "${dir##*/}" | cut -d: -f1)
+        [ -n "$user" ] || continue
+        timeout 10 systemctl --user -M "$user@" daemon-reload >/dev/null 2>&1 || continue
+        timeout 10 systemctl --user -M "$user@" reset-failed \
+            rift-update-notify.path rift-update-notify.service \
+            rift-update-progress.path rift-update-progress.service >/dev/null 2>&1 || true
+        timeout 10 systemctl --user -M "$user@" restart \
+            rift-update-notify.path rift-update-progress.path >/dev/null 2>&1 || true
+    done
+fi
+
+exit 0

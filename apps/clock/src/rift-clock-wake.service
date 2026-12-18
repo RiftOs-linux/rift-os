@@ -1,0 +1,9 @@
+# Started by rift-clock-wake-<uid>.timer, which wakes the PC from sleep a
+# little before a Rift Clock alarm. There is nothing to do once awake: the
+# user's own timer rings the alarm.
+[Unit]
+Description=Wake up for a Rift Clock alarm
+
+[Service]
+Type=oneshot
+ExecStart=/bin/true

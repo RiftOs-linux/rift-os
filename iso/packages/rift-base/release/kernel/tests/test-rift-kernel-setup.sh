@@ -1,0 +1,1067 @@
+#!/bin/sh
+# Tests of rift-kernel-setup: each step of the switch (enroll, trial
+# boot kept or failed, offline, remove, rebind, status) on a fake root,
+# with mokutil, clevis, apt, GRUB, nm-online and rift-tpm replaced by
+# stubs that record their calls.
+#
+#   sh release/kernel/tests/test-rift-kernel-setup.sh
+# The checks are strings run by eval, so they expand late on purpose.
+# shellcheck disable=SC2016,SC2034
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+script=$here/../rift-kernel-setup
+pass=0
+fail=0
+current=
+
+uuid=0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0
+rift=7.0.0-42-rift
+ubuntu=7.0.0-42-generic
+
+# ------------------------------------------------------------- the stubs
+write_stubs() {
+    bin=$1
+    mkdir -p "$bin"
+    cat > "$bin/mokutil" <<'STUB'
+#!/bin/sh
+echo "mokutil $*" >> "$CALLS"
+case "$1" in
+--sb-state) [ -e "$CTL/sb" ] && echo "SecureBoot enabled" || echo "SecureBoot disabled" ;;
+--test-key)
+    if [ -e "$CTL/enrolled" ]; then echo "$2 is already enrolled"
+    elif [ -e "$CTL/key-queued" ]; then echo "$2 is already in the enrollment request"
+    else echo "$2 is not enrolled"; fi
+    ;;
+--generate-hash=*) echo '$6$salt$hash' ;;
+--import) [ -e "$CTL/import-fails" ] && exit 1; : > "$CTL/key-queued" ;;
+--list-new) [ -e "$CTL/list-new" ] && cat "$CTL/list-new"; exit 0 ;;
+esac
+exit 0
+STUB
+    cat > "$bin/clevis" <<'STUB'
+#!/bin/sh
+echo "clevis $*" >> "$CALLS"
+dev= key=
+cmd="$1 $2"; shift 2
+while [ $# -gt 0 ]; do
+    case "$1" in
+    -d) dev=$2; shift ;;
+    -s) shift ;;
+    -k) key=$2; shift ;;
+    esac
+    shift
+done
+n=$(basename "$dev")
+case "$cmd" in
+"luks list") [ -e "$CTL/slots-$n" ] && cat "$CTL/slots-$n"; exit 0 ;;
+"luks pass") [ -e "$CTL/answers-$n" ] || exit 1; printf 'secret-%s' "$n"; exit 0 ;;
+"luks bind")
+    [ -e "$CTL/bind-fails" ] && exit 1
+    cat "$key" > "$CTL/bound-key-$n"; : > "$CTL/answers-$n"; exit 0 ;;
+esac
+exit 0
+STUB
+    cat > "$bin/apt-get" <<'STUB'
+#!/bin/sh
+echo "apt-get $*" >> "$CALLS"
+for a in "$@"; do
+    if [ "$a" = -s ]; then
+        for b in "$@"; do case $b in -*|purge|install) ;; *) echo "Purg $b [1]" ;; esac; done
+        [ -e "$CTL/sim-extra" ] && echo "Remv $(cat "$CTL/sim-extra") [1]"
+        exit 0
+    fi
+    if [ "$a" = --print-uris ]; then
+        [ -e "$CTL/need-download" ] && echo "'http://archive.example/linux-image-rift.deb' linux-image-rift.deb 1000 SHA256:00"
+        exit 0
+    fi
+done
+# the archive answers the lists but not the download (a server down)
+if [ -e "$CTL/archive-down" ]; then
+    for b in "$@"; do [ "$b" = linux-rift ] && exit 100; done
+fi
+echo "Setting up linux-image-rift ..."
+echo "Warning: os-prober will be executed to detect other bootable partitions." >&2
+[ -e "$CTL/apt-fails" ] && exit 100
+exit 0
+STUB
+    cat > "$bin/apt-cache" <<'STUB'
+#!/bin/sh
+echo "apt-cache $*" >> "$CALLS"
+# the archive has the kernel ("archive"), and the NVIDIA modules of a
+# branch when "archive-<package>" is there
+pkg=
+for a in "$@"; do pkg=$a; done
+case $pkg in
+linux-modules-nvidia-*-rift) [ -e "$CTL/archive-$pkg" ] && { echo "Package: $pkg"; exit 0; } ;;
+*) [ -e "$CTL/archive" ] && { echo "Package: $pkg"; exit 0; } ;;
+esac
+echo "E: No packages found" >&2
+exit 100
+STUB
+    cat > "$bin/update-grub" <<'STUB'
+#!/bin/sh
+echo "update-grub $*" >> "$CALLS"
+echo "Generating grub configuration file ..." >&2
+echo "Warning: os-prober will be executed to detect other bootable partitions." >&2
+exit 0
+STUB
+    for g in grub-set-default grub-reboot; do
+        cat > "$bin/$g" <<STUB
+#!/bin/sh
+echo "$g \$*" >> "\$CALLS"
+[ -e "\$CTL/$g-fails" ] && exit 1
+exit 0
+STUB
+    done
+    cat > "$bin/uname" <<'STUB'
+#!/bin/sh
+cat "$CTL/uname"
+STUB
+    cat > "$bin/id" <<'STUB'
+#!/bin/sh
+if [ "${1:-}" = -u ]; then cat "$CTL/uid"; else /usr/bin/id "$@"; fi
+STUB
+    cat > "$bin/nm-online" <<'STUB'
+#!/bin/sh
+echo "nm-online $*" >> "$CALLS"
+[ -e "$CTL/online" ]
+STUB
+    # installed packages: lines "ii  name" in $CTL/dpkg-installed
+    cat > "$bin/dpkg-query" <<'STUB'
+#!/bin/sh
+echo "dpkg-query $*" >> "$CALLS"
+[ -e "$CTL/dpkg-installed" ] && cat "$CTL/dpkg-installed"
+exit 0
+STUB
+    chmod 755 "$bin"/*
+}
+
+write_tpm_tool() {
+    mkdir -p "$R/usr/libexec"
+    cat > "$R/usr/libexec/rift-tpm" <<'STUB'
+#!/bin/sh
+echo "rift-tpm $*" >> "$CALLS"
+echo "rift-tpm says: $1"
+rc=0
+[ -e "$CTL/tpm-rc-$1" ] && rc=$(cat "$CTL/tpm-rc-$1")
+exit "$rc"
+STUB
+    chmod 755 "$R/usr/libexec/rift-tpm"
+}
+
+# ------------------------------------------------------------ the world
+setup() {
+    current=$1
+    T=$(mktemp -d)
+    R=$T/root
+    CTL=$T/ctl
+    CALLS=$T/calls
+    export RIFT_KERNEL_TEST_ROOT="$R" CTL CALLS
+    mkdir -p "$CTL" "$R/boot/grub" "$R/etc/default/grub.d" "$R/usr/share/rift/kernel" \
+        "$R/var/lib" "$R/run" "$R/dev/disk/by-uuid" "$R/proc/sys/kernel/random"
+    echo 11111111-2222-3333-4444-555555555555 > "$R/proc/sys/kernel/random/boot_id"
+    : > "$CALLS"
+    write_stubs "$T/bin"
+    write_tpm_tool
+    PATH=$T/bin:$basepath
+    export PATH
+    echo 0 > "$CTL/uid"
+    echo "$ubuntu" > "$CTL/uname"
+    : > "$CTL/sb"
+    echo cert > "$R/usr/share/rift/kernel/rift-boot.der"
+    : > "$R/boot/vmlinuz-$ubuntu"
+    cat > "$R/boot/grub/grub.cfg" <<CFG
+menuentry 'Rift' --class ubuntu \$menuentry_id_option 'gnulinux-simple-$uuid' {
+}
+submenu 'Advanced options for Rift' \$menuentry_id_option 'gnulinux-advanced-$uuid' {
+	menuentry 'Rift, with Linux $rift' --class ubuntu \$menuentry_id_option 'gnulinux-$rift-advanced-$uuid' {
+	}
+	menuentry 'Rift, with Linux $rift (recovery mode)' \$menuentry_id_option 'gnulinux-$rift-recovery-$uuid' {
+	}
+	menuentry 'Rift, with Linux $ubuntu' --class ubuntu \$menuentry_id_option 'gnulinux-$ubuntu-advanced-$uuid' {
+	}
+}
+CFG
+}
+
+# a LUKS disk bound to the TPM; "answers": the TPM opens it on this boot
+add_tpm_disk() {
+    name=$1 answers=$2
+    : > "$R/dev/$name"
+    ln -s "../../$name" "$R/dev/disk/by-uuid/uuid-$name"
+    echo "luks-$name UUID=uuid-$name none luks,discard" >> "$R/etc/crypttab"
+    echo "1: tpm2 '{\"hash\":\"sha256\",\"key\":\"ecc\",\"pcr_bank\":\"sha256\",\"pcr_ids\":\"7\"}'" > "$CTL/slots-$name"
+    [ "$answers" = yes ] && : > "$CTL/answers-$name"
+    return 0
+}
+
+add_local_debs() {
+    mkdir -p "$R/usr/share/rift/kernel/debs"
+    : > "$R/usr/share/rift/kernel/debs/linux-image-${rift}_7.0.0-42.1_amd64.deb"
+    : > "$R/usr/share/rift/kernel/debs/linux-headers-${rift}_7.0.0-42.1_amd64.deb"
+}
+
+kernel_installed() { : > "$R/boot/vmlinuz-$rift"; }
+
+state() { echo "$R/var/lib/rift-kernel/$1"; }
+
+run() {
+    "$script" "$@" > "$T/out" 2> "$T/err"
+    rc=$?
+}
+
+run_in() {
+    input=$1; shift
+    printf '%s' "$input" | "$script" "$@" > "$T/out" 2> "$T/err"
+    rc=$?
+}
+
+teardown() { rm -rf -- "$T"; }
+
+# ----------------------------------------------------------- assertions
+ok() { pass=$((pass + 1)); }
+bad() {
+    fail=$((fail + 1))
+    echo "FAIL [$current] $*"
+    echo "  stdout: $(cat "$T/out" 2>/dev/null)"
+    echo "  stderr: $(cat "$T/err" 2>/dev/null)"
+}
+check() { if eval "$1"; then ok; else bad "$2"; fi; }
+called() { grep -qF -- "$1" "$CALLS"; }
+out_is() { [ "$(cat "$T/out")" = "$1" ]; }
+quiet_output() {
+    ! grep -qiE "os-prober|Setting up|Generating grub|rift-tpm says" "$T/out" "$T/err"
+}
+logfile() { echo "$R/var/log/rift/kernel-setup.log"; }
+
+basepath=$PATH
+
+# ================================================================ status
+setup "status: nothing set up"
+run status
+check '[ $rc = 0 ] && out_is not-enrolled' "not-enrolled expected"
+check '[ ! -e "$(logfile)" ]' "status writes no log"
+teardown
+
+setup "status: no Secure Boot"
+rm "$CTL/sb"
+run status
+check 'out_is no-secure-boot' "no-secure-boot expected"
+teardown
+
+setup "status: key queued"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run status
+check 'out_is pending' "pending expected"
+: > "$CTL/enrolled"
+run status
+check 'out_is enrolled' "enrolled expected once the key is in"
+teardown
+
+setup "status: trial and failed"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+run status
+check 'out_is trial' "trial expected"
+rm "$(state trial)"; : > "$(state failed)"
+run status
+check 'out_is failed' "failed expected"
+teardown
+
+setup "status: the TPM no longer opens a disk"
+mkdir -p "$R/var/lib/rift-tpm"; : > "$R/var/lib/rift-tpm/needs-password"
+run status
+check 'out_is tpm-needs-password' "tpm-needs-password expected (root, flag)"
+echo 1000 > "$CTL/uid"
+run status
+check 'out_is not-enrolled' "a user cannot see the flag itself, and there is no cache yet"
+mkdir -p "$R/run/rift-kernel"; echo stale > "$R/run/rift-kernel/tpm-status"
+run status
+check 'out_is tpm-needs-password' "tpm-needs-password expected (user, cache)"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+run status
+check 'out_is trial' "a trial boot outranks the TPM state"
+teardown
+
+setup "status and enroll: NVIDIA driver with prebuilt modules"
+# Rift installs NVIDIA's driver with the modules Ubuntu signed for its own
+# kernel: on the Rift kernel they would not load, the trial boot would still
+# "start" on the fallback driver, and the PC would keep a kernel with no
+# NVIDIA driver. Until the Rift kernel has its modules, the switch is refused.
+mkdir -p "$R/var/lib/dpkg/info"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-580-generic-hwe-26.04.list"
+run status
+check 'out_is nvidia' "nvidia expected while NVIDIA's prebuilt modules are installed"
+run enroll
+check '[ $rc != 0 ]' "enroll must refuse on an NVIDIA PC"
+check '! called "mokutil --import"' "no key queued on an NVIDIA PC"
+check '! called "apt-get install"' "no kernel installed on an NVIDIA PC"
+check 'grep -q "NVIDIA" "$T/err"' "the refusal names NVIDIA"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+run status
+check 'out_is trial' "a switch already under way keeps its own state"
+teardown
+
+# ============================================================ tpm-status
+setup "tpm-status: no encrypted disk"
+run tpm-status
+check '[ $rc = 0 ] && out_is none' "none expected"
+check '[ "$(cat "$R/run/rift-kernel/tpm-status")" = none ]' "root writes the cache"
+check '[ "$(stat -c %a "$R/run/rift-kernel/tpm-status")" = 644 ]' "cache readable by everyone"
+teardown
+
+setup "tpm-status: TPM disk opens"
+add_tpm_disk vda3 yes
+run tpm-status
+check 'out_is ok' "ok expected"
+teardown
+
+setup "tpm-status: TPM disk does not open"
+add_tpm_disk vda3 yes
+add_tpm_disk vdb1 no
+run tpm-status
+check 'out_is stale' "stale expected"
+check '[ "$(cat "$R/run/rift-kernel/tpm-status")" = stale ]' "cache says stale"
+teardown
+
+setup "tpm-status: disk password only"
+: > "$R/dev/vda3"; ln -s ../../vda3 "$R/dev/disk/by-uuid/uuid-vda3"
+echo "luks-vda3 UUID=uuid-vda3 none luks" > "$R/etc/crypttab"
+run tpm-status
+check 'out_is none' "a disk without a TPM binding is none"
+teardown
+
+setup "tpm-status: flag left by the boot check"
+add_tpm_disk vda3 yes
+mkdir -p "$R/var/lib/rift-tpm"; : > "$R/var/lib/rift-tpm/needs-password"
+run tpm-status
+check 'out_is stale' "the flag means stale"
+teardown
+
+setup "tpm-status: as a user"
+echo 1000 > "$CTL/uid"
+add_tpm_disk vda3 no
+run tpm-status
+check 'out_is none' "no cache: none"
+check '! called "clevis"' "a user never runs clevis"
+mkdir -p "$R/run/rift-kernel"; echo ok > "$R/run/rift-kernel/tpm-status"
+run tpm-status
+check 'out_is ok' "cache value"
+echo 'bogus value' > "$R/run/rift-kernel/tpm-status"
+run tpm-status
+check 'out_is none' "anything else in the cache: none"
+teardown
+
+# ================================================================ enroll
+setup "enroll: key queued for MokManager"
+run enroll
+check '[ $rc = 0 ]' "exit 0"
+check 'grep -qE "^[0-9]{6}$" "$T/out" && [ "$(wc -l < "$T/out")" -eq 1 ]' "only the six-digit code on stdout"
+check '[ -e "$(state pending)" ]' "pending set"
+check 'called "mokutil --import"' "key imported"
+check '! called "apt-get"' "nothing installed before the key is in"
+check '[ -e "$(logfile)" ] && [ "$(stat -c %a "$(logfile)")" = 640 ]' "log file, root and adm only"
+teardown
+
+setup "enroll-key: queue only the key with Secure Boot off"
+mkdir -p "$R/sys/firmware/efi"
+run enroll-key
+check '[ "$rc" = 1 ] && ! called "mokutil --import"' "Secure Boot on leaves the key alone"
+rm "$CTL/sb"
+rmdir "$R/sys/firmware/efi"
+run enroll-key
+check '[ "$rc" = 1 ] && ! called "mokutil --import"' "legacy BIOS leaves the key alone"
+mkdir "$R/sys/firmware/efi"
+run status key
+check 'out_is not-enrolled' "no key enrolled or pending"
+run enroll-key
+check '[ "$rc" = 0 ] && grep -qxE "[0-9]{6}" "$T/out"' "prints the six-digit code"
+check '[ -e "$(state key-pending)" ] && called "mokutil --import"' "key queued"
+run status key
+check 'out_is pending' "key is pending before the restart"
+rm "$CTL/key-queued"
+run status key
+check 'out_is pending' "pending for a user, who cannot read MokNew"
+: > "$CTL/key-queued"
+run enroll-key
+check '[ "$rc" = 1 ] && [ ! -s "$T/out" ]' "no replacement code for a pending key"
+rm "$CTL/key-queued"
+run finish
+run status key
+check 'out_is not-enrolled && [ ! -e "$(state key-pending)" ]' "a skipped request clears at boot"
+run enroll-key
+: > "$CTL/enrolled"
+run finish
+check '! called "apt-get" && ! called "grub-reboot"' "key-only enrollment leaves the kernel alone"
+run status key
+check 'out_is enrolled' "enrolled after the restart"
+teardown
+
+setup "enroll: the firmware refuses the request"
+: > "$CTL/import-fails"
+run enroll
+check '[ $rc = 1 ] && [ ! -e "$(state pending)" ]' "exit 1, nothing pending"
+check '[ -z "$(cat "$T/out")" ]' "no code printed"
+teardown
+
+setup "enroll: key already in, TPM predicted"
+: > "$CTL/enrolled"
+add_local_debs
+add_tpm_disk vda3 yes
+# the kernel package puts the kernel in /boot
+cat > "$T/bin/apt-get" <<STUB
+#!/bin/sh
+echo "apt-get \$*" >> "\$CALLS"
+for a in "\$@"; do [ "\$a" = --print-uris ] && exit 0; done
+: > "$R/boot/vmlinuz-$rift"
+echo "Setting up linux-image-rift ..."
+echo "Warning: os-prober will be executed to detect other bootable partitions." >&2
+exit 0
+STUB
+run enroll
+check '[ $rc = 0 ]' "exit 0"
+check 'quiet_output' "no apt, GRUB or rift-tpm lines on stdout/stderr"
+check 'grep -q "os-prober" "$(logfile)" && grep -q "rift-tpm says" "$(logfile)"' "tool output kept in the log"
+check 'called "rift-tpm bind-next --kernel rift"' "binding predicted for the Rift kernel"
+check '[ ! -d "$(state keys)" ]' "no passphrase copy when the prediction worked"
+check 'called "grub-set-default gnulinux-advanced-$uuid>gnulinux-$ubuntu-advanced-$uuid"' "Ubuntu's kernel stays the default"
+check 'called "grub-reboot gnulinux-advanced-$uuid>gnulinux-$rift-advanced-$uuid"' "one trial boot of the Rift kernel"
+check '[ "$(cat "$(state trial)")" = "$(cat "$R/proc/sys/kernel/random/boot_id")" ]' "trial remembers the boot that set it"
+check 'grep -qx "GRUB_DEFAULT=saved" "$R/etc/default/grub.d/60-rift-kernel.cfg"' "GRUB keeps the saved entry"
+teardown
+
+setup "enroll: no Secure Boot, nothing to ask"
+rm "$CTL/sb"
+add_local_debs
+kernel_installed
+run enroll
+check '[ $rc = 0 ] && [ -e "$(state trial)" ]' "installed and tried at once"
+check '! called "mokutil --import"' "no key queued"
+check 'quiet_output' "quiet"
+teardown
+
+# ======================================================= TPM fallbacks
+for case in 2 1 4; do
+    setup "trial: rift-tpm exits $case, passphrase kept"
+    : > "$CTL/enrolled"
+    add_local_debs
+    kernel_installed
+    add_tpm_disk vda3 yes
+    echo "$case" > "$CTL/tpm-rc-bind-next"
+    run enroll
+    check '[ $rc = 0 ] && [ -e "$(state trial)" ]' "the trial still happens"
+    check '[ "$(cat "$(state keys)/vda3")" = secret-vda3 ]' "passphrase copied for the old path"
+    check '[ "$(stat -c %a "$(state keys)")" = 700 ] && [ "$(stat -c %a "$(state keys)/vda3")" = 600 ]' "root only"
+    check '! grep -q secret-vda3 "$(logfile)"' "the passphrase never goes to the log"
+    teardown
+done
+
+setup "trial: no TPM disk, rift-tpm has nothing to do"
+: > "$CTL/enrolled"
+add_local_debs
+kernel_installed
+echo 3 > "$CTL/tpm-rc-bind-next"
+run enroll
+check '[ -e "$(state trial)" ] && [ ! -d "$(state keys)" ]' "no copy needed"
+teardown
+
+setup "trial: rift-tpm missing"
+: > "$CTL/enrolled"
+add_local_debs
+kernel_installed
+add_tpm_disk vda3 yes
+rm "$R/usr/libexec/rift-tpm"
+run enroll
+check '[ -e "$(state trial)" ] && [ -f "$(state keys)/vda3" ]' "old path used"
+teardown
+
+setup "trial: no Ubuntu kernel entry in GRUB"
+: > "$CTL/enrolled"
+add_local_debs
+kernel_installed
+rm "$R/boot/vmlinuz-$ubuntu"
+run enroll
+check '[ $rc != 0 ] && [ ! -e "$(state trial)" ]' "no trial boot without a way back"
+check '! called "grub-reboot"' "GRUB untouched"
+teardown
+
+setup "trial: grub-reboot fails"
+: > "$CTL/enrolled"
+add_local_debs
+kernel_installed
+: > "$CTL/grub-reboot-fails"
+run enroll
+check '[ $rc != 0 ] && [ ! -e "$(state trial)" ]' "no trial flag"
+teardown
+
+setup "enroll: apt fails"
+: > "$CTL/enrolled"
+add_local_debs
+: > "$CTL/apt-fails"
+run enroll
+check '[ $rc != 0 ] && [ ! -e "$(state trial)" ]' "nothing tried"
+check '[ -n "$(cat "$T/err")" ] && quiet_output' "one Rift line on stderr, no apt line"
+teardown
+
+# ================================================================ finish
+setup "finish: nothing to do"
+run finish
+check '[ $rc = 0 ] && [ ! -s "$CALLS" ]' "no tool called"
+teardown
+
+setup "finish: the trial boot started the Rift kernel"
+kernel_installed
+echo "$rift" > "$CTL/uname"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+add_tpm_disk vda3 yes
+run finish
+check '[ $rc = 0 ] && out_is "Rift kernel kept"' "only Rift's line"
+check 'called "grub-set-default 0"' "it becomes the default: the menu's first line, not inside Advanced options"
+check 'called "rift-tpm prune"' "old bindings pruned"
+check 'called "rift-tpm bind-next --kernel ubuntu"' "Ubuntu's kernel keeps a binding"
+check '[ ! -e "$(state trial)" ] && [ ! -e "$(state failed)" ]' "trial done"
+teardown
+
+setup "finish: run again before the trial boot (package upgrade)"
+kernel_installed
+mkdir -p "$R/var/lib/rift-kernel"
+cp "$R/proc/sys/kernel/random/boot_id" "$(state trial)"
+run finish
+check '[ $rc = 0 ] && [ -e "$(state trial)" ] && [ ! -e "$(state failed)" ]' "trial left for the next boot"
+check '! called "grub-set-default" && ! called "rift-tpm"' "nothing changed"
+echo 99999999-2222-3333-4444-555555555555 > "$R/proc/sys/kernel/random/boot_id"
+run finish
+check '[ -e "$(state failed)" ] && [ ! -e "$(state trial)" ]' "next boot: the trial is judged"
+teardown
+
+setup "finish: kept, old path (passphrase copy)"
+kernel_installed
+echo "$rift" > "$CTL/uname"
+mkdir -p "$(state keys)"; : > "$(state trial)"
+add_tpm_disk vda3 no
+printf 'secret-vda3' > "$(state keys)/vda3"
+mkdir -p "$R/var/lib/rift-tpm"; : > "$R/var/lib/rift-tpm/needs-password"
+run finish
+check '[ "$(cat "$CTL/bound-key-vda3")" = secret-vda3 ]' "bound again with the kept passphrase"
+check '[ ! -e "$R/var/lib/rift-tpm/needs-password" ]' "the trial boot's password flag goes"
+check '[ ! -d "$(state keys)" ]' "copy erased"
+check 'grep -q "Rift kernel kept" "$T/out"' "kept"
+check 'called "rift-tpm record"' "new binding tagged"
+teardown
+
+setup "finish: the Rift kernel did not start"
+kernel_installed
+mkdir -p "$(state keys)"; : > "$(state trial)"
+printf 'secret-vda3' > "$(state keys)/vda3"
+run finish
+check '[ $rc = 0 ] && [ -e "$(state failed)" ]' "failed recorded"
+check '[ ! -d "$(state keys)" ]' "copy erased"
+check '! called "rift-tpm prune" && ! called "grub-set-default"' "nothing else changed"
+teardown
+
+setup "finish: key in, kernel shipped on the disk"
+: > "$CTL/enrolled"
+add_local_debs
+kernel_installed
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check '[ $rc = 0 ] && [ -e "$(state trial)" ] && [ ! -e "$(state pending)" ]' "installed, trial set"
+check '! called "nm-online"' "no network wait for a local package"
+check 'called "linux-image-${rift}_7.0.0-42.1_amd64.deb"' "local package installed"
+check 'quiet_output' "quiet"
+teardown
+
+setup "finish: key in, download needed, online"
+: > "$CTL/enrolled"
+: > "$CTL/archive"; : > "$CTL/need-download"; : > "$CTL/online"
+kernel_installed
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check 'called "nm-online -q -t 60"' "waits for the network"
+check 'called "install -y -q linux-rift"' "installed from the archive"
+check '[ -e "$(state trial)" ]' "trial set"
+teardown
+
+setup "finish: key in, download needed, offline"
+: > "$CTL/enrolled"
+: > "$CTL/archive"; : > "$CTL/need-download"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check '[ $rc = 0 ] && [ -e "$(state pending)" ] && [ ! -e "$(state trial)" ]' "tries again next boot"
+check '! called "install -y -q linux-rift"' "nothing installed"
+check 'grep -q "next boot" "$T/out"' "says so"
+teardown
+
+setup "finish: offline, but the kernel is also on the disk"
+: > "$CTL/enrolled"
+: > "$CTL/archive"; : > "$CTL/need-download"
+add_local_debs
+kernel_installed
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check 'called "linux-image-${rift}_7.0.0-42.1_amd64.deb"' "falls back to the shipped package"
+check '[ -e "$(state trial)" ]' "trial set"
+teardown
+
+setup "finish: package already downloaded"
+: > "$CTL/enrolled"
+: > "$CTL/archive"
+kernel_installed
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check '! called "nm-online"' "no wait when nothing is downloaded"
+check '[ -e "$(state trial)" ]' "trial set"
+teardown
+
+setup "finish: no package anywhere"
+: > "$CTL/enrolled"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check '[ $rc = 0 ] && [ -e "$(state pending)" ]' "next boot, no failed unit"
+teardown
+
+setup "finish: key turned down at the blue screen"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check '[ $rc = 0 ] && [ ! -e "$(state pending)" ]' "pending dropped"
+teardown
+
+setup "finish: key still waiting for MokManager"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+echo "[key 1]" > "$CTL/list-new"
+run finish
+check '[ -e "$(state pending)" ]' "pending kept"
+teardown
+
+# ================================================================ remove
+setup "remove: back to Ubuntu's kernel"
+mkdir -p "$(state keys)"; : > "$(state pending)"; : > "$(state failed)"
+echo GRUB_DEFAULT=saved > "$R/etc/default/grub.d/60-rift-kernel.cfg"
+run remove
+check '[ $rc = 0 ]' "exit 0"
+check 'called "purge -y -q linux-image-*-rift linux-headers-*-rift"' "kernel purged"
+check '[ ! -e "$(state pending)" ] && [ ! -e "$(state failed)" ] && [ ! -d "$(state keys)" ]' "state cleared"
+check '[ ! -e "$R/etc/default/grub.d/60-rift-kernel.cfg" ]' "GRUB setting removed"
+check 'called "update-grub"' "menu rebuilt"
+check '! called "rift-tpm bind-next"' "nothing to bind from Ubuntu's kernel"
+check 'quiet_output' "quiet"
+teardown
+
+setup "remove: while running the Rift kernel"
+echo "$rift" > "$CTL/uname"
+add_tpm_disk vda3 yes
+run remove
+check 'called "rift-tpm bind-next --kernel ubuntu"' "Ubuntu's kernel gets a binding before the next boot"
+check '[ "$(grep -n "rift-tpm bind-next" "$CALLS" | cut -d: -f1)" -lt "$(grep -n "apt-get purge" "$CALLS" | cut -d: -f1)" ]' "bound before the purge"
+teardown
+
+# ================================================================ rebind
+setup "rebind: the password lets the TPM open the disk again"
+add_tpm_disk vda3 no
+mkdir -p "$R/var/lib/rift-tpm"; : > "$R/var/lib/rift-tpm/needs-password"
+run_in 'my pass wörd
+' rebind
+check '[ $rc = 0 ]' "exit 0"
+check '[ "$(cat "$CTL/bound-key-vda3")" = "my pass wörd" ]' "key used as typed"
+check '[ "$(tail -c 1 "$CTL/bound-key-vda3" | od -An -tx1 | tr -d " ")" != 0a ]' "no trailing newline"
+check 'called "rift-tpm record"' "binding tagged"
+check '[ ! -e "$R/var/lib/rift-tpm/needs-password" ]' "flag cleared"
+check '[ "$(cat "$R/run/rift-kernel/tpm-status")" = ok ]' "cache refreshed"
+check '! ls "$R/run" | grep -q rift-rebind' "key file erased"
+check '! grep -q "pass wörd" "$(logfile)"' "password never logged"
+teardown
+
+setup "rebind: wrong password"
+add_tpm_disk vda3 no
+: > "$CTL/bind-fails"
+mkdir -p "$R/var/lib/rift-tpm"; : > "$R/var/lib/rift-tpm/needs-password"
+run_in 'wrong' rebind
+check '[ $rc = 1 ]' "exit 1"
+check '[ -e "$R/var/lib/rift-tpm/needs-password" ]' "flag kept"
+check '[ "$(cat "$R/run/rift-kernel/tpm-status")" = stale ]' "still stale"
+check '! ls "$R/run" | grep -q rift-rebind' "key file erased"
+teardown
+
+setup "rebind: two disks, the password opens only one"
+add_tpm_disk vda3 yes
+add_tpm_disk vdb1 no
+: > "$CTL/bind-fails"
+run_in 'pw' rebind
+check '[ $rc = 1 ]' "not done while one disk still asks"
+teardown
+
+setup "rebind: no disk bound to the TPM"
+run_in 'pw' rebind
+check '[ $rc = 1 ]' "nothing to do is not success"
+teardown
+
+setup "rebind: the TPM already opens every disk"
+add_tpm_disk vda3 yes
+run_in 'pw' rebind
+check '[ $rc = 0 ] && ! called "luks bind"' "nothing bound"
+teardown
+
+# ================================================================ misc
+setup "root only"
+echo 1000 > "$CTL/uid"
+for c in enroll enroll-key finish rebind remove; do
+    run "$c"
+    check '[ $rc = 1 ] && [ ! -s "$CALLS" ]' "$c refused for a user"
+done
+teardown
+
+setup "unknown command"
+run frobnicate
+check '[ $rc = 2 ]' "exit 2"
+teardown
+
+setup "boot unit"
+unit=$here/../rift-kernel-finish.service
+check '! grep -v "^#" "$unit" | grep -q "network-online"' "no network-online.target in the boot"
+check 'grep -q "^ExecStart=/usr/libexec/rift-kernel-setup finish$" "$unit"' "runs finish"
+teardown
+
+setup "state at boot"
+unit=$here/../rift-tpm-status.service
+check 'grep -q "^ExecStart=/usr/libexec/rift-kernel-setup tpm-status$" "$unit"' "writes the TPM state"
+check 'grep -q "^WantedBy=multi-user.target$" "$unit"' "at every start"
+check 'grep -q "^Type=exec$" "$unit"' "does not hold the start-up"
+check 'grep -q "release/kernel/rift-tpm-status.service" "$here/../../../debian/rift-release-paths"' "shipped in rift-kernel"
+teardown
+
+setup "polkit"
+policy=$here/../org.rift.kernel.policy
+# the whole <action> block, however many languages it carries
+action() { awk -v id="$1" 'index($0, "id=\"" id "\"") {p=1} p; p && /<\/action>/ {exit}' "$policy"; }
+check 'action org.rift.kernel | grep -q "<allow_active>auth_admin</allow_active>"' "changing the kernel asks the password"
+check 'action org.rift.kernel.tpm-status | grep -q "<allow_active>yes</allow_active>"' "reading the TPM state does not"
+check 'action org.rift.kernel.tpm-status | grep -q "exec.argv1\">tpm-status<"' "only for tpm-status"
+check '! action org.rift.kernel | grep -q "<allow_active>yes</allow_active>"' "the kernel change never goes without the password"
+if command -v xmllint >/dev/null 2>&1; then
+    check 'xmllint --noout "$policy" 2>/dev/null' "well-formed XML"
+fi
+teardown
+
+# ======================================================= V1: Ubuntu's kernel goes
+ubuntu_installed() {
+    printf 'ii  linux-generic-hwe-26.04\nii  linux-image-%s\nii  linux-modules-%s\nii  linux-headers-generic-hwe-26.04\n' \
+        "$ubuntu" "$ubuntu" > "$CTL/dpkg-installed"
+}
+rift_is_a_package() {
+    mkdir -p "$R/var/lib/dpkg/info"; : > "$R/var/lib/dpkg/info/linux-image-$rift.list"
+}
+
+setup "finish: kept, Ubuntu's kernel removed"
+kernel_installed; rift_is_a_package; ubuntu_installed
+echo "$rift" > "$CTL/uname"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+add_tpm_disk vda3 yes
+run finish
+check '[ $rc = 0 ] && out_is "Rift kernel kept"' "kept, one line"
+check 'called "apt-get purge -y -q linux-generic-hwe-26.04 linux-image-$ubuntu linux-modules-$ubuntu linux-headers-generic-hwe-26.04"' "Ubuntu's kernel packages purged"
+check '! called "rift-tpm bind-next --kernel ubuntu"' "no binding kept for a kernel that is gone"
+check 'called "grub-set-default 0"' "the newest Rift kernel is the default"
+check 'quiet_output' "quiet"
+teardown
+
+setup "finish: kept, but Ubuntu's kernel cannot be removed"
+kernel_installed; rift_is_a_package; ubuntu_installed
+echo "$rift" > "$CTL/uname"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+: > "$CTL/apt-fails"
+run finish
+check '[ $rc = 0 ] && grep -q "Rift kernel kept" "$T/out"' "still kept"
+check 'called "rift-tpm bind-next --kernel ubuntu"' "Ubuntu's kernel stays the fallback, with its binding"
+teardown
+
+setup "finish: the trial failed, Ubuntu's kernel stays"
+kernel_installed; rift_is_a_package; ubuntu_installed
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+run finish
+check '[ -e "$(state failed)" ] && ! called "apt-get purge"' "nothing removed when the Rift kernel did not start"
+teardown
+
+setup "remove: Ubuntu's kernel was removed, it comes back first"
+echo "$rift" > "$CTL/uname"
+rm -f "$R/boot/vmlinuz-$ubuntu"; kernel_installed
+run remove
+check '[ $rc = 0 ]' "exit 0"
+check 'called "apt-get install -y -q linux-generic-hwe-26.04"' "Ubuntu's kernel installed again"
+check '[ "$(grep -n "install -y -q linux-generic" "$CALLS" | cut -d: -f1)" -lt "$(grep -n "apt-get purge" "$CALLS" | cut -d: -f1)" ]' "before the Rift kernel goes"
+teardown
+
+setup "remove: Ubuntu's kernel cannot come back, the Rift kernel stays"
+echo "$rift" > "$CTL/uname"
+rm -f "$R/boot/vmlinuz-$ubuntu"; kernel_installed
+: > "$CTL/apt-fails"
+run remove
+check '[ $rc != 0 ] && ! called "apt-get purge"' "never the last kernel removed"
+teardown
+
+setup "NVIDIA: the Rift kernel has modules for the installed driver"
+mkdir -p "$R/var/lib/dpkg/info"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-580-open-7.0.0-44-generic.list"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-580-open-generic-hwe-26.04.list"
+add_local_debs
+: > "$R/usr/share/rift/kernel/debs/linux-modules-nvidia-580-open-${rift}_580.178.04+rift1_amd64.deb"
+run status
+check 'out_is not-enrolled' "not blocked: the switch can go ahead"
+run enroll
+check '[ $rc = 0 ] && called "mokutil --import"' "the key is queued"
+rm -f "$CTL/sb"
+run enroll
+check 'called "linux-modules-nvidia-580-open-${rift}_580.178.04+rift1_amd64.deb"' "the Rift NVIDIA modules go in with the kernel"
+teardown
+
+setup "NVIDIA: Rift modules only for another driver"
+mkdir -p "$R/var/lib/dpkg/info"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-570-server-7.0.0-44-generic.list"
+add_local_debs
+: > "$R/usr/share/rift/kernel/debs/linux-modules-nvidia-580-open-${rift}_580.178.04+rift1_amd64.deb"
+run status
+check 'out_is nvidia' "still blocked for 570-server"
+teardown
+
+setup "NVIDIA: only the Rift kernel's own modules are installed"
+mkdir -p "$R/var/lib/dpkg/info"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-580-open-${rift}.list"
+run status
+check 'out_is not-enrolled' "the Rift modules are not Ubuntu's prebuilt ones"
+teardown
+
+# ================================================ EAC v2 boot line, status
+eac_cfg=$here/../62-rift-eac.cfg
+eac_line() {  # $1: Secure Boot byte or "none", $2: GRUB_CMDLINE_LINUX before
+    v=$T/sbvar
+    rm -f "$v"
+    [ "$1" = none ] || printf '\007\000\000\000\00'"$1" > "$v"
+    (GRUB_CMDLINE_LINUX=$2; RIFT_EAC_SB_VAR=$v; . "$eac_cfg"; printf '%s' "$GRUB_CMDLINE_LINUX")
+}
+setup "EAC: boot line with Secure Boot on"
+check '[ "$(eac_line 1 "")" = "lockdown=integrity sysctl.kernel.kexec_load_disabled=1 iommu.passthrough=0" ]' "the three options"
+check '[ "$(eac_line 1 "quiet")" = "quiet lockdown=integrity sysctl.kernel.kexec_load_disabled=1 iommu.passthrough=0" ]' "added after what is there"
+check '[ "$(eac_line 1 "lockdown=none")" = "lockdown=none" ]' "a lockdown chosen by hand is left alone"
+check '[ "$(eac_line 0 "quiet")" = "quiet" ]' "Secure Boot off: nothing"
+check '[ "$(eac_line none "quiet")" = "quiet" ]' "no EFI variable: nothing"
+# the real variable: SecureBoot in EFI_GLOBAL_VARIABLE (UEFI spec), the one mokutil reads
+check 'grep -q "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c" "$eac_cfg"' "the snippet reads the global SecureBoot variable"
+check 'grep -q "SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c" "$here/../rift-eac-status"' "rift-eac-status reads the same variable"
+teardown
+
+setup "EAC: rift-eac-status"
+st=$here/../rift-eac-status
+E=$T/eac
+mkdir -p "$E/sys/firmware/efi/efivars" "$E/sys/class/tpm/tpm0" "$E/sys/kernel/security/tpm0" \
+    "$E/sys/kernel/iommu_groups/0" "$E/proc/sys/kernel"
+printf '\007\000\000\000\001' > "$E/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+echo 2 > "$E/sys/class/tpm/tpm0/tpm_version_major"
+: > "$E/sys/kernel/security/tpm0/binary_bios_measurements"
+echo "none [integrity] confidentiality" > "$E/sys/kernel/security/lockdown"
+echo "capability,landlock,lockdown,yama,apparmor,bpf,ima,evm" > "$E/sys/kernel/security/lsm"
+echo 1 > "$E/proc/sys/kernel/kexec_load_disabled"
+echo DMA-FQ > "$E/sys/kernel/iommu_groups/0/type"
+echo "BOOT_IMAGE=/vmlinuz quiet lockdown=integrity sysctl.kernel.kexec_load_disabled=1 iommu.passthrough=0" > "$E/proc/cmdline"
+echo "$rift" > "$CTL/uname"
+RIFT_EAC_TEST_ROOT=$E "$st" > "$T/out" 2> "$T/err"; rc=$?
+check '[ $rc = 0 ] && tail -n 1 "$T/out" | grep -qx "eac-v2: ready"' "everything holds: ready"
+echo "capability,landlock,lockdown,yama,apparmor" > "$E/sys/kernel/security/lsm"
+echo identity > "$E/sys/kernel/iommu_groups/0/type"
+echo 0 > "$E/proc/sys/kernel/kexec_load_disabled"
+RIFT_EAC_TEST_ROOT=$E "$st" > "$T/out" 2> "$T/err"; rc=$?
+check '[ $rc = 1 ] && grep -q "^bpf-lsm  *no" "$T/out" && grep -q "^iommu-no-passthrough  *no" "$T/out" && grep -q "^kexec-disabled  *no" "$T/out"' "each failure named"
+check 'tail -n 1 "$T/out" | grep -qx "eac-v2: not ready"' "not ready"
+teardown
+
+setup "EAC: shipped"
+paths=$here/../../../debian/rift-release-paths
+check 'grep -qE "^rift-kernel +release/kernel/62-rift-eac.cfg +etc/default/grub.d/62-rift-eac.cfg$" "$paths"' "boot line snippet installed"
+check 'grep -qE "^rift-kernel +release/kernel/rift-eac-status +usr/bin/rift-eac-status$" "$paths"' "status tool installed"
+check 'grep -q "^ *linux-generic-hwe-26.04 | rift-kernel-image,$" "$here/../../../debian/control"' "rift-system accepts the Rift kernel in place of Ubuntu's (purging Ubuntu's must not take rift-system with it)"
+teardown
+
+# ============================================ V1: archive, due, fallback
+setup "archive: image, headers and the NVIDIA modules for the driver"
+# V1 installs the metapackages, so kernel updates come with apt like any
+# other update; NVIDIA's driver gets the Rift kernel's modules package,
+# which stands in for its DKMS package
+: > "$CTL/enrolled"; : > "$CTL/archive"
+mkdir -p "$R/var/lib/dpkg/info"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-580-open-generic-hwe-26.04.list"
+run status
+check 'out_is nvidia' "blocked while the archive has no Rift modules for 580-open"
+: > "$CTL/archive-linux-modules-nvidia-580-open-rift"
+run status
+check 'out_is not-enrolled' "not blocked once the archive has them"
+kernel_installed
+run enroll
+check '[ $rc = 0 ] && called "install -y -q linux-rift linux-modules-nvidia-580-open-rift"' "kernel, headers and NVIDIA modules from the archive"
+teardown
+
+setup "switch-due: what Rift Update asks before switching"
+run switch-due
+check '[ $rc = 0 ] && out_is yes' "Ubuntu's kernel running, nothing set up: due"
+check '[ ! -e "$(logfile)" ]' "read-only, no log"
+echo 1000 > "$CTL/uid"
+run switch-due
+check '[ $rc = 0 ] && out_is yes' "a user may ask"
+echo 0 > "$CTL/uid"
+rm "$CTL/sb"
+run switch-due
+check '[ $rc = 0 ] && out_is yes' "no Secure Boot: due too (nothing to enroll)"
+: > "$CTL/sb"
+mkdir -p "$R/var/lib/rift-kernel"
+for f in pending trial failed; do
+    : > "$(state $f)"
+    run switch-due
+    check '[ $rc = 1 ] && out_is no' "not due while $f"
+    rm "$(state $f)"
+done
+mkdir -p "$R/var/lib/dpkg/info"
+: > "$R/var/lib/dpkg/info/linux-modules-nvidia-580-generic-hwe-26.04.list"
+run switch-due
+check '[ $rc = 1 ] && out_is no' "not due when the NVIDIA driver would be lost"
+rm "$R/var/lib/dpkg/info/linux-modules-nvidia-580-generic-hwe-26.04.list"
+mkdir -p "$R/var/lib/rift-tpm"; : > "$R/var/lib/rift-tpm/needs-password"
+run switch-due
+check '[ $rc = 1 ] && out_is no' "not due while the disk asks its password"
+teardown
+
+setup "switch-due: the trial boot was set up on this start"
+# after the blue screen the kernel goes in at this start (finish): one
+# more restart and it runs. Rift Update restarts right away.
+mkdir -p "$R/var/lib/rift-kernel"
+cat "$R/proc/sys/kernel/random/boot_id" > "$(state trial)"
+run switch-due
+check '[ $rc = 2 ] && out_is restart' "restart expected right after the kernel went in"
+echo 99999999-0000-0000-0000-000000000000 > "$(state trial)"
+run switch-due
+check '[ $rc = 1 ] && out_is no' "an older trial (the restart did not take it): no loop of restarts"
+teardown
+
+setup "switch-due: already on the Rift kernel"
+# after a switch, status still says not-enrolled: switch-due must not
+echo "$rift" > "$CTL/uname"
+: > "$CTL/enrolled"
+run switch-due
+check '[ $rc = 1 ] && out_is no' "done: Rift kernel running, key in, no archive"
+: > "$CTL/archive"
+mkdir -p "$R/var/lib/dpkg/info"; : > "$R/var/lib/dpkg/info/linux-rift.list"
+run switch-due
+check '[ $rc = 1 ] && out_is no' "done: the metapackage is installed"
+rm "$R/var/lib/dpkg/info/linux-rift.list"
+run switch-due
+check '[ $rc = 0 ] && out_is yes' "the archive has the metapackage, this PC not yet: due"
+teardown
+
+setup "switch-due: a Rift kernel signed with the earlier key"
+# a PC that switched during the beta runs a Rift kernel the earlier key
+# signed: the new one needs the new key first
+echo "$rift" > "$CTL/uname"
+: > "$CTL/archive"
+run switch-due
+check '[ $rc = 0 ] && out_is yes' "due: the new key is not in"
+teardown
+
+setup "trial: falls back to the kernel that runs"
+# from a Rift kernel of the beta, the trial falls back to that kernel,
+# not to Ubuntu's (which may be gone)
+old=7.0.0-40-rift
+: > "$CTL/enrolled"
+echo "$old" > "$CTL/uname"
+: > "$R/boot/vmlinuz-$old"
+rm "$R/boot/vmlinuz-$ubuntu"
+add_local_debs
+kernel_installed
+sed -i "s|^}$|\tmenuentry 'Rift, with Linux $old' --class ubuntu \$menuentry_id_option 'gnulinux-$old-advanced-$uuid' {\n\t}\n}|" "$R/boot/grub/grub.cfg"
+run enroll
+check '[ $rc = 0 ] && [ -e "$(state trial)" ]' "trial set"
+check 'called "grub-set-default gnulinux-advanced-$uuid>gnulinux-$old-advanced-$uuid"' "the running kernel stays the default"
+check 'called "grub-reboot gnulinux-advanced-$uuid>gnulinux-$rift-advanced-$uuid"' "one trial boot of the new one"
+teardown
+
+setup "finish: Ubuntu's own extra kernel modules go with it"
+# measured in VM 130 (Beta 2 install): apt also removes
+# linux-main-modules-zfs-7.0.0-44-generic and the v4l2loopback one. They
+# are pieces of Ubuntu's kernel, not something else: the purge goes on.
+kernel_installed; rift_is_a_package; ubuntu_installed
+echo "$rift" > "$CTL/uname"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+echo linux-main-modules-zfs-$ubuntu > "$CTL/sim-extra"
+run finish
+check 'grep -q "^apt-get purge -y -q " "$CALLS"' "Ubuntu's kernel purged"
+check '! called "rift-tpm bind-next --kernel ubuntu"' "no binding kept for a kernel that is gone"
+teardown
+
+setup "finish: Ubuntu's kernel stays when removing it would take more"
+kernel_installed; rift_is_a_package; ubuntu_installed
+echo "$rift" > "$CTL/uname"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+echo nvidia-driver-580-open > "$CTL/sim-extra"
+run finish
+check '[ $rc = 0 ] && grep -q "Rift kernel kept" "$T/out"' "still kept"
+check '! grep -q "^apt-get purge -y" "$CALLS"' "nothing purged when apt would also remove the NVIDIA driver"
+check 'grep -q "nvidia-driver-580-open" "$(logfile)"' "the log names what would have gone"
+check 'called "rift-tpm bind-next --kernel ubuntu"' "Ubuntu's kernel stays the fallback"
+teardown
+
+setup "finish offline: the Beta's older kernel next to the V1 one is left out"
+# measured on a Beta 2: /usr/share/rift/kernel/debs still holds the
+# Beta's 7.0.14-rift next to 7.0.14-44r4-rift. sort -V puts 7.0.14-rift
+# on top: both were installed and the older one was started.
+beta=7.0.14-rift v1=7.0.14-44r4-rift
+: > "$CTL/enrolled"
+: > "$CTL/archive"; : > "$CTL/need-download"
+mkdir -p "$R/usr/share/rift/kernel/debs"
+for k in "$beta" "$v1"; do
+    : > "$R/usr/share/rift/kernel/debs/linux-image-${k}_7.0.0-1_amd64.deb"
+    : > "$R/usr/share/rift/kernel/debs/linux-headers-${k}_7.0.0-1_amd64.deb"
+done
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check 'called "linux-image-${v1}_7.0.0-1_amd64.deb"' "the V1 kernel is installed"
+check 'called "linux-headers-${v1}_7.0.0-1_amd64.deb"' "with its headers"
+check '! called "linux-image-${beta}_"' "the Beta's older kernel is not installed"
+check '! called "linux-headers-${beta}_"' "nor its headers"
+teardown
+
+setup "trial: the V1 kernel is tried, not the Beta's older one"
+beta=7.0.14-rift v1=7.0.14-44r4-rift
+: > "$CTL/enrolled"
+: > "$R/boot/vmlinuz-$beta"; : > "$R/boot/vmlinuz-$v1"
+sed -i "s|^}$|\tmenuentry 'Rift, with Linux $beta' --class ubuntu \$menuentry_id_option 'gnulinux-$beta-advanced-$uuid' {\n\t}\n\tmenuentry 'Rift, with Linux $v1' --class ubuntu \$menuentry_id_option 'gnulinux-$v1-advanced-$uuid' {\n\t}\n}|" "$R/boot/grub/grub.cfg"
+add_local_debs
+run enroll
+check 'called "grub-reboot gnulinux-advanced-$uuid>gnulinux-$v1-advanced-$uuid"' "one trial boot of the V1 kernel"
+teardown
+
+setup "finish: kept, the Beta's older Rift kernel would sort first in the menu"
+# GRUB's first line starts the kernel sort -V puts on top: with the
+# Beta's 7.0.14-rift still there, that is the older one, not this one
+beta=7.0.14-rift v1=7.0.14-44r4-rift
+rift=$v1
+: > "$R/boot/vmlinuz-$beta"; kernel_installed; rift_is_a_package; ubuntu_installed
+sed -i "s|^}$|\tmenuentry 'Rift, with Linux $beta' --class ubuntu \$menuentry_id_option 'gnulinux-$beta-advanced-$uuid' {\n\t}\n\tmenuentry 'Rift, with Linux $v1' --class ubuntu \$menuentry_id_option 'gnulinux-$v1-advanced-$uuid' {\n\t}\n}|" "$R/boot/grub/grub.cfg"
+echo "$v1" > "$CTL/uname"
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state trial)"
+run finish
+check '[ $rc = 0 ] && out_is "Rift kernel kept"' "kept"
+check '! called "grub-set-default 0"' "not the menu's first line, which starts the older kernel"
+check 'called "grub-set-default gnulinux-advanced-$uuid>gnulinux-$v1-advanced-$uuid"' "the kernel that started is the default"
+rift=7.0.0-42-rift
+teardown
+
+setup "finish: the archive fails, the copy on the disk does the job"
+# measured in VM 130: the network was up, the archive did not answer, and
+# the switch waited for the next start although the kernel was on the disk
+: > "$CTL/enrolled"
+: > "$CTL/archive"; : > "$CTL/need-download"; : > "$CTL/online"; : > "$CTL/archive-down"
+add_local_debs
+kernel_installed
+mkdir -p "$R/var/lib/rift-kernel"; : > "$(state pending)"
+run finish
+check 'called "install -y -q linux-rift"' "the archive was tried first"
+check 'called "linux-image-${rift}_7.0.0-42.1_amd64.deb"' "then the package on the disk"
+check '[ -e "$(state trial)" ]' "trial set"
+teardown
+
+echo "$pass passed, $fail failed"
+[ "$fail" -eq 0 ]

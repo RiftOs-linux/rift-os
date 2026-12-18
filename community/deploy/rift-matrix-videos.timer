@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Rift OS YouTube channel for new videos every 15 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=15min
+Unit=rift-matrix-videos.service
+
+[Install]
+WantedBy=timers.target

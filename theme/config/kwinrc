@@ -1,0 +1,93 @@
+# KWin defaults for every user (installed to /etc/xdg/kwinrc). A user's
+# own ~/.config/kwinrc wins key by key, so these only decide what a new
+# account starts with. Settings and the shell write the user's file.
+#
+# Motion follows Windows 11: windows settle in over 250 ms from 94 % and
+# fade in within 83 ms, close in 167 ms (rift_windows), popups
+# from the taskbar slide in 250 ms and leave in 167 ms, menus and
+# tooltips fade in 167 ms and close at once (rift_popups). The user's
+# "Animation speed" (kdeglobals AnimationDurationFactor) scales all of
+# it, and 0 turns it off.
+
+[Plugins]
+# Rift's open and close replaces the stock zoom, which ran fade and zoom
+# on one curve
+scaleEnabled=false
+rift_windowsEnabled=true
+glideEnabled=false
+squashEnabled=true
+magiclampEnabled=false
+slideEnabled=true
+slidingpopupsEnabled=true
+blurEnabled=true
+contrastEnabled=true
+zoomEnabled=true
+# Rift's own menu and tooltip fade replaces the stock one
+fadingpopupsEnabled=false
+rift_popupsEnabled=true
+# the stock maximise stretches a picture of the old window over the new
+# one, soft and doubled for 250 ms: Rift's opens the real window out
+maximizeEnabled=false
+rift_maximizeEnabled=true
+# shell scripts: snap layouts, and Win+M to minimise everything
+org.rift.snapEnabled=true
+minimizeallEnabled=true
+
+# Four lines were removed here in November 2026 because, measured, none of
+# them did anything:
+#   org.rift.desktoppill, org.rift.desktops, org.rift.gestures -- no Rift
+#     repository ships a plugin with those ids, and KWin ignores an id it
+#     does not know without a word. They are still wanted (they are lots in
+#     the design notes), and the line comes back with the plugin.
+#   desktopchangeosdEnabled=false -- KWin reads a plugin's default from its
+#     metadata, and KPluginMetaData returns false when EnabledByDefault is
+#     absent, which is the case for desktopchangeosd. The line turned off
+#     something already off, while reading as though Rift had replaced it.
+# tests/config/test_kwin_plugins.py fails if any of that comes back.
+
+[Effect-rift_windows]
+OpenDuration=250
+FadeInDuration=83
+CloseDuration=167
+InScale=0.94
+OutScale=0.96
+
+[Effect-slidingpopups]
+SlideInTime=250
+SlideOutTime=167
+
+# Acrylic: blur with a little grain
+[Effect-blur]
+BlurStrength=11
+NoiseStrength=4
+
+# Task view opens from the taskbar button and Win+Tab, not from a corner
+[Effect-overview]
+BorderActivate=9
+
+# Alt+Tab: Rift's switcher, shown after 90 ms, other windows not dimmed
+[TabBox]
+LayoutName=rift
+DelayTime=90
+HighlightWindows=false
+ShowDesktopMode=0
+
+# Drag a window to the top to maximise it, to a side or corner to snap it
+[Windows]
+ElectricBorderMaximize=true
+ElectricBorderTiling=true
+# New windows open centred on the screen in use (see kwinrulesrc)
+Placement=Centered
+
+# The outline of a window dragged to an edge or the top is Rift's, the same
+# sheet as the snap bar's preview (shipped with the snap script)
+[Outline]
+QmlPath=kwin-wayland/scripts/org.rift.snap/contents/ui/Outline.qml
+
+# The Rift title bar for every new account, the same as the Rift Night
+# look-and-feel says: buttons on the right only.
+[org.kde.kdecoration2]
+library=org.rift.decoration
+theme=Rift
+ButtonsOnLeft=
+ButtonsOnRight=IAX

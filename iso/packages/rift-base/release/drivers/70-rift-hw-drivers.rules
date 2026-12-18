@@ -1,0 +1,4 @@
+# A device plugged in while Rift runs (a USB Wi-Fi stick, say): look at
+# once whether it needs a driver Rift builds; the service's condition makes
+# this a quick no for every device it does not know.
+ACTION=="add", SUBSYSTEM=="pci|usb|sdio", ENV{MODALIAS}=="?*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rift-hw-drivers.service"

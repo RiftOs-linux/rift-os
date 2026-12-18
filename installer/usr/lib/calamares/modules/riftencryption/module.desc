@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "riftencryption"
+interface:  "python"
+script:     "main.py"

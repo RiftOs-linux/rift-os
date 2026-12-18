@@ -1,0 +1,97 @@
+# Italian for Rift (rift_style_config).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_style_config\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Rift Style Settings"
+msgstr "Impostazioni stile Rift"
+
+msgid "General"
+msgstr "Generale"
+
+msgid "W&indows' drag mode:"
+msgstr "Modalità di trascinamento delle &finestre:"
+
+msgid "Draw focus indicator in lists"
+msgstr "Disegna l'indicatore di stato attivo negli elenchi"
+
+msgid "&Keyboard accelerators visibility:"
+msgstr "Visibilità dei tasti di scelta &rapida:"
+
+msgid "Always hide"
+msgstr "Nascondi sempre"
+
+msgid "Show when Alt key is pressed"
+msgstr "Mostra quando si preme il tasto Alt"
+
+msgid "Always show"
+msgstr "Mostra sempre"
+
+msgid "Drag windows from titlebar only"
+msgstr "Trascina le finestre solo dalla barra del titolo"
+
+msgid "Drag windows from titlebar, menubar and toolbars"
+msgstr "Trascina le finestre dalla barra del titolo, dei menu e degli strumenti"
+
+msgid "Drag windows from all empty areas"
+msgstr "Trascina le finestre da tutte le aree vuote"
+
+msgid "Center tabbar tabs"
+msgstr "Centra le schede"
+
+msgid "Draw toolbar item separators"
+msgstr "Disegna i separatori nelle barre degli strumenti"
+
+msgid "Draw slider tick marks"
+msgstr "Disegna le tacche dei cursori"
+
+msgid "Enable extended resize handles"
+msgstr "Attiva maniglie di ridimensionamento estese"
+
+msgid "Frames"
+msgstr "Cornici"
+
+msgid "Draw frame around dockable panels"
+msgstr "Disegna una cornice attorno ai pannelli agganciabili"
+
+msgid "Draw frame around side panels"
+msgstr "Disegna una cornice attorno ai pannelli laterali"
+
+msgid "Draw a thin line to indicate focus in menus and menubars"
+msgstr "Disegna una linea sottile per indicare lo stato attivo nei menu e nelle barre dei menu"
+
+msgid "Scrollbars"
+msgstr "Barre di scorrimento"
+
+msgid "Bottom arrow button t&ype:"
+msgstr "&Tipo di pulsante freccia in basso:"
+
+msgid "&Top arrow button type:"
+msgstr "Tipo di pulsante freccia in &alto:"
+
+msgid "No buttons"
+msgstr "Nessun pulsante"
+
+msgid "One button"
+msgstr "Un pulsante"
+
+msgid "Two buttons"
+msgstr "Due pulsanti"
+
+msgid "Transparency"
+msgstr "Trasparenza"
+
+msgid "Transparent"
+msgstr "Trasparente"
+
+msgid "Opaque"
+msgstr "Opaco"
+
+msgid "Menu:"
+msgstr "Menu:"
+

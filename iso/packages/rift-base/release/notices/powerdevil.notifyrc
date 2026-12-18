@@ -1,0 +1,6 @@
+# Rift says these itself, in its own words (rift-notices). Sounds stay.
+[Event/lowbattery]
+Action=Sound
+
+[Event/criticalbattery]
+Action=Sound

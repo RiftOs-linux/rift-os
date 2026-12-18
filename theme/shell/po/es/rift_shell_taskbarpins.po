@@ -1,0 +1,50 @@
+# Spanish for Rift (rift_shell_taskbarpins).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_taskbarpins\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@action:inmenu"
+msgid "&Pin to taskbar"
+msgstr "&Anclar a la barra de tareas"
+
+msgctxt "@action:inmenu"
+msgid "&Unpin from taskbar"
+msgstr "&Desanclar de la barra de tareas"
+
+msgctxt "@action:inmenu"
+msgid "Network and Internet settings"
+msgstr "Configuración de red e Internet"
+
+msgctxt "@action:inmenu"
+msgid "Sound settings"
+msgstr "Configuración de sonido"
+
+msgctxt "@action:inmenu"
+msgid "Power settings"
+msgstr "Configuración de energía"
+
+msgctxt "@action:inmenu"
+msgid "Night light settings"
+msgstr "Configuración de luz nocturna"
+
+msgctxt "@action:inmenu"
+msgid "Bluetooth settings"
+msgstr "Configuración de Bluetooth"
+
+msgctxt "@action:inmenu"
+msgid "Clipboard settings"
+msgstr "Configuración del Portapapeles"
+
+msgctxt "@action:inmenu"
+msgid "AutoPlay settings"
+msgstr "Configuración de Reproducción automática"
+
+msgctxt "@action:inmenu"
+msgid "Notification settings"
+msgstr "Configuración de notificaciones"
+

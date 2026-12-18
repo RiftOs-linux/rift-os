@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Socat
+Name[fr]=Socat
+Comment=Network relay and troubleshooting utility.
+Comment[fr]=Utilitaire de relais réseau et de dépannage.
+Exec=socat
+Icon=utilities-terminal
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

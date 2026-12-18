@@ -1,0 +1,5 @@
+usr/lib/rift/os-release usr/lib/os-release
+usr/lib/rift/lsb-release etc/lsb-release
+usr/lib/rift/issue etc/issue
+usr/lib/rift/issue.net etc/issue.net
+usr/lib/rift/motd/10-help-text etc/update-motd.d/10-help-text

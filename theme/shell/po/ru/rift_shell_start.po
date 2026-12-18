@@ -1,0 +1,329 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_start\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Start"
+msgstr "Пуск"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Task view"
+msgstr "Представление задач"
+
+msgid "Search for apps, settings and documents"
+msgstr "Поиск приложений, параметров и документов"
+
+msgid "Open Search"
+msgstr "Открыть поиск"
+
+msgid "Open Search (second shortcut)"
+msgstr "Открыть поиск (второе сочетание клавиш)"
+
+msgid "Open the quick link menu"
+msgstr "Открыть меню быстрых ссылок"
+
+msgid "Open Start"
+msgstr "Открыть меню «Пуск»"
+
+msgid "Pinned"
+msgstr "Закреплено"
+
+msgid "All apps"
+msgstr "Все приложения"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Recommended"
+msgstr "Рекомендуем"
+
+msgid "Recently added"
+msgstr "Недавно добавленные"
+
+msgid "Your recent files and new apps will show up here."
+msgstr "Здесь будут отображаться недавние файлы и новые приложения."
+
+msgid "Pin apps here: right-click an app in All apps and choose Pin to Start."
+msgstr "Закрепите приложения здесь: щёлкните правой кнопкой мыши по приложению в разделе «Все приложения» и выберите «Закрепить в меню «Пуск»»."
+
+msgid "Pin to Start"
+msgstr "Закрепить в меню «Пуск»"
+
+msgid "Unpin from Start"
+msgstr "Открепить от меню «Пуск»"
+
+msgid "Pin to taskbar"
+msgstr "Закрепить на панели задач"
+
+msgid "Unpin from taskbar"
+msgstr "Открепить от панели задач"
+
+msgid "Move to front"
+msgstr "Переместить в начало"
+
+msgid "App settings"
+msgstr "Параметры приложения"
+
+msgid "Uninstall"
+msgstr "Удалить"
+
+msgid "Change account settings"
+msgstr "Изменить параметры учётной записи"
+
+msgid "Lock"
+msgstr "Блокировка"
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "Switch user"
+msgstr "Сменить пользователя"
+
+msgid "Power"
+msgstr "Питание"
+
+msgid "Sleep"
+msgstr "Спящий режим"
+
+msgid "Shut down"
+msgstr "Завершение работы"
+
+msgid "Restart"
+msgstr "Перезагрузка"
+
+msgid "Update and shut down"
+msgstr "Обновить и завершить работу"
+
+msgid "Update and restart"
+msgstr "Обновить и перезагрузить"
+
+msgid "Best match"
+msgstr "Лучшее соответствие"
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "Settings"
+msgstr "Параметры"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid "Get it from Rift Store"
+msgstr "Получить в Rift Store"
+
+msgid "Calculations"
+msgstr "Вычисления"
+
+msgid "More results"
+msgstr "Другие результаты"
+
+msgid "Top apps"
+msgstr "Популярные приложения"
+
+msgid "Recent searches"
+msgstr "Недавние поисковые запросы"
+
+msgid "No results for “%1”"
+msgstr "Нет результатов по запросу «%1»"
+
+msgid "App"
+msgstr "Приложение"
+
+msgid "Rift Settings"
+msgstr "Параметры Rift"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Rift Store"
+msgstr "Rift Store"
+
+msgid "Result"
+msgstr "Результат"
+
+msgid "Get"
+msgstr "Получить"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Open file location"
+msgstr "Открыть расположение файла"
+
+msgid "Installed a&pps"
+msgstr "Установленные &приложения"
+
+msgid "P&ower options"
+msgstr "&Электропитание"
+
+msgid "System &log"
+msgstr "&Журнал системы"
+
+msgid "S&ystem"
+msgstr "&Система"
+
+msgid "De&vices"
+msgstr "&Устройства"
+
+msgid "Net&work connections"
+msgstr "Се&тевые подключения"
+
+msgid "Dis&k management"
+msgstr "Управление &дисками"
+
+msgid "Term&inal"
+msgstr "Тер&минал"
+
+msgid "Termin&al (root)"
+msgstr "Термина&л (root)"
+
+msgid "&Task manager"
+msgstr "Диспетчер &задач"
+
+msgid "Setti&ngs"
+msgstr "&Параметры"
+
+msgid "Fil&es"
+msgstr "&Файлы"
+
+msgid "&Search"
+msgstr "Пои&ск"
+
+msgid "&Run"
+msgstr "&Выполнить"
+
+msgid "Sh&ut down or sign out"
+msgstr "За&вершение работы или выход из системы"
+
+msgid "&Desktop"
+msgstr "&Рабочий стол"
+
+msgid "&Back"
+msgstr "&Назад"
+
+msgid "S&ign out"
+msgstr "В&ыйти"
+
+msgid "S&leep"
+msgstr "Сп&ящий режим"
+
+msgid "Shut d&own"
+msgstr "Завер&шение работы"
+
+msgid "&Restart"
+msgstr "&Перезагрузить"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Pictures"
+msgstr "Изображения"
+
+msgid "Videos"
+msgstr "Видео"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Personal folder"
+msgstr "Личная папка"
+
+msgid "Most used"
+msgstr "Часто используемые"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Grid"
+msgstr "Сетка"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Restart to Windows"
+msgstr "Перезагрузить в Windows"
+
+msgid "Type here to search"
+msgstr "Введите здесь текст для поиска"
+
+msgctxt "section of Start"
+msgid "Recently added"
+msgstr "Недавно добавленные"
+
+msgid "Expand"
+msgstr "Развернуть"
+
+msgid "Collapse"
+msgstr "Свернуть"
+
+msgid "Productivity"
+msgstr "Продуктивность"
+
+msgid "Explore"
+msgstr "Обзор"
+
+msgid "Name group"
+msgstr "Назвать группу"
+
+msgid "Drop here for a new group"
+msgstr "Перетащите сюда для создания новой группы"
+
+msgid "Resize"
+msgstr "Изменить размер"
+
+msgctxt "tile size"
+msgid "Small"
+msgstr "Мелкий"
+
+msgctxt "tile size"
+msgid "Medium"
+msgstr "Средний"
+
+msgctxt "tile size"
+msgid "Wide"
+msgstr "Широкий"
+
+msgctxt "tile size"
+msgid "Large"
+msgstr "Крупный"
+
+msgid "Cybersecurity"
+msgstr "Кибербезопасность"
+
+msgid "Authorized use only"
+msgstr "Только для разрешённого использования"
+
+msgid "Use these tools only on systems and networks you own or have explicit permission to assess."
+msgstr "Используйте эти инструменты только в системах и сетях, которыми вы владеете или на оценку которых у вас есть явное разрешение."
+
+msgid "Search tools"
+msgstr "Поиск инструментов"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "Not included in this ISO"
+msgstr "Не включено в этот ISO"
+
+msgid "Included in this ISO"
+msgstr "Включено в этот ISO"
+
+msgid "No tools match your search."
+msgstr "Ни один инструмент не соответствует вашему запросу."

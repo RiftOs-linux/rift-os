@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "riftdesktop"
+interface:  "python"
+script:     "main.py"

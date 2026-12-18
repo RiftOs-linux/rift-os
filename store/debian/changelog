@@ -1,0 +1,333 @@
+rift-store (2.0.2+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-store (2.0.2) resolute; urgency=medium
+
+  * Apps from the Store now update by themselves: Flatpak apps (system and
+    your own), AppImages and the makers' .deb files, such as ArtCraft,
+    which stayed on 0.9.0. Not during a game, not on a metered connection;
+    a running AppImage waits, the old file is kept, and a failure shows in
+    Settings next to the switch.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 12 Dec 2026 21:30:00 +0000
+
+raye-store (2.0.1) resolute; urgency=medium
+
+  * Open on a Windows program's page starts that program: FL Studio's
+    Open button started FL Cloud Plugins, installed next to it.
+  * A Windows program whose uninstall record names no folder and keeps its
+    icon in a subfolder (FL Studio) gets its Start entry back in Settings
+    and in the Store.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 21:50:00 +0000
+
+raye-store (2.0.0) resolute; urgency=medium
+
+  * Raye Linux 2.0: the Store takes the release's number.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 13:33:39 +0000
+
+raye-store (1.0.12) resolute; urgency=medium
+
+  * Open on a Windows program's page starts that program: FL Studio's
+    Open button started FL Cloud Plugins, installed next to it.
+  * A Windows program whose uninstall record names no folder and keeps its
+    icon in a subfolder (FL Studio) gets its Start entry back in Settings
+    and in the Store.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 11 Dec 2026 05:00:00 +0000
+
+raye-store (1.0.11) resolute; urgency=medium
+
+  * The Store opens maximized on a screen too small for its page.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 15:42:57 +0000
+
+raye-store (1.0.10) resolute; urgency=medium
+
+  * Removing a package no longer takes Raye or the desktop with it: the
+    Store refuses a removal that would also remove a protected package.
+  * Raye Community is offered in the Store, first in the Home banner until
+    it is installed.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 13:35:00 +0000
+
+raye-store (1.0.9) resolute; urgency=medium
+
+  * Add Ukrainian localization for Raye Store.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 06 Dec 2026 21:40:00 +0000
+
+raye-store (1.0.8) resolute; urgency=medium
+
+  * Searching for SPICE or virt-viewer finds Remote Viewer.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 07:54:41 -0000
+
+raye-store (1.0.7) resolute; urgency=medium
+
+  * raye-windows can remove a whole Windows space, and the Store sees a
+    removed Windows program at once.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 04:06:56 -0000
+
+raye-store (1.0.6) resolute; urgency=medium
+
+  * Horizon, Minecraft: Java Edition rewritten in Rust, is in the Store. It
+    needs your own copy of Java Edition, and Raye turns on Game Mode while
+    you play.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 22:59:14 +0000
+
+raye-store (1.0.5) resolute; urgency=medium
+
+  * OpenCode is in the Store, from its own .deb, and stays up to date
+    automatically with versions Raye signs.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 19:32:56 +0000
+
+raye-store (1.0.4) resolute; urgency=medium
+
+  * A Windows setup that left files out (FL Studio: QuickFontCache DLL
+    not found) is run again by itself; if files are still missing, the
+    Store says so instead of calling it installed.
+  * Installers left behind by an install cut short no longer take disk
+    space: the next install removes them.
+  * App Installer says why a .deb could not be read, and tries once more.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
+
+raye-store (1.0~rc3) resolute; urgency=medium
+
+  * Windows programs from the Store now install on one progress bar that
+    never goes back: download, check, install, then what the program needs.
+  * What a Windows program needs (Visual Basic, .NET, OpenAL and others) is
+    fetched during its install, not at its first start.
+  * When a Windows program can't be installed, the Store says why in plain
+    words: a damaged download, no connection, no space, or a setup that
+    stopped.
+  * Quadra is in the Store to play Roblox.
+  * Apps installed as AppImages now show their own icon on the taskbar, and
+    the Roblox window Quadra opens has its own "Roblox" button.
+  * A Windows setup the Store has no quiet switches for installs without
+    questions when Raye recognizes its installer (NSIS, Inno Setup, WiX,
+    InstallShield, 7-Zip).
+  * Raye Store is now available in Spanish, German, Brazilian Portuguese and
+    Italian.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
+raye-store (1.0~rc1) resolute; urgency=medium
+
+  * Open from the Store and the App Installer no longer fails for Electron
+    apps.
+  * The Store shows each app once, with every way it comes: Raye Linux
+    package (APT), its makers' .deb, Flatpak or AppImage. The APT package is
+    installed by default; Flatpak is used only for apps that have no
+    package. Pick another format on the app's page.
+  * Steam installs from Raye Linux's packages, with the 32-bit libraries it
+    needs (and the 32-bit NVIDIA libraries when you use that driver).
+  * Heroic Games Launcher is in the Store as its makers' .deb, as a Flatpak
+    and as an AppImage.
+  * AppImages from the Store install for you only, in your own folder, with
+    no password.
+  * Once, after this update: apps you installed from the Store as Flatpaks
+    move to their package, with your settings, files and games (Steam games
+    included, wherever they are). Apps with no package, or that could lose
+    something, stay Flatpaks. A message tells you which apps moved.
+  * Apps that are part of Raye no longer show an Uninstall button when they
+    are also on Flathub.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
+
+raye-store (1.0~beta2.1) resolute; urgency=medium
+
+  * App Installer: a .deb that takes the place of a package installs. Valve's
+    Steam .deb removes steam-devices (it brings its own copy) and the window
+    says so before Install; before, it was refused with "This app can't be
+    installed alongside an app that's already on this PC". apt is asked first
+    what it would remove, and a check just before dpkg stops anything else.
+    A file that would remove a part of Raye is still refused, now before the
+    password, and says which part.
+  * App Installer: Steam's .deb shows that the Store has Steam too and that
+    we recommend that one, with a button to it; the .deb still installs.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 21 Nov 2026 12:00:00 +0000
+
+raye-store (1.0~beta2) resolute; urgency=medium
+
+  * Affinity and TikTok LIVE Studio in the Store; apps whose maker hands
+    out the installer only after sign-in open the maker's page with clear
+    steps.
+  * The Store uses about 25 MB less memory once open.
+  * rekordbox in the Store (its setup comes in a zip, checked before and
+    after unpacking); searching rekordbox, Serato, Virtual DJ or Traktor
+    also shows Mixxx.
+  * Store improvements: 14 more Windows programs, each installed and tried
+    first (FastStone, Mp3tag, WinMerge, SumatraPDF, Digital Editions,
+    AIMP, WinDirStat, Total Commander, foobar2000, Winamp, HeidiSQL,
+    ShareX, iTunes, EA app); programs that only partly work say so.
+  * Settings show where apps come from, can repair packages and delete
+    downloaded packages, and open Raye Update.
+  * The Store opens with about half the memory: it reads all of AppStream
+    again only when something it is made from has changed.
+  * The Library lists only the apps you installed: Raye's own parts,
+    Synaptic and KDE's settings and helper tools stay out of it.
+  * Every Store page shows its scroll bar, and scrolls with the arrows,
+    Page Up and Page Down, Home, End and Space; in a grid the arrows move
+    from app to app. A search box or a list keeps its own keys.
+  * Keyboard shortcuts as in a Windows app: Ctrl+F or / to search, Esc,
+    Alt+Left and Backspace to go back, F5 to refresh, Ctrl+1 to Ctrl+4
+    for Home, Apps, Games and Library, Ctrl+, for settings, Ctrl+W to
+    close; F1 or Ctrl+/ lists them. Backspace went back again: it was
+    bound twice and did nothing.
+  * Get updates in the Library checks and installs right away, with its
+    progress: every app with an update, then the components they share
+    (runtimes, the graphics driver's extensions), also when only those
+    changed. Apps keep updating on their own once a day unless that is
+    turned off in Store settings; Raye Update leaves them to the Store.
+  * The page takes the keys as soon as the Store opens or comes back from
+    the taskbar (Page Down and the arrows did nothing before a click), and
+    Alt+Left and Alt+Right go back and forward: Kirigami's own page stack
+    bound the same keys, so neither ran.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
+
+raye-store (1.0~beta1) resolute; urgency=medium
+
+  * Double-clicking a .deb opens a small window that installs it with its
+    dependencies, asks for the password and explains failures in plain
+    words.
+  * Bigger Store: searching a Windows program (Photoshop, Office,
+    Battle.net...) finds the apps that do its job, with a Coming from
+    Windows row; TeamViewer, Mullvad VPN and balenaEtcher added; Steam and
+    Heroic shown up front, and Steam Play is on for every game once the
+    Store installs Steam.
+  * The mouse wheel scrolls the Store by a Windows-sized step.
+  * Read and write app reviews in the Store, through the Open Desktop
+    Ratings Service; app cards show how many ratings an app has.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
+
+raye-store (0.5.6~beta1) resolute; urgency=medium
+
+  * Back and Forward work anywhere in the window: the mouse's side
+    buttons, Alt+Left / Alt+Right and Backspace.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 13:18:10 +0000
+
+raye-store (0.5.5~beta1) resolute; urgency=medium
+
+  * Windows programs install out of sight: WinRAR, 7-Zip, Notepad++ and
+    FL Studio run their setup with its own quiet switches, after the Store
+    shows the license terms it accepts. Roblox Studio has none, so it
+    keeps its window and the Store says so.
+  * Installing shows how far it is, from what the setup has written.
+  * Open and Uninstall show as soon as the setup ends, not a minute later.
+  * Programs with only small icons get the Store's own picture in Start
+    and on the taskbar; the Store's pictures are 256 px where the maker
+    has them.
+  * Start and the taskbar showed FL Studio's 16-colour small icon, which
+    looked scrambled: the true-colour icon of each size is used now.
+  * Roblox Studio downloads its current installer.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 20:28:01 +0000
+
+raye-store (0.5.4~beta1) resolute; urgency=medium
+
+  * Resizing the window while the Store loads no longer freezes or
+    crashes it.
+  * The Store opens on the list from last time and refreshes it in the
+    background, so apps show up almost at once.
+  * FL Studio, Roblox Studio and the other Windows programs download
+    again: their makers' servers refused the old download agent.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 19:17:00 +0000
+
+raye-store (0.5~beta1) resolute; urgency=medium
+
+  * An install that was not allowed now says it needs root access.
+  * FL Studio and other music programs are filed under Audio, not
+    Graphics.
+  * Windows programs' shortcuts are read up to their end mark, as
+    Windows does, and a removed space takes its hidden runner entry with
+    it.
+  * American spelling: License, Canceling, Canceled.
+  * The Store offers popular Windows programs (WinRAR, 7-Zip, Notepad++,
+    FL Studio, Roblox Studio) from their makers' own installers, checked
+    against a pinned SHA-256 before anything runs.
+  * Each Windows program says how it runs here: Optimized for Raye, Works
+    on Raye, or Doesn't work on Raye for games whose anti-cheat refuses
+    this system, with the reason. Those games stay out of Start menu
+    search.
+  * Searching for Discord, Steam, OBS, Minecraft, Spotify, Chrome, VLC or
+    Epic Games finds the native app.
+  * New home rows: Optimized for Raye and Your Windows favorites.
+  * The big picture on top of Home and Apps shows apps most people know,
+    picked by Raye (Firefox, Discord, Steam, OBS, GIMP and more), another
+    one each day, instead of Flathub's picks.
+  * A Windows program's install says "Installing…" and, on its own line,
+    to finish in the setup window, instead of a line cut short.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:42:05 +0000
+
+raye-store (0.3~beta1) resolute; urgency=medium
+
+  * Chocolate Doom and other apps listed by both Flathub and the archive
+    show once.
+  * A second "Try again" no longer starts a second catalog refresh.
+  * The greys of the new Raye Night and Day, and the glow follows your
+    accent.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:19 +0000
+
+raye-store (0.2~beta1) resolute; urgency=medium
+
+  * New look, more sections, and suggestions under the search box.
+  * An install goes on when the window is closed, with its progress and a
+    Cancel button.
+  * Uninstalling closes the app first and says what really happened.
+  * The Store knows apps the system installed itself, and links to apps open
+    the Store.
+  * Chrome and other Chromium browsers can make apps of web sites.
+  * About shows the Store's real version.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
+
+raye-store (0.1~dev4) resolute; urgency=medium
+
+  * Apps Raye offers itself, for what is not on Flathub: extras.json
+    lists each with its https address and SHA-256, and
+    raye-store-extra installs it only if the download matches.
+  * ArtCraft, the open-source creative suite, in Featured, marked Preview
+    since its apps are early versions.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 02:45:00 -0400
+
+raye-store (0.1~dev3) resolute; urgency=medium
+
+  * The catalog reloads once fresh Flathub data has arrived, instead of
+    reloading before the download had even started.
+  * A timer keeps the catalog fresh, so the Store is full the first time
+    it opens.
+  * The interface now loads: QML module moved where Qt looks for it, and
+    a build test that opens it.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 00:16:00 -0400
+
+raye-store (0.1~dev2) resolute; urgency=medium
+
+  * Featured row on the home page: Steam, Heroic, Discord and the usual apps.
+  * raye-store <app id> opens straight on that app.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:24:55 -0400
+
+raye-store (0.1~dev1) resolute; urgency=medium
+
+  * First version: Flathub and system apps in one list, details page,
+    install and remove, Library with "Update all".
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 22:30:00 -0400

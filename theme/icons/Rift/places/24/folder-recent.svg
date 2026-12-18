@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#161616}.ColorScheme-NegativeText{color:#C4264B}.ColorScheme-NeutralText{color:#945E00}.ColorScheme-PositiveText{color:#0E7A47}.ColorScheme-Highlight{color:#5c5c5c}</style>
+ </defs>
+ <g id="g6" transform="matrix(1.0463884,0,0,1.0463884,-1.4844289,-1.4844289)" style="stroke-width:0.955668">
+  <path d="m 32,10.411458 c -5.32063,0 -10.680709,1.756117 -14.78125,5.401042 -4.100542,3.644923 -6.807292,9.222281 -6.807292,16.1875 0,6.965217 2.70675,12.542575 6.807292,16.1875 4.100541,3.644925 9.46062,5.401042 14.78125,5.401042 5.320632,0 10.680707,-1.756117 14.78125,-5.401042 4.100544,-3.644925 6.807292,-9.222283 6.807292,-16.1875 0,-6.965217 -2.706748,-12.542575 -6.807292,-16.1875 C 42.680707,12.167575 37.320632,10.411458 32,10.411458 Z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:none;stroke:currentColor;stroke-width:5.09689;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:currentColor;stop-opacity:1" id="path6" class="ColorScheme-Text" />
+  <path d="m 32,18.354167 a 2.7854606,2.7854606 0 0 0 -2.78125,2.78125 V 32 a 2.7857393,2.7857393 0 0 0 1.208333,2.302083 l 7.9375,5.427084 a 2.7854606,2.7854606 0 0 0 3.869792,-0.723959 2.7854606,2.7854606 0 0 0 -0.723958,-3.869791 L 34.78125,30.53125 V 21.135417 A 2.7854606,2.7854606 0 0 0 32,18.354167 Z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:currentColor;stroke:none;stroke-width:5.09689;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:currentColor;stop-opacity:1" id="path4" class="ColorScheme-Text" />
+ </g>
+</svg>

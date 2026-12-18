@@ -1,0 +1,26 @@
+[Unit]
+Description=Rift OS Discord support assistant
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=rift-discord-ai
+StateDirectoryMode=0700
+EnvironmentFile=/etc/rift-site/discord-ai.env
+LoadCredential=discord-bot-token:/etc/rift-site/discord-bot-token
+LoadCredentialEncrypted=anthropic-api-key
+# link check: optional, from /etc/credstore/virustotal-api-key (root, 0600); missing = local AI only
+LoadCredential=virustotal-api-key
+WorkingDirectory=/opt/rift/site/backend
+ExecStart=/usr/bin/python3 -E -s -B -m rift_site.discord_gateway
+Restart=on-failure
+RestartSec=15s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

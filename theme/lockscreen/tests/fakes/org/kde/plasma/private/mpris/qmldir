@@ -1,0 +1,2 @@
+module org.kde.plasma.private.mpris
+MultiplexerModel 1.0 MultiplexerModel.qml

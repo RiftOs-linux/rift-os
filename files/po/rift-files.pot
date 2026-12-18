@@ -1,0 +1,4840 @@
+# Rift Files: the strings Rift adds to the file explorer.
+# Copyright (C) 2026 riftos
+# This file is distributed under the same license as the rift-files package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-files\n"
+"Report-Msgid-Bugs-To: https://github.com/riftos\n"
+"POT-Creation-Date: 2026-11-25 08:22+0000\n"
+"Language-Team: Rift\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/dolphincontextmenu.cpp:737
+msgctxt "@action:inmenu %1 is a folder name"
+msgid "Extract to “%1/”"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:185
+msgctxt "@action:inmenu"
+msgid "Options"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:207
+msgctxt "@action:inmenu"
+msgid "Compact view"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:227
+msgctxt "@action:inmenu"
+msgid "Text document"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:230
+msgctxt "@item the name of a new file, before .txt"
+msgid "New Text Document"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:239
+msgctxt "@item the name of a new archive, before .zip"
+msgid "New Compressed (zipped) Folder"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:243
+msgctxt "@action:inmenu"
+msgid "Shortcut"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:248
+msgctxt "@title:window"
+msgid "Choose what the shortcut opens"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:253
+msgctxt "@item %1 is the name of what a shortcut opens"
+msgid "%1 - Shortcut"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:263
+msgctxt "@action"
+msgid "Search"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:271
+msgctxt "@action"
+msgid "Edit the address"
+msgstr ""
+
+#: src/dolphinmainwindow_rift.cpp:288
+msgctxt "@action:inmenu"
+msgid "Full screen"
+msgstr ""
+
+#: src/dolphinviewcontainer.cpp:111
+msgid "Files is running as the administrator. Be careful with what you change."
+msgstr ""
+
+#: src/dolphinviewcontainer.cpp:1014
+msgctxt "@info:status"
+msgid "Web pages open in your browser."
+msgstr ""
+
+#: src/dolphinviewcontainer.cpp:1016
+msgctxt "@info:status"
+msgid "Files can't show this location, so it opened in its own app."
+msgstr ""
+
+#: src/kitemviews/kfileitemmodel.cpp:50
+msgctxt "@label column"
+msgid "Date modified"
+msgstr ""
+
+#: src/kitemviews/kfileitemmodel.cpp:53
+msgctxt "@label column"
+msgid "Date created"
+msgstr ""
+
+#: src/kitemviews/kfileitemmodel.cpp:56
+msgctxt "@label column"
+msgid "Date accessed"
+msgstr ""
+
+#: src/kitemviews/kfileitemmodel.cpp:59
+msgctxt "@label column"
+msgid "Location"
+msgstr ""
+
+#: src/main.cpp:104
+msgid "Files"
+msgstr ""
+
+#: src/main.cpp:106
+msgid "Files, based on Dolphin"
+msgstr ""
+
+#: src/rift/addressbar/addressbar.cpp:49
+#, kde-format
+msgctxt "@info accessible name of the handle that resizes the search box"
+msgid "Resize the search box"
+msgstr ""
+
+#: src/rift/addressbar/addressbar.cpp:98
+#, kde-format
+msgctxt "@action:button go to the previous location"
+msgid "Back"
+msgstr ""
+
+#: src/rift/addressbar/addressbar.cpp:99
+#, kde-format
+msgctxt "@action:button go to the next location"
+msgid "Forward"
+msgstr ""
+
+#: src/rift/addressbar/addressbar.cpp:100
+#, kde-format
+msgctxt "@action:button go to the folder that holds this one"
+msgid "Up"
+msgstr ""
+
+#: src/rift/addressbar/addressbar.cpp:101
+#, kde-format
+msgctxt "@action:button load the folder again"
+msgid "Refresh"
+msgstr ""
+
+#: src/rift/addressbar/addressbar.cpp:158
+#, kde-format
+msgctxt "@action edit the address as text"
+msgid "Edit address"
+msgstr ""
+
+#: src/rift/addressbar/addressbox.cpp:181
+#, kde-format
+msgctxt "@action:button opens the list of folders in a part of the address"
+msgid "Show folders"
+msgstr ""
+
+#: src/rift/addressbar/addressbox.cpp:260
+#, kde-format
+msgctxt "@info in the folder list of the address"
+msgid "This folder can't be opened."
+msgstr ""
+
+#: src/rift/addressbar/addressbox.cpp:261
+#, kde-format
+msgctxt "@info in the folder list of the address"
+msgid "No folders"
+msgstr ""
+
+#: src/rift/addressbar/addressbox.cpp:293
+#, kde-format
+msgctxt "@info accessible name of the address box"
+msgid "Address"
+msgstr ""
+
+#: src/rift/addressbar/addressbox.cpp:298
+#, kde-format
+msgctxt "@action:button the hidden first parts of a long address"
+msgid "Earlier folders"
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:20
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Files can't open this archive. It may have been moved, or you don't have "
+"permission to open it."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:22
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Files can't open this file. It isn't a compressed folder, or it uses a "
+"format Files can't read."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:24
+#, kde-format
+msgctxt "@info"
+msgid "This compressed folder is damaged or incomplete."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:26
+#: src/rift/qml/archive/ArchivePasswordPage.qml:40
+#, kde-format
+msgctxt "@info"
+msgid "This archive is protected. Enter the password."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:28
+#: src/rift/qml/archive/ArchivePasswordPage.qml:64
+#, kde-format
+msgctxt "@info"
+msgid "The password is incorrect. Try again."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:30
+#, kde-format
+msgctxt "@info"
+msgid ""
+"This archive can't be extracted safely. It tries to put files outside the "
+"destination folder."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:32
+#, kde-format
+msgctxt "@info"
+msgid ""
+"This archive expands to much more than its size. Extracting it could fill "
+"your drive."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:34
+#, kde-format
+msgctxt "@info"
+msgid "The operation was canceled."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:36
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Files can't write here. The drive may be full, or you don't have permission."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:38
+#, kde-format
+msgctxt "@info"
+msgid "This item isn't in the archive any more."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:40
+#, kde-format
+msgctxt "@info"
+msgid "Files can't do this with this kind of archive."
+msgstr ""
+
+#: src/rift/archive/archiveentry.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid ""
+"A part of this archive is missing. Put all its parts in the same folder and "
+"try again."
+msgstr ""
+
+#: src/rift/archive/archiveformat.cpp:196
+#, kde-format
+msgctxt "@info"
+msgid "Files can't add to this archive."
+msgstr ""
+
+#: src/rift/archive/archiveformat.cpp:198
+#, kde-format
+msgctxt "@info %1 is a format name: RAR, 7z, ISO"
+msgid "Files can't add to %1 archives."
+msgstr ""
+
+#: src/rift/archive/archivejobs.cpp:206
+#, kde-format
+msgctxt "@title job"
+msgid "Extracting"
+msgstr ""
+
+#: src/rift/archive/archivejobs.cpp:207 src/rift/archive/archivejobs.cpp:337
+#, kde-format
+msgctxt "The source of a job"
+msgid "From"
+msgstr ""
+
+#: src/rift/archive/archivejobs.cpp:208 src/rift/archive/archivejobs.cpp:339
+#, kde-format
+msgctxt "The destination of a job"
+msgid "To"
+msgstr ""
+
+#: src/rift/archive/archivejobs.cpp:336
+#, kde-format
+msgctxt "@title job"
+msgid "Compressing"
+msgstr ""
+
+#: src/rift/archive/archivejobs.cpp:338
+#, kde-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/archive/archivewizardmodels.cpp:80
+#, kde-format
+msgctxt "@item folder an archive without extension goes into"
+msgid "%1 (extracted)"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:139
+#, kde-format
+msgctxt "@info"
+msgid "Enter a folder to extract the files to."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:144
+#, kde-format
+msgctxt "@info"
+msgid "This folder can't be used. Choose another one."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:148
+#, kde-format
+msgctxt "@info"
+msgid "There's already a file with this name. Choose another folder."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "You don't have permission to extract to this folder."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:369
+#, kde-format
+msgctxt "@item no compression"
+msgid "None"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:417
+#, kde-format
+msgctxt "@item dictionary size picked by the level"
+msgid "Automatic (%1)"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:450
+#: src/rift/archive/archivewizardmodels.cpp:473
+#, kde-format
+msgctxt "@item picked by the level"
+msgid "Automatic"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:473
+#, kde-format
+msgctxt "@item solid block size"
+msgid "Not solid"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:477
+#, kde-format
+msgctxt "@item solid block size"
+msgid "One block"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:504
+#, kde-format
+msgctxt "@item one per processor"
+msgid "Automatic (%1)"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:694
+#, kde-format
+msgctxt "@info %2 is a size"
+msgid "%2 in %1 file"
+msgid_plural "%2 in %1 files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/archive/archivewizardmodels.cpp:696
+#, kde-format
+msgctxt "@info %1 is what is compressed, %2 and %3 sizes"
+msgid "%1 · about %2 of memory to compress, %3 to open"
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:822
+#, kde-format
+msgctxt "@info"
+msgid "Enter a name for the archive."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:824
+#, kde-format
+msgctxt "@info"
+msgid "This name can't be used. Choose another one."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:826
+#, kde-format
+msgctxt "@info"
+msgid "This folder doesn't exist."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:828
+#, kde-format
+msgctxt "@info"
+msgid "You don't have permission to save in this folder."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:830
+#, kde-format
+msgctxt "@info"
+msgid "There's already a file with this name."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:832
+#, kde-format
+msgctxt "@info"
+msgid "The passwords don't match."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:834
+#, kde-format
+msgctxt "@info"
+msgid "Enter a part size like 250 MB."
+msgstr ""
+
+#: src/rift/archive/archivewizardmodels.cpp:836
+#, kde-format
+msgctxt "@info"
+msgid "An archive split into parts can't be updated. Create a new one."
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:136
+#: src/rift/archive/archivewizards.cpp:304 src/rift/jobs/dialogs.cpp:315
+#: src/rift/options/folderoptionsdialog.cpp:45
+#: src/rift/portal/filedialog.cpp:511
+#: src/rift/properties/propertiesdialog.cpp:49
+#, kde-format
+msgctxt "@action:button"
+msgid "OK"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:143
+#, kde-format
+msgctxt "@title:window"
+msgid "Select a folder"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:205
+#, kde-format
+msgctxt "@title:window"
+msgid "Can't extract the files"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:225
+#, kde-format
+msgctxt "@title:window"
+msgid "Can't create the archive"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:272
+#, kde-format
+msgctxt "@title:window"
+msgid "Extract compressed (zipped) folders"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:276
+#, kde-format
+msgctxt "@action:button"
+msgid "Extract"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:277
+#: src/rift/archive/archivewizards.cpp:292
+#: src/rift/archive/archivewizards.cpp:305
+#: src/rift/archive/archivewizards.cpp:441
+#: src/rift/archive/archivewizards.cpp:538 src/rift/jobs/adminaccess.cpp:121
+#: src/rift/jobs/adminaccess.cpp:130 src/rift/jobs/dialogs.cpp:153
+#: src/rift/jobs/dialogs.cpp:251 src/rift/jobs/dialogs.cpp:307
+#: src/rift/jobs/dialogs.cpp:311 src/rift/netdrive/mapdrivedialog.cpp:186
+#: src/rift/openwith/openwithdialog.cpp:135
+#: src/rift/options/folderoptionsdialog.cpp:47
+#: src/rift/portal/filedialog.cpp:340 src/rift/portal/filedialog.cpp:660
+#: src/rift/properties/propertiesdialog.cpp:51
+#: src/rift/qml/jobs/ProgressPage.qml:116
+#: src/rift/qml/jobs/ProgressPage.qml:214
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:287
+#, kde-format
+msgctxt "@title:window"
+msgid "Add to archive"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:291 src/rift/portal/filedialog.cpp:659
+#, kde-format
+msgctxt "@action:button"
+msgid "Create"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:300
+#, kde-format
+msgctxt "@title:window"
+msgid "Enter password"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:438
+#: src/rift/archive/archivewizards.cpp:535
+#, kde-format
+msgctxt "@title:window"
+msgid "Extract anyway?"
+msgstr ""
+
+#: src/rift/archive/archivewizards.cpp:440
+#: src/rift/archive/archivewizards.cpp:537
+#, kde-format
+msgctxt "@action:button"
+msgid "Extract anyway"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:128
+#, kde-format
+msgctxt "@info accessible name of the command bar"
+msgid "Commands"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:182
+#, kde-format
+msgctxt "@action:button make a new folder or file"
+msgid "New"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:183
+#, kde-format
+msgctxt "@action:button"
+msgid "Cut"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:184
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:185
+#, kde-format
+msgctxt "@action:button"
+msgid "Paste"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:186
+#, kde-format
+msgctxt "@action:button"
+msgid "Rename"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:187 src/rift/preview/detailspane.cpp:100
+#, kde-format
+msgctxt "@action:button"
+msgid "Share"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:188
+#, kde-format
+msgctxt "@action:button send to the Recycle Bin"
+msgid "Delete"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:189
+#, kde-format
+msgctxt "@action:button sort the items"
+msgid "Sort"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:190
+#, kde-format
+msgctxt "@action:button how the items are shown"
+msgid "View"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:233
+#, kde-format
+msgctxt "@action:button more commands"
+msgid "See more"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:241
+#, kde-format
+msgctxt "@action:button show or hide the details pane"
+msgid "Details"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:707 src/rift/menu/compactmenu.cpp:285
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:708
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:710
+#, kde-format
+msgctxt "@action:inmenu add the folder to the navigation pane"
+msgid "Pin to Quick access"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:711
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Select all"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:712
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Select none"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:713
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Invert selection"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:715 src/rift/menu/compactmenu.cpp:287
+#: src/rift/navpane/navigationpane.cpp:577
+#: src/rift/qml/components/ItemMenu.qml:93
+#: src/rift/qml/thispc/DriveTile.qml:120
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Properties"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:716
+#: src/rift/commandbar/commandbar.cpp:717
+#, kde-format
+msgctxt "@action:inmenu folder options"
+msgid "Options"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:719 src/rift/menu/compactmenu.cpp:276
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open in Terminal"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:742
+#, kde-format
+msgctxt "@action:inmenu sort by"
+msgid "Name"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:743
+#, kde-format
+msgctxt "@action:inmenu sort by"
+msgid "Date modified"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:744
+#, kde-format
+msgctxt "@action:inmenu sort by"
+msgid "Type"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:745
+#, kde-format
+msgctxt "@action:inmenu sort by"
+msgid "Size"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:769
+#, kde-format
+msgctxt "@action:inmenu other ways to sort"
+msgid "More"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:783
+#, kde-format
+msgctxt "@action:inmenu sort order"
+msgid "Ascending"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:787
+#, kde-format
+msgctxt "@action:inmenu sort order"
+msgid "Descending"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:796 src/rift/menu/compactmenu.cpp:283
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Group by"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:799
+#, kde-format
+msgctxt "@action:inmenu no groups"
+msgid "(None)"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:842
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Extra large icons"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:843
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Large icons"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:844
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Medium icons"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:845
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Small icons"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:846
+#: src/rift/commandbar/commandbar.cpp:863 src/rift/portal/filedialog.cpp:184
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "List"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:847
+#: src/rift/commandbar/commandbar.cpp:864 src/rift/portal/filedialog.cpp:182
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Details"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:848
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Tiles"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:849
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Content"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:862 src/rift/portal/filedialog.cpp:183
+#, kde-format
+msgctxt "@action:inmenu view mode"
+msgid "Icons"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:878
+#, kde-format
+msgctxt "@action:inmenu less space between items"
+msgid "Compact view"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:880
+#, kde-format
+msgctxt "@action:inmenu show or hide parts of the window"
+msgid "Show"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:881
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Navigation pane"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:882
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Details pane"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:883
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Preview pane"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:884
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Item check boxes"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:885
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "File name extensions"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:886 src/rift/portal/filedialog.cpp:186
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Hidden items"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:912
+#, kde-format
+msgctxt "@action:inmenu a new shortcut to a file"
+msgid "Shortcut"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:922
+#, kde-format
+msgctxt "@action:inmenu a new folder"
+msgid "Folder"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:926
+#, kde-format
+msgctxt "@action:inmenu a new empty text file"
+msgid "Text document"
+msgstr ""
+
+#: src/rift/commandbar/commandbar.cpp:933
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Compressed (zipped) folder"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:209
+#, kde-format
+msgctxt "@action:button"
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:216
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore all items"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:223
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore the selected items"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:237
+#, kde-format
+msgctxt "@action:button"
+msgid "Map network drive"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:250
+#, kde-format
+msgctxt "@action:button open the Settings app"
+msgid "Open Settings"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:265
+#, kde-format
+msgctxt "@action:button use the selected picture as the desktop background"
+msgid "Set as background"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:279
+#, kde-format
+msgctxt "@action:button"
+msgid "Rotate left"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:287
+#, kde-format
+msgctxt "@action:button"
+msgid "Rotate right"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:297
+#, kde-format
+msgctxt "@action:button eject a drive or disc"
+msgid "Eject"
+msgstr ""
+
+#: src/rift/commandbar/defaultsets.cpp:312
+#, kde-format
+msgctxt "@action:button erase a drive and prepare it"
+msgid "Format"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:117
+#, kde-format
+msgctxt "@title:window"
+msgid "File access"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:117
+#, kde-format
+msgctxt "@title:window"
+msgid "Folder access"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:118
+#, kde-format
+msgctxt "@info"
+msgid ""
+"You don't currently have permission to access this folder.\n"
+"\n"
+"Select Continue to get access."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:119
+#, kde-format
+msgctxt "@info"
+msgid ""
+"You don't currently have permission to access this file.\n"
+"\n"
+"Select Continue to get access."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:120 src/rift/jobs/adminaccess.cpp:128
+#: src/rift/jobs/dialogs.cpp:179 src/rift/jobs/dialogs.cpp:310
+#, kde-format
+msgctxt "@action:button"
+msgid "Continue"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:129 src/rift/jobs/dialogs.cpp:250
+#: src/rift/qml/jobs/ProgressPage.qml:209
+#, kde-format
+msgctxt "@action:button"
+msgid "Skip"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:131
+#, kde-format
+msgctxt "@title:window"
+msgid "File Access Denied"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:131
+#, kde-format
+msgctxt "@title:window"
+msgid "Folder Access Denied"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:134 src/rift/jobs/adminaccess.cpp:138
+#: src/rift/jobs/adminaccess.cpp:142 src/rift/jobs/adminaccess.cpp:146
+#, kde-format
+msgctxt "@title:window"
+msgid "Destination Folder Access Denied"
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:135
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to copy to this folder."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:139
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to move to this folder."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:143
+#, kde-format
+msgctxt "@info"
+msgid ""
+"You'll need to provide administrator permission to create a link in this "
+"folder."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:147
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create this folder."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete these items."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:153
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this folder."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:154
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this file."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:158
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this folder."
+msgstr ""
+
+#: src/rift/jobs/adminaccess.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this file."
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:177
+#, kde-format
+msgctxt "@title:window"
+msgid "Delete file"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:177
+#, kde-format
+msgctxt "@title:window"
+msgid "Delete folder"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:179
+#, kde-format
+msgctxt "@title:window"
+msgid "Delete multiple items"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:181
+#, kde-format
+msgctxt "@action:button"
+msgid "Yes"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:185
+#, kde-format
+msgctxt "@info"
+msgid "Are you sure you want to move this folder to the Recycle Bin?"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:186
+#, kde-format
+msgctxt "@info"
+msgid "Are you sure you want to move this file to the Recycle Bin?"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:188
+#, kde-format
+msgctxt "@info"
+msgid "Are you sure you want to move this item to the Recycle Bin?"
+msgid_plural "Are you sure you want to move these %1 items to the Recycle Bin?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/askuserlogic.cpp:193
+#, kde-format
+msgctxt "@info"
+msgid ""
+"This item is too big for the Recycle Bin. Do you want to permanently delete "
+"it?"
+msgid_plural ""
+"These %1 items are too big for the Recycle Bin. Do you want to permanently "
+"delete them?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/askuserlogic.cpp:199
+#, kde-format
+msgctxt "@info"
+msgid ""
+"This item can't be moved to the Recycle Bin. Do you want to permanently "
+"delete it?"
+msgid_plural ""
+"These %1 items can't be moved to the Recycle Bin. Do you want to permanently "
+"delete them?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/askuserlogic.cpp:204
+#, kde-format
+msgctxt "@title:window"
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:206 src/rift/jobs/askuserlogic.cpp:216
+#, kde-format
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this item?"
+msgid_plural "Are you sure you want to permanently delete these %1 items?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/askuserlogic.cpp:208
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Are you sure you want to permanently delete everything in the Recycle Bin?"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:213
+#, kde-format
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this folder?"
+msgstr ""
+
+#: src/rift/jobs/askuserlogic.cpp:214
+#, kde-format
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this file?"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:133
+#, kde-format
+msgctxt "@title:window"
+msgid "Merge folders"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:133
+#, kde-format
+msgctxt "@title:window"
+msgid "Replace or skip files"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:216
+#, kde-format
+msgctxt "@label item type"
+msgid "File folder"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:229
+#, kde-format
+msgctxt "@action:button"
+msgid "No"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:242
+#, kde-format
+msgctxt "@title:window"
+msgid "Something went wrong"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:248 src/rift/qml/jobs/ProgressPage.qml:204
+#, kde-format
+msgctxt "@action:button"
+msgid "Try again"
+msgstr ""
+
+#: src/rift/jobs/dialogs.cpp:290
+#, kde-format
+msgctxt "@title:window"
+msgid "Files"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:31
+#, kde-format
+msgctxt "@info"
+msgid "Copying %1 item from %2 to %3"
+msgid_plural "Copying %1 items from %2 to %3"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:34
+#, kde-format
+msgctxt "@info"
+msgid "Copying %1 item to %2"
+msgid_plural "Copying %1 items to %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:36
+#, kde-format
+msgctxt "@info"
+msgid "Copying %1 item"
+msgid_plural "Copying %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:39
+#, kde-format
+msgctxt "@info"
+msgid "Moving %1 item from %2 to %3"
+msgid_plural "Moving %1 items from %2 to %3"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid "Moving %1 item to %2"
+msgid_plural "Moving %1 items to %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:44
+#, kde-format
+msgctxt "@info"
+msgid "Moving %1 item"
+msgid_plural "Moving %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:47
+#, kde-format
+msgctxt "@info"
+msgid "Creating %1 shortcut in %2"
+msgid_plural "Creating %1 shortcuts in %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:49
+#, kde-format
+msgctxt "@info"
+msgid "Creating %1 shortcut"
+msgid_plural "Creating %1 shortcuts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:52
+#, kde-format
+msgctxt "@info"
+msgid "Deleting %1 item from %2"
+msgid_plural "Deleting %1 items from %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:54
+#, kde-format
+msgctxt "@info"
+msgid "Deleting %1 item"
+msgid_plural "Deleting %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:57
+#, kde-format
+msgctxt "@info"
+msgid "Permanently deleting %1 item from %2"
+msgid_plural "Permanently deleting %1 items from %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:59
+#, kde-format
+msgctxt "@info"
+msgid "Permanently deleting %1 item"
+msgid_plural "Permanently deleting %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/jobsmodel.cpp:63
+#, kde-format
+msgctxt "@info"
+msgid "Working on your files"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:72 src/rift/locations/locationnames.cpp:111
+#: src/rift/pages/homemodel.cpp:38
+#, kde-format
+msgctxt "@label the trash"
+msgid "Recycle Bin"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:77 src/rift/pages/homemodel.cpp:52
+#, kde-format
+msgctxt "@label the home folder"
+msgid "Home"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:80 src/rift/pages/homemodel.cpp:55
+#, kde-format
+msgctxt "@label the whole computer"
+msgid "This PC"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:93
+#, kde-format
+msgctxt "@info items left, then their size"
+msgid "%1 (%2)"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:146
+#, kde-format
+msgctxt "@info progress"
+msgid "Paused - %1% complete"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:149
+#, kde-format
+msgctxt "@info progress, the copy is over and the drive is still being written"
+msgid "Finishing writing - %1% complete"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:151
+#, kde-format
+msgctxt "@info progress"
+msgid "%1% complete"
+msgstr ""
+
+#: src/rift/jobs/jobsmodel.cpp:160
+#, kde-format
+msgctxt "@info"
+msgid "Speed: %1"
+msgstr ""
+
+#: src/rift/jobs/progresswindow.cpp:68
+#, kde-format
+msgctxt "@title:window progress of file operations"
+msgid "%1% complete"
+msgstr ""
+
+#: src/rift/jobs/speedsampler.cpp:189
+#, kde-format
+msgctxt "@info speed of a copy, %1 is like 112 MB"
+msgid "%1/s"
+msgstr ""
+
+#: src/rift/jobs/speedsampler.cpp:195
+#, kde-format
+msgctxt "@info time left"
+msgid "Calculating…"
+msgstr ""
+
+#: src/rift/jobs/speedsampler.cpp:199
+#, kde-format
+msgctxt "@info time left"
+msgid "A few seconds"
+msgstr ""
+
+#: src/rift/jobs/speedsampler.cpp:204
+#, kde-format
+msgctxt "@info time left"
+msgid "About %1 second"
+msgid_plural "About %1 seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/speedsampler.cpp:208
+#, kde-format
+msgctxt "@info time left"
+msgid "About %1 minute"
+msgid_plural "About %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/speedsampler.cpp:213
+#, kde-format
+msgctxt "@info time left"
+msgid "About %1 hour"
+msgid_plural "About %1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/speedsampler.cpp:215
+#, kde-format
+msgctxt "@info"
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/speedsampler.cpp:215
+#, kde-format
+msgctxt "@info"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/speedsampler.cpp:215
+#, kde-format
+msgctxt "@info time left, %1 hours and %2 minutes"
+msgid "About %1 and %2"
+msgstr ""
+
+#: src/rift/jobs/undobar.cpp:26
+#, kde-format
+msgctxt "@info %1 is a file name"
+msgid "Deleted %1"
+msgstr ""
+
+#: src/rift/jobs/undobar.cpp:28
+#, kde-format
+msgctxt "@info"
+msgid "Deleted %1 item"
+msgid_plural "Deleted %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/jobs/undobar.cpp:43
+#, kde-format
+msgctxt "@action:button"
+msgid "Undo"
+msgstr ""
+
+#: src/rift/kioworker/workertext.cpp:16
+#, kde-format
+msgctxt "@title:window"
+msgid "Protected archive"
+msgstr ""
+
+#: src/rift/kioworker/workertext.cpp:21
+#, kde-format
+msgctxt "@label the archive a password is asked for"
+msgid "Archive:"
+msgstr ""
+
+#: src/rift/kioworker/workertext.cpp:26
+#, kde-format
+msgctxt "@info"
+msgid "Files can't change a protected archive."
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:98
+#, kde-format
+msgctxt "@label the page with the drives and folders of the computer"
+msgid "This PC"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:103
+#, kde-format
+msgctxt "@label Files' start page"
+msgid "Home"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:107
+#, kde-format
+msgctxt "@label the page with all pictures"
+msgid "Gallery"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:115
+#, kde-format
+msgctxt "@label computers and shared folders on the network"
+msgid "Network"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:119
+#, kde-format
+msgctxt "@label recently used files"
+msgid "Recent"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:137
+#, kde-format
+msgctxt "@label a drive with no name"
+msgid "Local Disk"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:137
+#, kde-format
+msgctxt "@label a USB stick or disk with no name"
+msgid "USB Drive"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:261
+#, kde-format
+msgctxt "@label known folder"
+msgid "Desktop"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:263
+#, kde-format
+msgctxt "@label known folder"
+msgid "Documents"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:265
+#, kde-format
+msgctxt "@label known folder"
+msgid "Downloads"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:267
+#, kde-format
+msgctxt "@label known folder"
+msgid "Music"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:269
+#, kde-format
+msgctxt "@label known folder"
+msgid "Pictures"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:271
+#, kde-format
+msgctxt "@label known folder"
+msgid "Videos"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:297
+#, kde-format
+msgctxt "@label the drive Rift is installed on"
+msgid "Rift"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:444
+#, kde-format
+msgctxt "@label phones and cameras plugged into the computer"
+msgid "Phones and cameras"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:467
+#, kde-format
+msgctxt "@label the results of a search"
+msgid "Search results"
+msgstr ""
+
+#: src/rift/locations/locationnames.cpp:471
+#, kde-format
+msgctxt "@label %1 is the folder searched"
+msgid "Search results in %1"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:248
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Cut"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:249
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Copy"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:250
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Paste"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:251
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Rename"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:252
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Share"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:253
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:254 src/rift/qml/components/ItemMenu.qml:45
+#: src/rift/qml/thispc/DriveTile.qml:65
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:255
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open with"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:256 src/rift/navpane/navigationpane.cpp:524
+#: src/rift/qml/components/ItemMenu.qml:50 src/rift/qml/thispc/DriveTile.qml:70
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open in new tab"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:257 src/rift/navpane/navigationpane.cpp:527
+#: src/rift/qml/components/ItemMenu.qml:56 src/rift/qml/thispc/DriveTile.qml:76
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open in new window"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:258 src/rift/qml/components/ItemMenu.qml:62
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open file location"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:259 src/rift/navpane/navigationpane.cpp:537
+#: src/rift/qml/components/ItemMenu.qml:75 src/rift/qml/thispc/DriveTile.qml:83
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Pin to Quick access"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:260 src/rift/navpane/navigationpane.cpp:559
+#: src/rift/qml/thispc/DriveTile.qml:90
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Map network drive…"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:261 src/rift/navpane/navigationpane.cpp:549
+#: src/rift/qml/thispc/DriveTile.qml:96
+#, kde-format
+msgctxt "@action:inmenu remove a network drive"
+msgid "Disconnect"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:262 src/rift/qml/components/ItemMenu.qml:81
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Add to Favorites"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:263
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Compress to"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:264
+#, kde-format
+msgctxt "@action:inmenu compress to"
+msgid "ZIP file"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:265
+#, kde-format
+msgctxt "@action:inmenu compress to"
+msgid "7z file"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:266
+#, kde-format
+msgctxt "@action:inmenu compress to"
+msgid "tar.zst file"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:267
+#, kde-format
+msgctxt "@action:inmenu compress to"
+msgid "Additional options…"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:268
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Extract all…"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:269
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Extract here"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:270
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Extract to a new folder"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:271 src/rift/qml/components/ItemMenu.qml:69
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Set as desktop background"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:272
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Rotate right"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:273
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Rotate left"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:274 src/rift/qml/components/ItemMenu.qml:87
+#: src/rift/qml/thispc/DriveTile.qml:114
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Copy as path"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:275
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Create shortcut"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:277 src/rift/qml/thispc/DriveTile.qml:102
+#, kde-format
+msgctxt "@action:inmenu eject a drive or disc"
+msgid "Eject"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:278 src/rift/qml/thispc/DriveTile.qml:108
+#, kde-format
+msgctxt "@action:inmenu erase a drive and prepare it"
+msgid "Format…"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:279
+#, kde-format
+msgctxt "@action:inmenu put back from the Recycle Bin"
+msgid "Restore"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:280 src/rift/navpane/navigationpane.cpp:570
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:281
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "View"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:282
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Sort by"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:284
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:286
+#, kde-format
+msgctxt "@action:inmenu create a new item"
+msgid "New"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:288
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Show more options"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:289
+#, kde-format
+msgctxt "@action:inmenu open with"
+msgid "Choose another app"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:290
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Open as administrator"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:292 src/rift/navpane/navigationpane.cpp:533
+#: src/rift/qml/components/ItemMenu.qml:75 src/rift/qml/thispc/DriveTile.qml:82
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Unpin from Quick access"
+msgstr ""
+
+#: src/rift/menu/compactmenu.cpp:293 src/rift/qml/components/ItemMenu.qml:81
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Remove from Favorites"
+msgstr ""
+
+#: src/rift/menu/menuactions.cpp:178
+#, kde-format
+msgctxt "@action:inmenu group by"
+msgid "(None)"
+msgstr ""
+
+#: src/rift/menu/menuactions.cpp:190
+#, kde-format
+msgctxt "@action:inmenu group by"
+msgid "Name"
+msgstr ""
+
+#: src/rift/menu/menuactions.cpp:191
+#, kde-format
+msgctxt "@action:inmenu group by"
+msgid "Date modified"
+msgstr ""
+
+#: src/rift/menu/menuactions.cpp:192
+#, kde-format
+msgctxt "@action:inmenu group by"
+msgid "Type"
+msgstr ""
+
+#: src/rift/menu/menuactions.cpp:193
+#, kde-format
+msgctxt "@action:inmenu group by"
+msgid "Size"
+msgstr ""
+
+#: src/rift/menu/menuplan.cpp:257
+#, kde-format
+msgctxt "@item the name of a new shortcut, %1 is the item's name"
+msgid "%1 - Shortcut"
+msgstr ""
+
+#: src/rift/navpane/navigationmodel.cpp:210
+#, kde-format
+msgctxt "@item navigation pane"
+msgid "Home"
+msgstr ""
+
+#: src/rift/navpane/navigationmodel.cpp:211
+#, kde-format
+msgctxt "@item navigation pane"
+msgid "Gallery"
+msgstr ""
+
+#: src/rift/navpane/navigationmodel.cpp:214
+#, kde-format
+msgctxt "@item navigation pane"
+msgid "This PC"
+msgstr ""
+
+#: src/rift/navpane/navigationmodel.cpp:218
+#, kde-format
+msgctxt "@item navigation pane"
+msgid "Network"
+msgstr ""
+
+#: src/rift/navpane/navigationmodel.cpp:220
+#: src/rift/navpane/navigationmodel.cpp:236
+#, kde-format
+msgctxt "@item navigation pane"
+msgid "Recycle Bin"
+msgstr ""
+
+#: src/rift/navpane/navigationpane.cpp:204
+#, kde-format
+msgctxt "@info:accessible"
+msgid "Navigation pane"
+msgstr ""
+
+#: src/rift/navpane/navigationpane.cpp:544
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Eject"
+msgstr ""
+
+#: src/rift/navpane/navigationpane.cpp:709 src/rift/preview/detailsmodel.cpp:61
+#, kde-format
+msgctxt "@item the system drive"
+msgid "Rift"
+msgstr ""
+
+#: src/rift/navpane/navigationpane.cpp:719
+#, kde-format
+msgctxt "@item a removable drive with no name"
+msgid "USB Drive"
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:123
+#, kde-format
+msgctxt "@info"
+msgid "Type the folder as \\\\server\\share."
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:131
+#, kde-format
+msgctxt "@info"
+msgid "Pick a folder inside your home folder."
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:137
+#, kde-format
+msgctxt "@info"
+msgid "%1 already has files in it. Pick an empty folder."
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "%1 needs a user name and password."
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:178
+#, kde-format
+msgctxt "@title:window"
+msgid "Map network drive"
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:185
+#: src/rift/netdrive/mapdrivedialog.cpp:198
+#, kde-format
+msgctxt "@action:button connect the network drive"
+msgid "Finish"
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:198
+#, kde-format
+msgctxt "@action:button busy connecting"
+msgid "Connecting…"
+msgstr ""
+
+#: src/rift/netdrive/mapdrivedialog.cpp:216
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose where the drive goes"
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:341
+#, kde-format
+msgctxt "@info"
+msgid "The user name or password for %1 is not right."
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:343
+#, kde-format
+msgctxt "@info"
+msgid "%1 has no shared folder with that name."
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:345
+#, kde-format
+msgctxt "@info"
+msgid "Can't reach %1. Check the name and that the computer is on."
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:347
+#, kde-format
+msgctxt "@info"
+msgid "The drive needs an empty folder of yours, in your home folder."
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:349
+#, kde-format
+msgctxt "@info"
+msgid "You aren't allowed to connect network drives."
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:353
+#, kde-format
+msgctxt "@info"
+msgid "Couldn't connect to %1."
+msgstr ""
+
+#: src/rift/netdrive/networkdrives.cpp:528
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Couldn't disconnect %1. Close the files that are open on it, then try again."
+msgstr ""
+
+#: src/rift/netdrive/reconnect/main.cpp:54
+#, kde-format
+msgctxt "@title notification"
+msgid "Couldn't reconnect all network drives"
+msgstr ""
+
+#: src/rift/netdrive/reconnect/main.cpp:56
+#, kde-format
+msgctxt "@info notification"
+msgid "%2 isn't connected. Open Files to connect it again."
+msgid_plural "%2 aren't connected. Open Files to connect them again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/openwith/openwithdialog.cpp:99
+#, kde-format
+msgctxt "@title:window"
+msgid "Select an app to open this .%1 file"
+msgstr ""
+
+#: src/rift/openwith/openwithdialog.cpp:99
+#, kde-format
+msgctxt "@title:window"
+msgid "Select an app to open this file"
+msgstr ""
+
+#: src/rift/openwith/openwithdialog.cpp:130
+#, kde-format
+msgctxt "@action:button"
+msgid "Always"
+msgstr ""
+
+#: src/rift/openwith/openwithdialog.cpp:132
+#, kde-format
+msgctxt "@action:button"
+msgid "Just once"
+msgstr ""
+
+#: src/rift/openwith/openwithdialog.cpp:195
+#, kde-format
+msgctxt "@title:window"
+msgid "Look for an app on this PC"
+msgstr ""
+
+#: src/rift/options/folderoptionsdialog.cpp:33
+#, kde-format
+msgctxt "@title:window"
+msgid "Folder options"
+msgstr ""
+
+#: src/rift/options/folderoptionsdialog.cpp:46
+#: src/rift/properties/propertiesdialog.cpp:50
+#, kde-format
+msgctxt "@action:button"
+msgid "Apply"
+msgstr ""
+
+#: src/rift/pages/host.cpp:51
+#, kde-format
+msgctxt "@title the Home page of Files"
+msgid "Home"
+msgstr ""
+
+#: src/rift/pages/host.cpp:58
+#, kde-format
+msgctxt "@title the Gallery page of Files"
+msgid "Gallery"
+msgstr ""
+
+#: src/rift/pages/host.cpp:65
+#, kde-format
+msgctxt "@title the This PC page of Files"
+msgid "This PC"
+msgstr ""
+
+#: src/rift/pages/host.cpp:161
+#, kde-format
+msgctxt "@title:window"
+msgid "Add a folder to Gallery"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:54
+#, kde-format
+msgctxt "@info drive space under its name"
+msgid "%1 free of %2"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:59
+#, kde-format
+msgctxt "@item a shared folder, then the computer it is on"
+msgid "%1 (%2)"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:182
+#, kde-format
+msgctxt "@info a network drive that is not connected right now"
+msgid "Disconnected"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:185
+#, kde-format
+msgctxt "@info a USB drive that is plugged in but not opened yet"
+msgid "Click to open"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:188
+#, kde-format
+msgctxt "@info a network drive that does not answer"
+msgid "Unavailable"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:241
+#, kde-format
+msgctxt "@title section of This PC"
+msgid "Phones and cameras"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:244
+#, kde-format
+msgctxt "@title section of This PC"
+msgid "Network locations"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:247
+#, kde-format
+msgctxt "@title section of This PC"
+msgid "Computers on the network"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:249
+#, kde-format
+msgctxt "@title section of This PC"
+msgid "Devices and drives"
+msgstr ""
+
+#: src/rift/pages/thispcmodel.cpp:433
+#, kde-format
+msgctxt "@info"
+msgid "This drive could not be opened."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:79
+#, kde-format
+msgctxt "@title:window"
+msgid "Confirm Save As"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:80
+#, kde-format
+msgctxt "@info %1 is a file name"
+msgid "%1 already exists. Do you want to replace it?"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:81
+#, kde-format
+msgctxt "@info"
+msgid "%1 file already exists. Do you want to replace it?"
+msgid_plural "%1 files already exist. Do you want to replace them?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/portal/filedialog.cpp:82
+#, kde-format
+msgctxt "@action:button replace the file"
+msgid "Yes"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:83
+#, kde-format
+msgctxt "@action:button keep the file"
+msgid "No"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:99
+#, kde-format
+msgctxt "@title:window"
+msgid "Open"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:102
+#, kde-format
+msgctxt "@title:window"
+msgid "Select folder"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:106
+#, kde-format
+msgctxt "@title:window"
+msgid "Save as"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:156
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search this folder"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:166
+#, kde-format
+msgctxt "@action:button"
+msgid "New folder"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:170
+#, kde-format
+msgctxt "@action:button how the files are shown"
+msgid "View"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:245
+#, kde-format
+msgctxt "@label:textbox"
+msgid "File name:"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:245
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:262
+#, kde-format
+msgctxt "@info"
+msgid "%1 file will be saved in the folder on screen."
+msgid_plural "%1 files will be saved in the folder on screen."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/portal/filedialog.cpp:268 src/rift/portal/filedialog.cpp:278
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Save as type:"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:268
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Type of file:"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:320 src/rift/preview/detailspane.cpp:105
+#, kde-format
+msgctxt "@action:button"
+msgid "Open"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:323
+#, kde-format
+msgctxt "@action:button"
+msgid "Select folder"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:327
+#: src/rift/qml/archive/CompressOptionsPage.qml:371
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:525
+#, kde-format
+msgctxt "@info"
+msgid "Choose a file on this PC."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:535
+#, kde-format
+msgctxt "@info %1 is a file name"
+msgid ""
+"%1\n"
+"File not found. Check the file name and try again."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:541
+#, kde-format
+msgctxt "@info"
+msgid "Choose one file."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:553
+#, kde-format
+msgctxt "@info"
+msgid "Choose one folder."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:561 src/rift/portal/filedialog.cpp:587
+#: src/rift/portal/filedialog.cpp:606
+#, kde-format
+msgctxt "@info"
+msgid "Choose a folder on this PC."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:565
+#, kde-format
+msgctxt "@info %1 is a folder name"
+msgid ""
+"%1\n"
+"Folder not found. Check the name and try again."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:592
+#, kde-format
+msgctxt "@info %1 is a folder"
+msgid ""
+"%1\n"
+"Folder not found. Check the name and try again."
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:655
+#, kde-format
+msgctxt "@title:window"
+msgid "New folder"
+msgstr ""
+
+#: src/rift/portal/filedialog.cpp:656
+#, kde-format
+msgctxt "@item:intext the name a new folder starts with"
+msgid "New folder"
+msgstr ""
+
+#: src/rift/portal/main.cpp:96
+#, kde-format
+msgctxt "@title the part of the system that shows Open and Save dialogs"
+msgid "File dialogs"
+msgstr ""
+
+#: src/rift/portal/main.cpp:102
+#, kde-format
+msgctxt "@info:shell"
+msgid "Ask which app opens these files, then open them."
+msgstr ""
+
+#: src/rift/portal/main.cpp:104
+#, kde-format
+msgctxt "@info:shell"
+msgid "Files to open."
+msgstr ""
+
+#: src/rift/portal/request.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox a file type and its name patterns"
+msgid "%1 (%2)"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:31
+#, kde-format
+msgctxt "@item size, then the exact count of bytes"
+msgid "%1 (%2 bytes)"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:74
+#, kde-format
+msgctxt "@item a range of dates"
+msgid "%1 – %2"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:80
+#, kde-format
+msgctxt "@label details pane"
+msgid "Type"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:81
+#, kde-format
+msgctxt "@label details pane"
+msgid "Size"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:82
+#, kde-format
+msgctxt "@label details pane"
+msgid "Location"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:83
+#, kde-format
+msgctxt "@label details pane"
+msgid "Date modified"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:84
+#, kde-format
+msgctxt "@label details pane"
+msgid "Date created"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:88
+#, kde-format
+msgctxt "@label details pane"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/preview/detailsmodel.cpp:109
+#, kde-format
+msgctxt "@label details pane, the size of every selected file"
+msgid "Total size"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:148
+#, kde-format
+msgctxt "@item width × height in pixels"
+msgid "%1 × %2"
+msgstr ""
+
+#: src/rift/preview/detailsmodel.cpp:148
+#, kde-format
+msgctxt "@label details pane"
+msgid "Dimensions"
+msgstr ""
+
+#: src/rift/preview/detailspane.cpp:116
+#, kde-format
+msgctxt "@title details pane"
+msgid "Properties"
+msgstr ""
+
+#: src/rift/preview/previewpane.cpp:173
+#, kde-format
+msgctxt "@info font sample, a sentence with every letter"
+msgid "The quick brown fox jumps over the lazy dog. 1234567890"
+msgstr ""
+
+#: src/rift/preview/previewpane.cpp:440
+#, kde-format
+msgctxt "@info preview pane"
+msgid "Select a file to preview."
+msgstr ""
+
+#: src/rift/preview/previewpane.cpp:517 src/rift/preview/previewpane.cpp:636
+#: src/rift/preview/previewpane.cpp:661 src/rift/preview/previewpane.cpp:681
+#, kde-format
+msgctxt "@info preview pane"
+msgid "No preview available."
+msgstr ""
+
+#: src/rift/properties/properties.cpp:47
+#, kde-format
+msgctxt "@info file size"
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/properties/properties.cpp:94
+#, kde-format
+msgctxt "@label owner of a file: the person using the computer"
+msgid "You"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:97
+#, kde-format
+msgctxt "@label owner of a file: the system"
+msgid "System"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:144
+#, kde-format
+msgctxt "@info size of a file, then its exact size"
+msgid "%2 (%3 byte)"
+msgid_plural "%2 (%3 bytes)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/properties/properties.cpp:150
+#, kde-format
+msgctxt "@info what a folder holds, e.g. 12 files, 3 folders"
+msgid "%1, %2"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:151
+#, kde-format
+msgctxt "@info"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/properties/properties.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "%1 folder"
+msgid_plural "%1 folders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/properties/properties.cpp:178
+#, kde-format
+msgctxt "@info a date then a time"
+msgid "%1, %2"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:222
+#, kde-format
+msgctxt "@label size of a picture or video in pixels"
+msgid "Dimensions"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:232
+#: src/rift/properties/properties.cpp:246
+#, kde-format
+msgctxt "@info width x height"
+msgid "%1 x %2"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:322
+#, kde-format
+msgctxt "@info type of a drive"
+msgid "Local Disk"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:334
+#, kde-format
+msgctxt "@info type of a folder"
+msgid "File folder"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:338
+#, kde-format
+msgctxt "@info file type, then its extension"
+msgid "%1 (.%2)"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:352
+#, kde-format
+msgctxt "@info several files chosen"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/properties/properties.cpp:354
+#, kde-format
+msgctxt "@info type of several items"
+msgid "Several types"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:358
+#, kde-format
+msgctxt "@info items from different folders"
+msgid "Several locations"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:412
+#, kde-format
+msgctxt "@info type of a shared folder connected as a drive"
+msgid "Network drive"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:420
+#, kde-format
+msgctxt "@info connected without a user name"
+msgid "Guest"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:445
+#, kde-format
+msgctxt "@info type of a computer seen on the network"
+msgid "Computer on the network"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:446
+#, kde-format
+msgctxt "@info type of a shared folder not connected as a drive"
+msgid "Network location"
+msgstr ""
+
+#: src/rift/properties/properties.cpp:538
+#, kde-format
+msgctxt "@info"
+msgid "You can't change who can open \"%1\"."
+msgstr ""
+
+#: src/rift/properties/properties.cpp:549
+#, kde-format
+msgctxt "@info"
+msgid "A file name can't be empty or contain /."
+msgstr ""
+
+#: src/rift/properties/properties.cpp:555
+#, kde-format
+msgctxt "@info"
+msgid "There is already a file named \"%1\" here."
+msgstr ""
+
+#: src/rift/properties/properties.cpp:564
+#, kde-format
+msgctxt "@info"
+msgid "\"%1\" could not be renamed."
+msgstr ""
+
+#: src/rift/properties/properties.cpp:578
+#, kde-format
+msgctxt "@info"
+msgid "\"%1\" could not be hidden."
+msgstr ""
+
+#: src/rift/properties/propertiesdialog.cpp:42
+#, kde-format
+msgctxt "@title:window, %1 is a file name"
+msgid "%1 Properties"
+msgstr ""
+
+#: src/rift/qml/archive/ArchivePasswordPage.qml:58
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:56
+#: src/rift/qml/archive/CompressOptionsPage.qml:64
+#, kde-format
+msgctxt "@label archive file name"
+msgid "Name"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:75
+#: src/rift/qml/archive/CompressOptionsPage.qml:82
+#, kde-format
+msgctxt "@label the folder an archive is saved in"
+msgid "Save in"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:88
+#: src/rift/qml/archive/ExtractAllPage.qml:62
+#, kde-format
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:94
+#: src/rift/qml/archive/CompressOptionsPage.qml:98
+#, kde-format
+msgctxt "@label archive format"
+msgid "Format"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:106
+#, kde-format
+msgctxt "@info"
+msgid ""
+"RAR archives open in Files but can't be made: the format is closed. 7z packs "
+"as tightly."
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:114
+#: src/rift/qml/archive/CompressOptionsPage.qml:119
+#, kde-format
+msgctxt "@label compression level"
+msgid "Level"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:120
+#, kde-format
+msgctxt "@item compression level"
+msgid "Fastest"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:120
+#, kde-format
+msgctxt "@item compression level"
+msgid "Store"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:121
+#, kde-format
+msgctxt "@item compression level"
+msgid "Fast"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:121
+#, kde-format
+msgctxt "@item compression level"
+msgid "Normal"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:122
+#, kde-format
+msgctxt "@item compression level"
+msgid "Maximum"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:122
+#, kde-format
+msgctxt "@item compression level"
+msgid "Ultra"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:128
+#: src/rift/qml/archive/CompressOptionsPage.qml:140
+#, kde-format
+msgctxt "@label"
+msgid "Password"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:138
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No password"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:138
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "tar can't be protected"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:148
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Type it again"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:150
+#, kde-format
+msgctxt "@label"
+msgid "Confirm password"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:160
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide file names too (AES-256)"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:168
+#, kde-format
+msgctxt "@action:button"
+msgid "Advanced options ⌄"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:168
+#, kde-format
+msgctxt "@action:button"
+msgid "Fewer options ⌃"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:204
+#, kde-format
+msgctxt "@label compression of a tar"
+msgid "Compression"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:204
+#: src/rift/qml/archive/CompressOptionsPage.qml:208
+#, kde-format
+msgctxt "@label compression method"
+msgid "Method"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:213
+#: src/rift/qml/archive/CompressOptionsPage.qml:218
+#, kde-format
+msgctxt "@label"
+msgid "Dictionary"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:224
+#: src/rift/qml/archive/CompressOptionsPage.qml:229
+#, kde-format
+msgctxt "@label compression word size"
+msgid "Word size"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:234
+#: src/rift/qml/archive/CompressOptionsPage.qml:239
+#, kde-format
+msgctxt "@label"
+msgid "Solid blocks"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:245
+#: src/rift/qml/archive/CompressOptionsPage.qml:249
+#, kde-format
+msgctxt "@label processor threads"
+msgid "Threads"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:254
+#: src/rift/qml/archive/CompressOptionsPage.qml:258
+#, kde-format
+msgctxt "@label"
+msgid "Split into parts"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:259
+#, kde-format
+msgctxt "@item part size"
+msgid "700 MB (CD)"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:259
+#, kde-format
+msgctxt "@item no split"
+msgid "Don't split"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:260
+#, kde-format
+msgctxt "@item part size"
+msgid "4 GB (FAT32 drive)"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:260
+#, kde-format
+msgctxt "@item part size"
+msgid "Other size…"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:265
+#: src/rift/qml/archive/CompressOptionsPage.qml:269
+#, kde-format
+msgctxt "@label what to do with an existing archive"
+msgid "If it exists"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:270
+#, kde-format
+msgctxt "@item"
+msgid "Add and replace files"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:270
+#, kde-format
+msgctxt "@item"
+msgid "Make a new archive"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:271
+#, kde-format
+msgctxt "@item"
+msgid "Add newer files only"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:271
+#, kde-format
+msgctxt "@item"
+msgid "Synchronize"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:276
+#: src/rift/qml/archive/CompressOptionsPage.qml:295
+#, kde-format
+msgctxt "@label zip encryption"
+msgid "Encryption"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:276
+#: src/rift/qml/archive/CompressOptionsPage.qml:288
+#, kde-format
+msgctxt "@label size of each part"
+msgid "Part size"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:286
+#, kde-format
+msgctxt "@info:placeholder an example part size"
+msgid "250 MB"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:296
+#, kde-format
+msgctxt "@item zip encryption"
+msgid "ZipCrypto (opens in Windows)"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:302
+#: src/rift/qml/archive/CompressOptionsPage.qml:309
+#, kde-format
+msgctxt "@label file name patterns to leave out"
+msgid "Leave out"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:324
+#, kde-format
+msgctxt "@option:check"
+msgid "Delete the files after (to the Recycle Bin)"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:331
+#, kde-format
+msgctxt "@option:check"
+msgid "Keep symbolic links"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:338
+#, kde-format
+msgctxt "@option:check"
+msgid "Store last opened time"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:345
+#, kde-format
+msgctxt "@option:check"
+msgid "Store creation time"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:351
+#: src/rift/qml/archive/CompressOptionsPage.qml:359
+#, kde-format
+msgctxt "@label saved settings"
+msgid "Profile"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:360
+#, kde-format
+msgctxt "@item no saved profile picked"
+msgid "—"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:366
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Name for these settings"
+msgstr ""
+
+#: src/rift/qml/archive/CompressOptionsPage.qml:367
+#, kde-format
+msgctxt "@label"
+msgid "Profile name"
+msgstr ""
+
+#: src/rift/qml/archive/ExtractAllPage.qml:42
+#: src/rift/qml/archive/ExtractAllPage.qml:56
+#, kde-format
+msgctxt "@label"
+msgid "Files will be extracted to this folder:"
+msgstr ""
+
+#: src/rift/qml/archive/ExtractAllPage.qml:55
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Folder"
+msgstr ""
+
+#: src/rift/qml/archive/ExtractAllPage.qml:81
+#, kde-format
+msgctxt "@option:check"
+msgid "Show extracted files when complete"
+msgstr ""
+
+#: src/rift/qml/components/SplitButton.qml:66 src/rift/ui/splitbutton.cpp:49
+#, kde-format
+msgctxt "@action:button the menu part of a split button"
+msgid "More options"
+msgstr ""
+
+#: src/rift/qml/gallery/GalleryPage.qml:56
+#, kde-format
+msgctxt "@action:button folders shown in Gallery"
+msgid "Collection"
+msgstr ""
+
+#: src/rift/qml/gallery/GalleryPage.qml:83
+#, kde-format
+msgctxt "@action:inmenu add a folder to Gallery"
+msgid "Add a folder…"
+msgstr ""
+
+#: src/rift/qml/gallery/GalleryPage.qml:133
+#, kde-format
+msgctxt "@info empty Gallery"
+msgid "Pictures and videos you save in Pictures will show here."
+msgstr ""
+
+#: src/rift/qml/home/HomeCard.qml:110
+#, kde-format
+msgctxt "@action:button"
+msgid "Pin to Quick access"
+msgstr ""
+
+#: src/rift/qml/home/HomeCard.qml:110
+#, kde-format
+msgctxt "@action:button"
+msgid "Unpin from Quick access"
+msgstr ""
+
+#: src/rift/qml/home/HomeFileRow.qml:102
+#, kde-format
+msgctxt "@action:button"
+msgid "Open file location"
+msgstr ""
+
+#: src/rift/qml/home/HomeFileRow.qml:109
+#, kde-format
+msgctxt "@action:button"
+msgid "Add to Favorites"
+msgstr ""
+
+#: src/rift/qml/home/HomeFileRow.qml:109
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove from Favorites"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:62
+#, kde-format
+msgctxt "@title:group files to go back to"
+msgid "Continue"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:82
+#, kde-format
+msgctxt "@title:group"
+msgid "Quick access"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:106
+#, kde-format
+msgctxt "@action:button"
+msgid "Show less"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:106 src/rift/qml/home/HomePage.qml:173
+#, kde-format
+msgctxt "@action:button"
+msgid "Show more"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:114
+#, kde-format
+msgctxt "@info"
+msgid "Pin folders here to get to them quickly."
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:127
+#, kde-format
+msgctxt "@title:tab"
+msgid "Recent"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:128
+#, kde-format
+msgctxt "@title:tab"
+msgid "Favorites"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:144
+#, kde-format
+msgctxt "@title:column"
+msgid "Name"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:145
+#, kde-format
+msgctxt "@title:column"
+msgid "Date accessed"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:145
+#, kde-format
+msgctxt "@title:column"
+msgid "Date modified"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:146
+#, kde-format
+msgctxt "@title:column"
+msgid "Location"
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:182
+#, kde-format
+msgctxt "@info"
+msgid "Files you open will show here."
+msgstr ""
+
+#: src/rift/qml/home/HomePage.qml:183
+#, kde-format
+msgctxt "@info"
+msgid "Files you add to Favorites will show here."
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:74
+#, kde-format
+msgctxt "@info"
+msgid "The destination already has a folder named \"%1\"."
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:76
+#, kde-format
+msgctxt "@info"
+msgid "The source and destination file names are the same."
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:77
+#, kde-format
+msgctxt "@info"
+msgid "The destination already has a file named \"%1\"."
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:87
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If files in it have the same names, you'll be asked about each of them. "
+"Merge the folders?"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:102
+#, kde-format
+msgctxt "@info"
+msgid "Files go into the folder that is already there"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:102
+#, kde-format
+msgctxt "@action:button"
+msgid "Merge the folders"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:104
+#, kde-format
+msgctxt "@info"
+msgid "Leave both folders as they are"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:104
+#, kde-format
+msgctxt "@action:button"
+msgid "Skip this folder"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:108
+#, kde-format
+msgctxt "@action:button"
+msgid "Replace the file in the destination"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:110
+#, kde-format
+msgctxt "@info"
+msgid "Leave the file in the destination as it is"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:110
+#, kde-format
+msgctxt "@action:button"
+msgid "Skip this file"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:112
+#, kde-format
+msgctxt "@info"
+msgid "Choose which files to keep"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:112
+#, kde-format
+msgctxt "@action:button"
+msgid "Compare info for both files"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:140
+#, kde-format
+msgctxt "@title:column"
+msgid "Files from %1"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:140
+#, kde-format
+msgctxt "@title:column"
+msgid "Files to copy"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:141
+#, kde-format
+msgctxt "@title:column"
+msgid "Files already in %1"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:141
+#, kde-format
+msgctxt "@title:column"
+msgid "Files already there"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:202
+#, kde-format
+msgctxt "@info"
+msgid "Newer"
+msgstr ""
+
+#: src/rift/qml/jobs/ConflictPage.qml:226 src/rift/qml/jobs/ErrorPage.qml:45
+#: src/rift/qml/jobs/ProgressPage.qml:197
+#, kde-format
+msgctxt "@option:check"
+msgid "Do this for all current items"
+msgstr ""
+
+#: src/rift/qml/jobs/DeletePage.qml:94
+#, kde-format
+msgctxt "@label"
+msgid "Type: %1"
+msgstr ""
+
+#: src/rift/qml/jobs/DeletePage.qml:103
+#, kde-format
+msgctxt "@label"
+msgid "Size: %1"
+msgstr ""
+
+#: src/rift/qml/jobs/DeletePage.qml:111
+#, kde-format
+msgctxt "@label"
+msgid "Date modified: %1"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:109
+#, kde-format
+msgctxt "@action:button"
+msgid "Pause"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:109
+#, kde-format
+msgctxt "@action:button"
+msgid "Resume"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:152
+#, kde-format
+msgctxt "@label"
+msgid "Name:"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:154
+#, kde-format
+msgctxt "@label"
+msgid "Time remaining:"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:156
+#, kde-format
+msgctxt "@label"
+msgid "Items remaining:"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:165
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The files are being written to the drive. Don't remove it until this is done."
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:233
+#, kde-format
+msgctxt "@action:button"
+msgid "Fewer details"
+msgstr ""
+
+#: src/rift/qml/jobs/ProgressPage.qml:233
+#, kde-format
+msgctxt "@action:button"
+msgid "More details"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:48
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Pick the shared folder and where it shows up. You'll find it in This PC and "
+"in the navigation pane."
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:57
+#: src/rift/qml/properties/PropertiesPage.qml:227
+#, kde-format
+msgctxt "@label shared folder on another computer"
+msgid "Folder:"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:64
+#, kde-format
+msgctxt "@info:placeholder a shared folder"
+msgid "\\\\server\\share"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:73
+#, kde-format
+msgctxt "@info example of a shared folder"
+msgid "Example: \\\\server\\share"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:77
+#, kde-format
+msgctxt "@label name of the drive"
+msgid "Name:"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:84
+#, kde-format
+msgctxt "@label where the drive shows up"
+msgid "Location:"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:95
+#, kde-format
+msgctxt "@action:button pick another folder"
+msgid "Browse…"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:102
+#, kde-format
+msgctxt "@option:check"
+msgid "Reconnect at sign-in"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:107
+#, kde-format
+msgctxt "@option:check"
+msgid "Connect using different credentials"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "User name:"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:122
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "name or DOMAIN\\name"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:126
+#, kde-format
+msgctxt "@label"
+msgid "Password:"
+msgstr ""
+
+#: src/rift/qml/netdrive/MapDrivePage.qml:136
+#, kde-format
+msgctxt "@option:check keep the password in the wallet"
+msgid "Remember my credentials"
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:74
+#, kde-format
+msgctxt "@title:group"
+msgid "Apps on this PC"
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:74
+#, kde-format
+msgctxt "@title:group"
+msgid "Recommended apps"
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:113
+#, kde-format
+msgctxt "@info"
+msgid "No app on this PC opens this kind of file."
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:136
+#, kde-format
+msgctxt "@title:group"
+msgid "More apps"
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:197
+#, kde-format
+msgctxt "@info the app now used for this type"
+msgid "Current default"
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:212
+#, kde-format
+msgctxt "@action:button"
+msgid "Look for an app on this PC"
+msgstr ""
+
+#: src/rift/qml/openwith/OpenWithPage.qml:220
+#, kde-format
+msgctxt "@action:button"
+msgid "Find an app in the Store"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:36
+#: src/rift/qml/properties/PropertiesPage.qml:45
+#: src/rift/qml/properties/PropertiesPage.qml:46
+#, kde-format
+msgctxt "@title:tab"
+msgid "General"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:36
+#, kde-format
+msgctxt "@title:tab"
+msgid "Search"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:36
+#, kde-format
+msgctxt "@title:tab"
+msgid "View"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:79
+#, kde-format
+msgctxt "@title:group"
+msgid "Open Files to"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:82
+#, kde-format
+msgctxt "@option:radio"
+msgid "Home"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:87
+#, kde-format
+msgctxt "@option:radio"
+msgid "This PC"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:94
+#, kde-format
+msgctxt "@title:group"
+msgid "Browse folders"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:97
+#, kde-format
+msgctxt "@option:radio"
+msgid "Open each folder in the same window"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:102
+#, kde-format
+msgctxt "@option:radio"
+msgid "Open each folder in its own window"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:109
+#, kde-format
+msgctxt "@title:group"
+msgid "Click items as follows"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:112
+#, kde-format
+msgctxt "@option:radio"
+msgid "Single-click to open an item (point to select)"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:117
+#, kde-format
+msgctxt "@option:radio"
+msgid "Double-click to open an item (single-click to select)"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:124
+#, kde-format
+msgctxt "@title:group"
+msgid "Privacy"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:128
+#, kde-format
+msgctxt "@option:check"
+msgid "Show recently used files"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:134
+#, kde-format
+msgctxt "@option:check"
+msgid "Show frequently used folders"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:140
+#, kde-format
+msgctxt "@option:check"
+msgid "Show files from Favorites"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:151
+#, kde-format
+msgctxt "@label"
+msgid "Clear Files history"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:158
+#, kde-format
+msgctxt "@action:button"
+msgid "Clear"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:161
+#, kde-format
+msgctxt "@info the history is gone"
+msgid "Cleared"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:172
+#: src/rift/qml/options/FolderOptionsPage.qml:264
+#: src/rift/qml/options/FolderOptionsPage.qml:306
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore defaults"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:185
+#, kde-format
+msgctxt "@title:group"
+msgid "Folder views"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:186
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Folders you changed keep their own view. Reset folders to give them all the "
+"default view again."
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:192
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset folders"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:195
+#, kde-format
+msgctxt "@info the folders were reset"
+msgid "Folders reset"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:203
+#, kde-format
+msgctxt "@title:group"
+msgid "Advanced settings"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:207
+#, kde-format
+msgctxt "@option:check"
+msgid "Always show icons, never thumbnails"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:213
+#, kde-format
+msgctxt "@option:check"
+msgid "Show hidden files and folders"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:219
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide extensions for known file types"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:225
+#, kde-format
+msgctxt "@option:check"
+msgid "Show status bar"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:231
+#, kde-format
+msgctxt "@option:check"
+msgid "Decrease space between items (compact view)"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:237
+#, kde-format
+msgctxt "@option:check"
+msgid "Use check boxes to select items"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:244
+#, kde-format
+msgctxt "@title:group"
+msgid "Navigation pane"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:248
+#, kde-format
+msgctxt "@option:check"
+msgid "Show all folders"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:254
+#, kde-format
+msgctxt "@option:check"
+msgid "Expand to open folder"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:277
+#, kde-format
+msgctxt "@title:group"
+msgid "When searching"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:281
+#, kde-format
+msgctxt "@option:check"
+msgid "Search file contents as well as names"
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:289
+#, kde-format
+msgctxt "@info"
+msgid "Searches take longer to get ready when file contents are included."
+msgstr ""
+
+#: src/rift/qml/options/FolderOptionsPage.qml:297
+#, kde-format
+msgctxt "@action:button"
+msgid "Search settings"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:46
+#, kde-format
+msgctxt "@title:tab"
+msgid "Security"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:48
+#, kde-format
+msgctxt "@title:tab"
+msgid "Details"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:98
+#, kde-format
+msgctxt "@label"
+msgid "Name"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "Opens with:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:156
+#, kde-format
+msgctxt "@info no app opens this file"
+msgid "No app chosen"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:160
+#, kde-format
+msgctxt "@action:button choose the app that opens a file"
+msgid "Change…"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:167
+#, kde-format
+msgctxt "@label"
+msgid "Location:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:169
+#, kde-format
+msgctxt "@label"
+msgid "Size:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:170
+#: src/rift/qml/properties/PropertiesPage.qml:172
+#: src/rift/qml/properties/PropertiesPage.qml:177
+#, kde-format
+msgctxt "@info still counting"
+msgid "Counting…"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Size on disk:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:173
+#, kde-format
+msgctxt "@label"
+msgid "Contains:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:183
+#, kde-format
+msgctxt "@label"
+msgid "Created:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:185
+#, kde-format
+msgctxt "@label"
+msgid "Modified:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:187
+#, kde-format
+msgctxt "@label"
+msgid "Accessed:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:192
+#, kde-format
+msgctxt "@label"
+msgid "Attributes:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:197
+#, kde-format
+msgctxt "@option:check file attribute"
+msgid "Read-only"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:203
+#, kde-format
+msgctxt "@option:check file attribute"
+msgid "Hidden"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:225
+#, kde-format
+msgctxt "@label"
+msgid "File system:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:229
+#, kde-format
+msgctxt "@label computer a share is on"
+msgid "Computer:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:231
+#, kde-format
+msgctxt "@label network protocol"
+msgid "Connected through:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:233
+#, kde-format
+msgctxt "@label user name used for a share"
+msgid "Signed in as:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:235
+#, kde-format
+msgctxt "@label folder a network drive is in"
+msgid "Shown in:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:238
+#, kde-format
+msgctxt "@label drive space"
+msgid "Used space:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:240
+#, kde-format
+msgctxt "@label drive space"
+msgid "Free space:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:243
+#, kde-format
+msgctxt "@label drive space"
+msgid "Capacity:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:290
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Free up space by removing temporary files, old updates and restore points "
+"you no longer need."
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:298
+#, kde-format
+msgctxt "@action:button free up space on a drive"
+msgid "Clean up"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:310
+#, kde-format
+msgctxt "@label"
+msgid "Owner:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:312
+#, kde-format
+msgctxt "@label"
+msgid "Group:"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:320
+#, kde-format
+msgctxt "@title"
+msgid "Who can open this folder"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:321
+#, kde-format
+msgctxt "@title"
+msgid "Who can open this file"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:327
+#, kde-format
+msgctxt "@label permission for the owner"
+msgid "Owner (%1)"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:328
+#, kde-format
+msgctxt "@label permission for the group"
+msgid "Group (%1)"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:329
+#, kde-format
+msgctxt "@label permission for everyone else"
+msgid "Everyone else"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:339
+#, kde-format
+msgctxt "@option permission"
+msgid "None"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:339
+#, kde-format
+msgctxt "@option permission"
+msgid "Read"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:339
+#, kde-format
+msgctxt "@option permission"
+msgid "Read and write"
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:355
+#, kde-format
+msgctxt "@info"
+msgid "Only the owner can change who can open this."
+msgstr ""
+
+#: src/rift/qml/properties/PropertiesPage.qml:363
+#, kde-format
+msgctxt "@action:button the full permissions dialog"
+msgid "Advanced settings…"
+msgstr ""
+
+#: src/rift/qml/share/ShareSheet.qml:88
+#, kde-format
+msgctxt "@title the targets of the share flyout"
+msgid "Share with"
+msgstr ""
+
+#: src/rift/qml/share/ShareSheet.qml:165
+#, kde-format
+msgctxt "@action:button every share target, in a list"
+msgid "More options"
+msgstr ""
+
+#: src/rift/qml/share/ShareSheet.qml:185
+#, kde-format
+msgctxt "@action:button back to the share row"
+msgid "Back"
+msgstr ""
+
+#: src/rift/qml/share/ShareSheet.qml:190
+#, kde-format
+msgctxt "@title every share target"
+msgid "More options"
+msgstr ""
+
+#: src/rift/qml/share/ShareSheet.qml:248
+#, kde-format
+msgctxt "@info %1 is the reason"
+msgid "Couldn't share. %1"
+msgstr ""
+
+#: src/rift/qml/share/ShareSheet.qml:256
+#, kde-format
+msgctxt "@action:button"
+msgid "Back"
+msgstr ""
+
+#: src/rift/qml/thispc/ThisPcPage.qml:75
+#, kde-format
+msgctxt "@info This PC with no drive"
+msgid "No drives found."
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:62
+#, kde-format
+msgctxt "@label"
+msgid "Recent searches"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:94
+#, kde-format
+msgctxt "@title"
+msgid "Recent searches"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:115
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Clear search history"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:222
+#, kde-format
+msgctxt "@label the search box"
+msgid "Search"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:234
+#, kde-format
+msgctxt "@action:button the search options menu"
+msgid "Search options"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:238
+#, kde-format
+msgctxt "@action:button"
+msgid "Close search"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:432
+#, kde-format
+msgctxt "@title:menu"
+msgid "Search options"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:443
+#, kde-format
+msgctxt "@title:menu"
+msgid "Date modified"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:446
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "Any time"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:448
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "Today"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:449
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "Yesterday"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:450
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "This week"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:451
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "Last week"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:452
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "This month"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:453
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "Last month"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:454
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "This year"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:455
+#, kde-format
+msgctxt "@action:inmenu date modified"
+msgid "Last year"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:462
+#, kde-format
+msgctxt "@title:menu file kind"
+msgid "Kind"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:465
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Any kind"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:467
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Folder"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:468
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Document"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:469
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Picture"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:470
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Music"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:471
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Video"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:472
+#, kde-format
+msgctxt "@action:inmenu file kind"
+msgid "Compressed folder"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:479
+#, kde-format
+msgctxt "@title:menu file size"
+msgid "Size"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:482
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Any size"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:484
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Empty (0 KB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:485
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Tiny (0 – 16 KB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:486
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Small (16 KB – 1 MB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:487
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Medium (1 – 128 MB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:488
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Large (128 MB – 1 GB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:489
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Huge (1 – 4 GB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:490
+#, kde-format
+msgctxt "@action:inmenu file size"
+msgid "Gigantic (> 4 GB)"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:498
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Search file contents"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:509
+#, kde-format
+msgctxt "@action:inmenu where to search"
+msgid "Current folder"
+msgstr ""
+
+#: src/rift/search/searchbox.cpp:510
+#, kde-format
+msgctxt "@action:inmenu where to search"
+msgid "All subfolders"
+msgstr ""
+
+#: src/rift/search/searchoptions.cpp:64
+#, kde-format
+msgctxt "@info:placeholder the search box"
+msgid "Search"
+msgstr ""
+
+#: src/rift/search/searchoptions.cpp:66
+#, kde-format
+msgctxt "@info:placeholder the search box, %1 is the folder"
+msgid "Search %1"
+msgstr ""
+
+#: src/rift/share/shareflyout.cpp:107
+#, kde-format
+msgctxt "@info"
+msgid "Sharing isn't available right now."
+msgstr ""
+
+#: src/rift/share/sharemodel.cpp:169
+#, kde-format
+msgctxt "@info the files being shared"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/share/sharetargets.cpp:18
+#, kde-format
+msgctxt "@action:button share target: copy the files"
+msgid "Copy"
+msgstr ""
+
+#: src/rift/share/sharetargets.cpp:21
+#, kde-format
+msgctxt "@action:button share target: copy the address of network files"
+msgid "Copy link"
+msgstr ""
+
+#: src/rift/share/sharetargets.cpp:24
+#, kde-format
+msgctxt "@action:button share target: a phone or computer paired with this one"
+msgid "Nearby devices"
+msgstr ""
+
+#: src/rift/share/sharetargets.cpp:27
+#, kde-format
+msgctxt "@action:button share target"
+msgid "Bluetooth"
+msgstr ""
+
+#: src/rift/share/sharetargets.cpp:30
+#, kde-format
+msgctxt "@action:button share target: the mail app"
+msgid "Email"
+msgstr ""
+
+#: src/rift/share/sharetargets.cpp:37
+#, kde-format
+msgctxt "@action:button share target: save a copy somewhere else"
+msgid "Save a copy"
+msgstr ""
+
+#: src/rift/share/sharetargets.cpp:40
+#, kde-format
+msgctxt "@action:button share target"
+msgid "QR code"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:382
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Close tab (Ctrl+W)"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:383
+#, kde-format
+msgctxt "@action:button"
+msgid "Close tab"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:741
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Close tab"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:742
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Close other tabs"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:743
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Close tabs to the right"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:745
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Duplicate tab"
+msgstr ""
+
+#: src/rift/titlebar/tabbar.cpp:746
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Move tab to new window"
+msgstr ""
+
+#: src/rift/titlebar/titlebar.cpp:157
+#, kde-format
+msgctxt "@action:button"
+msgid "New tab"
+msgstr ""
+
+#: src/rift/titlebar/titlebar.cpp:158
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "New tab (Ctrl+T)"
+msgstr ""
+
+#: src/rift/titlebar/titlebar.cpp:161
+#, kde-format
+msgctxt "@action:button"
+msgid "Minimize"
+msgstr ""
+
+#: src/rift/titlebar/titlebar.cpp:164
+#, kde-format
+msgctxt "@action:button"
+msgid "Maximize"
+msgstr ""
+
+#: src/rift/titlebar/titlebar.cpp:164
+#, kde-format
+msgctxt "@action:button"
+msgid "Restore down"
+msgstr ""
+
+#: src/rift/titlebar/titlebar.cpp:167
+#, kde-format
+msgctxt "@action:button"
+msgid "Close"
+msgstr ""
+
+#: src/rift/typenames/filenames.cpp:128
+#, kde-format
+msgctxt "@item file size in whole kilobytes"
+msgid "%1 KB"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:33
+#, kde-format
+msgctxt "@item file type"
+msgid "File folder"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:34
+#, kde-format
+msgctxt "@item file type"
+msgid "Text document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:35
+#, kde-format
+msgctxt "@item file type"
+msgid "Log file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:36
+#, kde-format
+msgctxt "@item file type"
+msgid "Markdown file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:37
+#, kde-format
+msgctxt "@item file type"
+msgid "CSV file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:38
+#, kde-format
+msgctxt "@item file type"
+msgid "HTML document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:39
+#, kde-format
+msgctxt "@item file type"
+msgid "CSS file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:40 src/rift/typenames/typenames.cpp:41
+#, kde-format
+msgctxt "@item file type"
+msgid "JavaScript file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:42
+#, kde-format
+msgctxt "@item file type"
+msgid "JSON file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:43 src/rift/typenames/typenames.cpp:44
+#, kde-format
+msgctxt "@item file type"
+msgid "XML document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:45 src/rift/typenames/typenames.cpp:46
+#, kde-format
+msgctxt "@item file type"
+msgid "YAML file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:47 src/rift/typenames/typenames.cpp:48
+#, kde-format
+msgctxt "@item file type"
+msgid "Python file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:49
+#, kde-format
+msgctxt "@item file type"
+msgid "C source file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:50
+#, kde-format
+msgctxt "@item file type"
+msgid "C++ source file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:51
+#, kde-format
+msgctxt "@item file type"
+msgid "C header file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:52
+#, kde-format
+msgctxt "@item file type"
+msgid "C++ header file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:53 src/rift/typenames/typenames.cpp:54
+#, kde-format
+msgctxt "@item file type"
+msgid "Rich text document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:55
+#, kde-format
+msgctxt "@item file type"
+msgid "Calendar file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:56
+#, kde-format
+msgctxt "@item file type"
+msgid "Contact file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:58
+#, kde-format
+msgctxt "@item file type"
+msgid "PNG file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:59
+#, kde-format
+msgctxt "@item file type"
+msgid "JPG file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:60
+#, kde-format
+msgctxt "@item file type"
+msgid "GIF file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:61
+#, kde-format
+msgctxt "@item file type"
+msgid "Bitmap image"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:62
+#, kde-format
+msgctxt "@item file type"
+msgid "WEBP file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:63
+#, kde-format
+msgctxt "@item file type"
+msgid "AVIF file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:64
+#, kde-format
+msgctxt "@item file type"
+msgid "HEIC file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:65
+#, kde-format
+msgctxt "@item file type"
+msgid "TIFF file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:66
+#, kde-format
+msgctxt "@item file type"
+msgid "SVG document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:67
+#, kde-format
+msgctxt "@item file type"
+msgid "Icon"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:68
+#, kde-format
+msgctxt "@item file type"
+msgid "PSD file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:70
+#, kde-format
+msgctxt "@item file type"
+msgid "MP3 file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:71
+#, kde-format
+msgctxt "@item file type"
+msgid "FLAC file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:72
+#, kde-format
+msgctxt "@item file type"
+msgid "WAV file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:73 src/rift/typenames/typenames.cpp:74
+#, kde-format
+msgctxt "@item file type"
+msgid "OGG file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:75
+#, kde-format
+msgctxt "@item file type"
+msgid "OPUS file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:76
+#, kde-format
+msgctxt "@item file type"
+msgid "M4A file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:77
+#, kde-format
+msgctxt "@item file type"
+msgid "AAC file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:78
+#, kde-format
+msgctxt "@item file type"
+msgid "MP4 file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:79
+#, kde-format
+msgctxt "@item file type"
+msgid "MKV file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:80
+#, kde-format
+msgctxt "@item file type"
+msgid "WEBM file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:81
+#, kde-format
+msgctxt "@item file type"
+msgid "MOV file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:82
+#, kde-format
+msgctxt "@item file type"
+msgid "AVI file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:84
+#, kde-format
+msgctxt "@item file type"
+msgid "PDF document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:85
+#, kde-format
+msgctxt "@item file type"
+msgid "EPUB book"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:86
+#, kde-format
+msgctxt "@item file type"
+msgid "Word document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:87
+#, kde-format
+msgctxt "@item file type"
+msgid "Word 97-2003 document"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:88
+#, kde-format
+msgctxt "@item file type"
+msgid "Excel worksheet"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:89
+#, kde-format
+msgctxt "@item file type"
+msgid "Excel 97-2003 worksheet"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:90
+#, kde-format
+msgctxt "@item file type"
+msgid "PowerPoint presentation"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:91
+#, kde-format
+msgctxt "@item file type"
+msgid "PowerPoint 97-2003 presentation"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:92
+#, kde-format
+msgctxt "@item file type"
+msgid "OpenDocument text"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:93
+#, kde-format
+msgctxt "@item file type"
+msgid "OpenDocument spreadsheet"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:94
+#, kde-format
+msgctxt "@item file type"
+msgid "OpenDocument presentation"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:96
+#, kde-format
+msgctxt "@item file type"
+msgid "Compressed (zipped) folder"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:97
+#, kde-format
+msgctxt "@item file type"
+msgid "7Z archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:98
+#, kde-format
+msgctxt "@item file type"
+msgid "RAR archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:99
+#, kde-format
+msgctxt "@item file type"
+msgid "TAR archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:100
+#, kde-format
+msgctxt "@item file type"
+msgid "TAR.GZ archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:101
+#, kde-format
+msgctxt "@item file type"
+msgid "TAR.XZ archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:102
+#, kde-format
+msgctxt "@item file type"
+msgid "TAR.BZ2 archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:103
+#, kde-format
+msgctxt "@item file type"
+msgid "TAR.ZST archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:104
+#, kde-format
+msgctxt "@item file type"
+msgid "GZ archive"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:105 src/rift/typenames/typenames.cpp:106
+#, kde-format
+msgctxt "@item file type"
+msgid "Disc image file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:108 src/rift/typenames/typenames.cpp:109
+#: src/rift/typenames/typenames.cpp:110 src/rift/typenames/typenames.cpp:111
+#: src/rift/typenames/typenames.cpp:112
+#, kde-format
+msgctxt "@item file type"
+msgid "Application"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:113
+#, kde-format
+msgctxt "@item file type"
+msgid "Windows Installer package"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:114
+#, kde-format
+msgctxt "@item file type"
+msgid "Application extension"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:115
+#, kde-format
+msgctxt "@item file type"
+msgid "Windows batch file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:116
+#, kde-format
+msgctxt "@item file type"
+msgid "Shell script"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:117 src/rift/typenames/typenames.cpp:118
+#, kde-format
+msgctxt "@item file type"
+msgid "Shortcut"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:119
+#, kde-format
+msgctxt "@item file type"
+msgid "Software package"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:120
+#, kde-format
+msgctxt "@item file type"
+msgid "JAR file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:121
+#, kde-format
+msgctxt "@item file type"
+msgid "SQLite database"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:123
+#, kde-format
+msgctxt "@item file type"
+msgid "TrueType font file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:124
+#, kde-format
+msgctxt "@item file type"
+msgid "OpenType font file"
+msgstr ""
+
+#: src/rift/typenames/typenames.cpp:125 src/rift/typenames/typenames.cpp:126
+#, kde-format
+msgctxt "@item file type"
+msgid "Web font file"
+msgstr ""
+
+#: src/rift/ui/commandbutton.cpp:209
+#, kde-format
+msgctxt "@info:tooltip a command and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr ""
+
+#: src/rift/ui/splitbutton.cpp:50
+#, kde-format
+msgctxt "@info:tooltip the menu part of a split button"
+msgid "More options"
+msgstr ""
+
+#: src/rift/ui/usagebar.cpp:39
+#, kde-format
+msgctxt "@info accessible text of a drive usage bar"
+msgid "%1 % used"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:253
+#, kde-format
+msgctxt "@title:group date"
+msgid "Today"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:255
+#, kde-format
+msgctxt "@title:group date"
+msgid "Yesterday"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:257
+#, kde-format
+msgctxt "@title:group date"
+msgid "Earlier this week"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:259
+#, kde-format
+msgctxt "@title:group date"
+msgid "Last week"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:261
+#, kde-format
+msgctxt "@title:group date"
+msgid "Earlier this month"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:263
+#, kde-format
+msgctxt "@title:group date"
+msgid "Last month"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:265
+#, kde-format
+msgctxt "@title:group date"
+msgid "Earlier this year"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:267
+#, kde-format
+msgctxt "@title:group date"
+msgid "A long time ago"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:269
+#, kde-format
+msgctxt "@title:group date"
+msgid "Tomorrow"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:271
+#, kde-format
+msgctxt "@title:group date"
+msgid "Later this week"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:273
+#, kde-format
+msgctxt "@title:group date"
+msgid "Next week"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:275
+#, kde-format
+msgctxt "@title:group date"
+msgid "Later this month"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:277
+#, kde-format
+msgctxt "@title:group date"
+msgid "Next month"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:279
+#, kde-format
+msgctxt "@title:group date"
+msgid "Later this year"
+msgstr ""
+
+#: src/rift/viewdefaults/viewdefaults.cpp:281
+#, kde-format
+msgctxt "@title:group date"
+msgid "A long time from now"
+msgstr ""
+
+#: src/rift/window/statusbar.cpp:47
+#, kde-format
+msgctxt "@action:button status bar"
+msgid "Details"
+msgstr ""
+
+#: src/rift/window/statusbar.cpp:48
+#, kde-format
+msgctxt "@action:button status bar"
+msgid "Large icons"
+msgstr ""
+
+#: src/rift/window/statustext.cpp:16
+#, kde-format
+msgctxt "@info:status"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/window/statustext.cpp:24
+#, kde-format
+msgctxt "@info:status"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/rift/window/statustext.cpp:28
+#, kde-format
+msgctxt "@info:status size of empty files"
+msgid "0 bytes"
+msgstr ""
+
+#: src/rift/window/statustext.cpp:30
+#, kde-format
+msgctxt "@info:status %1 is '3 items selected', %2 a size"
+msgid "%1  %2"
+msgstr ""
+
+#: src/views/dolphinview.cpp:2761
+msgid "No items match your search."
+msgstr ""
+
+#: src/views/dolphinview.cpp:2763 src/views/dolphinview.cpp:2785
+msgid "This folder is empty."
+msgstr ""

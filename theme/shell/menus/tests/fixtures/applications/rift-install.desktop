@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Install Rift OS
+Exec=rift-install
+Categories=Qt;System;

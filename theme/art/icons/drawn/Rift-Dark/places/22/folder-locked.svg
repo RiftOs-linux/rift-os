@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+ </defs>
+ <g id="g11" transform="matrix(0.96232163,0,0,0.96232163,1.2057077,2.1099885)" style="stroke-width:1.03915">
+  <path d="m 45.151042,25.755208 h -28.109375 -1.8125 c -1.813508,0.0015 -3.28496,1.467744 -3.286459,3.28125 v 23.677084 c 0.0015,1.813506 1.472951,3.284961 3.286459,3.286458 h 33.541666 c 1.813509,-0.0015 3.28496,-1.472952 3.286459,-3.286458 V 29.036458 c -0.0015,-1.813506 -1.47295,-3.279751 -3.286459,-3.28125 h -1.807291 z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:none;stroke:currentColor;stroke-width:5.54215;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:currentColor;stop-opacity:1" id="path11" class="ColorScheme-Text" />
+  <path d="m 32.203125,35.109375 c -0.187062,-0.007 -0.371564,-0.0027 -0.5625,0.01042 -2.773082,0.189978 -4.961223,2.496668 -4.927083,5.276041 0.04387,3.57182 2.872249,5.294138 5.567708,5.166667 2.509683,-0.118675 4.967518,-1.840988 5.005208,-5.166667 0.03252,-2.870567 -2.277401,-5.181585 -5.083333,-5.286458 z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:currentColor;stroke:none;stroke-width:5.54215;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:currentColor;stop-opacity:1" id="path7" class="ColorScheme-Text" />
+  <path d="M 20.742564,25.755209 H 43.25744 v -8.080525 c 0,-4.328276 -1.390702,-6.846728 -3.395949,-8.6746836 -2.005243,-1.8279552 -4.891441,-2.8793737 -7.861489,-2.8793737 -2.970053,0 -5.856244,1.0514185 -7.861488,2.8793737 -2.005246,1.8279556 -3.39595,4.3464076 -3.39595,8.6746836 z" style="fill:none;stroke:currentColor;stroke-width:5.54215;stroke-linecap:round" id="path10" class="ColorScheme-Text" />
+ </g>
+</svg>

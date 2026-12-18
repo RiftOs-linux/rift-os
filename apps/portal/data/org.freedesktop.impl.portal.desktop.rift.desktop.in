@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Screen sharing
+Name[fr]=Partage d'écran
+Exec=@KDE_INSTALL_FULL_LIBEXECDIR@/xdg-desktop-portal-rift
+X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input,org_kde_plasma_window_management,zkde_screencast_unstable_v1
+NoDisplay=true
+Icon=video-display

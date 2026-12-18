@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.rift.Account1
+Exec=/usr/libexec/rift-accountd serve
+SystemdService=rift-accountd.service

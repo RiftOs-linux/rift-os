@@ -1,0 +1,330 @@
+# French strings of Start, Search and Task view on the taskbar.
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-shell\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Start"
+msgstr "Démarrer"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Task view"
+msgstr "Vue des tâches"
+
+msgid "Search for apps, settings and documents"
+msgstr "Rechercher des applications, des paramètres et des documents"
+
+msgid "Open Search"
+msgstr "Ouvrir Rechercher"
+
+msgid "Open Search (second shortcut)"
+msgstr "Ouvrir Rechercher (second raccourci)"
+
+msgid "Open the quick link menu"
+msgstr "Ouvrir le menu Lien rapide"
+
+msgid "Open Start"
+msgstr "Ouvrir Démarrer"
+
+msgid "Pinned"
+msgstr "Épinglé"
+
+msgid "All apps"
+msgstr "Toutes les applications"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Recommended"
+msgstr "Recommandé"
+
+msgid "Recently added"
+msgstr "Ajoutée récemment"
+
+msgid "Your recent files and new apps will show up here."
+msgstr "Vos fichiers récents et vos nouvelles applications apparaîtront ici."
+
+msgid "Pin apps here: right-click an app in All apps and choose Pin to Start."
+msgstr "Épinglez vos applications ici : dans Toutes les applications, faites un clic droit sur une application et choisissez Épingler au menu Démarrer."
+
+msgid "Pin to Start"
+msgstr "Épingler au menu Démarrer"
+
+msgid "Unpin from Start"
+msgstr "Détacher du menu Démarrer"
+
+msgid "Pin to taskbar"
+msgstr "Épingler à la barre des tâches"
+
+msgid "Unpin from taskbar"
+msgstr "Détacher de la barre des tâches"
+
+msgid "Move to front"
+msgstr "Déplacer au début"
+
+msgid "App settings"
+msgstr "Paramètres de l'application"
+
+msgid "Uninstall"
+msgstr "Désinstaller"
+
+msgid "Change account settings"
+msgstr "Modifier les paramètres du compte"
+
+msgid "Lock"
+msgstr "Verrouiller"
+
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+msgid "Switch user"
+msgstr "Changer d'utilisateur"
+
+msgid "Power"
+msgstr "Marche/Arrêt"
+
+msgid "Sleep"
+msgstr "Mettre en veille"
+
+msgid "Shut down"
+msgstr "Arrêter"
+
+msgid "Restart"
+msgstr "Redémarrer"
+
+msgid "Update and shut down"
+msgstr "Mettre à jour et arrêter"
+
+msgid "Update and restart"
+msgstr "Mettre à jour et redémarrer"
+
+msgid "Best match"
+msgstr "Meilleur résultat"
+
+msgid "Apps"
+msgstr "Applications"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Get it from Rift Store"
+msgstr "À obtenir dans Rift Store"
+
+msgid "Calculations"
+msgstr "Calculs"
+
+msgid "More results"
+msgstr "Autres résultats"
+
+msgid "Top apps"
+msgstr "Applications principales"
+
+msgid "Recent searches"
+msgstr "Recherches récentes"
+
+msgid "No results for “%1”"
+msgstr "Aucun résultat pour « %1 »"
+
+msgid "App"
+msgstr "Application"
+
+msgid "Rift Settings"
+msgstr "Rift Settings"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "Rift Store"
+msgstr "Rift Store"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Get"
+msgstr "Obtenir"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open file location"
+msgstr "Ouvrir l'emplacement du fichier"
+
+msgid "Installed a&pps"
+msgstr "A&pplications installées"
+
+msgid "P&ower options"
+msgstr "&Options d'alimentation"
+
+msgid "System &log"
+msgstr "&Journal système"
+
+msgid "S&ystem"
+msgstr "S&ystème"
+
+msgid "De&vices"
+msgstr "Appareil&s"
+
+msgid "Net&work connections"
+msgstr "Co&nnexions réseau"
+
+msgid "Dis&k management"
+msgstr "Gestion des dis&ques"
+
+msgid "Term&inal"
+msgstr "Term&inal"
+
+msgid "Termin&al (root)"
+msgstr "Termina&l (root)"
+
+msgid "&Task manager"
+msgstr "Gestionnaire des &tâches"
+
+msgid "Setti&ngs"
+msgstr "Para&mètres"
+
+msgid "Fil&es"
+msgstr "&Fichiers"
+
+msgid "&Search"
+msgstr "&Rechercher"
+
+msgid "&Run"
+msgstr "E&xécuter"
+
+msgid "Sh&ut down or sign out"
+msgstr "&Arrêter ou se déconnecter"
+
+msgid "&Desktop"
+msgstr "&Bureau"
+
+msgid "&Back"
+msgstr "Re&tour"
+
+msgid "S&ign out"
+msgstr "Se &déconnecter"
+
+msgid "S&leep"
+msgstr "Mettre en &veille"
+
+msgid "Shut d&own"
+msgstr "&Arrêter"
+
+msgid "&Restart"
+msgstr "&Redémarrer"
+
+msgid "Files"
+msgstr "Fichiers"
+
+msgid "Downloads"
+msgstr "Téléchargements"
+
+msgid "Music"
+msgstr "Musique"
+
+msgid "Pictures"
+msgstr "Images"
+
+msgid "Videos"
+msgstr "Vidéos"
+
+msgid "Network"
+msgstr "Réseau"
+
+msgid "Personal folder"
+msgstr "Dossier personnel"
+
+msgid "Most used"
+msgstr "Les plus utilisées"
+
+msgid "Category"
+msgstr "Catégories"
+
+msgid "Grid"
+msgstr "Grille"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Restart to Windows"
+msgstr "Redémarrer sur Windows"
+
+# The Windows 10 look
+msgid "Type here to search"
+msgstr "Taper ici pour rechercher"
+
+msgctxt "section of Start"
+msgid "Recently added"
+msgstr "Ajoutées récemment"
+
+msgid "Expand"
+msgstr "Développer"
+
+msgid "Collapse"
+msgstr "Réduire"
+
+msgid "Productivity"
+msgstr "Productivité"
+
+msgid "Explore"
+msgstr "Explorer"
+
+msgid "Name group"
+msgstr "Nommer le groupe"
+
+msgid "Drop here for a new group"
+msgstr "Déposer ici pour un nouveau groupe"
+
+msgid "Resize"
+msgstr "Redimensionner"
+
+msgctxt "tile size"
+msgid "Small"
+msgstr "Petite"
+
+msgctxt "tile size"
+msgid "Medium"
+msgstr "Moyenne"
+
+msgctxt "tile size"
+msgid "Wide"
+msgstr "Large"
+
+msgctxt "tile size"
+msgid "Large"
+msgstr "Grande"
+
+msgid "Cybersecurity"
+msgstr "Cybersécurité"
+
+msgid "Authorized use only"
+msgstr "Utilisation autorisée uniquement"
+
+msgid "Use these tools only on systems and networks you own or have explicit permission to assess."
+msgstr "N'utilisez ces outils que sur des systèmes et des réseaux que vous possédez ou pour lesquels vous disposez d'une autorisation explicite d'évaluation."
+
+msgid "Search tools"
+msgstr "Rechercher des outils"
+
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+msgid "Not included in this ISO"
+msgstr "Non inclus dans cette ISO"
+
+msgid "Included in this ISO"
+msgstr "Inclus dans cette ISO"
+
+msgid "No tools match your search."
+msgstr "Aucun outil ne correspond à votre recherche."

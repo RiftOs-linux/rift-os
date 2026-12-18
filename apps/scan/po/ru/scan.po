@@ -1,0 +1,183 @@
+# Russian for Rift (scan).
+msgid ""
+msgstr ""
+"Project-Id-Version: scan\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "@info"
+msgid "The scanner is busy. Try again in a moment."
+msgstr "Сканер занят. Повторите попытку через некоторое время."
+
+msgctxt "@info"
+msgid "Put a page in the scanner, then try again."
+msgstr "Положите страницу в сканер и повторите попытку."
+
+msgctxt "@info"
+msgid "The scan was canceled."
+msgstr "Сканирование отменено."
+
+msgctxt "@info"
+msgid "The scanner didn't accept those settings. Try another resolution."
+msgstr "Сканер не принял эти параметры. Попробуйте другое разрешение."
+
+msgctxt "@info"
+msgid "The scanner stopped answering. Check that it is on and connected."
+msgstr "Сканер перестал отвечать. Убедитесь, что он включён и подключён."
+
+msgctxt "@info"
+msgid "No scanner found."
+msgstr "Сканер не найден."
+
+msgctxt "@info"
+msgid "The scan didn't work."
+msgstr "Не удалось выполнить сканирование."
+
+msgctxt "@info"
+msgid "A scanned page could not be read back."
+msgstr "Не удалось прочитать отсканированную страницу."
+
+msgctxt "@info"
+msgid "The PDF could not be written."
+msgstr "Не удалось записать файл PDF."
+
+msgctxt "@info"
+msgid "The file could not be saved there."
+msgstr "Не удалось сохранить файл в это расположение."
+
+msgctxt "@info"
+msgid "There is nothing to save yet. Scan a page first."
+msgstr "Пока нечего сохранять. Сначала отсканируйте страницу."
+
+msgctxt "@info"
+msgid "No scanner found. Turn it on, then look again."
+msgstr "Сканер не найден. Включите его и повторите поиск."
+
+msgctxt "@info"
+msgid "Previewing…"
+msgstr "Предварительный просмотр…"
+
+msgctxt "@info"
+msgid "Scanning…"
+msgstr "Сканирование…"
+
+msgctxt "@info"
+msgid "The scanner sent nothing readable. Try again."
+msgstr "Сканер не передал читаемых данных. Повторите попытку."
+
+msgctxt "@info"
+msgid "The page could not be kept. Is the disk full?"
+msgstr "Не удалось сохранить страницу. Возможно, диск заполнен?"
+
+msgctxt "@info"
+msgid "Pick a folder on this computer."
+msgstr "Выберите папку на этом компьютере."
+
+msgctxt "@info %1 is a file name"
+msgid "Saved as %1."
+msgstr "Сохранено как %1."
+
+msgid "Scan"
+msgstr "Сканирование"
+
+msgid "Scan with this scanner"
+msgstr "Сканировать с помощью этого сканера"
+
+msgid "Save the scan"
+msgstr "Сохранить скан"
+
+msgid "PDF document (*.pdf)"
+msgstr "Документ PDF (*.pdf)"
+
+msgid "JPEG picture (*.jpg)"
+msgstr "Изображение JPEG (*.jpg)"
+
+msgid "PNG picture (*.png)"
+msgstr "Изображение PNG (*.png)"
+
+msgctxt "@label"
+msgid "Scanner"
+msgstr "Сканер"
+
+msgid "Looking for scanners…"
+msgstr "Поиск сканеров…"
+
+msgid "No scanner found"
+msgstr "Сканер не найден"
+
+msgctxt "@action:button"
+msgid "Look for scanners"
+msgstr "Найти сканеры"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Color"
+msgstr "Цветной"
+
+msgid "Grayscale"
+msgstr "Оттенки серого"
+
+msgctxt "@label"
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "%1 dpi"
+msgstr "%1 т/д"
+
+msgctxt "@label"
+msgid "Save as"
+msgstr "Сохранить как"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "JPEG"
+msgstr "JPEG"
+
+msgid "PNG"
+msgstr "PNG"
+
+msgctxt "@action:button"
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgctxt "@action:button"
+msgid "Scan another page"
+msgstr "Сканировать ещё страницу"
+
+msgctxt "@action:button"
+msgid "Scan"
+msgstr "Сканировать"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "The scanned picture"
+msgstr "Отсканированное изображение"
+
+msgid "Ready to scan"
+msgstr "Готово к сканированию"
+
+msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
+msgstr "Включите сканер и подключите его к сети или USB-порту, затем повторите поиск."
+
+msgid "Put your page in the scanner, then press Preview or Scan."
+msgstr "Положите страницу в сканер и нажмите «Предпросмотр» или «Сканировать»."
+
+msgctxt "@action:button"
+msgid "Remove this page"
+msgstr "Удалить эту страницу"
+
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Сохранить…"
+
+msgctxt "@action:button"
+msgid "Start over"
+msgstr "Начать заново"

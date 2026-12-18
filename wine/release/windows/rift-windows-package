@@ -1,0 +1,378 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Opens an app package from the Microsoft Store (.msix, .appx and their
+bundles), the files a double-click on one hands over.
+
+    rift-windows-package FILE            open it
+    rift-windows-package --inspect FILE  what it is, as JSON, nothing run
+
+Two kinds of app come in these files:
+
+- a classic desktop program the publisher wrapped for the Store
+  (EntryPoint Windows.FullTrustApplication, or a packaged classic app).
+  Its files are plain Windows files: they are unpacked in
+  ~/.local/share/rift/windows/packages/<name>, the package's own DLLs
+  next to the program as Windows would find them, a Start entry with the
+  package's icon is made, and rift-run-windows starts it in its own
+  space like any .exe;
+- a Store app in the strict sense (UWP, or built on the Windows App
+  SDK). Those need parts of Windows the layer does not have: they are
+  not started, and the person is told so in plain words, with the Linux
+  or web version when Rift knows one.
+
+A package for ARM processors only is refused the same way.
+"""
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import urllib.parse
+import xml.etree.ElementTree as ET
+import zipfile
+
+HOME = pathlib.Path(os.environ.get("XDG_DATA_HOME") or pathlib.Path.home() / ".local" / "share")
+PACKAGES = HOME / "rift" / "windows" / "packages"
+APPS = HOME / "applications"
+
+# Files that describe the package rather than belong to the program.
+BOOKKEEPING = ("AppxSignature.p7x", "AppxBlockMap.xml", "[Content_Types].xml",
+               "AppxManifest.xml")
+# Architectures this computer can run, best first.
+ARCHES = ("x64", "x86", "neutral")
+# Frameworks that bring Windows UI the layer does not implement.
+UNSUPPORTED_DEPS = ("Microsoft.WindowsAppRuntime", "Microsoft.UI.Xaml",
+                    "Microsoft.NET.Native", "Microsoft.Services.Store")
+# Where Windows puts a package's VFS folders, for each architecture: these
+# DLLs are found next to the program.
+SYSTEM_VFS = {"x64": ("SystemX64", "System"), "x86": ("SystemX86", "System"),
+              "neutral": ("SystemX64", "SystemX86", "System")}
+
+# Store apps people bring most, by package name, and where to get them on
+# Rift instead. store is a Store id, web a page that does the same.
+ALTERNATIVES = {
+    "SpotifyAB.SpotifyMusic": {"store": "com.spotify.Client"},
+    "5319275A.WhatsAppDesktop": {"web": "https://web.whatsapp.com/"},
+    "4DF9E0F8.Netflix": {"web": "https://www.netflix.com/"},
+    "Microsoft.Todos": {"web": "https://to-do.office.com/"},
+    "MSTeams": {"web": "https://teams.microsoft.com/"},
+    "MicrosoftTeams": {"web": "https://teams.microsoft.com/"},
+    "Microsoft.WindowsTerminal": {"store": "org.kde.konsole"},
+    "Microsoft.WindowsNotepad": {"store": "org.kde.kate"},
+    "Microsoft.Paint": {"store": "org.kde.kolourpaint"},
+    "Microsoft.WindowsCalculator": {"store": "org.kde.kcalc"},
+    "Microsoft.ZuneMusic": {"store": "org.videolan.VLC"},
+    "Microsoft.ZuneVideo": {"store": "org.videolan.VLC"},
+    "Microsoft.OutlookForWindows": {"web": "https://outlook.live.com/"},
+    "Microsoft.MicrosoftStickyNotes": {"web": "https://www.onenote.com/stickynotes"},
+    "Facebook.InstagramBeta": {"web": "https://www.instagram.com/"},
+    "BytedancePte.Ltd.TikTok": {"web": "https://www.tiktok.com/"},
+    "Disney.37853FC22B2CE": {"web": "https://www.disneyplus.com/"},
+    "AmazonVideo.PrimeVideo": {"web": "https://www.primevideo.com/"},
+    "Discord.Discord": {"store": "com.discordapp.Discord"},
+    "Telegram.TelegramDesktop": {"store": "org.telegram.desktop"},
+    "Microsoft.MinecraftUWP": {"store": "com.mojang.Minecraft"},
+}
+
+TEXT = {
+    "store_app": {
+        "en": "{name} is an app from the Microsoft Store. Apps of this kind need parts of "
+              "Windows that Rift does not have, so it can't open here.",
+        "fr": "{name} est une appli du Microsoft Store. Ce genre d'appli a besoin de parties "
+              "de Windows que Rift n'a pas : elle ne peut pas s'ouvrir ici.",
+        "es": "{name} es una aplicación de Microsoft Store. Las aplicaciones de este tipo necesitan partes de Windows que Rift no tiene, así que no se puede abrir aquí.",
+        "de": "{name} ist eine App aus dem Microsoft Store. Apps dieser Art benötigen Teile von Windows, die Rift nicht hat, daher kann sie hier nicht geöffnet werden.",
+        "pt": "{name} é um aplicativo da Microsoft Store. Aplicativos desse tipo precisam de partes do Windows que o Rift não tem, então ele não pode abrir aqui.",
+        "it": "{name} è un'app di Microsoft Store. Le app di questo tipo richiedono parti di Windows che Rift non ha, quindi non può aprirsi qui.",
+    },
+    "arm": {
+        "en": "{name} is made for ARM processors only, and this PC can't run it.",
+        "fr": "{name} est fait seulement pour les processeurs ARM, ce PC ne peut pas l'ouvrir.",
+        "es": "{name} está hecha solo para procesadores ARM y este PC no puede ejecutarla.",
+        "de": "{name} ist nur für ARM-Prozessoren gemacht und kann auf diesem PC nicht ausgeführt werden.",
+        "pt": "{name} foi feito apenas para processadores ARM, e este PC não pode executá-lo.",
+        "it": "{name} è fatta solo per processori ARM e questo PC non può eseguirla.",
+    },
+    "bad": {
+        "en": "This file isn't an app package that Rift can read.",
+        "fr": "Ce fichier n'est pas un paquet d'appli que Rift sait lire.",
+        "es": "Este archivo no es un paquete de aplicación que Rift pueda leer.",
+        "de": "Diese Datei ist kein App-Paket, das Rift lesen kann.",
+        "pt": "Este arquivo não é um pacote de aplicativo que o Rift consiga ler.",
+        "it": "Questo file non è un pacchetto di app che Rift sa leggere.",
+    },
+    "hint": {
+        "en": "If the publisher offers a regular installer (.exe or .msi), that one can run.",
+        "fr": "Si l'éditeur propose un installateur classique (.exe ou .msi), celui-là peut fonctionner.",
+        "es": "Si el editor ofrece un instalador normal (.exe o .msi), ese puede funcionar.",
+        "de": "Wenn der Herausgeber ein normales Installationsprogramm (.exe oder .msi) anbietet, kann dieses funktionieren.",
+        "pt": "Se o editor oferecer um instalador comum (.exe ou .msi), ele pode funcionar.",
+        "it": "Se l'editore offre un normale programma di installazione (.exe o .msi), quello può funzionare.",
+    },
+    "has_store": {
+        "en": "An app for Rift does the same job. See it in the Store?",
+        "fr": "Une appli pour Rift fait la même chose. La voir dans le Store ?",
+        "es": "Una aplicación para Rift hace lo mismo. ¿Verla en la Store?",
+        "de": "Eine App für Rift erledigt dasselbe. Im Store ansehen?",
+        "pt": "Um aplicativo para o Rift faz a mesma coisa. Ver na Store?",
+        "it": "Un'app per Rift fa la stessa cosa. Vederla nello Store?",
+    },
+    "has_web": {
+        "en": "{name} also works in your web browser. Open it there?",
+        "fr": "{name} fonctionne aussi dans le navigateur. L'y ouvrir ?",
+        "es": "{name} también funciona en tu explorador web. ¿Abrirla allí?",
+        "de": "{name} funktioniert auch in Ihrem Webbrowser. Dort öffnen?",
+        "pt": "{name} também funciona no seu navegador da web. Abrir lá?",
+        "it": "{name} funziona anche nel browser web. Aprirla lì?",
+    },
+    "failed": {
+        "en": "{name} couldn't be unpacked. Check that there's enough free space and try again.",
+        "fr": "Impossible de décompresser {name}. Vérifiez qu'il reste assez d'espace et réessayez.",
+        "es": "No se pudo descomprimir {name}. Comprueba que haya suficiente espacio libre e inténtalo de nuevo.",
+        "de": "{name} konnte nicht entpackt werden. Prüfen Sie, ob genügend Speicherplatz frei ist, und versuchen Sie es erneut.",
+        "pt": "Não foi possível descompactar {name}. Verifique se há espaço livre suficiente e tente novamente.",
+        "it": "Impossibile decomprimere {name}. Verifica che ci sia abbastanza spazio libero e riprova.",
+    },
+    "store": {"en": "Open the Store", "fr": "Ouvrir le Store", "es": "Abrir la Store", "de": "Store öffnen", "pt": "Abrir a Store", "it": "Apri lo Store"},
+    "browser": {"en": "Open in browser", "fr": "Ouvrir dans le navigateur", "es": "Abrir en el explorador", "de": "Im Browser öffnen", "pt": "Abrir no navegador", "it": "Apri nel browser"},
+    "close": {"en": "Close", "fr": "Fermer", "es": "Cerrar", "de": "Schließen", "pt": "Fechar", "it": "Chiudi"},
+}
+
+
+def lang():
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        v = os.environ.get(var, "")
+        if v:
+            code = v.split(":")[0].split("_")[0].split(".")[0]
+            return code if code in ("fr", "es", "de", "pt", "it") else "en"
+    return "en"
+
+
+def say(key, **kw):
+    return TEXT[key][lang()].format(**kw)
+
+
+def local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def attr(el, name):
+    for k, v in el.attrib.items():
+        if local(k) == name:
+            return v
+    return None
+
+
+def read_manifest(z):
+    root = ET.fromstring(z.read("AppxManifest.xml"))
+    ident = next((e for e in root.iter() if local(e.tag) == "Identity"), None)
+    if ident is None:
+        raise ValueError("no identity")
+    display = next((e.text or "" for e in root.iter() if local(e.tag) == "DisplayName"), "").strip()
+    name = ident.get("Name", "")
+    if not display or display.startswith("ms-resource:"):
+        # a localized name lives in resources.pri; the identity reads well enough
+        display = re.sub(r"^[0-9A-F]+\.", "", name).replace(".", " ")
+        display = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", display).strip() or name
+    apps = [e for e in root.iter() if local(e.tag) == "Application"]
+    deps = [e.get("Name", "") for e in root.iter() if local(e.tag) == "PackageDependency"]
+    logo = ""
+    for e in root.iter():
+        if local(e.tag) == "VisualElements":
+            logo = attr(e, "Square44x44Logo") or attr(e, "Square150x150Logo") or ""
+            break
+    if not logo:
+        logo = next((e.text or "" for e in root.iter() if local(e.tag) == "Logo"), "")
+    desktop = bool(apps) and all(
+        a.get("EntryPoint") == "Windows.FullTrustApplication"
+        or attr(a, "RuntimeBehavior") in ("packagedClassicApp", "win32App")
+        for a in apps)
+    exe = (apps[0].get("Executable") or "").replace("\\", "/") if apps else ""
+    arch = ident.get("ProcessorArchitecture", "neutral").lower()
+    if not apps:
+        kind = "bad"
+    elif arch not in ARCHES:
+        kind = "arm"
+    elif any(d.startswith(UNSUPPORTED_DEPS) for d in deps):
+        kind = "winui"
+    elif desktop and exe.lower().endswith(".exe"):
+        kind = "win32"
+    else:
+        kind = "uwp"
+    return {"kind": kind, "name": name, "display": display, "arch": arch,
+            "executable": exe, "logo": logo.replace("\\", "/"), "deps": deps}
+
+
+def open_package(path):
+    """(the zip of the package to use, the name of it inside a bundle or "")"""
+    z = zipfile.ZipFile(path)
+    names = set(z.namelist())
+    if "AppxManifest.xml" in names:
+        return z, ""
+    if "AppxMetadata/AppxBundleManifest.xml" not in names:
+        raise ValueError("not a package")
+    root = ET.fromstring(z.read("AppxMetadata/AppxBundleManifest.xml"))
+    found = {}
+    for e in root.iter():
+        if local(e.tag) == "Package" and e.get("Type", "application") == "application":
+            found.setdefault(e.get("Architecture", "neutral").lower(), e.get("FileName", ""))
+    for arch in ARCHES:
+        inner = found.get(arch)
+        if inner and inner in names:
+            return zipfile.ZipFile(z.open(inner)), inner
+    # nothing this PC runs: read any one, so the answer says ARM
+    inner = next(iter(found.values()), "")
+    if inner in names:
+        return zipfile.ZipFile(z.open(inner)), inner
+    raise ValueError("empty bundle")
+
+
+def inspect(path):
+    try:
+        z, inner = open_package(path)
+        info = read_manifest(z)
+        # compiled XAML: the program draws its window with the Windows UI
+        # framework the layer does not have, whatever its entry point says
+        if info["kind"] == "win32" and any(n.lower().endswith(".xbf") for n in z.namelist()):
+            info["kind"] = "winui"
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile, ET.ParseError):
+        return {"kind": "bad", "name": "", "display": pathlib.Path(path).stem}
+    info["inner"] = inner
+    return info
+
+
+def safe_name(entry):
+    """The path an entry goes to, decoded, or ValueError if it leaves the folder."""
+    name = urllib.parse.unquote(entry).replace("\\", "/")
+    parts = [p for p in name.split("/") if p not in ("", ".")]
+    if name.startswith("/") or any(p == ".." for p in parts) or re.match(r"^[A-Za-z]:", name):
+        raise ValueError("unsafe name in package: %r" % entry)
+    return "/".join(parts)
+
+
+def extract(path, info, dest):
+    z, _ = open_package(path)
+    dest = pathlib.Path(dest)
+    entries = [(e, safe_name(e)) for e in z.namelist() if not e.endswith("/")]
+    tmp = dest.with_name(dest.name + ".new")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    tmp.mkdir(parents=True)
+    try:
+        for entry, name in entries:
+            if name in BOOKKEEPING or name.startswith("AppxMetadata/"):
+                continue
+            out = tmp / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(entry) as src, open(out, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+        # the program finds the package's system DLLs in its own folder,
+        # as the loader of a packaged app does
+        exe_dir = (tmp / info["executable"]).parent
+        for sub in SYSTEM_VFS.get(info["arch"], ()):
+            vfs = tmp / "VFS" / sub
+            if vfs.is_dir():
+                for f in vfs.iterdir():
+                    if f.is_file() and not (exe_dir / f.name).exists():
+                        shutil.copy2(f, exe_dir / f.name)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
+    if dest.exists():
+        shutil.rmtree(dest)
+    tmp.rename(dest)
+    return dest
+
+
+def icon(dest, info):
+    """The package's logo as the taskbar would take it: no high-contrast
+    form, the unplated one when there is one, the biggest up to 256 px."""
+    logo = info.get("logo") or ""
+    if not logo:
+        return None
+    base = pathlib.Path(dest) / logo
+    stem, ext = base.stem, base.suffix or ".png"
+    found = [p for p in base.parent.glob(stem + "*" + ext)] if base.parent.is_dir() else []
+    found = [p for p in found if "contrast-" not in p.name and "lightunplated" not in p.name]
+
+    def rank(p):
+        m = re.search(r"\.(scale|targetsize)-(\d+)", p.name)
+        n = int(m.group(2)) if m else 0
+        if m and m.group(1) == "scale":
+            n = n * 44 // 100
+        return (n <= 256, n if n <= 256 else -n, "altform-unplated" in p.name)
+    found.sort(key=rank, reverse=True)
+    return found[0] if found else (base if base.is_file() else None)
+
+
+def slug(name):
+    s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return s or "package"
+
+
+def desktop_entry(display, exe, icon_path):
+    q = lambda s: re.sub(r'([\\"`$])', r"\\\1", s)
+    wm = pathlib.PureWindowsPath(exe.replace("/", "\\")).name.lower()
+    return ("[Desktop Entry]\nType=Application\nName=%s\nExec=rift-run-windows \"%s\"\n"
+            "Icon=%s\nStartupWMClass=%s\nCategories=Utility;\n"
+            % (display.replace("\n", " "), q(exe), icon_path or "rift-eye", wm))
+
+
+def dialog(*args):
+    try:
+        return subprocess.call(["kdialog", "--title", "Rift OS", "--icon", "rift-eye", *args])
+    except OSError:
+        print(args[-1], file=sys.stderr)
+        return 1
+
+
+def refuse(info):
+    key = {"arm": "arm", "bad": "bad"}.get(info["kind"], "store_app")
+    text = say(key, name=info.get("display") or "")
+    alt = ALTERNATIVES.get(info.get("name", ""), {})
+    if alt.get("store"):
+        if dialog("--yes-label", say("store"), "--no-label", say("close"),
+                  "--yesno", text + "\n\n" + say("has_store", name=info["display"])) == 0:
+            os.execvp("rift-store", ["rift-store", alt["store"]])
+    elif alt.get("web"):
+        if dialog("--yes-label", say("browser"), "--no-label", say("close"),
+                  "--yesno", text + "\n\n" + say("has_web", name=info["display"])) == 0:
+            os.execvp("xdg-open", ["xdg-open", alt["web"]])
+    else:
+        hint = "" if key == "bad" else "\n\n" + say("hint")
+        dialog("--sorry", text + hint)
+    return 1
+
+
+def run(path):
+    info = inspect(path)
+    if info["kind"] != "win32":
+        return refuse(info)
+    dest = PACKAGES / slug(info["name"])
+    try:
+        extract(path, info, dest)
+    except (OSError, ValueError, zipfile.BadZipFile):
+        dialog("--sorry", say("failed", name=info["display"]))
+        return 1
+    exe = dest / info["executable"]
+    found = icon(dest, info)
+    APPS.mkdir(parents=True, exist_ok=True)
+    entry = APPS / ("org.rift.windows.pkg_%s.desktop" % slug(info["name"]).replace("-", "_"))
+    entry.write_text(desktop_entry(info["display"], str(exe), str(found) if found else ""))
+    os.execvp("rift-run-windows", ["rift-run-windows", str(exe)])
+
+
+def main(argv):
+    if len(argv) == 3 and argv[1] == "--inspect":
+        print(json.dumps(inspect(argv[2]), indent=1))
+        return 0
+    if len(argv) != 2 or not os.path.isfile(argv[1]):
+        print("usage: rift-windows-package [--inspect] FILE", file=sys.stderr)
+        return 2
+    return run(argv[1])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

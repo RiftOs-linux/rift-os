@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wireshark
+Name[fr]=Wireshark
+Comment=Graphical packet capture and protocol analysis.
+Comment[fr]=Analyse graphique de paquets et de protocoles.
+Exec=wireshark
+Icon=utilities-system-monitor
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=true

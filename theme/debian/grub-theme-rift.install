@@ -1,0 +1,3 @@
+grub/rift usr/share/grub/themes
+grub/50-rift-theme.cfg etc/default/grub.d
+grub/06_rift_fonts etc/grub.d

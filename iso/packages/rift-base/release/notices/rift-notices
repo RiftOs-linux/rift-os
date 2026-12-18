@@ -1,0 +1,466 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Low disk, failing disk, low battery and "sign in to this network", in
+Rift's words. Looks once and exits; a timer of the session runs it every
+minute. One notice when something starts or gets worse, nothing while it
+stays the same: what was said is kept in a file, for this sign-in only.
+
+The stock popups for the same events are off (the *.notifyrc files in this
+folder); powerdevil still acts on a critical battery.
+"""
+import argparse
+import json
+import os
+import pathlib
+import shlex
+import subprocess
+from collections import namedtuple
+
+Notice = namedtuple("Notice", "key level app icon title body actions")
+
+OPEN_STORAGE = ["rift-settings", "--page", "system/storage"]
+OPEN_PORTAL = ["xdg-open", "http://detectportal.firefox.com/canonical.html"]
+
+GIB = 1024 ** 3
+MIB = 1024 ** 2
+LOW_DISK_BYTES = 2 * GIB
+LOW_DISK_SHARE = 0.05
+VERY_LOW_DISK_BYTES = 500 * MIB
+
+# drives are asked every 30 looks, so every half hour
+HEALTH_EVERY_TICKS = 30
+
+# UPower Device.State and Device.WarningLevel
+DISCHARGING = 2
+WARNING_LOW = 3
+# NetworkManager Connectivity
+PORTAL = 2
+
+WORDS = {
+    "en": {
+        "storage": "Storage",
+        "low_disk_title": "Low disk space",
+        "low_disk_body": "{space} GB left on this PC. Free up some space so it keeps running well.",
+        "very_low_disk_title": "Disk almost full",
+        "clean_up": "Clean up",
+        "health_title": "A drive may be failing",
+        "health_body": "{drive} is reporting a problem. Back up your files now.",
+        "back_up": "Open Storage",
+        "power": "Power",
+        "low_battery_title": "Battery low",
+        "low_battery_body": "{percent}% left. Plug in your PC soon.",
+        "critical_battery_title": "Battery almost empty",
+        "critical_battery_body": "{percent}% left. Plug in your PC now or it will turn off.",
+        "network": "Network",
+        "portal_title": "Sign in to {network}",
+        "portal_body": "This network wants you to sign in before you can use the internet.",
+        "portal_title_unnamed": "Sign in to this network",
+        "sign_in": "Sign in",
+    },
+    "fr": {
+        "storage": "Stockage",
+        "low_disk_title": "Espace disque insuffisant",
+        "low_disk_body": "Il reste {space} Go sur ce PC. Libérez de l'espace pour qu'il continue de bien fonctionner.",
+        "very_low_disk_title": "Disque presque plein",
+        "clean_up": "Nettoyer",
+        "health_title": "Un disque est peut-être en train de lâcher",
+        "health_body": "{drive} signale un problème. Sauvegardez vos fichiers maintenant.",
+        "back_up": "Ouvrir Stockage",
+        "power": "Alimentation",
+        "low_battery_title": "Batterie faible",
+        "low_battery_body": "Il reste {percent} %. Branchez bientôt votre PC.",
+        "critical_battery_title": "Batterie presque vide",
+        "critical_battery_body": "Il reste {percent} %. Branchez votre PC maintenant, sinon il va s'éteindre.",
+        "network": "Réseau",
+        "portal_title": "Connectez-vous à {network}",
+        "portal_body": "Ce réseau vous demande de vous connecter avant d'utiliser Internet.",
+        "portal_title_unnamed": "Connectez-vous à ce réseau",
+        "sign_in": "Se connecter",
+    },
+    "es": {
+        "storage": "Almacenamiento",
+        "low_disk_title": "Poco espacio en disco",
+        "low_disk_body": "Quedan {space} GB en este PC. Libera espacio para que siga funcionando bien.",
+        "very_low_disk_title": "Disco casi lleno",
+        "clean_up": "Liberar espacio",
+        "health_title": "Puede que una unidad esté fallando",
+        "health_body": "{drive} informa de un problema. Haz ahora una copia de seguridad de tus archivos.",
+        "back_up": "Abrir Almacenamiento",
+        "power": "Energía",
+        "low_battery_title": "Batería baja",
+        "low_battery_body": "Queda un {percent} %. Conecta pronto el PC.",
+        "critical_battery_title": "Batería casi agotada",
+        "critical_battery_body": "Queda un {percent} %. Conecta el PC ahora o se apagará.",
+        "network": "Red",
+        "portal_title": "Inicia sesión en {network}",
+        "portal_body": "Esta red te pide iniciar sesión antes de poder usar Internet.",
+        "portal_title_unnamed": "Inicia sesión en esta red",
+        "sign_in": "Iniciar sesión",
+    },
+    "de": {
+        "storage": "Speicher",
+        "low_disk_title": "Wenig Speicherplatz",
+        "low_disk_body": "Auf diesem PC sind noch {space} GB frei. Geben Sie Speicherplatz frei, damit er weiterhin gut läuft.",
+        "very_low_disk_title": "Datenträger fast voll",
+        "clean_up": "Bereinigen",
+        "health_title": "Ein Laufwerk fällt möglicherweise aus",
+        "health_body": "{drive} meldet ein Problem. Sichern Sie jetzt Ihre Dateien.",
+        "back_up": "Speicher öffnen",
+        "power": "Energie",
+        "low_battery_title": "Akku schwach",
+        "low_battery_body": "Noch {percent} %. Schließen Sie den PC bald an.",
+        "critical_battery_title": "Akku fast leer",
+        "critical_battery_body": "Noch {percent} %. Schließen Sie den PC jetzt an, sonst schaltet er sich aus.",
+        "network": "Netzwerk",
+        "portal_title": "Bei {network} anmelden",
+        "portal_body": "Für dieses Netzwerk ist eine Anmeldung erforderlich, bevor Sie das Internet nutzen können.",
+        "portal_title_unnamed": "Bei diesem Netzwerk anmelden",
+        "sign_in": "Anmelden",
+    },
+    "pt": {
+        "storage": "Armazenamento",
+        "low_disk_title": "Pouco espaço em disco",
+        "low_disk_body": "Restam {space} GB neste PC. Libere espaço para que ele continue funcionando bem.",
+        "very_low_disk_title": "Disco quase cheio",
+        "clean_up": "Limpar",
+        "health_title": "Uma unidade pode estar falhando",
+        "health_body": "{drive} está relatando um problema. Faça backup dos seus arquivos agora.",
+        "back_up": "Abrir Armazenamento",
+        "power": "Energia",
+        "low_battery_title": "Bateria fraca",
+        "low_battery_body": "Restam {percent}%. Conecte o PC à energia em breve.",
+        "critical_battery_title": "Bateria quase descarregada",
+        "critical_battery_body": "Restam {percent}%. Conecte o PC à energia agora ou ele será desligado.",
+        "network": "Rede",
+        "portal_title": "Entre em {network}",
+        "portal_body": "Esta rede pede que você entre antes de usar a internet.",
+        "portal_title_unnamed": "Entre nesta rede",
+        "sign_in": "Entrar",
+    },
+    "it": {
+        "storage": "Archiviazione",
+        "low_disk_title": "Spazio su disco insufficiente",
+        "low_disk_body": "Su questo PC restano {space} GB. Libera spazio perché continui a funzionare bene.",
+        "very_low_disk_title": "Disco quasi pieno",
+        "clean_up": "Pulisci",
+        "health_title": "Un'unità potrebbe guastarsi",
+        "health_body": "{drive} segnala un problema. Esegui subito il backup dei tuoi file.",
+        "back_up": "Apri Archiviazione",
+        "power": "Alimentazione",
+        "low_battery_title": "Batteria scarica",
+        "low_battery_body": "Rimane il {percent}%. Collega presto il PC all'alimentazione.",
+        "critical_battery_title": "Batteria quasi esaurita",
+        "critical_battery_body": "Rimane il {percent}%. Collega subito il PC all'alimentazione o si spegnerà.",
+        "network": "Rete",
+        "portal_title": "Accedi a {network}",
+        "portal_body": "Questa rete richiede l'accesso prima di poter usare Internet.",
+        "portal_title_unnamed": "Accedi a questa rete",
+        "sign_in": "Accedi",
+    },
+}
+
+
+def language(env=os.environ):
+    """The first language the session asks for that Rift has words in."""
+    for key in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        value = env.get(key, "")
+        if value:
+            return next((code for code in ("fr", "es", "de", "pt", "it")
+                         if value.split(":")[0].lower().startswith(code)), "en")
+    return "en"
+
+
+def disk_level(free, total):
+    if total <= 0:
+        return 0
+    if free < VERY_LOW_DISK_BYTES:
+        return 2
+    if free < LOW_DISK_BYTES or free < total * LOW_DISK_SHARE:
+        return 1
+    return 0
+
+
+def statvfs(path):
+    st = os.statvfs(path)
+    return st.f_bavail * st.f_frsize, st.f_blocks * st.f_frsize, st.f_fsid
+
+
+def disk_conditions(read, words, paths):
+    out = []
+    seen = set()
+    for path in paths:
+        try:
+            free, total, fsid = read(path)
+        except OSError:
+            continue
+        if fsid in seen:
+            continue
+        seen.add(fsid)
+        level = disk_level(free, total)
+        if level:
+            title = words["very_low_disk_title" if level == 2 else "low_disk_title"]
+            space = "%.1f" % (free / GIB)
+            if words is not WORDS["en"]:
+                space = space.replace(".", ",")
+            out.append(Notice("disk:%s" % fsid, level, words["storage"], "drive-harddisk", title,
+                              words["low_disk_body"].format(space=space),
+                              [("clean", words["clean_up"], OPEN_STORAGE)]))
+    return out
+
+
+def battery_conditions(info, words):
+    if not info or not info.get("present") or info.get("state") != DISCHARGING:
+        return []
+    warning = info.get("warning", 0)
+    if warning < WARNING_LOW:
+        return []
+    percent = int(round(info.get("percent", 0)))
+    if warning == WARNING_LOW:
+        return [Notice("battery", 1, words["power"], "battery-low", words["low_battery_title"],
+                       words["low_battery_body"].format(percent=percent), [])]
+    return [Notice("battery", 2, words["power"], "battery-caution", words["critical_battery_title"],
+                   words["critical_battery_body"].format(percent=percent), [])]
+
+
+def _value(group, name, default=None):
+    item = (group or {}).get(name)
+    return item.get("data", default) if isinstance(item, dict) else default
+
+
+def health_conditions(managed, words):
+    """Failing drives in what UDisks2's GetManagedObjects returned."""
+    if not managed or not managed.get("data"):
+        return []
+    objects = managed["data"][0]
+    failing = set()
+    for path, ifaces in objects.items():
+        if _value(ifaces.get("org.freedesktop.UDisks2.Drive.Ata"), "SmartFailing", False):
+            failing.add(path)
+        warnings = _value(ifaces.get("org.freedesktop.UDisks2.NVMe.Controller"), "SmartCriticalWarning", [])
+        if warnings:
+            drive = _value(ifaces.get("org.freedesktop.UDisks2.Block"), "Drive") \
+                or _value(ifaces.get("org.freedesktop.UDisks2.NVMe.Controller"), "Drive")
+            failing.add(drive or path)
+    out = []
+    for path in sorted(failing):
+        drive = objects.get(path, {}).get("org.freedesktop.UDisks2.Drive", {})
+        name = " ".join(x for x in (_value(drive, "Vendor", ""), _value(drive, "Model", "")) if x).strip()
+        out.append(Notice("health:%s" % path.rsplit("/", 1)[-1], 1, words["storage"], "drive-harddisk",
+                          words["health_title"], words["health_body"].format(drive=name or path.rsplit("/", 1)[-1]),
+                          [("backup", words["back_up"], OPEN_STORAGE)]))
+    return out
+
+
+def portal_conditions(connectivity, network, words):
+    if connectivity != PORTAL:
+        return []
+    title = words["portal_title"].format(network=network) if network else words["portal_title_unnamed"]
+    return [Notice("portal", 1, words["network"], "network-wireless", title, words["portal_body"],
+                   [("signin", words["sign_in"], OPEN_PORTAL)])]
+
+
+def clear_restart_mark(read_boot, write, this_boot):
+    """The restart a notice asked for has happened: the dot on Start goes."""
+    marked = read_boot()
+    if marked and this_boot and marked != this_boot:
+        write("Start", "RestartNeeded")
+        write("Power", "RestartNeededBoot")
+        return True
+    return False
+
+
+class Monitor:
+    """Says each thing once: again only when it gets worse or comes back."""
+
+    def __init__(self, send):
+        self.send = send
+        self.shown = {}
+
+    def update(self, group, notices):
+        current = {n.key for n in notices}
+        for key in [k for k in self.shown if k[0] == group and k[1] not in current]:
+            del self.shown[key]
+        for notice in notices:
+            key = (group, notice.key)
+            if notice.level > self.shown.get(key, 0):
+                self.send(notice)
+            self.shown[key] = max(notice.level, self.shown.get(key, 0))
+
+
+def busctl(*args):
+    """A property or call through busctl, as parsed JSON; None when nothing answers."""
+    try:
+        res = subprocess.run(["busctl", "--system", "--json=short", "--timeout=5", *args],
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if res.returncode != 0:
+        return None
+    try:
+        return json.loads(res.stdout)
+    except ValueError:
+        return None
+
+
+def prop(service, path, iface, name):
+    got = busctl("get-property", service, path, iface, name)
+    return got.get("data") if isinstance(got, dict) else None
+
+
+def read_battery():
+    path = "/org/freedesktop/UPower/devices/DisplayDevice"
+    get = lambda name: prop("org.freedesktop.UPower", path, "org.freedesktop.UPower.Device", name)
+    if not get("IsPresent"):
+        return None
+    return {"present": True, "state": get("State"), "warning": get("WarningLevel") or 0,
+            "percent": get("Percentage") or 0}
+
+
+def read_portal():
+    nm = "org.freedesktop.NetworkManager"
+    connectivity = prop(nm, "/org/freedesktop/NetworkManager", nm, "Connectivity")
+    if connectivity != PORTAL:
+        return connectivity, ""
+    primary = prop(nm, "/org/freedesktop/NetworkManager", nm, "PrimaryConnection")
+    name = prop(nm, primary, nm + ".Connection.Active", "Id") if primary and primary != "/" else ""
+    return connectivity, name or ""
+
+
+def read_drives():
+    return busctl("call", "org.freedesktop.UDisks2", "/org/freedesktop/UDisks2",
+                  "org.freedesktop.DBus.ObjectManager", "GetManagedObjects")
+
+
+def _read_boot_mark():
+    try:
+        return subprocess.run(["kreadconfig6", "--file", "riftshellrc", "--group", "Power", "--key", "RestartNeededBoot"],
+                              capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def _clear_key(group, key):
+    subprocess.run(["kwriteconfig6", "--file", "riftshellrc", "--notify", "--group", group, "--key", key, "--delete"],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+
+
+def _this_boot():
+    try:
+        with open("/proc/sys/kernel/random/boot_id", encoding="ascii") as fh:
+            return fh.read().strip()
+    except OSError:
+        return ""
+
+
+def waiter(notice):
+    """A unit of its own that waits for a button, so the look can exit."""
+    ask = ["notify-send", "--app-name=" + notice.app, "--icon=" + notice.icon, "--urgency=normal",
+           *["--action=%s=%s" % (a[0], a[1]) for a in notice.actions], "--wait", notice.title, notice.body]
+    cases = " ".join("%s) exec %s ;;" % (shlex.quote(key), shlex.join(cmd)) for key, _, cmd in notice.actions)
+    script = 'case "$(%s)" in %s esac' % (shlex.join(ask), cases)
+    return ["systemd-run", "--user", "--quiet", "--collect", "--no-block", "--", "sh", "-c", script]
+
+
+def show(notice):
+    if notice.actions:
+        cmd = waiter(notice)
+        try:
+            if subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                return
+        except OSError:
+            pass
+        # no user manager to ask: wait in a child of our own
+        subprocess.Popen(cmd[cmd.index("--") + 1:], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True)
+        return
+    try:
+        subprocess.run(["notify-send", "--app-name=" + notice.app, "--icon=" + notice.icon,
+                        "--urgency=normal", notice.title, notice.body],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+
+
+def session_key(env=os.environ):
+    """Changes at each sign-in, so a new session hears everything again."""
+    return "%s/%s" % (_this_boot(), env.get("XDG_SESSION_ID", ""))
+
+
+def state_path(env=os.environ):
+    base = env.get("XDG_RUNTIME_DIR") or os.path.join(os.path.expanduser("~"), ".cache")
+    return pathlib.Path(base, "rift-notices.json")
+
+
+def read_state(path):
+    try:
+        state = json.loads(pathlib.Path(path).read_text())
+    except (OSError, ValueError):
+        return None
+    return state if isinstance(state, dict) else None
+
+
+def write_state(path, state):
+    path = pathlib.Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".new")
+    tmp.write_text(json.dumps(state))
+    os.replace(tmp, path)
+
+
+def look(state, session, read, send, clear_mark, groups=None):
+    """One look. read(groups) gives {group: [Notice]}; returns the next state."""
+    if not state or state.get("session") != session:
+        clear_mark()
+        state = {"session": session, "tick": 0, "shown": []}
+    mon = Monitor(send)
+    mon.shown = {(g, k): level for g, k, level in state.get("shown", [])}
+    tick = state.get("tick", 0)
+    wanted = ["disk", "battery", "portal"]
+    if tick % HEALTH_EVERY_TICKS == 0:
+        wanted.append("health")
+    found = read(wanted)
+    for group in wanted:
+        if groups:
+            groups(group)
+        mon.update(group, found.get(group, []))
+    return {"session": session, "tick": tick + 1,
+            "shown": [[g, k, level] for (g, k), level in mon.shown.items()]}
+
+
+def reader(words, paths):
+    def read(wanted):
+        out = {}
+        if "disk" in wanted:
+            out["disk"] = disk_conditions(statvfs, words, paths)
+        if "battery" in wanted:
+            out["battery"] = battery_conditions(read_battery(), words)
+        if "portal" in wanted:
+            out["portal"] = portal_conditions(*read_portal(), words)
+        if "health" in wanted:
+            out["health"] = health_conditions(read_drives(), words)
+        return out
+    return read
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--once", action="store_true", help="say everything true now, keep no state")
+    parser.add_argument("--state", default=None, help="file of what was said (default: in XDG_RUNTIME_DIR)")
+    parser.add_argument("--paths", nargs="*", default=None)
+    args = parser.parse_args()
+    paths = args.paths if args.paths is not None else ["/", os.path.expanduser("~")]
+    words = WORDS[language()]
+    path = None if args.once else pathlib.Path(args.state) if args.state else state_path()
+    state = read_state(path) if path else None
+    state = look(state, session_key(), reader(words, paths), show,
+                 lambda: clear_restart_mark(_read_boot_mark, _clear_key, _this_boot()))
+    if path:
+        try:
+            write_state(path, state)
+        except OSError:
+            pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

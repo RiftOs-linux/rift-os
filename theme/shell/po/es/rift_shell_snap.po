@@ -1,0 +1,37 @@
+# Spanish for Rift (rift_shell_snap).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_snap\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Snap layouts"
+msgstr "Diseños de ajuste"
+
+msgid "Open snap layouts"
+msgstr "Abrir diseños de ajuste"
+
+msgid "Open snap layouts under the pointer"
+msgstr "Abrir diseños de ajuste bajo el puntero"
+
+msgid "Snap the window to the left"
+msgstr "Ajustar la ventana a la izquierda"
+
+msgid "Snap the window to the right"
+msgstr "Ajustar la ventana a la derecha"
+
+msgid "Maximize or snap the window up"
+msgstr "Maximizar o ajustar la ventana arriba"
+
+msgid "Restore, minimize or snap the window down"
+msgstr "Restaurar, minimizar o ajustar la ventana abajo"
+
+msgid "Stretch the window to the full height"
+msgstr "Estirar la ventana a toda la altura"
+
+msgid "Minimize all but the active window"
+msgstr "Minimizar todas las ventanas excepto la activa"
+

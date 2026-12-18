@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#161616}.ColorScheme-NegativeText{color:#C4264B}.ColorScheme-NeutralText{color:#945E00}.ColorScheme-PositiveText{color:#0E7A47}.ColorScheme-Highlight{color:#5c5c5c}</style>
+ </defs>
+ <g id="g4" transform="matrix(1.9089625,0,0,1.9089625,-28.138275,-31.167457)" style="stroke-width:2.79384;stroke-dasharray:none">
+  <g id="g13" transform="matrix(1.0448649,0,0,1.0448649,-1.9442978,-0.76927051)" style="stroke-width:2.67388">
+   <ellipse style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.67388;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="path10" cx="27.104307" cy="28.669886" rx="3.0018928" ry="3.0231349" class="ColorScheme-Text" />
+   <path style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.67388;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="path11" d="m 20.685703,41.274448 a 6.4186039,6.4640236 0 0 1 6.418604,-6.464023 6.4186039,6.4640236 0 0 1 6.418604,6.464023" class="ColorScheme-Text" />
+   <ellipse style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.67388;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="ellipse11" cx="37.108509" cy="26.472597" rx="2.9128728" ry="2.9363463" class="ColorScheme-Text" />
+   <path style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.67388;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="path12" d="m 34.309634,33.106517 a 6.2282629,6.2784534 0 0 1 6.066835,0.264016 6.2282629,6.2784534 0 0 1 2.960303,5.344772" class="ColorScheme-Text" />
+  </g>
+ </g>
+</svg>

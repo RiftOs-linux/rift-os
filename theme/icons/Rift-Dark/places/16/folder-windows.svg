@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+ </defs>
+ <g id="g5" transform="matrix(0.99860023,0,0,0.99860023,0.04479271,-0.83231294)" style="stroke-width:1.0014">
+  <rect style="opacity:1;fill:none;stroke:currentColor;stroke-width:5.34081;stroke-linecap:round;stroke-linejoin:round" id="rect4" width="43.437523" height="32.5625" x="10.281239" y="22.9375" ry="1.2932624" class="ColorScheme-Text" />
+  <path d="M30.593 29.99Q32 27.5 33.407 29.99L43.593 48.01Q45 50.5 42.14 50.5L21.86 50.5Q19 50.5 20.407 48.01ZM32.651 37.679Q32.26 37.16 31.748 37.56L23.932 43.66Q23.42 44.06 24.07 44.06L36.81 44.06Q37.46 44.06 37.069 43.541Z" style="fill:currentColor;stroke:none" id="path4" class="ColorScheme-Text" />
+  <rect style="opacity:1;fill:none;stroke:currentColor;stroke-width:5.3408;stroke-linecap:round;stroke-linejoin:round" id="rect5" width="43.437523" height="12.680835" x="10.281239" y="-22.9375" ry="0.503636" transform="scale(1,-1)" class="ColorScheme-Text" />
+ </g>
+</svg>

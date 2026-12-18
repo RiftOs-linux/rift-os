@@ -1,0 +1,18 @@
+[Unit]
+Description=Follow the graphics card fan curve chosen in Rift
+ConditionDirectoryNotEmpty=/etc/rift/graphics
+After=rift-graphics.service
+
+[Service]
+ExecStart=/usr/libexec/rift-graphics-helper fan
+# the card takes its fan back whatever way the loop ends
+ExecStopPost=/usr/libexec/rift-graphics-helper fan-auto
+Restart=on-failure
+RestartSec=5
+Nice=-5
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

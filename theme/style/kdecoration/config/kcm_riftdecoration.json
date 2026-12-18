@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Description": "Modify the appearance of window decorations",
+        "Description[fr]": "Modifier l'apparence des décorations de fenêtres",
+        "Icon": "preferences-system-windows",
+        "Name": "Rift Window Decoration",
+        "Name[fr]": "Décoration de fenêtre pour Rift",
+        "ServiceTypes": [
+            "KCModule"
+        ]
+    },
+    "X-KDE-Keywords": "rift,decoration",
+    "X-KDE-Keywords[fr]": "rift, décoration",
+    "X-KDE-ParentApp": "kcontrol",
+    "X-KDE-Weight": 60
+}

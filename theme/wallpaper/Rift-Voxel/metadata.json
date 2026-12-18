@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "mr-kotlet"
+            }
+        ],
+        "Id": "Rift-Voxel",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Voxel",
+        "Name[fr]": "Voxel"
+    }
+}

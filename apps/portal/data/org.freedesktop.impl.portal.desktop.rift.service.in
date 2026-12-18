@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.rift
+Exec=@KDE_INSTALL_FULL_LIBEXECDIR@/xdg-desktop-portal-rift
+SystemdService=xdg-desktop-portal-rift.service

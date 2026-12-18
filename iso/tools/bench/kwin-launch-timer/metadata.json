@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Rift OS"
+            }
+        ],
+        "Description": "Logs when each new window appears, for rift-bench launch times.",
+        "Id": "rift-launch-timer",
+        "License": "GPL-3.0-or-later",
+        "Name": "Rift launch timer",
+        "Version": "2"
+    },
+    "X-Plasma-API": "javascript"
+}

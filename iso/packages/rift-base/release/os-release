@@ -1,0 +1,12 @@
+PRETTY_NAME="Rift OS 2.0"
+NAME="Rift OS"
+VERSION_ID="2.0"
+VERSION="2.0"
+VERSION_CODENAME=resolute
+ID=rift
+ID_LIKE="ubuntu debian"
+HOME_URL="https://github.com/RiftOs-linux"
+SUPPORT_URL="https://github.com/RiftOs-linux/handbook"
+BUG_REPORT_URL="https://github.com/RiftOs-linux/releases/issues"
+LOGO=rift-eye
+UBUNTU_CODENAME=resolute

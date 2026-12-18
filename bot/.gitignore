@@ -1,0 +1,7 @@
+.env
+*.env
+!.env.example
+rift-tagstat.json
+__pycache__/
+.claude/
+CLAUDE.md

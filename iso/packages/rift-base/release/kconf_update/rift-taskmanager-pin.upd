@@ -1,0 +1,6 @@
+# 0.3 dropped KDE System Monitor for Rift's Task Manager: pins an account
+# made under 0.2 still name the old app, see rift-taskmanager-pin.py
+Version=6
+
+Id=rift-taskmanager-pin-1
+Script=rift-taskmanager-pin.py,python3

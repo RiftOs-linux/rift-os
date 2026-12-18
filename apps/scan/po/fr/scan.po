@@ -1,0 +1,186 @@
+# French words of Scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-scan\n"
+"PO-Revision-Date: 2026-11-25 12:00+0000\n"
+"Last-Translator: Rift OS\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@info"
+msgid "The scanner is busy. Try again in a moment."
+msgstr "Le scanner est occupé. Réessayez dans un instant."
+
+msgctxt "@info"
+msgid "Put a page in the scanner, then try again."
+msgstr "Placez une page dans le scanner, puis réessayez."
+
+msgctxt "@info"
+msgid "The scan was canceled."
+msgstr "La numérisation a été annulée."
+
+msgctxt "@info"
+msgid "The scanner didn't accept those settings. Try another resolution."
+msgstr "Le scanner n'a pas accepté ces réglages. Essayez une autre résolution."
+
+msgctxt "@info"
+msgid "The scanner stopped answering. Check that it is on and connected."
+msgstr "Le scanner ne répond plus. Vérifiez qu'il est allumé et branché."
+
+msgctxt "@info"
+msgid "No scanner found."
+msgstr "Aucun scanner trouvé."
+
+msgctxt "@info"
+msgid "The scan didn't work."
+msgstr "La numérisation n'a pas fonctionné."
+
+msgctxt "@info"
+msgid "A scanned page could not be read back."
+msgstr "Une page numérisée n'a pas pu être relue."
+
+msgctxt "@info"
+msgid "The PDF could not be written."
+msgstr "Le PDF n'a pas pu être écrit."
+
+msgctxt "@info"
+msgid "The file could not be saved there."
+msgstr "Le fichier n'a pas pu être enregistré à cet endroit."
+
+msgctxt "@info"
+msgid "There is nothing to save yet. Scan a page first."
+msgstr "Il n'y a encore rien à enregistrer. Numérisez d'abord une page."
+
+msgctxt "@info"
+msgid "No scanner found. Turn it on, then look again."
+msgstr "Aucun scanner trouvé. Allumez-le, puis cherchez à nouveau."
+
+msgctxt "@info"
+msgid "Previewing…"
+msgstr "Aperçu en cours…"
+
+msgctxt "@info"
+msgid "Scanning…"
+msgstr "Numérisation en cours…"
+
+msgctxt "@info"
+msgid "The scanner sent nothing readable. Try again."
+msgstr "Le scanner n'a rien envoyé de lisible. Réessayez."
+
+msgctxt "@info"
+msgid "The page could not be kept. Is the disk full?"
+msgstr "La page n'a pas pu être gardée. Le disque est-il plein ?"
+
+msgctxt "@info"
+msgid "Pick a folder on this computer."
+msgstr "Choisissez un dossier sur cet ordinateur."
+
+msgctxt "@info %1 is a file name"
+msgid "Saved as %1."
+msgstr "Enregistré sous %1."
+
+msgid "Scan"
+msgstr "Numériser"
+
+msgid "Scan with this scanner"
+msgstr "Numériser avec ce scanner"
+
+msgid "Save the scan"
+msgstr "Enregistrer la numérisation"
+
+msgid "PDF document (*.pdf)"
+msgstr "Document PDF (*.pdf)"
+
+msgid "JPEG picture (*.jpg)"
+msgstr "Image JPEG (*.jpg)"
+
+msgid "PNG picture (*.png)"
+msgstr "Image PNG (*.png)"
+
+msgctxt "@label"
+msgid "Scanner"
+msgstr "Scanner"
+
+msgid "Looking for scanners…"
+msgstr "Recherche de scanners…"
+
+msgid "No scanner found"
+msgstr "Aucun scanner trouvé"
+
+msgctxt "@action:button"
+msgid "Look for scanners"
+msgstr "Chercher des scanners"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Couleur"
+
+msgid "Color"
+msgstr "Couleur"
+
+msgid "Grayscale"
+msgstr "Niveaux de gris"
+
+msgctxt "@label"
+msgid "Resolution"
+msgstr "Résolution"
+
+msgid "%1 dpi"
+msgstr "%1 ppp"
+
+msgctxt "@label"
+msgid "Save as"
+msgstr "Enregistrer en"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "JPEG"
+msgstr "JPEG"
+
+msgid "PNG"
+msgstr "PNG"
+
+msgctxt "@action:button"
+msgid "Preview"
+msgstr "Aperçu"
+
+msgctxt "@action:button"
+msgid "Scan another page"
+msgstr "Numériser une autre page"
+
+msgctxt "@action:button"
+msgid "Scan"
+msgstr "Numériser"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "The scanned picture"
+msgstr "L'image numérisée"
+
+msgid "Ready to scan"
+msgstr "Prêt à numériser"
+
+msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
+msgstr "Allumez votre scanner et branchez-le à votre réseau ou à un port USB, puis cherchez à nouveau."
+
+msgid "Put your page in the scanner, then press Preview or Scan."
+msgstr "Placez votre page dans le scanner, puis appuyez sur Aperçu ou Numériser."
+
+msgctxt "@action:button"
+msgid "Remove this page"
+msgstr "Retirer cette page"
+
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Enregistrer…"
+
+msgctxt "@action:button"
+msgid "Start over"
+msgstr "Recommencer"

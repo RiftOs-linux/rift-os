@@ -1,0 +1,11 @@
+[Unit]
+Description=Rift taskbars on every screen
+After=plasma-plasmashell.service
+# not in the sign-in screen's session: KWin runs there as the sddm user and
+# would start this unit too, where Plasma never comes (tests/test_unit.py)
+ConditionUser=!@system
+ConditionEnvironment=!RIFT_PROFILE=standard
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-taskbar-sync --settle

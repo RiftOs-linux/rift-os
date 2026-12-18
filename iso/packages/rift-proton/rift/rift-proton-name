@@ -1,0 +1,12 @@
+#!/bin/sh
+# Gives the GE-Proton build the name Steam shows: "Rift Proton". The
+# build already calls itself rift-proton inside (configure.sh
+# --build-name=rift-proton), the name Steam keeps in its settings, the
+# same as the first Rift Proton's: games set to it stay set to it.
+# Only the display_name line changes.
+set -eu
+vdf=$1/compatibilitytool.vdf
+grep -q '^ *"rift-proton" ' "$vdf" || { echo "rift-proton-name: $vdf is not rift-proton's" >&2; exit 1; }
+sed -i 's|^\( *"display_name" *\)"rift-proton"$|\1"Rift Proton"|' "$vdf"
+[ "$(grep -c '"display_name" "Rift Proton"$' "$vdf")" -eq 1 ] || {
+    echo "rift-proton-name: display_name not set in $vdf" >&2; exit 1; }

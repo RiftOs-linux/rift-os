@@ -1,0 +1,13 @@
+rift-scx (1.1.4-1+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-scx (1.1.4-1) resolute; urgency=medium
+
+  * First release: scx_lavd and scx_bpfland from sched-ext/scx 1.1.4,
+    built offline from vendored crates. They run while a game runs
+    (Game mode); the desktop keeps the kernel's own scheduler.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 31 Oct 2026 19:20:00 -0400

@@ -1,0 +1,136 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The one "Restart required" notice every part of Rift calls:
+
+    rift-restart-notice --reason drivers
+    rift-restart-notice --reason app --app "Name"
+
+Restart now / Later. It leaves [Start] RestartNeeded in riftshellrc, which
+puts a dot on Start's power button, and this boot's id next to it:
+rift-notices clears the mark once the PC has restarted.
+"""
+import argparse
+import os
+import pathlib
+import subprocess
+import sys
+
+REASONS = {
+    "en": {
+        "updates": "Restart your PC to finish installing updates.",
+        "drivers": "Restart your PC to finish setting up your drivers.",
+        "kernel": "Restart your PC to start using the new system core.",
+        "firmware": "Restart your PC to finish updating its firmware.",
+        "language": "Restart your PC to finish changing the language.",
+        "app": "Restart your PC to finish setting up {app}.",
+    },
+    "fr": {
+        "updates": "Redémarrez votre PC pour terminer l'installation des mises à jour.",
+        "drivers": "Redémarrez votre PC pour terminer la configuration de vos pilotes.",
+        "kernel": "Redémarrez votre PC pour utiliser le nouveau cœur du système.",
+        "firmware": "Redémarrez votre PC pour terminer la mise à jour de son micrologiciel.",
+        "language": "Redémarrez votre PC pour terminer le changement de langue.",
+        "app": "Redémarrez votre PC pour terminer la configuration de {app}.",
+    },
+    "es": {
+        "updates": "Reinicia el PC para terminar de instalar las actualizaciones.",
+        "drivers": "Reinicia el PC para terminar de configurar los controladores.",
+        "kernel": "Reinicia el PC para empezar a usar el nuevo núcleo del sistema.",
+        "firmware": "Reinicia el PC para terminar de actualizar su firmware.",
+        "language": "Reinicia el PC para terminar de cambiar el idioma.",
+        "app": "Reinicia el PC para terminar de configurar {app}.",
+    },
+    "de": {
+        "updates": "Starten Sie den PC neu, um die Installation der Updates abzuschließen.",
+        "drivers": "Starten Sie den PC neu, um die Einrichtung der Treiber abzuschließen.",
+        "kernel": "Starten Sie den PC neu, um den neuen Systemkern zu verwenden.",
+        "firmware": "Starten Sie den PC neu, um das Firmwareupdate abzuschließen.",
+        "language": "Starten Sie den PC neu, um den Sprachwechsel abzuschließen.",
+        "app": "Starten Sie den PC neu, um die Einrichtung von {app} abzuschließen.",
+    },
+    "pt": {
+        "updates": "Reinicie o PC para concluir a instalação das atualizações.",
+        "drivers": "Reinicie o PC para concluir a configuração dos drivers.",
+        "kernel": "Reinicie o PC para começar a usar o novo núcleo do sistema.",
+        "firmware": "Reinicie o PC para concluir a atualização do firmware.",
+        "language": "Reinicie o PC para concluir a mudança de idioma.",
+        "app": "Reinicie o PC para concluir a configuração de {app}.",
+    },
+    "it": {
+        "updates": "Riavvia il PC per completare l'installazione degli aggiornamenti.",
+        "drivers": "Riavvia il PC per completare la configurazione dei driver.",
+        "kernel": "Riavvia il PC per iniziare a usare il nuovo nucleo del sistema.",
+        "firmware": "Riavvia il PC per completare l'aggiornamento del firmware.",
+        "language": "Riavvia il PC per completare il cambio di lingua.",
+        "app": "Riavvia il PC per completare la configurazione di {app}.",
+    },
+}
+WORDS = {
+    "en": {"app": "System", "title": "Restart required", "now": "Restart now", "later": "Later"},
+    "fr": {"app": "Système", "title": "Redémarrage requis", "now": "Redémarrer maintenant", "later": "Plus tard"},
+    "es": {"app": "Sistema", "title": "Es necesario reiniciar", "now": "Reiniciar ahora", "later": "Más tarde"},
+    "de": {"app": "System", "title": "Neustart erforderlich", "now": "Jetzt neu starten", "later": "Später"},
+    "pt": {"app": "Sistema", "title": "Reinicialização necessária", "now": "Reiniciar agora", "later": "Mais tarde"},
+    "it": {"app": "Sistema", "title": "Riavvio necessario", "now": "Riavvia ora", "later": "Più tardi"},
+}
+RESTART = ["sh", "-c", "busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logoutAndReboot"
+                       " || systemctl reboot"]
+
+
+def language(env=os.environ):
+    for key in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        value = env.get(key, "")
+        if value:
+            return next((code for code in ("fr", "es", "de", "pt", "it")
+                         if value.split(":")[0].lower().startswith(code)), "en")
+    return "en"
+
+
+def boot_id():
+    try:
+        return pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    except OSError:
+        return ""
+
+
+def mark(reason):
+    for group, key, value in (("Power", "RestartNeededBoot", boot_id()), ("Start", "RestartNeeded", reason)):
+        subprocess.run(["kwriteconfig6", "--file", "riftshellrc", "--notify", "--group", group, "--key", key, value],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reason", required=True)
+    parser.add_argument("--app", default="")
+    parser.add_argument("--no-wait", action="store_true", help="kept for older callers: the notice never waits")
+    args = parser.parse_args()
+    lang = language()
+    if args.reason not in REASONS[lang]:
+        print("rift-restart-notice: unknown reason: " + args.reason, file=sys.stderr)
+        return 2
+    if args.reason == "app" and not args.app:
+        print("rift-restart-notice: --reason app needs --app", file=sys.stderr)
+        return 2
+    mark(args.reason)
+    words = WORDS[lang]
+    cmd = ["notify-send", "--app-name=" + words["app"], "--icon=system-reboot", "--urgency=critical",
+           "--action=now=" + words["now"], "--action=later=" + words["later"],
+           words["title"], REASONS[lang][args.reason].format(app=args.app)]
+    # The caller is back at once: a child out of its session waits for the
+    # answer, with no hold on the caller's pipes, and restarts on "now".
+    # --no-wait is kept for older callers; it is what always happens.
+    if os.fork():
+        return 0
+    os.setsid()
+    devnull = os.open(os.devnull, os.O_RDWR)
+    for fd in (0, 1, 2):
+        os.dup2(devnull, fd)
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if res.stdout.strip() == "now":
+        subprocess.run(RESTART, check=False)
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

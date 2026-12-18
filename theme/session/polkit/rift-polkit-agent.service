@@ -1,0 +1,15 @@
+[Unit]
+Description=Rift root access prompt
+PartOf=graphical-session.target
+After=plasma-core.target
+# KDE Plasma (standard) has KDE's own agent (plasma-polkit-agent.conf)
+ConditionEnvironment=!RIFT_PROFILE=standard
+
+[Service]
+Type=dbus
+BusName=org.rift.PolkitAgent
+ExecStart=/usr/libexec/rift-polkit-agent
+Slice=background.slice
+TimeoutStopSec=5sec
+Restart=on-failure
+RestartSec=2s

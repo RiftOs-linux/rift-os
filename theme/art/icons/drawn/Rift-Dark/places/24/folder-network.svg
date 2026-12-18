@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+  <filter style="color-interpolation-filters:sRGB" id="filter2435" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="#ffffff" id="feFlood2433" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2433" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2433" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2434" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2435" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4242" x="-0.034285714" y="-0.025531915" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="#ffffff" id="feFlood4240" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4240" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4240" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4241" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4242" />
+  </filter>
+ </defs>
+ <g id="g6" style="stroke-width:2.94245844;stroke-dasharray:none" transform="matrix(1.8125433,0,0,1.8125433,-11.994602,-29.902893)">
+  <circle style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.94245844;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="path4" cx="24.272303" cy="34.152504" r="13.241062" class="ColorScheme-Text" />
+  <path style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.94245844;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" d="M 11.031241,34.152504 H 37.513366" id="path5" class="ColorScheme-Text" />
+  <ellipse style="opacity:1;fill:none;stroke:currentColor;stroke-width:2.94245844;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none" id="circle6" cx="24.272303" cy="34.152504" rx="4.7491565" ry="13.241062" class="ColorScheme-Text" />
+ </g>
+</svg>

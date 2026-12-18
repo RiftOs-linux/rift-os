@@ -1,0 +1,1143 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Installs or removes an app Rift offers itself, from extras.json, and
+installs a .deb file someone opened.
+
+    rift-store-extra install <package>
+    rift-store-extra remove <package>
+    rift-store-extra update-all
+    rift-store-extra install <archive package>   (one apt-foreign.json lists)
+    rift-store-extra install-file </path/to/file.deb> <sha256>
+    rift-store-extra info </path/to/file.deb> <folder for its icon>
+    rift-store-extra guard-removals <package>...   (apt's hook, see below)
+    rift-store-extra repair
+    rift-store-extra clean
+
+install and remove run as root through pkexec, without a password for the
+sudo group. Only packages listed in the root-owned catalog can be touched;
+the download must come over https and match the SHA-256 written in the
+catalog, or nothing is installed.
+
+install-file runs as root through pkexec too, and always asks for the
+password (its own polkit action, org.rift.store.install-file). The file is
+opened as the person who asked, so it is one they can read; it is copied
+into a folder of root's before anything looks at it, so it cannot change
+under apt, and the copy must have the SHA-256 the window read. Rift's own
+packages and essential ones are never replaced this way. apt installs the copy and fetches what it depends on. The
+only packages it may remove are the ones the file says it takes the place
+of (in Conflicts or Breaks, and in Replaces or Provides: Valve's Steam
+launcher brings its own steam-devices, for one), never one of Rift's own or
+an essential one; apt is first asked what it would do, and a hook it runs
+just before dpkg checks the removals are still those.
+
+An archive package apt-foreign.json lists (Steam needs 32-bit libraries)
+is installed from the system's own sources, never a download of ours:
+the architecture it needs is added first, with the 32-bit parts of the
+NVIDIA driver when that driver is in use, and taken back if the install
+fails and nothing of that architecture is left.
+
+repair (the Store's settings) finishes what dpkg left half done, lets apt
+install what is missing and drops partial downloads; clean empties apt's
+download cache. Both run as root through pkexec, with the password.
+
+info runs as the person, never through pkexec: it reads the file and
+prints what the install window shows, as JSON.
+
+For the Store's progress bar it prints, one a line:
+    phase preparing|downloading|installing|removing
+    progress <0-100>          (when the size is known)
+    bytes <done> <total>      (total 0 when not known)
+and for a file: package <name>, version <version>, launcher <desktop file>
+once it is installed, or reason <code> [<what>] when it is not.
+While it downloads, a line "cancel" on stdin stops it (exit code 3).
+"""
+
+import collections
+import hashlib
+import json
+import os
+import re
+import runpy
+import select
+import shutil
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.request
+
+CATALOG = "/usr/share/rift-store/extras.json"
+FOREIGN = "/usr/share/rift-store/apt-foreign.json"
+ARCHITECTURES = ("i386",)
+CACHE = "/var/cache/rift-store"
+PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+MAX_SIZE = 512 * 1024 * 1024
+FEEDS = "/var/cache/rift-store/feeds"
+
+
+def entry_for(package, path=CATALOG):
+    with open(path) as f:
+        apps = json.load(f).get("apps", [])
+    for app in apps:
+        if app.get("package") == package:
+            if not str(app.get("url", "")).startswith("https://"):
+                raise ValueError("the catalog entry has no https address")
+            if not SHA256.match(str(app.get("sha256", ""))):
+                raise ValueError("the catalog entry has no SHA-256")
+            return app
+    raise LookupError(f"{package} is not offered by Rift")
+
+
+def signed_updates(directory=FEEDS, keyring=None):
+    feeds = runpy.run_path(os.path.join(os.path.dirname(__file__), "rift-store-feeds"))
+    name = feeds["UPDATES"]
+    data = feeds["read_bytes"](directory, name, feeds["UPDATES_MAX"])
+    sig = feeds["read_bytes"](directory, name + ".sig", feeds["SIGNATURE_MAX"])
+    if not data or not sig or not feeds["signature_ok"](data, sig, keyring or feeds["KEYRING"]):
+        return {}
+    if feeds["generated"](data) is None:
+        return {}
+    found = {}
+    for app in json.loads(data)["apps"]:
+        if not isinstance(app, dict):
+            continue
+        package, version, url, sha256 = (app.get(k) for k in ("package", "version", "url", "sha256"))
+        if (all(isinstance(v, str) for v in (package, version, url, sha256))
+                and PACKAGE.fullmatch(package) and VERSION.fullmatch(version)
+                and url.startswith("https://") and SHA256.fullmatch(sha256)):
+            found[package] = app
+    return found
+
+
+def newest(app, updates, compare=None):
+    newer = updates.get(app.get("package"))
+    if newer and (compare or compare_versions)(newer["version"], app["version"]) > 0:
+        return dict(app, **{key: newer[key] for key in ("version", "url", "sha256")})
+    return app
+
+
+def check_deb(path, package, version, run=subprocess.run):
+    result = run(["dpkg-deb", "--showformat=${Package}\n${Version}\n", "--show", path],
+                 capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    found = result.stdout.splitlines()[:2]
+    # the maker's own packaging revision (0.20.9-1) is still release 0.20.9
+    if result.returncode or len(found) != 2 or found[0] != package \
+            or not (found[1] == version or found[1].startswith(version + "-")):
+        raise ValueError(f"the download is not {package} {version}")
+
+
+def install_checked(app, env, *, check=True, watch=None, automatic=False):
+    if not automatic:
+        say("phase downloading")
+    deb = download(app["url"], app["sha256"], report=None if automatic else say, watch=watch)
+    try:
+        if check:
+            check_deb(deb, app["package"], app["version"])
+        if not automatic:
+            say("phase installing")
+        return install_deb(deb, env)
+    finally:
+        os.unlink(deb)
+
+
+def github_newest(app, target, releases=None):
+    """The newest release the catalog's "updates" source offers, when it is newer
+    than target. Needs GitHub's SHA-256 for the file; else None."""
+    follow = app.get("updates")
+    if not isinstance(follow, dict):
+        return target
+    latest = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rift-store-latest"))
+    try:
+        found = latest["pick"]((releases or latest["fetch_latest"])(str(follow.get("github", ""))),
+                               str(follow.get("asset", "")))
+    except (OSError, ValueError):
+        return target
+    if not found or not found[2] or not latest["newer"](found[0], target["version"]):
+        return target
+    return dict(target, version=found[0], url=found[1], sha256=found[2])
+
+
+def update_all(catalog=CATALOG, releases=None):
+    with open(catalog) as f:
+        apps = json.load(f).get("apps", [])
+    updates = signed_updates()
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    failed = False
+    for app in apps:
+        package = app.get("package") if isinstance(app, dict) else None
+        if not isinstance(package, str) or not PACKAGE.fullmatch(package):
+            continue
+        current = installed_version(package)
+        target = github_newest(app, newest(app, updates), releases)
+        if (not current or not str(target.get("url", "")).startswith("https://")
+                or not SHA256.fullmatch(str(target.get("sha256", "")))
+                or compare_versions(target["version"], current) <= 0):
+            continue
+        try:
+            if install_checked(target, env, check=target["version"] != app["version"], automatic=True):
+                raise ValueError("apt could not install it")
+            say(f"updated {package} {target['version']}")
+        except (OSError, ValueError) as e:
+            say(f"failed {package} {e}")
+            failed = True
+    return int(failed)
+
+
+class Cancelled(Exception):
+    pass
+
+
+class CancelWatch:
+    """Looks, without waiting, for a "cancel" line on a file descriptor."""
+
+    def __init__(self, fd):
+        self.fd = fd
+        self.buffer = b""
+
+    def requested(self):
+        if self.fd is None:
+            return False
+        try:
+            ready, _, _ = select.select([self.fd], [], [], 0)
+            if not ready:
+                return False
+            chunk = os.read(self.fd, 256)
+        except (OSError, ValueError):
+            self.fd = None
+            return False
+        if not chunk:
+            # the Store went away: finish what was started
+            self.fd = None
+            return False
+        self.buffer = (self.buffer + chunk)[-1024:]
+        return b"cancel\n" in self.buffer
+
+
+def stdin_fd():
+    try:
+        return sys.stdin.fileno()
+    except (AttributeError, OSError, ValueError):
+        return None
+
+
+def say(line):
+    # the window may be gone: the install goes on without it
+    try:
+        print(line, flush=True)
+    except OSError:
+        pass
+
+
+class HttpsOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise urllib.error.URLError("redirect away from https refused")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def announced_size(resp):
+    try:
+        size = int(getattr(resp, "headers", {}).get("Content-Length", 0))
+    except (TypeError, ValueError):
+        return 0
+    return size if size > 0 else 0
+
+
+def download(url, expected, dest_dir=CACHE, opener=None, report=None, watch=None):
+    os.makedirs(dest_dir, mode=0o755, exist_ok=True)
+    opener = opener or urllib.request.build_opener(HttpsOnly)
+    report = report or (lambda line: None)
+    digest = hashlib.sha256()
+    fd, tmp = tempfile.mkstemp(dir=dest_dir, suffix=".deb")
+    try:
+        size = 0
+        shown = -1     # last percent printed
+        reported = 0   # bytes in the last "bytes" line
+        with os.fdopen(fd, "wb") as out, opener.open(url, timeout=60) as resp:
+            total = announced_size(resp)
+            if total > MAX_SIZE:
+                raise ValueError("download too large")
+            while chunk := resp.read(1 << 16):
+                if watch is not None and watch.requested():
+                    raise Cancelled()
+                size += len(chunk)
+                if size > MAX_SIZE:
+                    raise ValueError("download too large")
+                digest.update(chunk)
+                out.write(chunk)
+                known = total if total >= size else 0
+                percent = size * 100 // known if known else -1
+                # a line a percent, or a megabyte when the size is not known
+                due = percent != shown if known else size - reported >= 1 << 20
+                if due:
+                    report(f"bytes {size} {known}")
+                    reported = size
+                    if known:
+                        shown = percent
+                        report(f"progress {percent}")
+            if size != reported:
+                report(f"bytes {size} {total if total >= size else 0}")
+        if digest.hexdigest() != expected:
+            raise ValueError("the download does not match the SHA-256 in the catalog")
+        os.chmod(tmp, 0o644)
+        return tmp
+    except BaseException:
+        os.unlink(tmp)
+        raise
+
+
+# --- .deb files people open ---------------------------------------------
+
+LOCAL_MAX = 4 * 1024 * 1024 * 1024
+CONTROL_MAX = 1024 * 1024
+DESKTOP_MAX = 256 * 1024
+ICON_MAX = 2 * 1024 * 1024
+ICONS_MAX = 24 * 1024 * 1024
+VERSION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+~:-]{0,127}$")
+ARCH = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
+DESKTOP_PATH = re.compile(r"^usr/share/applications/[^/]+\.desktop$")
+THEME_ICON = re.compile(r"^usr/share/(?:icons/[^/]+/([^/]+)/apps|pixmaps)/[^/]+\.(?:png|svgz?|xpm)$")
+PICTURE = re.compile(r"\.(png|svgz?|xpm)$")
+
+
+class FileProblem(Exception):
+    """Why a file cannot be read or installed, as a code the window
+    turns into plain words: badpath, notfound, noaccess, notfile, notdeb,
+    broken, toolarge."""
+
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
+def checked_path(path):
+    """The path as given, if it is a plain absolute path to a .deb: no
+    "..", no "//", no control characters."""
+    if not isinstance(path, str) or not 0 < len(path) <= 4096:
+        raise FileProblem("badpath")
+    if any(ord(c) < 32 or c == "\x7f" for c in path):
+        raise FileProblem("badpath")
+    if not path.startswith("/") or path.startswith("//") or os.path.normpath(path) != path:
+        raise FileProblem("badpath")
+    name = os.path.basename(path)
+    if not name.lower().endswith(".deb") or len(name) <= 4:
+        raise FileProblem("badpath")
+    return path
+
+
+def open_regular(path):
+    """Opens a regular file for reading, never through a symbolic link and
+    never waiting on a pipe; returns (fd, size)."""
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC | os.O_NOCTTY
+    try:
+        fd = os.open(path, flags)
+    except FileNotFoundError:
+        raise FileProblem("notfound")
+    except NotADirectoryError:
+        raise FileProblem("notfound")
+    except PermissionError:
+        raise FileProblem("noaccess")
+    except OSError:
+        # ELOOP: the last part is a symbolic link
+        raise FileProblem("notfile")
+    st = os.fstat(fd)
+    if not stat.S_ISREG(st.st_mode):
+        os.close(fd)
+        raise FileProblem("notfile")
+    os.set_blocking(fd, True)
+    return fd, st.st_size
+
+
+def open_as_caller(path, env=os.environ):
+    """As root, opens the file with the rights of the person pkexec ran us
+    for: a file they cannot read stays closed."""
+    if os.geteuid() != 0:
+        return open_regular(path)
+    try:
+        uid = int(env["PKEXEC_UID"])
+        import pwd
+        user = pwd.getpwuid(uid)
+    except (KeyError, ValueError):
+        raise FileProblem("noaccess")
+    groups = os.getgroups()
+    try:
+        os.setgroups(os.getgrouplist(user.pw_name, user.pw_gid))
+        os.setegid(user.pw_gid)
+        os.seteuid(uid)
+        return open_regular(path)
+    except FileProblem:
+        raise
+    except OSError:
+        raise FileProblem("noaccess")
+    finally:
+        os.seteuid(0)
+        os.setegid(0)
+        os.setgroups(groups)
+
+
+class _Member:
+    """One member of an ar archive, read no further than its end."""
+
+    def __init__(self, f, size):
+        self.f = f
+        self.left = size
+
+    def read(self, n=-1):
+        if self.left <= 0:
+            return b""
+        n = self.left if n is None or n < 0 else min(n, self.left)
+        data = self.f.read(n)
+        if not data:
+            raise FileProblem("broken")
+        self.left -= len(data)
+        return data
+
+    def skip(self):
+        while self.left > 0:
+            self.read(1 << 16)
+
+
+def _ar_members(f):
+    if f.read(8) != b"!<arch>\n":
+        raise FileProblem("notdeb")
+    while True:
+        head = f.read(60)
+        if not head:
+            return
+        if len(head) != 60 or head[58:60] != b"`\n":
+            raise FileProblem("broken")
+        name = head[:16].decode("latin-1").strip().rstrip("/")
+        try:
+            size = int(head[48:58].decode("ascii").strip())
+        except ValueError:
+            raise FileProblem("broken")
+        member = _Member(f, size)
+        yield name, member
+        member.skip()
+        if size % 2:
+            f.read(1)
+
+
+def _tar_name(name):
+    while name.startswith("./"):
+        name = name[2:]
+    return name.lstrip("/")
+
+
+def _control_fields(text):
+    fields, key = {}, None
+    for line in text.splitlines():
+        if line[:1] in (" ", "\t"):
+            if key:
+                fields[key] += "\n" + line.strip()
+        elif ":" in line:
+            key, _, value = line.partition(":")
+            key = key.strip()
+            fields[key] = value.strip()
+    return fields
+
+
+def relation_names(value):
+    """The package names of a relation field, versions and architectures
+    left out: "steam-devices (<< 2), a | b:any" -> ["steam-devices", "a", "b"]."""
+    names = []
+    for part in re.split(r"[,|]", value or ""):
+        name = part.strip().split(" ", 1)[0].split("(", 1)[0].split(":", 1)[0].strip()
+        if PACKAGE.fullmatch(name) and name not in names:
+            names.append(name)
+    return names
+
+
+def swaps_of(fields):
+    """The packages this one takes the place of: it conflicts with them
+    (or breaks them) and replaces or provides them, so apt has to remove
+    them for it, and what they did is in it."""
+    clashes = relation_names(fields.get("Conflicts", "")) + relation_names(fields.get("Breaks", ""))
+    taken = set(relation_names(fields.get("Replaces", ""))) | set(relation_names(fields.get("Provides", "")))
+    return sorted({name for name in clashes if name in taken} - {fields.get("Package", "")})
+
+
+def parse_desktop(text):
+    """The keys of the [Desktop Entry] group of a .desktop file."""
+    entry, inside = {}, False
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("["):
+            inside = line == "[Desktop Entry]"
+        elif inside and "=" in line and not line.startswith("#"):
+            key, _, value = line.partition("=")
+            entry.setdefault(key.strip(), value.strip())
+    return entry
+
+
+def visible_app(entry):
+    return (entry.get("Type") == "Application" and entry.get("NoDisplay", "").lower() != "true"
+            and entry.get("Hidden", "").lower() != "true")
+
+
+def _icon_rank(path):
+    if path.endswith((".svg", ".svgz")):
+        rank = 100000
+    elif path.endswith(".png"):
+        size = re.search(r"/(\d+)x\d+(?:@(\d+))?/", "/" + path)
+        rank = int(size.group(1)) * int(size.group(2) or 1) if size else 48
+    else:
+        rank = 1
+    return rank + (1 if "/hicolor/" in path else 0)
+
+
+def _pick_icon(icon, icons):
+    if not icon:
+        return None
+    if icon.startswith("/"):
+        return _tar_name(icon) if _tar_name(icon) in icons else None
+    stem = PICTURE.sub("", icon)
+    named = [p for p in icons if PICTURE.sub("", os.path.basename(p)) == stem]
+    # the icon theme first; a picture of that name anywhere else otherwise
+    found = [p for p in named if THEME_ICON.match(p)] or named
+    return max(found, key=_icon_rank) if found else None
+
+
+def read_deb(f, data=True, icon_dir=None):
+    """What a .deb says about itself: its control fields and, with data,
+    the name and icon of the app it installs. The icon is written to
+    icon_dir under a name of ours, never under the one in the package."""
+    members = _ar_members(f)
+    try:
+        name, member = next(members)
+    except StopIteration:
+        raise FileProblem("notdeb")
+    if name != "debian-binary" or not member.read(16).startswith(b"2."):
+        raise FileProblem("notdeb")
+    try:
+        name, member = next(members)
+    except StopIteration:
+        raise FileProblem("broken")
+    if not name.startswith("control.tar"):
+        raise FileProblem("broken")
+    control = None
+    try:
+        with tarfile.open(fileobj=member, mode="r|*") as tar:
+            for m in tar:
+                if _tar_name(m.name) == "control" and m.isreg() and m.size <= CONTROL_MAX:
+                    control = tar.extractfile(m).read().decode("utf-8", "replace")
+                    break
+    except FileProblem:
+        raise
+    except Exception:
+        raise FileProblem("broken")
+    if control is None:
+        raise FileProblem("broken")
+    fields = _control_fields(control)
+    deb = {
+        "package": fields.get("Package", ""),
+        "version": fields.get("Version", ""),
+        "architecture": fields.get("Architecture", ""),
+        "summary": fields.get("Description", "").split("\n")[0].strip()[:300],
+        "maintainer": fields.get("Maintainer", "")[:300],
+        "homepage": fields.get("Homepage", "") if fields.get("Homepage", "").startswith("https://") else "",
+        "installedSize": 0,
+        "essential": fields.get("Essential", "").lower() == "yes",
+        "names": {},
+        "desktop": "",
+        "icon": "",
+        "swaps": swaps_of(fields),
+    }
+    if not (PACKAGE.fullmatch(deb["package"]) and VERSION.fullmatch(deb["version"])
+            and ARCH.fullmatch(deb["architecture"])):
+        raise FileProblem("broken")
+    try:
+        deb["installedSize"] = max(0, int(fields.get("Installed-Size", "0"))) * 1024
+    except ValueError:
+        pass
+    if not data:
+        return deb
+
+    for name, member in members:
+        if name.startswith("data.tar"):
+            break
+    else:
+        raise FileProblem("broken")
+    desktops, icons, kept = {}, {}, 0
+    try:
+        with tarfile.open(fileobj=member, mode="r|*") as tar:
+            for m in tar:
+                if not m.isreg():
+                    continue
+                path = _tar_name(m.name)
+                if DESKTOP_PATH.match(path) and m.size <= DESKTOP_MAX and len(desktops) < 64:
+                    desktops[path] = tar.extractfile(m).read().decode("utf-8", "replace")
+                elif PICTURE.search(path) and m.size <= ICON_MAX and kept + m.size <= ICONS_MAX:
+                    icons[path] = tar.extractfile(m).read()
+                    kept += m.size
+    except FileProblem:
+        raise
+    except Exception:
+        raise FileProblem("broken")
+
+    entries = sorted((p, parse_desktop(t)) for p, t in desktops.items())
+    entries = [(p, e) for p, e in entries if visible_app(e)]
+    icon_name = deb["package"]
+    if entries:
+        path, entry = entries[0]
+        deb["desktop"] = os.path.basename(path)
+        for key, value in entry.items():
+            lang = re.fullmatch(r"Name(?:\[([A-Za-z@_]+)\])?", key)
+            if lang and value:
+                deb["names"][lang.group(1) or ""] = value[:200]
+        icon_name = entry.get("Icon", "") or icon_name
+    chosen = _pick_icon(icon_name, icons)
+    if chosen and icon_dir:
+        target = os.path.join(icon_dir, "icon." + PICTURE.search(chosen).group(1))
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC, 0o644)
+        with os.fdopen(fd, "wb") as out:
+            out.write(icons[chosen])
+        deb["icon"] = target
+    return deb
+
+
+def arch_ok(arch, architectures):
+    return arch == "all" or arch in architectures
+
+
+def machine_architectures():
+    archs = []
+    for option in ("--print-architecture", "--print-foreign-architectures"):
+        r = subprocess.run(["dpkg", option], capture_output=True, text=True)
+        archs += r.stdout.split()
+    return archs
+
+
+def installed_version(package):
+    r = subprocess.run(["dpkg-query", "-W", "-f=${db:Status-Status}\t${Version}", package],
+                       capture_output=True, text=True)
+    status, _, version = r.stdout.partition("\t")
+    return version.strip() if r.returncode == 0 and status == "installed" else ""
+
+
+def compare_versions(a, b):
+    for answer, op in ((1, "gt"), (0, "eq")):
+        if subprocess.run(["dpkg", "--compare-versions", a, op, b]).returncode == 0:
+            return answer
+    return -1
+
+
+def info(path, icon_dir, out=sys.stdout, architectures=machine_architectures,
+         installed=installed_version, compare=compare_versions, launchers=None,
+         plan=None, protected=None):
+    """Prints what the install window shows about a file, as JSON."""
+    plan = plan or simulate
+    try:
+        path = checked_path(path)
+        if not os.path.isabs(icon_dir) or not os.path.isdir(icon_dir):
+            raise FileProblem("badpath")
+        fd, size = open_regular(path)
+        with os.fdopen(fd, "rb") as f:
+            digest = hashlib.sha256()
+            while chunk := f.read(1 << 20):
+                digest.update(chunk)
+            f.seek(0)
+            deb = read_deb(f, data=True, icon_dir=icon_dir)
+    except FileProblem as e:
+        out.write(json.dumps({"ok": False, "error": e.code}) + "\n")
+        return 1
+    current = installed(deb["package"])
+    launchers = launchers or launchers_of
+    deb.update(ok=True, fileSize=size, sha256=digest.hexdigest(), archOk=arch_ok(deb["architecture"], architectures()),
+               installed=current, newer=compare(deb["version"], current) if current else None,
+               launchers=launchers(deb["package"]) if current else [], removes=[], blocked=None)
+    # what installing it would take away, shown before the password; apt
+    # failing here for another reason is left to the install, which says it
+    if deb["archOk"]:
+        code, text = plan(path)
+        if code == 0:
+            deb["removes"] = removals_in(text)
+            refused = judge_removals(deb["removes"], deb["swaps"], protected)
+            if refused:
+                deb["blocked"] = {"reason": refused[0], "what": refused[1]}
+    out.write(json.dumps(deb) + "\n")
+    return 0
+
+
+def classify(text):
+    """apt's own words, as (reason, what): the package it is about when
+    there is one."""
+    refused = re.search(r"RIFT-REFUSED (removes|conflict) ([a-z0-9][a-z0-9+.-]*)", text)
+    if refused:
+        return refused.group(1), refused.group(2)
+    if re.search(r"Could not get lock|Unable to acquire the dpkg frontend lock|Unable to lock", text):
+        return "busy", ""
+    if "were downgraded" in text:
+        return "older", ""
+    if re.search(r"enough free space|No space left on device", text):
+        return "space", ""
+    need = re.search(r"(?:^|\s)(?:Pre-?)?Depends:\s*([a-z0-9][a-z0-9+.-]*)", text, re.M)
+    if need:
+        return "dependencies", need.group(1)
+    clash = re.search(r"(?:^|\s)(?:Conflicts|Breaks):\s*([a-z0-9][a-z0-9+.-]*)", text, re.M)
+    if clash:
+        return "conflict", clash.group(1)
+    if "remove is disabled" in text:
+        return "conflict", ""
+    if re.search(r"Failed to fetch|Temporary failure resolving|Could not resolve|Unable to fetch", text):
+        return "network", ""
+    if re.search(r"returned an error code|error processing package", text):
+        return "setup", ""
+    return "unknown", ""
+
+
+def removals_in(text):
+    """The packages apt's simulation (apt-get -s) would remove."""
+    found = []
+    for m in re.finditer(r"^Remv ([a-z0-9][a-z0-9+.-]*)(?::[a-z0-9-]+)? ", text, re.M):
+        if m.group(1) not in found:
+            found.append(m.group(1))
+    return found
+
+
+def simulate(path):
+    """What apt would do to install the file, without doing it: (exit
+    code, its words). Runs as anyone; takes no lock."""
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    try:
+        r = subprocess.run(["apt-get", "install", "-s", "-q", path], env=env, stdin=subprocess.DEVNULL,
+                           capture_output=True, text=True, timeout=180)
+    except (OSError, subprocess.TimeoutExpired):
+        return 1, ""
+    return r.returncode, r.stdout + r.stderr
+
+
+def judge_removals(removed, swaps, protected=None):
+    """None when apt may remove all of them for the file, else the reason
+    and the package: a part of Rift or an essential one ("removes"), or one
+    the file does not say it takes the place of ("conflict")."""
+    protected = protected or protected_package
+    for package in removed:
+        if protected(package):
+            return "removes", package
+    for package in removed:
+        if package not in swaps:
+            return "conflict", package
+    return None
+
+
+def guard_removals(allowed, stdin=sys.stdin, err=sys.stderr, protected=None):
+    """apt's DPkg::Pre-Install-Pkgs hook (protocol version 2): what dpkg
+    is about to remove must be what was checked. A non-zero exit stops apt
+    before dpkg touches anything."""
+    protected = protected or protected_package
+    removed, header = [], True
+    for line in stdin:
+        line = line.rstrip("\n")
+        if header:
+            # "VERSION 2", the configuration, then an empty line
+            header = line != ""
+            continue
+        fields = line.split()
+        if len(fields) >= 5 and fields[-1] == "**REMOVE**":
+            removed.append(fields[0].split(":", 1)[0])
+    for package in removed:
+        if package not in allowed or protected(package):
+            word = "removes" if protected(package) else "conflict"
+            err.write(f"RIFT-REFUSED {word} {package}\n")
+            err.flush()
+            return 1
+    return 0
+
+
+def status_line(line):
+    """("downloading" or "installing", percent) from a line apt writes on
+    its status fd, or None."""
+    kind, _, rest = line.partition(":")
+    phase = {"dlstatus": "downloading", "pmstatus": "installing"}.get(kind)
+    parts = rest.split(":", 2)
+    if not phase or len(parts) < 2:
+        return None
+    try:
+        percent = int(float(parts[1]))
+    except ValueError:
+        return None
+    return phase, max(0, min(100, percent))
+
+
+def run_apt(cmd, status_fd):
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    p = subprocess.Popen(cmd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, pass_fds=(status_fd,))
+    tail = collections.deque(maxlen=400)
+    for raw in p.stdout:
+        text = raw.decode("utf-8", "replace")
+        tail.append(text)
+        try:
+            sys.stderr.write(text)
+            sys.stderr.flush()
+        except OSError:
+            pass
+    return p.wait(), "".join(tail)
+
+
+def launchers_of(package):
+    """The Start menu entries the installed package put in place."""
+    r = subprocess.run(["dpkg-query", "-L", package], capture_output=True, text=True)
+    found = []
+    for path in r.stdout.splitlines():
+        if not re.fullmatch(r"/usr/share/applications/[^/]+\.desktop", path) or not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                entry = parse_desktop(f.read(DESKTOP_MAX))
+        except OSError:
+            continue
+        if visible_app(entry):
+            found.append(path)
+    return found
+
+
+def apt_clean():
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    subprocess.run(["apt-get", "clean"], env=env, stdin=subprocess.DEVNULL)
+
+
+def _follow_status(fd, report):
+    phase, shown = None, None
+    with os.fdopen(fd, "rb") as r:
+        for raw in r:
+            found = status_line(raw.decode("utf-8", "replace").strip())
+            if not found:
+                continue
+            if found[0] != phase:
+                phase, shown = found[0], None
+                report(f"phase {phase}")
+            if found[1] != shown:
+                shown = found[1]
+                report(f"progress {shown}")
+
+
+def protected_package(package):
+    """True for what Rift itself is made of: its own packages and the
+    ones the system cannot do without. A loose file never replaces them."""
+    if package.startswith("rift-"):
+        return True
+    r = subprocess.run(["dpkg-query", "-W", "-f=${db:Status-Status}\t${Essential}\t${Priority}", package],
+                       capture_output=True, text=True)
+    status, essential, priority = (r.stdout.split("\t") + ["", "", ""])[:3]
+    return r.returncode == 0 and status == "installed" and (
+        essential == "yes" or priority in ("required", "important"))
+
+
+def drop_stale_copies(cache, age=24 * 3600):
+    """Copies a killed install left behind."""
+    try:
+        names = os.listdir(cache)
+    except OSError:
+        return
+    for name in names:
+        path = os.path.join(cache, name)
+        try:
+            if name.startswith("file-") and os.lstat(path).st_mtime < time.time() - age:
+                shutil.rmtree(path, ignore_errors=True)
+        except OSError:
+            pass
+
+
+def install_file(path, expected, say=say, apt=run_apt, cache=CACHE, architectures=machine_architectures,
+                 opener=open_as_caller, launchers=launchers_of, clean=apt_clean, protected=protected_package,
+                 plan=None, hook=None):
+    """Installs the file the window showed: expected is the SHA-256 the
+    window read, so a file swapped while the password was typed is refused."""
+    try:
+        path = checked_path(path)
+        if not SHA256.fullmatch(expected):
+            raise FileProblem("changed")
+        fd, size = opener(path)
+    except FileProblem as e:
+        say(f"reason {e.code}")
+        return 1
+    os.makedirs(cache, mode=0o755, exist_ok=True)
+    drop_stale_copies(cache)
+    folder = tempfile.mkdtemp(dir=cache, prefix="file-")
+    try:
+        os.chmod(folder, 0o755)
+        copy = os.path.join(folder, "package.deb")
+        try:
+            say("phase preparing")
+            with os.fdopen(fd, "rb") as src, open(copy, "xb") as dst:
+                if size > LOCAL_MAX:
+                    raise FileProblem("toolarge")
+                done = 0
+                digest = hashlib.sha256()
+                while chunk := src.read(1 << 20):
+                    done += len(chunk)
+                    if done > LOCAL_MAX:
+                        raise FileProblem("toolarge")
+                    digest.update(chunk)
+                    dst.write(chunk)
+            if digest.hexdigest() != expected:
+                raise FileProblem("changed")
+            os.chmod(copy, 0o644)
+            with open(copy, "rb") as f:
+                deb = read_deb(f, data=False)
+        except FileProblem as e:
+            say(f"reason {e.code}")
+            return 1
+        if not arch_ok(deb["architecture"], architectures()):
+            say(f"reason architecture {deb['architecture']}")
+            return 1
+        if deb["essential"] or protected(deb["package"]):
+            say(f"reason system {deb['package']}")
+            return 1
+        say(f"package {deb['package']}")
+        say(f"version {deb['version']}")
+
+        # apt says first what it would remove: only what the file takes
+        # the place of, and never a part of Rift
+        code, output = (plan or simulate)(copy)
+        if code != 0:
+            reason, what = classify(output)
+            say(f"reason {reason} {what}".rstrip())
+            return 1
+        removals = removals_in(output)
+        refused = judge_removals(removals, deb["swaps"], protected)
+        if refused:
+            say(f"reason {refused[0]} {refused[1]}")
+            return 1
+        for package in removals:
+            say(f"replaces {package}")
+
+        read_end, write_end = os.pipe()
+        follower = threading.Thread(target=_follow_status, args=(read_end, say), daemon=True)
+        follower.start()
+        try:
+            cmd = ["apt-get", "install", "-y", "-q",
+                   "-o", f"APT::Status-Fd={write_end}", "-o", "DPkg::Lock::Timeout=300",
+                   "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
+            if removals:
+                # dpkg is about to run: the hook stops it if the removals
+                # are not the ones checked above (the system changed since)
+                hook = hook or os.path.abspath(__file__)
+                cmd += ["-o", f"DPkg::Pre-Install-Pkgs::={hook} guard-removals {' '.join(removals)}",
+                        "-o", f"DPkg::Tools::Options::{hook}::Version=2"]
+                cmd += [f"{package}-" for package in removals]
+            else:
+                cmd.append("--no-remove")
+            cmd.append(copy)
+            code, output = apt(cmd, write_end)
+        finally:
+            os.close(write_end)
+            follower.join(10)
+        if code != 0:
+            reason, what = classify(output)
+            say(f"reason {reason} {what}".rstrip())
+            return 1
+        for launcher in launchers(deb["package"]):
+            say(f"launcher {launcher}")
+        return 0
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+        clean()
+
+
+PARTIAL_DIRS = ("/var/cache/apt/archives/partial", "/var/lib/apt/lists/partial")
+
+
+def repair(run=subprocess.run, partial_dirs=PARTIAL_DIRS):
+    """Each step runs even when one before failed. 0 when all went well."""
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    say("phase repairing")
+    ok = run(["dpkg", "--configure", "-a", "--force-confdef", "--force-confold"],
+             env=env, stdin=subprocess.DEVNULL).returncode == 0
+    ok = run(["apt-get", "install", "-f", "-y", "-q",
+              "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"],
+             env=env, stdin=subprocess.DEVNULL).returncode == 0 and ok
+    for folder in partial_dirs:
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            continue
+        for name in names:
+            path = os.path.join(folder, name)
+            if os.path.isfile(path) and not os.path.islink(path):
+                os.unlink(path)
+    return 0 if ok else 1
+
+
+def clean_downloads(run=subprocess.run):
+    say("phase cleaning")
+    return run(["apt-get", "clean"], env=dict(os.environ, DEBIAN_FRONTEND="noninteractive"),
+               stdin=subprocess.DEVNULL).returncode
+
+
+def main(argv):
+    if len(argv) >= 2 and argv[1] in ("repair", "clean"):
+        if len(argv) != 2 or os.geteuid() != 0 or "PKEXEC_UID" not in os.environ:
+            print("usage: pkexec rift-store-extra repair|clean", file=sys.stderr)
+            return 2
+        return repair() if argv[1] == "repair" else clean_downloads()
+    if len(argv) >= 2 and argv[1] == "update-all":
+        if len(argv) != 2 or os.geteuid() != 0:
+            print("usage: pkexec rift-store-extra update-all", file=sys.stderr)
+            return 2
+        try:
+            return update_all()
+        except (OSError, ValueError) as e:
+            print(f"rift-store-extra: {e}", file=sys.stderr)
+            return 1
+    if len(argv) >= 2 and argv[1] == "install-file":
+        # only as root, through pkexec, for someone
+        if len(argv) != 4 or os.geteuid() != 0 or "PKEXEC_UID" not in os.environ:
+            print("usage: pkexec rift-store-extra install-file <file.deb> <sha256>", file=sys.stderr)
+            return 2
+        return install_file(argv[2], argv[3])
+    if len(argv) >= 2 and argv[1] == "guard-removals":
+        # apt runs it, as root, just before dpkg (install-file sets it up)
+        if os.geteuid() != 0 or not all(PACKAGE.fullmatch(p) for p in argv[2:]):
+            print("usage: rift-store-extra guard-removals <package>... (apt runs it)", file=sys.stderr)
+            return 2
+        return guard_removals(set(argv[2:]))
+    if len(argv) >= 2 and argv[1] == "info":
+        # never as root for someone else
+        if len(argv) != 4 or (os.geteuid() == 0 and "PKEXEC_UID" in os.environ):
+            print("usage: rift-store-extra info <file.deb> <folder>", file=sys.stderr)
+            return 2
+        return info(argv[2], argv[3])
+    if len(argv) != 3 or argv[1] not in ("install", "remove") or not PACKAGE.match(argv[2]):
+        print("usage: rift-store-extra install|remove <package>", file=sys.stderr)
+        return 2
+    verb, package = argv[1], argv[2]
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    try:
+        app = entry_for(package)
+    except LookupError as missing:
+        # an archive package that needs another architecture first
+        try:
+            foreign = foreign_entry(package)
+        except (OSError, ValueError, LookupError):
+            print(f"rift-store-extra: {missing}", file=sys.stderr)
+            return 1
+        if verb == "remove":
+            say("phase removing")
+            return subprocess.run(["apt-get", "remove", "-y", "-q", package], env=env, stdin=subprocess.DEVNULL).returncode
+        return install_archive(package, foreign)
+    except (OSError, ValueError) as e:
+        print(f"rift-store-extra: {e}", file=sys.stderr)
+        return 1
+    if verb == "remove":
+        say("phase removing")
+        return subprocess.run(["apt-get", "remove", "-y", "-q", package], env=env, stdin=subprocess.DEVNULL).returncode
+    pinned, app = app, newest(app, signed_updates())
+    try:
+        return install_checked(app, env, check=app is not pinned, watch=CancelWatch(stdin_fd()))
+    except Cancelled:
+        print("rift-store-extra: cancelled", file=sys.stderr)
+        return 3
+    except (OSError, ValueError) as e:
+        print(f"rift-store-extra: {e}", file=sys.stderr)
+        return 1
+
+
+def foreign_entry(package, path=FOREIGN):
+    """What apt-foreign.json says about an archive package, or LookupError."""
+    with open(path) as f:
+        listed = json.load(f).get("packages", {})
+    entry = listed.get(package) if isinstance(listed, dict) else None
+    if not PACKAGE.fullmatch(package) or not isinstance(entry, dict):
+        raise LookupError(f"{package} is not offered by Rift")
+    archs = [a for a in entry.get("architectures", []) if a in ARCHITECTURES]
+    return {"architectures": archs, "nvidia_i386": entry.get("nvidia_i386") is True}
+
+
+def _lines(run, cmd):
+    r = run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    return r.returncode, r.stdout.splitlines()
+
+
+def nvidia_i386_parts(dpkg_lines):
+    """The 32-bit halves of the NVIDIA graphics libraries in use, at the same
+    version (apt would refuse a mismatch): Steam itself is a 32-bit program.
+    Lines of dpkg-query -f '${Package} ${Architecture} ${Version} ${db:Status-Abbrev}'."""
+    wanted, have = {}, set()
+    for line in dpkg_lines:
+        parts = line.split()
+        if len(parts) < 4 or not parts[3].startswith("ii"):
+            continue
+        name, arch, version = parts[0], parts[1], parts[2]
+        if not re.fullmatch(r"libnvidia-gl-[0-9]+(-server)?", name):
+            continue
+        if arch == "amd64":
+            wanted[name] = version
+        elif arch == "i386":
+            have.add(name)
+    return [f"{name}:i386={version}" for name, version in sorted(wanted.items()) if name not in have]
+
+
+def install_archive(package, entry, run=subprocess.run, apt=run_apt, report=say):
+    """Adds what the package needs, installs it from the system's sources,
+    and takes the added architecture back when the install fails."""
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    report("phase preparing")
+    _, have = _lines(run, ["dpkg", "--print-foreign-architectures"])
+    added = [a for a in entry["architectures"] if a not in have]
+
+    def take_back():
+        for arch in added:
+            _, installed = _lines(run, ["dpkg-query", "-W", "-f", "${Architecture} ${db:Status-Abbrev}\n"])
+            if not any(l.split()[:1] == [arch] and l.split()[1:2] != ["un"] for l in installed if l.strip()):
+                run(["dpkg", "--remove-architecture", arch], stdin=subprocess.DEVNULL)
+        if added:
+            run(["apt-get", "update", "-q"], env=env, stdin=subprocess.DEVNULL)
+
+    for arch in added:
+        if run(["dpkg", "--add-architecture", arch], stdin=subprocess.DEVNULL).returncode != 0:
+            take_back()
+            print(f"rift-store-extra: could not add the {arch} architecture", file=sys.stderr)
+            return 1
+    if added and run(["apt-get", "update", "-q"], env=env, stdin=subprocess.DEVNULL).returncode != 0:
+        take_back()
+        print("rift-store-extra: could not read the package lists", file=sys.stderr)
+        say("reason network")
+        return 1
+    extra = []
+    if entry["nvidia_i386"]:
+        _, lines = _lines(run, ["dpkg-query", "-W", "-f", "${Package} ${Architecture} ${Version} ${db:Status-Abbrev}\n"])
+        extra = nvidia_i386_parts(lines)
+    read_end, write_end = os.pipe()
+    follower = threading.Thread(target=_follow_status, args=(read_end, report), daemon=True)
+    follower.start()
+    try:
+        cmd = ["apt-get", "install", "-y", "-q", "--no-remove",
+               "-o", f"APT::Status-Fd={write_end}", "-o", "DPkg::Lock::Timeout=300",
+               "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold",
+               package, *extra]
+        code, output = apt(cmd, write_end)
+    finally:
+        os.close(write_end)
+        follower.join(10)
+    if code != 0:
+        reason, what = classify(output)
+        report(f"reason {reason} {what}".rstrip())
+        take_back()
+        return 1
+    for launcher in launchers_of(package):
+        report(f"launcher {launcher}")
+    run(["apt-get", "clean"], env=env, stdin=subprocess.DEVNULL)
+    return 0
+
+
+def install_deb(deb, env, run=subprocess.run):
+    """Installs the checked package, then empties apt's download cache:
+    the packages apt fetched for it are not kept on the disk. apt-get
+    clean waits for apt's lock, so it never takes what another running
+    install still needs."""
+    try:
+        return run(["apt-get", "install", "-y", "-q", deb], env=env, stdin=subprocess.DEVNULL).returncode
+    finally:
+        run(["apt-get", "clean"], env=env, stdin=subprocess.DEVNULL)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

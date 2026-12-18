@@ -1,0 +1,585 @@
+rift-theme (1.0.17+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-theme (1.0.17) resolute; urgency=medium
+
+  * The on-screen keyboard works without a touch screen: it comes up for
+    a click in a text field too, and a keyboard button in the taskbar
+    opens and closes it while the keyboard is on in Settings.
+  * Raye on Hyprland has the same keyboard button in its taskbar, with
+    wvkbd as the keyboard.
+  * The keys of the sign-in screen's on-screen keyboard type into the
+    password field again.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 03:52:19 +0000
+
+raye-theme (1.0.16) resolute; urgency=medium
+
+  * The volume, brightness and other on-screen displays sit just above the
+    taskbar, centred, instead of over the middle of the screen: on Plasma
+    the shell places them (Raye's plasma-workspace +raye9), and Raye's
+    pill only says how much clear room is around it.
+  * Raye on Hyprland shows the same display for the volume, microphone and
+    brightness keys, against the taskbar of the screen in use.
+  * New folder icons (thanks Mr-Kotlet).
+  * Russian and Ukrainian translations (thanks ezzyqq).
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 20:51:10 +0000
+
+raye-theme (1.0.15) resolute; urgency=medium
+
+  * KDE Plasma (standard) shows KDE's own lock screen, volume and brightness
+    displays and Plasma's name on its notifications, and Raye's own apps
+    and settings search leave its menu. Nothing is uninstalled: the Raye
+    desktop is the same as before.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 11:39:11 +0000
+
+raye-theme (1.0.14) resolute; urgency=medium
+
+  * New raye-plasma-standard: KDE Plasma as KDE ships it, as a third desktop
+    at sign-in, with the Raye logo, Raye Night colours, the Raye wallpaper
+    and Raye Store. Each account keeps its Raye desktop set aside and gets
+    it back as it was.
+  * The sign-in screen offers KDE Plasma (standard) once it is installed.
+  * KDE Plasma (standard) opens KDE's own Dolphin (raye-kde-dolphin), with
+    its plugins and Ark; Raye Files stays the Raye desktop's file manager.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 18:31:34 +0000
+
+raye-theme (1.0.13) resolute; urgency=medium
+
+  * Keep taskbar menus inside the screen: the clock and power menus ran past
+    the right edge because their window did not keep its position.
+  * Show the volume and brightness OSD above fullscreen games again.
+  * Taskbar menus no longer keep the pointer when they close.
+  * Window snapping dialogs no longer leave the pointer stuck.
+  * Add the Voxel wallpaper.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 08:44:39 +0000
+
+raye-theme (1.0.12) resolute; urgency=medium
+
+  * Add Ukrainian translations for Raye shell components and style.
+  * Declare the Plasma Wayland protocols build dependency.
+  * Declare the Plasma Activities build dependency.
+  * Declare and generate the French test locale in clean build chroots.
+
+ -- Raye Linux <raye-linux@users.noreply.github.com>  Mon, 07 Dec 2026 09:16:15 +0000
+
+raye-theme (1.0.11) resolute; urgency=medium
+
+  * Hide Plasma "Configure…" and "Show Alternatives…" menu items on Raye
+    taskbar applets (including Start, Search, and Task View).
+  * Round top client corners and provide an outside top resize band on windows
+    using HideTitleBar (such as Raye Files) so top corners match the window
+    outline and clip the red Close hover cleanly.
+  * Center taskbar context menus above their button, clamp them inside all
+    screen borders, and close them when opening KDE tray context menus.
+  * Add DankMaterialShell support on Hyprland and cleaner sign-in screen.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 07 Dec 2026 01:00:00 +0000
+
+raye-theme (1.0.9) resolute; urgency=medium
+
+  * Auto-mount removable USB drives on plug-in and at login.
+  * Fix taskbar context menu window width clipping long labels.
+  * Fix taskbar clock line height in Arabic locales and add nvidia-settings icon.
+
+ -- techoraye <contact.techoraye@pm.me>  Sun, 06 Dec 2026 03:35:00 -0500
+
+
+raye-theme (1.0.8) resolute; urgency=medium
+
+  * Taskbar menus are wide enough for their labels.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 04 Dec 2026 15:29:40 +0000
+
+raye-theme (1.0.7) resolute; urgency=medium
+
+  * Bluetooth: headsets, earbuds, mice, keyboards and other devices show
+    their own icon in quick settings instead of a blank page.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 04 Dec 2026 01:30:51 +0000
+
+raye-theme (1.0.6) resolute; urgency=medium
+
+  * The Secure Boot code at start-up now shows on a Raye screen instead of
+    plain text.
+
+ -- techoraye <contact.techoraye@pm.me>  Thu, 03 Dec 2026 18:13:17 +0000
+
+raye-theme (1.0.5) resolute; urgency=medium
+
+  * Start menu: its icons come in two sizes now, chosen in Settings >
+    Personalization > Start, and the open menu follows the change at once.
+  * Lock screen: the clock, the date and the media card can each be turned
+    off in Settings > Personalization > Lock screen.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 02 Dec 2026 21:13:51 +0000
+
+raye-theme (1.0.4) resolute; urgency=high
+
+  * Start menu: after Show Alternatives and back, Start comes back right
+    before the taskbar at the next sign-in.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 02 Dec 2026 16:02:32 +0000
+
+raye-theme (1.0.3) resolute; urgency=high
+
+  * Sign-in screen: some PCs showed only a dark picture while the sign-in
+    worked blind on another screen nobody sees (a monitor that is off, or
+    a second view on the same output). Every screen now shows the lock
+    view until you pick one, and a key typed on a screen brings the
+    sign-in there.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 27 Nov 2026 20:48:25 +0000
+
+raye-theme (1.0.2) resolute; urgency=high
+
+  * The taskbar is back to the one of 1.0. The 1.0.1 change that lined up
+    the taskbars of several screens could show an app twice, lose others
+    and leave a desktop hard to use. Lining them up comes back in 1.1,
+    done another way.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 27 Nov 2026 05:17:42 +0000
+
+raye-theme (1.0.1) resolute; urgency=high
+
+  * With several screens, every taskbar shows the apps in the same order:
+    the pinned apps in your order, then the open ones in one order shared
+    by all the screens. Moving an app on one screen moves it on the others.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 27 Nov 2026 02:18:24 +0000
+
+raye-theme (1.0~rc3) resolute; urgency=medium
+
+  * The taskbar can sit at the bottom, top, left or right of the screen, on
+    Plasma and on Hyprland.
+  * Start, Quick settings, the notification centre, thumbnails, the overflow
+    menu, notifications, volume and brightness displays and the emoji panel
+    now open against whichever edge the taskbar is on.
+  * On a side, the taskbar stacks its buttons, shows the time on two lines
+    and the date without the year, so nothing is cut.
+  * The disk unlock screen counts your tries ("That password didn't work (2
+    tries)") and the characters you typed, so a 48-digit recovery key is
+    easy to follow.
+  * Press F2 on the disk unlock screen to show or hide what you typed; a
+    recovery key shows in groups of six.
+  * A second wrong password is now always reported as wrong, even when the
+    disk takes a few seconds to check it.
+  * Raye's shell, sign-in screen, lock screen and boot screen are now
+    available in Spanish, German, Brazilian Portuguese and Italian.
+
+ -- techoraye <contact.techoraye@pm.me>  Thu, 26 Nov 2026 03:00:00 +0000
+
+raye-theme (1.0~rc2) resolute; urgency=medium
+
+  * The taskbar can now be centered in the Windows 10 style too; Start opens
+    above its button.
+  * The default wallpaper, the sign-in screen and the lock screen show the
+    new Raye logo instead of the eye.
+  * fastfetch shows the new Raye logo instead of the eye.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 25 Nov 2026 19:30:00 +0000
+
+raye-theme (1.0~rc1) resolute; urgency=medium
+
+  * The Raye logo is now the new cut triangle in the Start menu, the sign-in
+    and lock screens, the boot menu and the icon theme.
+  * The boot, shutdown and restart screen shows the new logo, glowing and
+    moving while the computer works, instead of a spinning ring.
+  * Apps started from Start, the taskbar or the Hyprland shell no longer
+    fail at launch with an Electron "open EBADF" error.
+  * In Quick settings, the Wi-Fi password field keeps the keyboard when the
+    list of networks refreshes.
+  * fastfetch shows Raye KDE or Raye Hyprland as the desktop.
+  * The taskbar's icon size and height can now be changed, and the icons can
+    sit left or center in either desktop style.
+  * On Hyprland, the taskbar can hide itself and slides back when you move
+    the pointer to the screen edge.
+  * Start's button no longer overflows a short taskbar.
+  * Files shows one title row on Hyprland, with its tabs and buttons,
+    instead of two.
+  * Minimize works on Hyprland from an app's own button or menu, not only
+    from the title bar.
+  * Hyprland only blurs the taskbar, Start and the panels, not what is
+    behind every window, so Files and the apps redraw faster.
+  * Hyprland turns the screen off and locks it when the PC is left alone
+    again.
+  * Switching from Hyprland to KDE Plasma in Settings is about a second
+    faster.
+  * hypridle no longer crashes several times at every sign-in, on KDE Plasma
+    too.
+  * Your own Hyprland settings file explains how to use it; open it, apply
+    it or go back to Raye's settings with raye-hyprland-config.
+  * Try other people's Hyprland setups from the command line: raye-hyprland-
+    config dots install saves your settings first, asks before running
+    anything, and dots restore brings them back.
+  * If a Hyprland setup you installed stops at once, the next sign-in uses
+    Raye's settings again.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 25 Nov 2026 12:00:00 +0000
+
+raye-theme (1.0~beta2.3) resolute; urgency=medium
+
+  * Hyprland with two screens: the taskbar and wallpaper really go on each
+    screen (placed by the screen position; 1.0~beta2.2 still put both on
+    the first screen).
+  * Hyprland skips the apps KDE settings say not to start at sign-in, like
+    KGpg, the same as Plasma.
+
+ -- techoraye <contact.techoraye@pm.me>  Sat, 21 Nov 2026 05:17:06 +0000
+
+raye-theme (1.0~beta2.2) resolute; urgency=medium
+
+  * Hyprland with two screens: each screen gets its own taskbar and
+    wallpaper, instead of both taskbars stacked on the first screen.
+
+ -- techoraye <contact.techoraye@pm.me>  Sat, 21 Nov 2026 04:50:22 +0000
+
+raye-theme (1.0~beta2.1) resolute; urgency=medium
+
+  * Hyprland shows one taskbar, never two: Plasma's own taskbar and desktop
+    no longer come along after switching from Plasma, and a second Raye
+    taskbar can no longer start next to the first.
+  * Hyprland tiles: windows fill the screen side by side with a thin gap,
+    dialogs, file pickers and small tools float in the middle.
+  * Hyprland shows things at the size picked in Settings for each screen,
+    the same as Plasma.
+  * Leaving Hyprland leaves an empty screen behind, not old text, until the
+    next desktop draws; Settings' switching cover is not slid in.
+  * Signing in to Hyprland with your password opens the saved passwords
+    (KDE wallet) as Plasma does: no more KDE window asking for the wallet
+    password.
+  * Going back to Plasma from Hyprland leaves nothing of Hyprland behind
+    for the apps Plasma starts.
+
+ -- techoraye <contact.techoraye@pm.me>  Sat, 21 Nov 2026 12:00:00 +0000
+
+raye-theme (1.0~beta2) resolute; urgency=medium
+
+  * A Windows 10 look: taskbar on the left with a search box, square corners,
+    and a Start menu with an app list and resizable tile groups.
+  * Windows open and close the Windows 11 way, restore and snapping animate,
+    and Start, flyouts and menus fade smoothly without their frost lagging
+    behind.
+  * New package raye-hyprland: the Raye desktop on Hyprland, chosen at
+    sign-in next to Plasma, with the same taskbar, Start, quick settings and
+    notifications, the Windows keys, a Raye lock screen and Raye motion.
+  * The sign-in screen has a Desktop button when both Raye and Raye
+    (Hyprland) are installed, and remembers the desktop of each account.
+  * The sign-in screen shows the desktop it opens under the password, with a
+    small picture that slides to the new one when another is picked (a
+    click opens the Desktop list), and opens the desktop chosen in
+    Settings > Personalization > Desktop environment.
+  * The bare Hyprland entries are no longer offered at sign-in.
+  * Qt apps get the Raye title bar on Hyprland, with working Minimize,
+    Maximize and Close.
+  * Win+N and the clock open the notification centre on Hyprland.
+  * The Hyprland desktop shows the wallpaper picked for Plasma.
+  * The boot screen keeps backslashes in the keyboard name.
+  * Boot screen: its start-up scripts were left out of the initramfs and
+    never ran; the shutdown screen now speaks the boot language and the
+    TPM message works.
+  * Maximizing opens the window out from where it was, title bar first;
+    taskbar buttons, Start and the clock take clicks down to the screen
+    edge and into the corners; "Alarms & clock" button in the calendar.
+  * Hyprland: apps that start with the session start again (the request
+    for them was refused), so the apps of a switch from Plasma come back.
+  * Hyprland: the taskbar has its clock again, 12 or 24 hours as the region
+    picked in Settings writes it, and the notification centre and pop-ups
+    show; no more "hyprland-guiutils not installed" banner.
+  * The taskbar helper no longer starts, and fails, in the sign-in screen.
+  * The update screen says when a step takes a few minutes (the new
+    version of the system being prepared) instead of holding a number with
+    no word.
+
+ -- techoraye <contact.techoraye@pm.me>  Thu, 19 Nov 2026 10:00:00 +0000
+
+raye-theme (1.0~beta1) resolute; urgency=medium
+
+  * Web apps installed from a browser show their own icon and name on the
+    taskbar.
+
+ -- techoraye <contact.techoraye@pm.me>  Thu, 19 Nov 2026 06:00:00 +0000
+
+raye-theme (0.5.13~beta1) resolute; urgency=medium
+
+  * Taskbar: a button let go past either end of the row no longer jumps out
+    to the pointer and slides back; it lands from where it was shown.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 17:02:08 +0000
+
+raye-theme (0.5.12~beta1) resolute; urgency=medium
+
+  * Boot screen: no more "Working on updates 0%" on the way to the restart
+    after an install. Shown again in updates mode, the theme now waits for
+    Raye Update's words instead of starting over at 0%.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 16:04:19 +0000
+
+raye-theme (0.5.11~beta1) resolute; urgency=medium
+
+  * Taskbar: a button dragged to a new place stays in the row of apps; it
+    no longer goes over the Start button or past the last app.
+  * Apps open at their own size again, never maximized on their own.
+  * Minimizing a window shrinks it into its taskbar button (the taskbar
+    tells the window manager where each button is).
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 15:05:49 +0000
+
+raye-theme (0.5.10~beta1) resolute; urgency=high
+
+  * Only an app's first window opens maximized: File Explorer's Properties
+    and Options, and the other windows an open app shows next, keep their
+    own size.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 14:12:15 +0000
+
+raye-theme (0.5.9~beta1) resolute; urgency=high
+
+  * Only real app windows open maximized (a KWin script): fixed-size
+    windows stay centred and the taskbar's menus open in their place again.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 13:54:56 +0000
+
+raye-theme (0.5.8~beta1) resolute; urgency=medium
+
+  * Apps open maximized; they can still be restored or resized.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 13:03:00 +0000
+
+raye-theme (0.5.7~beta1) resolute; urgency=medium
+
+  * Quick settings: the Wi-Fi and Bluetooth lists scroll with the mouse
+    wheel and the touchpad, with a scroll bar.
+  * Quick settings: another Wi-Fi network can be picked to type its key
+    while one is connected; the open row and the typed key survive the
+    network scans.
+  * Quick settings: no more lag: the Wi-Fi list is read at most every
+    300 ms, and only rebuilt when what it shows changes.
+  * Quick settings: an eye button shows the typed Wi-Fi key to check it.
+
+ -- techoraye <contact.techoraye@pm.me>  Mon, 16 Nov 2026 00:41:01 +0000
+
+raye-theme (0.5.6~beta1) resolute; urgency=medium
+
+  * When a notification goes, the ones left slide down to their place
+    above the taskbar instead of staying where they were.
+  * In light mode the taskbar is light and its text dark: the search box,
+    the clock and the date can be read again.
+
+ -- techoraye <contact.techoraye@pm.me>  Sun, 15 Nov 2026 00:29:17 +0000
+
+raye-theme (0.5.2~beta1) resolute; urgency=medium
+
+  * The boot screen says "Preparing updates" on the way down to a restart
+    that installs them, and never puts the update words back once the
+    install is over.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 13 Nov 2026 20:46:35 +0000
+
+raye-theme (0.5.1~beta1) resolute; urgency=medium
+
+  * Crisp snapping, smooth taskbar drags, tidy menus, movable Task Manager.
+  * The notification centre opens straight at its place on either screen,
+    with the whole calendar, and many notifications no longer crash it.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 13 Nov 2026 16:45:00 +0000
+
+raye-theme (0.5~beta1) resolute; urgency=medium
+
+  * The snap preview shows the dragged window itself, and Escape no
+    longer snaps a window dragged over the snap bar.
+  * Quick settings on a cable say Ethernet and keep the Wi-Fi list
+    folded; a PC without a Wi-Fi card shows no Wi-Fi at all.
+  * The boot and update screen sits in the middle of every screen, and
+    stays up until the sign-in screen draws.
+  * No disk password screen during updates when the TPM already opened
+    the disk.
+  * Ctrl+Alt+Del and the lock screen offer Update and restart and Update
+    and shut down when Raye Update has updates ready.
+  * The password prompt asks for root access, and the Win+X menu has
+    Terminal (root).
+  * Start sends Uninstall of a Windows program to Settings.
+  * Accounts that picked an accent color get the new greys too.
+  * The clock's calendar no longer shows another month's events after
+    flipping months quickly, and the animated wallpaper no longer stays
+    stopped after a long rest.
+  * The boot screen has words for going back to a restore point.
+  * In French, Quick settings is now "Paramètres rapides" everywhere.
+  * The notification center and the calendar always fit on the screen,
+    768 px laptops and second screens included: the day's events step
+    aside first, and the list scrolls.
+  * No more duplicate notification pop-ups in the top left corner during
+    the first session.
+  * The Run box knows Raye's Windows commands again.
+  * No more glow around the app in use, quick settings tiles, today's
+    date, the volume bar or Alt+Tab.
+  * A short sound plays when you change the volume with the keys, the
+    quick settings slider or the wheel on the sound icon. Holding a key or
+    dragging gives one sound at the end, not a burst, and a muted output
+    stays silent.
+  * Start rises smoothly from its very first frame, even when the window
+    is slow to appear, and pressing Start while it closes brings it back.
+  * Search results show up about 40 ms sooner as you type.
+  * Moving along the taskbar, the next tooltip shows right away; tray
+    tooltips wait half a second like the rest.
+  * The volume sound actually plays (raye-shell pulls libcanberra-pulse),
+    once per key press instead of twice.
+  * Start is ready before you open it: its panel and everything on it
+    rise together, with no empty grey frame first, and it opens just as
+    fast after a long time closed.
+  * Opening Start again right after closing it no longer uses the
+    closing motion.
+
+ -- techoraye <contact.techoraye@pm.me>  Thu, 12 Nov 2026 20:42:05 +0000
+
+raye-theme (0.3~beta1) resolute; urgency=medium
+
+  * Quick settings: the arrow on Wi-Fi or Ethernet, Bluetooth and volume
+    opens a small page in the panel, a click in the middle toggles with
+    a short fill, and a right-click offers Go to settings. The panel
+    keeps one height, so it never slides under the taskbar.
+  * Calmer Raye Night and Raye Day: neutral greys, with the accent kept
+    for buttons, links and selection marks. The glow under the open app
+    follows your accent.
+  * Six new wallpapers, three dark and three light (Raye Day starts on
+    Lumen), and two animated ones. An animated wallpaper pauses under
+    maximized or full-screen windows and on battery, and after 30
+    seconds of rest it lets its video go and shows the still picture.
+  * Icons use neutral paper, graphite and metal instead of lilac greys,
+    and folders are less pastel. The first sign-in screen turns through
+    graphite tones.
+  * Icons in GTK apps and Firefox are drawn again: back, menu, search,
+    add, refresh and the status icons no longer show up empty or as
+    blobs.
+  * Window buttons are drawn as shapes, so GTK apps and Firefox show
+    minimize and close again.
+  * New pointers: a smoother busy ring, shaded pointers in both styles,
+    a real fist when you grab, a pointer for places that refuse a drop,
+    and every pointer name web pages ask for. Dragging shows the plain
+    arrow, a plus to copy and a shortcut arrow to link.
+  * Snapping a window shows where it will land under the window, not
+    over it, and dragging to a screen edge or the top draws the same
+    preview. The snap bar no longer flickers between layouts.
+  * The clock's calendar shows a dot on days with events and lists the
+    chosen day's events, with Add an event.
+  * Task Manager is pinned by default in place of System Monitor.
+  * Run opens Control Panel with "control" and Registry Editor with
+    "regedit".
+  * Files draws its own title row, with its tabs in it.
+  * The boot picture stays up until the sign-in screen, without a ring
+    stopped mid-turn, and says "Installing firmware" with the ring
+    turning instead of a percentage that stands still.
+  * Background helpers no longer load the graphics driver at sign-in,
+    about 130 MB less memory at idle. The KDE donation reminder is off.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 11 Nov 2026 13:00:33 +0000
+
+raye-theme (0.2~beta2) resolute; urgency=medium
+
+  * A Raye ring turns next to the pointer while an app starts.
+  * Dragging a window to the top of the screen shows where it will snap.
+
+ -- techoraye <contact.techoraye@pm.me>  Sun, 08 Nov 2026 14:30:10 +0000
+
+raye-theme (0.2~beta1) resolute; urgency=medium
+
+  * The start screen shows the update percentage again after "Finishing
+    updates".
+  * Quick settings: a pill on the taskbar, before the clock, that opens
+    Wi-Fi, sound, brightness, Do not disturb and more; Win+P opens the
+    Project panel.
+  * Start shows your folders, most used apps and an All view; Win+X opens
+    the quick link menu on the screen in use.
+  * Notifications are drawn by the clock with plain sender names, and Esc
+    closes quick settings and the notification centre.
+  * Ctrl+Shift+Esc opens the Raye Task Manager, and Ctrl+Alt+Del has its own
+    Raye screen.
+  * A minimized window keeps its taskbar button.
+  * Apps saved from a browser keep a real icon, and a file of no known type
+    is a blank page instead of a question mark.
+
+ -- techoraye <contact.techoraye@pm.me>  Sun, 08 Nov 2026 11:07:43 +0000
+
+raye-theme (0.1~dev7) resolute; urgency=medium
+
+  * Ctrl + wheel on the desktop resizes the icons, the Windows habit Plasma
+    does not have: measured on Plasma 6.6.6, the Folder view containment
+    handles no wheel event at all. It is done through Plasma's own
+    containment actions rather than a patched copy of the containment, so
+    nothing of Plasma's is forked. The desktop is found by what it is -- the
+    containment whose plugin is a Folder view -- never by its number, which
+    Plasma hands out as it makes them.
+  * The desktop layout is tested for the first time: it is the script every
+    new account runs, and the wheel block sits last and inside a try, so a
+    failure there can never cost someone their taskbar.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 04 Nov 2026 11:10:00 -0500
+
+raye-theme (0.1~dev6) resolute; urgency=medium
+
+  * Raye Night and Raye Day colour schemes, Konsole schemes and QML design
+    tokens generated from one token file; the QML tokens follow the colour
+    scheme and the accent in use, with readable text on every button state.
+  * New packages raye-style, raye-shell, raye-icon-theme, raye-cursor-theme,
+    raye-sound-theme, sddm-theme-raye and raye-polkit-agent.
+
+ -- techoraye <contact.techoraye@pm.me>  Fri, 30 Oct 2026 08:20:00 +0000
+
+raye-theme (0.1~dev5) resolute; urgency=medium
+
+  * Disk password prompt on the boot screen: a field with a dot per
+    letter, in the language of the system. It never showed before,
+    its pictures were dropped as soon as they were drawn.
+  * When the TPM opens the disk, the field only shows if the chip has
+    not answered after ten seconds; no technical lines at the bottom.
+  * Taskbar like Windows 11: icons fill their button, a short centred
+    pill under each open app (gray for the active one), no more long
+    dashed line.
+
+ -- techoraye <contact.techoraye@pm.me>  Thu, 29 Oct 2026 00:16:00 -0400
+
+raye-theme (0.1~dev4) resolute; urgency=medium
+
+  * fastfetch shows the Raye eye, system-wide.
+  * Terminal set up like the one people know: tabs on top, no menu bar,
+    Cascadia Mono, Raye Night colours with a bit of transparency.
+  * New grub-theme-raye: the boot menu, for machines with another system.
+  * Settings on the taskbar and Win+I open Raye Settings.
+  * The Store sits on the taskbar where Discover was.
+  * Tray tidied at first login: network, sound and battery in sight, the
+    rest under the arrow.
+  * Raye Plasma theme: translucent taskbar with blur, a short line under
+    open apps (gray for the active one) instead of a block, rounded
+    hover. Start menu shows pinned apps as a grid.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 28 Oct 2026 19:58:50 -0400
+
+raye-theme (0.1~dev3) resolute; urgency=medium
+
+  * Login screen background is the Raye wallpaper (the override file
+    was installed under the wrong name).
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 28 Oct 2026 18:34:58 -0400
+
+raye-theme (0.1~dev2) resolute; urgency=medium
+
+  * Login screen runs on Wayland, like the session.
+  * Eye centred on the boot screen and the splash.
+  * 48 px taskbar, quieter tray, Windows shortcuts.
+  * No Discover launcher on the taskbar.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 28 Oct 2026 16:51:19 -0400
+
+raye-theme (0.1~dev1) resolute; urgency=medium
+
+  * First Raye look: night wallpaper, the eye as Start button and logo,
+    a centred taskbar, the boot screen and the login splash.
+
+ -- techoraye <contact.techoraye@pm.me>  Wed, 28 Oct 2026 13:45:00 -0400

@@ -1,0 +1,195 @@
+# Ukrainian for Rift (rift_shell_clock).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_clock\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1 new notification"
+msgid_plural "%1 new notifications"
+msgstr[0] "%1 нове сповіщення"
+msgstr[1] "%1 нові сповіщення"
+msgstr[2] "%1 нових сповіщень"
+
+msgid "Do not disturb is on"
+msgstr "Режим «Не турбувати» увімкнено"
+
+msgid "Notifications"
+msgstr "Сповіщення"
+
+msgid "Clear all"
+msgstr "Очистити все"
+
+msgid "Turn on do not disturb"
+msgstr "Увімкнути «Не турбувати»"
+
+msgid "Turn off do not disturb"
+msgstr "Вимкнути «Не турбувати»"
+
+msgid "No new notifications"
+msgstr "Немає нових сповіщень"
+
+msgid "Clear these notifications"
+msgstr "Очистити ці сповіщення"
+
+msgid "Now"
+msgstr "Зараз"
+
+msgctxt "minutes ago, short"
+msgid "%1m"
+msgstr "%1 хв"
+
+msgid "Yesterday"
+msgstr "Учора"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Clear"
+msgstr "Очистити"
+
+msgctxt "progress of a file copy"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Show the calendar"
+msgstr "Показати календар"
+
+msgid "Hide the calendar"
+msgstr "Приховати календар"
+
+msgid "Alarms & clock"
+msgstr "Будильники та годинник"
+
+msgid "Previous month"
+msgstr "Попередній місяць"
+
+msgid "Next month"
+msgstr "Наступний місяць"
+
+msgid "Less time"
+msgstr "Менше часу"
+
+msgid "More time"
+msgstr "Більше часу"
+
+msgid "%1 min"
+msgid_plural "%1 mins"
+msgstr[0] "%1 хв"
+msgstr[1] "%1 хв"
+msgstr[2] "%1 хв"
+
+msgctxt "time left of a focus session"
+msgid "Focus, %1 left"
+msgstr "Фокус, залишилося %1"
+
+msgid "End session"
+msgstr "Завершити сеанс"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Adjust date and time"
+msgstr "Налаштувати дату й час"
+
+msgid "Notification settings"
+msgstr "Налаштування сповіщень"
+
+msgid "Task Manager"
+msgstr "Диспетчер завдань"
+
+msgid "Taskbar settings"
+msgstr "Налаштування панелі завдань"
+
+msgid "Show desktop"
+msgstr "Показати стільницю"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Network"
+msgstr "Мережа"
+
+msgid "Devices"
+msgstr "Пристрої"
+
+msgid "Storage"
+msgstr "Сховище"
+
+msgid "Power"
+msgstr "Живлення"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Accessibility"
+msgstr "Спеціальні можливості"
+
+msgid "Passwords"
+msgstr "Паролі"
+
+msgid "Security"
+msgstr "Безпека"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Connected to %1"
+msgstr "Підключено до %1"
+
+msgid "Disconnected from %1"
+msgstr "Відключено від %1"
+
+msgid "More options"
+msgstr "Більше параметрів"
+
+msgid "Hide"
+msgstr "Приховати"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "See more"
+msgstr "Докладніше"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Resume"
+msgstr "Продовжити"
+
+msgid "Reply"
+msgstr "Відповісти"
+
+msgid "Write a reply"
+msgstr "Написати відповідь"
+
+msgid "Send"
+msgstr "Надіслати"
+
+msgid "Turn off notifications from %1"
+msgstr "Вимкнути сповіщення від %1"
+
+msgid "Today"
+msgstr "Сьогодні"
+
+msgid "Tomorrow"
+msgstr "Завтра"
+
+msgid "Add an event"
+msgstr "Додати подію"
+
+msgid "No events"
+msgstr "Немає подій"
+
+msgid "All day"
+msgstr "Весь день"
+
+msgid "%1 more"
+msgid_plural "%1 more"
+msgstr[0] "ще %1"
+msgstr[1] "ще %1"
+msgstr[2] "ще %1"

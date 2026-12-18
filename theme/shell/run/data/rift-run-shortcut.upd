@@ -1,0 +1,5 @@
+# Win+R for the Run box: see rift-run-shortcut.sh
+Version=6
+
+Id=rift-run-shortcut-1
+Script=rift-run-shortcut.sh

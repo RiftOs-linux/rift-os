@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/bin/rift-hyprland-session
+TryExec=/usr/bin/rift-hyprland-session
+DesktopNames=Hyprland
+Name=Rift (Hyprland)
+Name[fr]=Rift (Hyprland)
+Comment=The Rift desktop on the Hyprland compositor
+Comment[fr]=Le bureau Rift sur le compositeur Hyprland
+Keywords=rift;hyprland;wayland;

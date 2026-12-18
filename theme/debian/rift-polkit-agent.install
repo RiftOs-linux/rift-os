@@ -1,0 +1,10 @@
+#!/bin/sh
+# The Rift admin prompt (session/polkit): the agent, its user unit, and the
+# two drop-ins that start it with Plasma in place of Plasma's own agent.
+# See debian/install-built.
+exec debian/install-built <<'LIST'
+usr/libexec/rift-polkit-agent
+usr/lib/systemd/user/rift-polkit-agent.service
+usr/lib/systemd/user/plasma-polkit-agent.service.d/rift-polkit-agent.conf
+usr/lib/systemd/user/plasma-workspace.target.d/rift-polkit-agent.conf
+LIST

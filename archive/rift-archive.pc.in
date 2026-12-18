@@ -1,0 +1,9 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: rift-archive
+Description: Rift archive engine
+Version: @RIFT_ARCHIVE_VERSION_STRING@
+Libs: -L${libdir} -lrift-archive
+Cflags: -I${includedir}

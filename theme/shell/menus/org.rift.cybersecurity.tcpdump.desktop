@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=tcpdump
+Name[fr]=tcpdump
+Comment=Command-line packet capture and inspection.
+Comment[fr]=Capture et inspection de paquets en ligne de commande.
+Exec=tcpdump
+Icon=utilities-system-monitor
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

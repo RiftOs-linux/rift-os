@@ -1,0 +1,27 @@
+Source: rift-account
+Section: kde
+Priority: optional
+Maintainer: Rift OS Maintainers <maintainers@rift.example>
+Build-Depends: debhelper-compat (= 13), cargo (>= 1.89), rustc (>= 1.89),
+               cmake, qt6-base-dev, qt6-declarative-dev, dbus, python3
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Vcs-Git: https://github.com/RiftOs-linux/account.git
+
+Package: rift-account
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, qml6-module-org-rift-account (= ${binary:Version}),
+         libkf6config-bin, qdbus-qt6, plasma-workspace, dbus-user-session,
+         xdg-utils
+Recommends: kwalletmanager
+Description: Rift account on the desktop
+ Sign in to a Rift account from Settings. Your settings follow you to every
+ PC you sign in to, along with your picture, your name and your apps.
+ Rift works the same without an account.
+
+Package: qml6-module-org-rift-account
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: QML module for the Rift account
+ The RiftAccount singleton that Settings and the Store use to talk to the
+ Rift account service.

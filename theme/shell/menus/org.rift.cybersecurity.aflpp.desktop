@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=AFL++
+Name[fr]=AFL++
+Comment=Coverage-guided fuzz testing for software you own or may test.
+Comment[fr]=Tests de fuzzing guidés par la couverture pour les logiciels que vous pouvez tester.
+Exec=afl-fuzz
+Icon=applications-development
+Terminal=true
+Categories=Development;Utility;
+StartupNotify=true

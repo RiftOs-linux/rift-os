@@ -1,0 +1,67 @@
+# Italian for Rift (rift_shell_desktopmenu).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_desktopmenu\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "View"
+msgstr "Visualizza"
+
+msgid "Large icons"
+msgstr "Icone grandi"
+
+msgid "Medium icons"
+msgstr "Icone medie"
+
+msgid "Small icons"
+msgstr "Icone piccole"
+
+msgid "Auto arrange icons"
+msgstr "Disposizione automatica icone"
+
+msgid "Align icons to grid"
+msgstr "Allinea icone alla griglia"
+
+msgid "Show desktop icons"
+msgstr "Mostra icone del desktop"
+
+msgid "Sort by"
+msgstr "Ordina per"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Item type"
+msgstr "Tipo elemento"
+
+msgid "Date modified"
+msgstr "Ultima modifica"
+
+msgid "Refresh"
+msgstr "Aggiorna"
+
+msgid "New"
+msgstr "Nuovo"
+
+msgid "Display settings"
+msgstr "Impostazioni schermo"
+
+msgid "Personalize"
+msgstr "Personalizza"
+
+msgid "Open in Terminal"
+msgstr "Apri nel terminale"
+
+msgid "Task Manager"
+msgstr "Gestione attività"
+
+msgid "Taskbar settings"
+msgstr "Impostazioni della barra delle applicazioni"
+

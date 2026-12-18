@@ -1,0 +1,130 @@
+# Installed on top of rift-desktop in the live image. The installer
+# removes the live-only ones (casper, calamares) from the new system.
+rift-desktop
+calamares-settings-rift
+casper
+language-pack-en
+language-pack-fr
+language-pack-kde-en
+language-pack-kde-fr
+language-pack-gnome-fr
+hunspell-fr
+# Spanish, German, Brazilian Portuguese and Italian: Rift is written in
+# them, so Setup offers them, and an install has no network to fetch them
+language-pack-es
+language-pack-kde-es
+language-pack-gnome-es
+hunspell-es
+language-pack-de
+language-pack-kde-de
+language-pack-gnome-de
+hunspell-de-de
+language-pack-pt
+language-pack-kde-pt
+language-pack-gnome-pt
+hunspell-pt-br
+language-pack-it
+language-pack-kde-it
+language-pack-gnome-it
+hunspell-it
+
+# Everyday tools, asked for by name (2026-11-03/04). The sizes are what
+# each one really costs here, dependencies included, measured against the
+# 26.04 archive; the whole list as asked came to 240 MB in 155 packages,
+# so what earns its place is kept and the rest is left out.
+
+# Terminal and diagnostics
+curl
+wget
+git
+strace
+gnupg2
+net-tools
+htop
+btop
+mesa-utils
+
+# Managing software: the text one and the piece that add-apt-repository
+# lives in. Synaptic is left out: the Store does its work, and it stays
+# one install away for those who want it
+aptitude
+software-properties-common
+
+# The file manager reaches further: Google Drive, printers and shares
+# announced on the network, admin folders
+kio-gdrive
+kde-zeroconf
+kio-admin
+
+# A terminal that drops down over the desktop
+yakuake
+
+# Sound: the ALSA, JACK and PulseAudio faces of the audio server, and
+# cameras for programs that only know V4L2
+pipewire-alsa
+pipewire-audio
+pipewire-jack
+pipewire-pulse
+pipewire-v4l2
+
+# What Flatpak apps may reach, in KDE's own System Settings
+kde-config-flatpak
+
+# Snapshots of the disk, and the filesystem tools behind them
+btrfs-assistant
+udisks2-btrfs
+
+# Qt programs that are not ours follow the Rift look (to be restyled)
+adwaita-qt
+adwaita-qt6
+
+# Asked for, and used by other things: async disk I/O, apt over https,
+# last-login records, fonts and XML for perl programs
+libaio1t64
+apt-transport-https
+lastlog2
+libfont-freetype-perl
+libxml-libxml-perl
+
+# The hypervisor can shut this machine down cleanly and freeze its
+# filesystem for a consistent snapshot. It costs NOTHING on real
+# hardware, and that is measured rather than assumed: the unit is
+# `BindsTo=dev-virtio\x2dports-org.qemu.guest_agent.0.device`, so without
+# that virtio-serial port -- which a laptop does not have -- systemd
+# cannot start it at all. 3.8 MB on a 2.96 GB image, and this beta exists
+# to be tried, which for many people means in a VM. Rift already tunes
+# for that case (release/tuning/rift-vm-cursor).
+qemu-guest-agent
+
+# Cybersecurity catalog tools from Ubuntu resolute, the packages behind the
+# 25 enabled launchers. The desktop entries and the catalog generator live in
+# rift-shell; install_system exposes the packaged whatweb and impacket helper
+# paths those commands use. The catalog's other 17 tools are not packaged in
+# Ubuntu resolute and stay catalog-only. With --no-install-recommends these
+# are the 26 names installed into the build chroot.
+nmap
+netdiscover
+arp-scan
+recon-ng
+nikto
+whatweb
+wireshark
+tshark
+tcpdump
+aircrack-ng
+john
+hashcat
+autopsy
+sleuthkit
+foremost
+radare2
+yara
+gvm
+afl++
+clang
+libclang-rt-21-dev
+python3-impacket
+binwalk
+steghide
+netcat-openbsd
+socat

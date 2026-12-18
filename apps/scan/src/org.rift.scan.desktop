@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Scan
+Name[fr]=Numériser
+GenericName=Scanner
+GenericName[fr]=Scanner
+Comment=Scan pages to a PDF or a picture
+Comment[fr]=Numérisez des pages en PDF ou en image
+Exec=rift-scan
+Icon=org.rift.scan
+Categories=Graphics;Scanning;Qt;
+Keywords=scan;scanner;scanning;pdf;document;paper;numériser;scanner;numérisation;
+StartupNotify=true

@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""Entry point of the rift.example backend (run by rift-site.service)."""
+import sys
+
+from rift_site.server import main
+
+sys.exit(main())

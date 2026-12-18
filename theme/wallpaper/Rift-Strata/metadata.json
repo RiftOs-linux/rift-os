@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "riftos"
+            }
+        ],
+        "Id": "Rift-Strata",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Strata",
+        "Name[fr]": "Strates"
+    }
+}

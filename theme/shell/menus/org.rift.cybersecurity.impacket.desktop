@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Impacket
+Name[fr]=Impacket
+Comment=Network protocol and directory security research utilities for authorized labs.
+Comment[fr]=Utilitaires de recherche sur les protocoles réseau et la sécurité des annuaires pour laboratoires autorisés.
+Exec=impacket-smbclient
+Icon=preferences-system
+Terminal=true
+Categories=Network;Security;Utility;
+StartupNotify=true

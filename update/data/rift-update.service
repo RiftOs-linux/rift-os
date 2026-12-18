@@ -1,0 +1,15 @@
+[Unit]
+Description=Look for system updates and download them
+Documentation=https://github.com/RiftOs-linux/update
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-update auto
+# never in the way of what you are doing
+Nice=10
+IOSchedulingClass=idle
+CPUSchedulingPolicy=batch
+# up to 90 min waiting for a game to end, then 2 h for the lists and files
+TimeoutStartSec=3h30min

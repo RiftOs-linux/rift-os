@@ -1,0 +1,45 @@
+# French strings of the Run box (rift-run).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-shell\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Run"
+msgstr "Exécuter"
+
+msgid "Type the name of a program, folder, document or Internet resource, and Rift will open it for you."
+msgstr "Entrez le nom d’un programme, dossier, document ou ressource Internet, et Rift l’ouvrira pour vous."
+
+msgid "Open:"
+msgstr "Ouvrir :"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Browse…"
+msgstr "Parcourir…"
+
+msgid "Browse"
+msgstr "Parcourir"
+
+msgid "All files (*)"
+msgstr "Tous les fichiers (*)"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Show recent"
+msgstr "Afficher les éléments récents"
+
+msgid "Rift can't find \"%1\". Make sure you typed the name correctly, and then try again."
+msgstr "Rift ne trouve pas « %1 ». Vérifiez que le nom est correct, puis réessayez."
+
+msgid "Rift couldn't open \"%1\". %2"
+msgstr "Rift n’a pas pu ouvrir « %1 ». %2"

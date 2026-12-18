@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""Applies the queued Rift Team access on Discord (run by rift-team-grants.timer)."""
+import sys
+
+from rift_site.grants import main
+
+sys.exit(main())

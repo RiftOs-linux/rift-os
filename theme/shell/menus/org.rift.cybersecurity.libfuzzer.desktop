@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=libFuzzer
+Name[fr]=libFuzzer
+Comment=Coverage-guided in-process fuzz testing.
+Comment[fr]=Fuzzing en processus guidé par la couverture.
+Exec=clang
+Icon=applications-development
+Terminal=true
+Categories=Development;Utility;
+StartupNotify=true

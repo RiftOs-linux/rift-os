@@ -1,0 +1,958 @@
+# Russian for Rift (controlpanel).
+msgid ""
+msgstr ""
+"Project-Id-Version: controlpanel\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "@title Control Panel category"
+msgid "System and Security"
+msgstr "Система и безопасность"
+
+msgctxt "@action:button"
+msgid "Review your computer's status"
+msgstr "Проверить состояние компьютера"
+
+msgctxt "@action:button"
+msgid "Restore your PC to an earlier state"
+msgstr "Восстановить предыдущее состояние ПК"
+
+msgctxt "@action:button"
+msgid "Fix common problems"
+msgstr "Устранить распространённые неполадки"
+
+msgctxt "@title Control Panel category"
+msgid "Network and Internet"
+msgstr "Сеть и интернет"
+
+msgctxt "@action:button"
+msgid "Connect to a Wi-Fi network"
+msgstr "Подключиться к сети Wi-Fi"
+
+msgctxt "@title Control Panel category"
+msgid "Hardware and Sound"
+msgstr "Оборудование и звук"
+
+msgctxt "@action:button"
+msgid "View devices and printers"
+msgstr "Просмотреть устройства и принтеры"
+
+msgctxt "@action:button"
+msgid "Add a device"
+msgstr "Добавить устройство"
+
+msgctxt "@action:button"
+msgid "Change sound settings"
+msgstr "Изменить параметры звука"
+
+msgctxt "@title Control Panel category"
+msgid "Programs"
+msgstr "Программы"
+
+msgctxt "@action:button"
+msgid "Uninstall a program"
+msgstr "Удалить программу"
+
+msgctxt "@action:button"
+msgid "Choose default apps"
+msgstr "Выбрать приложения по умолчанию"
+
+msgctxt "@title Control Panel category"
+msgid "User Accounts"
+msgstr "Учётные записи пользователей"
+
+msgctxt "@action:button"
+msgid "Change account type"
+msgstr "Изменить тип учётной записи"
+
+msgctxt "@action:button"
+msgid "Change your picture or name"
+msgstr "Изменить изображение или имя"
+
+msgctxt "@title Control Panel category"
+msgid "Appearance and Personalization"
+msgstr "Оформление и персонализация"
+
+msgctxt "@action:button"
+msgid "Change the background"
+msgstr "Изменить фон"
+
+msgctxt "@action:button"
+msgid "Choose colors"
+msgstr "Выбрать цвета"
+
+msgctxt "@title Control Panel category"
+msgid "Clock and Region"
+msgstr "Часы и регион"
+
+msgctxt "@action:button"
+msgid "Set the time and date"
+msgstr "Установить время и дату"
+
+msgctxt "@action:button"
+msgid "Change date, time or number formats"
+msgstr "Изменить форматы даты, времени или чисел"
+
+msgctxt "@title Control Panel category"
+msgid "Ease of Access"
+msgstr "Специальные возможности"
+
+msgctxt "@action:button"
+msgid "Make text bigger"
+msgstr "Увеличить размер текста"
+
+msgctxt "@action:button"
+msgid "Optimize visual display"
+msgstr "Оптимизировать изображение на экране"
+
+msgctxt "@title Control Panel item"
+msgid "AutoPlay"
+msgstr "Автозапуск"
+
+msgctxt "@info"
+msgid "What happens when you plug in a drive or a phone"
+msgstr "Действия при подключении накопителя или телефона"
+
+msgctxt "@title Control Panel item"
+msgid "Bluetooth Devices"
+msgstr "Устройства Bluetooth"
+
+msgctxt "@info"
+msgid "Pair headphones, mice and phones"
+msgstr "Подключение наушников, мышей и телефонов"
+
+msgctxt "@title Control Panel item"
+msgid "Date and Time"
+msgstr "Дата и время"
+
+msgctxt "@info"
+msgid "Set the date, the time and the time zone"
+msgstr "Настройка даты, времени и часового пояса"
+
+msgctxt "@title Control Panel item"
+msgid "Default Programs"
+msgstr "Программы по умолчанию"
+
+msgctxt "@info"
+msgid "Which app opens your files and links"
+msgstr "Какое приложение открывает ваши файлы и ссылки"
+
+msgctxt "@title Control Panel item"
+msgid "Device Manager"
+msgstr "Диспетчер устройств"
+
+msgctxt "@info"
+msgid "The hardware inside this PC and its drivers"
+msgstr "Оборудование этого ПК и его драйверы"
+
+msgctxt "@title Control Panel item"
+msgid "Devices and Printers"
+msgstr "Устройства и принтеры"
+
+msgctxt "@info"
+msgid "Printers, scanners and other devices"
+msgstr "Принтеры, сканеры и другие устройства"
+
+msgctxt "@title Control Panel item"
+msgid "Ease of Access Center"
+msgstr "Центр специальных возможностей"
+
+msgctxt "@info"
+msgid "Make your PC easier to see, hear and use"
+msgstr "Сделайте экран, звук и управление ПК удобнее"
+
+msgctxt "@title Control Panel item"
+msgid "Email Accounts"
+msgstr "Учётные записи электронной почты"
+
+msgctxt "@info"
+msgid "The accounts your apps use for mail and calendars"
+msgstr "Учётные записи для почты и календарей в приложениях"
+
+msgctxt "@title Control Panel item"
+msgid "Fonts"
+msgstr "Шрифты"
+
+msgctxt "@info"
+msgid "See, add and remove fonts"
+msgstr "Просмотр, добавление и удаление шрифтов"
+
+msgctxt "@title Control Panel item"
+msgid "Indexing Options"
+msgstr "Параметры индексирования"
+
+msgctxt "@info"
+msgid "Where search looks for your files"
+msgstr "Где поиск ищет ваши файлы"
+
+msgctxt "@title Control Panel item"
+msgid "Internet Options"
+msgstr "Свойства интернета"
+
+msgctxt "@info"
+msgid "Proxy server for your connection"
+msgstr "Прокси-сервер для вашего подключения"
+
+msgctxt "@title Control Panel item"
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgctxt "@info"
+msgid "Layouts, repeat speed and typing help"
+msgstr "Раскладки, скорость повтора и помощь при вводе"
+
+msgctxt "@title Control Panel item"
+msgid "Mouse"
+msgstr "Мышь"
+
+msgctxt "@info"
+msgid "Buttons, pointer speed and scrolling"
+msgstr "Кнопки, скорость указателя и прокрутка"
+
+msgctxt "@title Control Panel item"
+msgid "Network and Sharing Center"
+msgstr "Центр управления сетями и общим доступом"
+
+msgctxt "@info"
+msgid "Your connections and how they are set up"
+msgstr "Ваши подключения и их параметры"
+
+msgctxt "@title Control Panel item"
+msgid "Personalization"
+msgstr "Персонализация"
+
+msgctxt "@info"
+msgid "Background, colors, themes and lock screen"
+msgstr "Фон, цвета, темы и экран блокировки"
+
+msgctxt "@title Control Panel item"
+msgid "Phone"
+msgstr "Телефон"
+
+msgctxt "@info"
+msgid "Link your phone to this PC"
+msgstr "Свяжите телефон с этим ПК"
+
+msgctxt "@title Control Panel item"
+msgid "Power Options"
+msgstr "Электропитание"
+
+msgctxt "@info"
+msgid "Sleep, screen off and energy saver"
+msgstr "Сон, отключение экрана и экономия энергии"
+
+msgctxt "@title Control Panel item"
+msgid "Programs and Features"
+msgstr "Программы и компоненты"
+
+msgctxt "@info"
+msgid "Uninstall or change a program"
+msgstr "Удаление или изменение программы"
+
+msgctxt "@title Control Panel item"
+msgid "Recovery"
+msgstr "Восстановление"
+
+msgctxt "@title Control Panel item"
+msgid "Region"
+msgstr "Регион"
+
+msgctxt "@info"
+msgid "Language, formats and region"
+msgstr "Язык, форматы и регион"
+
+msgctxt "@title Control Panel item"
+msgid "Remote Desktop"
+msgstr "Удалённый рабочий стол"
+
+msgctxt "@info"
+msgid "Let another PC show and use this one"
+msgstr "Разрешить другому ПК просмотр и управление этим компьютером"
+
+msgctxt "@title Control Panel item"
+msgid "Rift Update"
+msgstr "Центр обновления Rift"
+
+msgctxt "@info"
+msgid "Updates for Rift and your apps"
+msgstr "Обновления для Rift и ваших приложений"
+
+msgctxt "@title Control Panel item"
+msgid "Security and Maintenance"
+msgstr "Безопасность и обслуживание"
+
+msgctxt "@info"
+msgid "Secure Boot, encryption and protection status"
+msgstr "Безопасная загрузка, шифрование и состояние защиты"
+
+msgctxt "@title Control Panel item"
+msgid "Virus and Threat Protection"
+msgstr "Защита от вирусов и угроз"
+
+msgctxt "@title Control Panel item"
+msgid "Sound"
+msgstr "Звук"
+
+msgctxt "@info"
+msgid "Speakers, microphones and volume"
+msgstr "Динамики, микрофоны и громкость"
+
+msgctxt "@title Control Panel item"
+msgid "Startup Apps"
+msgstr "Автозагрузка"
+
+msgctxt "@info"
+msgid "Apps that start when you sign in"
+msgstr "Приложения, запускаемые при входе в систему"
+
+msgctxt "@title Control Panel item"
+msgid "Storage"
+msgstr "Память"
+
+msgctxt "@info"
+msgid "Free up space and see what uses it"
+msgstr "Освобождение места и просмотр занятого пространства"
+
+msgctxt "@title Control Panel item"
+msgid "System"
+msgstr "Система"
+
+msgctxt "@info"
+msgid "The name of this PC, its processor and memory"
+msgstr "Имя этого ПК, его процессор и память"
+
+msgctxt "@title Control Panel item"
+msgid "Taskbar and Navigation"
+msgstr "Панель задач и навигация"
+
+msgctxt "@info"
+msgid "Pinned apps, alignment and the system tray"
+msgstr "Закреплённые приложения, выравнивание и системный трей"
+
+msgctxt "@title Control Panel item"
+msgid "Troubleshooting"
+msgstr "Устранение неполадок"
+
+msgctxt "@info"
+msgid "Find and fix common problems"
+msgstr "Поиск и устранение распространённых проблем"
+
+msgctxt "@title Control Panel item"
+msgid "User Accounts"
+msgstr "Учётные записи пользователей"
+
+msgctxt "@info"
+msgid "Add people and change their account type"
+msgstr "Добавление пользователей и изменение типа учётной записи"
+
+msgctxt "@title Control Panel item"
+msgid "Sign-in Options"
+msgstr "Варианты входа"
+
+msgctxt "@title Control Panel item"
+msgid "Windows Programs"
+msgstr "Программы Windows"
+
+msgctxt "@info"
+msgid "The Windows programs you have run on this PC"
+msgstr "Программы Windows, которые вы запускали на этом ПК"
+
+msgctxt "@title tool"
+msgid "Task Manager"
+msgstr "Диспетчер задач"
+
+msgctxt "@info"
+msgid "Running apps, performance, startup apps and services"
+msgstr "Запущенные приложения, производительность, автозагрузка и службы"
+
+msgctxt "@title tool"
+msgid "Registry Editor"
+msgstr "Редактор реестра"
+
+msgctxt "@info"
+msgid "See and change the settings files of apps and of the system"
+msgstr "Просмотр и изменение файлов настроек приложений и системы"
+
+msgctxt "@title tool"
+msgid "System Information"
+msgstr "Сведения о системе"
+
+msgctxt "@info"
+msgid "Processor, memory, graphics and drives of this PC"
+msgstr "Процессор, память, графика и диски этого ПК"
+
+msgctxt "@title tool"
+msgid "Disk Management"
+msgstr "Управление дисками"
+
+msgctxt "@info"
+msgid "Drives and partitions"
+msgstr "Диски и разделы"
+
+msgctxt "@title tool"
+msgid "Event Viewer"
+msgstr "Просмотр событий"
+
+msgctxt "@info"
+msgid "What the system has written in its logs"
+msgstr "Записи, которые система внесла в свои журналы"
+
+msgctxt "@title tool"
+msgid "Terminal"
+msgstr "Терминал"
+
+msgctxt "@info"
+msgid "Type commands"
+msgstr "Ввод команд"
+
+msgid "Control Panel"
+msgstr "Панель управления"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "@title"
+msgid "All Control Panel Items"
+msgstr "Все элементы панели управления"
+
+msgctxt "@info:placeholder"
+msgid "Search Control Panel"
+msgstr "Поиск в панели управления"
+
+msgctxt "@title"
+msgid "Adjust your computer's settings"
+msgstr "Настройка параметров компьютера"
+
+msgctxt "@title"
+msgid "Search results"
+msgstr "Результаты поиска"
+
+msgid "No items match your search."
+msgstr "Нет элементов, соответствующих вашему запросу."
+
+msgctxt "@label followed by Category, Large icons, Small icons"
+msgid "View by:"
+msgstr "Просмотр:"
+
+msgctxt "@option:radio view by"
+msgid "Category"
+msgstr "Категории"
+
+msgctxt "@option:radio view by"
+msgid "Large icons"
+msgstr "Крупные значки"
+
+msgctxt "@option:radio view by"
+msgid "Small icons"
+msgstr "Мелкие значки"
+
+msgctxt "@title"
+msgid "System Tools"
+msgstr "Системные средства"
+
+msgid "None of these tools are installed."
+msgstr "Ни одно из этих средств не установлено."
+
+msgctxt "@action:button"
+msgid "Check for updates"
+msgstr "Проверить наличие обновлений"
+
+msgctxt "@action:button"
+msgid "View network status and tasks"
+msgstr "Просмотр состояния сети и задач"
+
+msgctxt "@action:button"
+msgid "Set up a VPN"
+msgstr "Настроить VPN"
+
+msgctxt "@action:button"
+msgid "Change the theme"
+msgstr "Изменить тему"
+
+msgctxt "@action:button"
+msgid "Adjust screen resolution"
+msgstr "Настроить разрешение экрана"
+
+msgctxt "@action:button"
+msgid "Turn on the magnifier"
+msgstr "Включить экранную лупу"
+
+msgctxt "@title Control Panel item"
+msgid "System Tools"
+msgstr "Системные средства"
+
+msgctxt "@info"
+msgid "Task Manager, Event Viewer, Disk Management and more"
+msgstr "Диспетчер задач, Просмотр событий, Управление дисками и другое"
+
+msgctxt "@info:search words, comma separated"
+msgid "windows tools, system tools, services, resource monitor, character map"
+msgstr "инструменты windows, системные средства, службы, монитор ресурсов, таблица символов, windows tools, system tools"
+
+msgctxt "@action:button"
+msgid "Free up disk space"
+msgstr "Освободить место на диске"
+
+msgctxt "@action:button"
+msgid "Create and format hard disk partitions"
+msgstr "Создание и форматирование разделов жёсткого диска"
+
+msgctxt "@action:button"
+msgid "View event logs"
+msgstr "Просмотр журналов событий"
+
+msgctxt "@action:button"
+msgid "Change default settings for media or devices"
+msgstr "Изменить параметры по умолчанию для носителей и устройств"
+
+msgctxt "@title Control Panel item"
+msgid "Backup and Restore"
+msgstr "Резервное копирование и восстановление"
+
+msgctxt "@info"
+msgid "Take the system back to an earlier state. Your files stay."
+msgstr "Вернуть систему к более раннему состоянию. Ваши файлы сохранятся."
+
+msgctxt "@info:search words, comma separated"
+msgid "restore point, system restore, snapshot, undo"
+msgstr "точка восстановления, восстановление системы, снимок, отмена, restore point, system restore"
+
+msgctxt "@action:button"
+msgid "Choose what follows you to your other PCs"
+msgstr "Выбрать, что синхронизируется с другими вашими ПК"
+
+msgctxt "@action:button"
+msgid "Add a Bluetooth device"
+msgstr "Добавить устройство Bluetooth"
+
+msgctxt "@title Control Panel item"
+msgid "Game Controllers"
+msgstr "Игровые контроллеры"
+
+msgctxt "@info"
+msgid "Gamepads and joysticks plugged into this PC"
+msgstr "Геймпады и джойстики, подключённые к этому ПК"
+
+msgctxt "@action:button"
+msgid "Set up a game controller"
+msgstr "Настроить игровой контроллер"
+
+msgctxt "@title Control Panel item"
+msgid "Credential Manager"
+msgstr "Диспетчер учётных данных"
+
+msgctxt "@info"
+msgid "Passwords that apps saved on this PC"
+msgstr "Пароли, сохранённые приложениями на этом ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "password, wallet, keyring"
+msgstr "пароль, бумажник, связка ключей, password, wallet, keyring"
+
+msgctxt "@action:button"
+msgid "Manage saved passwords"
+msgstr "Управление сохранёнными паролями"
+
+msgctxt "@action:button"
+msgid "Change the time zone"
+msgstr "Изменить часовой пояс"
+
+msgctxt "@action:button"
+msgid "Make a file type always open in a specific app"
+msgstr "Всегда открывать файлы определённого типа в выбранном приложении"
+
+msgctxt "@info:search words, comma separated"
+msgid "driver, hardware, graphics card, processor"
+msgstr "драйвер, оборудование, видеокарта, процессор, driver, graphics card"
+
+msgctxt "@action:button"
+msgid "View the hardware in this PC"
+msgstr "Просмотреть оборудование этого ПК"
+
+msgctxt "@action:button"
+msgid "Update drivers"
+msgstr "Обновить драйверы"
+
+msgctxt "@title Control Panel item"
+msgid "Display"
+msgstr "Экран"
+
+msgctxt "@info"
+msgid "Resolution, scale, brightness and night light"
+msgstr "Разрешение, масштаб, яркость и ночной свет"
+
+msgctxt "@info:search words, comma separated"
+msgid "screen, monitor, resolution, refresh rate"
+msgstr "экран, монитор, разрешение, частота обновления, screen, refresh rate"
+
+msgctxt "@action:button"
+msgid "Turn on night light"
+msgstr "Включить ночной свет"
+
+msgctxt "@action:button"
+msgid "Add a printer or scanner"
+msgstr "Добавить принтер или сканер"
+
+msgctxt "@action:button"
+msgid "Mouse settings"
+msgstr "Параметры мыши"
+
+msgctxt "@info:search words, comma separated"
+msgid "accessibility, contrast, zoom"
+msgstr "специальные возможности, контрастность, масштаб, accessibility, contrast"
+
+msgctxt "@action:button"
+msgid "Use color filters"
+msgstr "Использовать цветовые фильтры"
+
+msgctxt "@action:button"
+msgid "Change how the keyboard works"
+msgstr "Изменить параметры работы клавиатуры"
+
+msgctxt "@action:button"
+msgid "Change how the mouse works"
+msgstr "Изменить параметры работы мыши"
+
+msgctxt "@title Control Panel item"
+msgid "Screen Reader"
+msgstr "Экранный диктор"
+
+msgctxt "@info"
+msgid "Hear what is on the screen read aloud"
+msgstr "Озвучивание содержимого экрана вслух"
+
+msgctxt "@info:search words, comma separated"
+msgid "narrator, speech, voice, blind"
+msgstr "диктор, речь, голос, экранный диктор, narrator, speech, voice"
+
+msgctxt "@action:button"
+msgid "Turn on the screen reader"
+msgstr "Включить экранного диктора"
+
+msgctxt "@action:button"
+msgid "Show captions and audio alerts"
+msgstr "Показывать субтитры и звуковые оповещения"
+
+msgctxt "@action:button"
+msgid "Add an email account"
+msgstr "Добавить учётную запись электронной почты"
+
+msgctxt "@title Control Panel item"
+msgid "Disk Encryption"
+msgstr "Шифрование диска"
+
+msgctxt "@info"
+msgid "Whether your disk is encrypted, and its recovery key"
+msgstr "Состояние шифрования диска и ключ восстановления"
+
+msgctxt "@info:search words, comma separated"
+msgid "bitlocker, encrypt, recovery key, security chip, tpm"
+msgstr "bitlocker, шифрование, ключ восстановления, чип безопасности, tpm, encrypt, recovery key"
+
+msgctxt "@action:button"
+msgid "Check disk encryption"
+msgstr "Проверить шифрование диска"
+
+msgctxt "@action:button"
+msgid "Back up your recovery key"
+msgstr "Создать резервную копию ключа восстановления"
+
+msgctxt "@title Control Panel item"
+msgid "File Explorer Options"
+msgstr "Параметры проводника"
+
+msgctxt "@info"
+msgid "Hidden files and file name extensions"
+msgstr "Скрытые файлы и расширения имён файлов"
+
+msgctxt "@info:search words, comma separated"
+msgid "folder options, files, extension, hidden"
+msgstr "параметры папок, файлы, расширение, скрытые, folder options, hidden"
+
+msgctxt "@action:button"
+msgid "Show hidden files and folders"
+msgstr "Показывать скрытые файлы и папки"
+
+msgctxt "@action:button"
+msgid "Show file name extensions"
+msgstr "Показывать расширения имён файлов"
+
+msgctxt "@title Control Panel item"
+msgid "Firewall"
+msgstr "Брандмауэр"
+
+msgctxt "@info"
+msgid "Keep other computers from reaching this one"
+msgstr "Запретить другим компьютерам доступ к этому"
+
+msgctxt "@action:button"
+msgid "Check firewall status"
+msgstr "Проверить состояние брандмауэра"
+
+msgctxt "@action:button"
+msgid "Turn the firewall on or off"
+msgstr "Включить или отключить брандмауэр"
+
+msgctxt "@action:button"
+msgid "Preview, delete or show and hide fonts"
+msgstr "Просмотр, удаление, отображение и скрытие шрифтов"
+
+msgctxt "@action:button"
+msgid "Change where search looks"
+msgstr "Изменить области поиска"
+
+msgctxt "@action:button"
+msgid "Change proxy settings"
+msgstr "Изменить параметры прокси-сервера"
+
+msgctxt "@action:button"
+msgid "Change keyboards or other input methods"
+msgstr "Изменить раскладки клавиатуры или методы ввода"
+
+msgctxt "@action:button"
+msgid "Change mouse settings"
+msgstr "Изменить параметры мыши"
+
+msgctxt "@action:button"
+msgid "Change the mouse pointer"
+msgstr "Изменить указатель мыши"
+
+msgctxt "@title Control Panel item"
+msgid "Touchpad"
+msgstr "Сенсорная панель"
+
+msgctxt "@info"
+msgid "Taps, gestures and scrolling"
+msgstr "Касания, жесты и прокрутка"
+
+msgctxt "@action:button"
+msgid "Change touchpad settings"
+msgstr "Изменить параметры сенсорной панели"
+
+msgctxt "@title Control Panel item"
+msgid "Pen and Touch"
+msgstr "Перо и сенсорный ввод"
+
+msgctxt "@info"
+msgid "Pen buttons and the tablet area"
+msgstr "Кнопки пера и область планшета"
+
+msgctxt "@action:button"
+msgid "Change pen settings"
+msgstr "Изменить параметры пера"
+
+msgctxt "@info:search words, comma separated"
+msgid "ethernet, wifi, internet, adapter, ip address, dns"
+msgstr "ethernet, wifi, интернет, адаптер, ip-адрес, dns, ip address"
+
+msgctxt "@action:button"
+msgid "Change adapter settings"
+msgstr "Изменить параметры адаптера"
+
+msgctxt "@action:button"
+msgid "Set up a mobile hotspot"
+msgstr "Настроить мобильный хот-спот"
+
+msgctxt "@action:button"
+msgid "Change the lock screen"
+msgstr "Изменить экран блокировки"
+
+msgctxt "@action:button"
+msgid "Change system sounds"
+msgstr "Изменить системные звуки"
+
+msgctxt "@action:button"
+msgid "Link your phone"
+msgstr "Связать телефон"
+
+msgctxt "@info:search words, comma separated"
+msgid "battery, sleep, hibernate, power plan"
+msgstr "аккумулятор, батарея, сон, гибернация, схема электропитания, battery, sleep, power plan"
+
+msgctxt "@action:button"
+msgid "Change when the PC sleeps"
+msgstr "Изменить время перехода ПК в спящий режим"
+
+msgctxt "@action:button"
+msgid "Choose a power mode"
+msgstr "Выбрать режим питания"
+
+msgctxt "@info:search words, comma separated"
+msgid "remove, uninstall, apps, software"
+msgstr "удалить, деинсталлировать, приложения, программы, remove, uninstall"
+
+msgctxt "@action:button"
+msgid "Turn Rift features on or off"
+msgstr "Включить или отключить компоненты Rift"
+
+msgctxt "@action:button"
+msgid "View installed updates"
+msgstr "Просмотр установленных обновлений"
+
+msgctxt "@info"
+msgid "Repair Rift, reset it or make a recovery drive"
+msgstr "Восстановить Rift, сбросить настройки или создать диск восстановления"
+
+msgctxt "@action:button"
+msgid "Repair Rift"
+msgstr "Восстановить Rift"
+
+msgctxt "@action:button"
+msgid "Create a recovery drive"
+msgstr "Создать диск восстановления"
+
+msgctxt "@action:button"
+msgid "Change the display language"
+msgstr "Изменить язык интерфейса"
+
+msgctxt "@action:button"
+msgid "Allow remote connections to this PC"
+msgstr "Разрешить удалённые подключения к этому ПК"
+
+msgctxt "@action:button"
+msgid "Connect to another PC"
+msgstr "Подключиться к другому ПК"
+
+msgctxt "@action:button"
+msgid "View update history"
+msgstr "Просмотр журнала обновлений"
+
+msgctxt "@action:button"
+msgid "Optional updates and drivers"
+msgstr "Необязательные обновления и драйверы"
+
+msgctxt "@info:search words, comma separated"
+msgid "secure boot, uefi, security chip, tpm"
+msgstr "безопасная загрузка, uefi, чип безопасности, tpm, secure boot, security chip"
+
+msgctxt "@action:button"
+msgid "Check Secure Boot"
+msgstr "Проверить безопасную загрузку"
+
+msgctxt "@info"
+msgid "How Rift keeps your PC safe"
+msgstr "Как Rift защищает ваш ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "antivirus, malware, defender"
+msgstr "антивирус, вредоносное ПО, защитник, antivirus, malware, defender"
+
+msgctxt "@action:button"
+msgid "See how this PC is protected"
+msgstr "Узнать, как защищён этот ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "audio, volume, speakers, headphones, microphone"
+msgstr "аудио, звук, громкость, динамики, наушники, микрофон, audio, volume, speakers, headphones, microphone"
+
+msgctxt "@action:button"
+msgid "Adjust system volume"
+msgstr "Настроить громкость системы"
+
+msgctxt "@action:button"
+msgid "Manage audio devices"
+msgstr "Управление аудиоустройствами"
+
+msgctxt "@action:button"
+msgid "Choose which apps start when you sign in"
+msgstr "Выбрать приложения, запускаемые при входе в систему"
+
+msgctxt "@info:search words, comma separated"
+msgid "disk cleanup, disk space, drive"
+msgstr "очистка диска, место на диске, диск, накопитель, disk cleanup, disk space, drive"
+
+msgctxt "@info:search words, comma separated"
+msgid "about, computer name, ram, version"
+msgstr "о системе, имя компьютера, озу, память, версия, about, computer name, ram"
+
+msgctxt "@action:button"
+msgid "View amount of RAM and processor speed"
+msgstr "Просмотр объёма ОЗУ и скорости процессора"
+
+msgctxt "@action:button"
+msgid "See the name of this computer"
+msgstr "Узнать имя этого компьютера"
+
+msgctxt "@action:button"
+msgid "Allow remote access"
+msgstr "Разрешить удалённый доступ"
+
+msgctxt "@action:button"
+msgid "Change taskbar settings"
+msgstr "Изменить параметры панели задач"
+
+msgctxt "@action:button"
+msgid "Change Start settings"
+msgstr "Изменить параметры меню «Пуск»"
+
+msgctxt "@action:button"
+msgid "Find and fix problems"
+msgstr "Найти и устранить неполадки"
+
+msgctxt "@action:button"
+msgid "Add or remove user accounts"
+msgstr "Добавление и удаление учётных записей пользователей"
+
+msgctxt "@info"
+msgid "Password, fingerprint and automatic sign-in"
+msgstr "Пароль, отпечаток пальца и автоматический вход"
+
+msgctxt "@action:button"
+msgid "Change your password"
+msgstr "Изменить пароль"
+
+msgctxt "@action:button"
+msgid "Set up fingerprint sign-in"
+msgstr "Настроить вход по отпечатку пальца"
+
+msgctxt "@title Control Panel item"
+msgid "Sync Center"
+msgstr "Центр синхронизации"
+
+msgctxt "@info"
+msgid "What follows you to your other PCs"
+msgstr "Что синхронизируется с другими вашими ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "exe, setup, installer"
+msgstr "exe, установка, установщик, setup, installer"
+
+msgctxt "@action:button"
+msgid "See the Windows programs on this PC"
+msgstr "Просмотреть программы Windows на этом ПК"
+
+msgctxt "@title tool"
+msgid "Disk Cleanup"
+msgstr "Очистка диска"
+
+msgctxt "@info"
+msgid "Free up space on your drives"
+msgstr "Освобождение места на дисках"
+
+msgctxt "@title tool"
+msgid "Character Map"
+msgstr "Таблица символов"
+
+msgctxt "@info"
+msgid "Find a symbol or a letter and copy it"
+msgstr "Поиск и копирование символов или букв"
+
+msgctxt "@title tool"
+msgid "Remote Desktop Connection"
+msgstr "Подключение к удалённому рабочему столу"
+
+msgctxt "@info"
+msgid "Show and use another PC from this one"
+msgstr "Просмотр и использование другого ПК с этого компьютера"
+
+msgctxt "@action:button"
+msgid "Up one level"
+msgstr "На один уровень вверх"
+
+msgctxt "@action:button"
+msgid "Control Panel Home"
+msgstr "Главная страница панели управления"

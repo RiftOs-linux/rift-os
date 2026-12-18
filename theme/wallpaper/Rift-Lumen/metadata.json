@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "riftos"
+            }
+        ],
+        "Id": "Rift-Lumen",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Lumen",
+        "Name[fr]": "Lumen"
+    }
+}

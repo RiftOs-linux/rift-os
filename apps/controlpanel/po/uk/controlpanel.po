@@ -1,0 +1,958 @@
+# Ukrainian for Rift (controlpanel).
+msgid ""
+msgstr ""
+"Project-Id-Version: controlpanel\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgctxt "@title Control Panel category"
+msgid "System and Security"
+msgstr "Система та безпека"
+
+msgctxt "@action:button"
+msgid "Review your computer's status"
+msgstr "Перевірити стан комп’ютера"
+
+msgctxt "@action:button"
+msgid "Restore your PC to an earlier state"
+msgstr "Відновити попередній стан ПК"
+
+msgctxt "@action:button"
+msgid "Fix common problems"
+msgstr "Виправити типові проблеми"
+
+msgctxt "@title Control Panel category"
+msgid "Network and Internet"
+msgstr "Мережа та інтернет"
+
+msgctxt "@action:button"
+msgid "Connect to a Wi-Fi network"
+msgstr "Підключитися до мережі Wi-Fi"
+
+msgctxt "@title Control Panel category"
+msgid "Hardware and Sound"
+msgstr "Устаткування та звук"
+
+msgctxt "@action:button"
+msgid "View devices and printers"
+msgstr "Переглянути пристрої та принтери"
+
+msgctxt "@action:button"
+msgid "Add a device"
+msgstr "Додати пристрій"
+
+msgctxt "@action:button"
+msgid "Change sound settings"
+msgstr "Змінити параметри звуку"
+
+msgctxt "@title Control Panel category"
+msgid "Programs"
+msgstr "Програми"
+
+msgctxt "@action:button"
+msgid "Uninstall a program"
+msgstr "Видалити програму"
+
+msgctxt "@action:button"
+msgid "Choose default apps"
+msgstr "Вибрати програми за замовчуванням"
+
+msgctxt "@title Control Panel category"
+msgid "User Accounts"
+msgstr "Облікові записи користувачів"
+
+msgctxt "@action:button"
+msgid "Change account type"
+msgstr "Змінити тип облікового запису"
+
+msgctxt "@action:button"
+msgid "Change your picture or name"
+msgstr "Змінити зображення або ім’я"
+
+msgctxt "@title Control Panel category"
+msgid "Appearance and Personalization"
+msgstr "Оформлення та персоналізація"
+
+msgctxt "@action:button"
+msgid "Change the background"
+msgstr "Змінити фон"
+
+msgctxt "@action:button"
+msgid "Choose colors"
+msgstr "Вибрати кольори"
+
+msgctxt "@title Control Panel category"
+msgid "Clock and Region"
+msgstr "Годинник і регіон"
+
+msgctxt "@action:button"
+msgid "Set the time and date"
+msgstr "Налаштувати час і дату"
+
+msgctxt "@action:button"
+msgid "Change date, time or number formats"
+msgstr "Змінити формат дати, часу або чисел"
+
+msgctxt "@title Control Panel category"
+msgid "Ease of Access"
+msgstr "Спеціальні можливості"
+
+msgctxt "@action:button"
+msgid "Make text bigger"
+msgstr "Збільшити текст"
+
+msgctxt "@action:button"
+msgid "Optimize visual display"
+msgstr "Оптимізувати відображення на екрані"
+
+msgctxt "@title Control Panel item"
+msgid "AutoPlay"
+msgstr "Автовідтворення"
+
+msgctxt "@info"
+msgid "What happens when you plug in a drive or a phone"
+msgstr "Що відбувається при підключенні накопичувача або телефону"
+
+msgctxt "@title Control Panel item"
+msgid "Bluetooth Devices"
+msgstr "Пристрої Bluetooth"
+
+msgctxt "@info"
+msgid "Pair headphones, mice and phones"
+msgstr "Створення пари з навушниками, мишами та телефонами"
+
+msgctxt "@title Control Panel item"
+msgid "Date and Time"
+msgstr "Дата й час"
+
+msgctxt "@info"
+msgid "Set the date, the time and the time zone"
+msgstr "Налаштування дати, часу та часового поясу"
+
+msgctxt "@title Control Panel item"
+msgid "Default Programs"
+msgstr "Програми за замовчуванням"
+
+msgctxt "@info"
+msgid "Which app opens your files and links"
+msgstr "Яка програма відкриває ваші файли та посилання"
+
+msgctxt "@title Control Panel item"
+msgid "Device Manager"
+msgstr "Диспетчер пристроїв"
+
+msgctxt "@info"
+msgid "The hardware inside this PC and its drivers"
+msgstr "Устаткування цього ПК та його драйвери"
+
+msgctxt "@title Control Panel item"
+msgid "Devices and Printers"
+msgstr "Пристрої та принтери"
+
+msgctxt "@info"
+msgid "Printers, scanners and other devices"
+msgstr "Принтери, сканери та інші пристрої"
+
+msgctxt "@title Control Panel item"
+msgid "Ease of Access Center"
+msgstr "Центр спеціальних можливостей"
+
+msgctxt "@info"
+msgid "Make your PC easier to see, hear and use"
+msgstr "Зробіть ПК зручнішим для зору, слуху та користування"
+
+msgctxt "@title Control Panel item"
+msgid "Email Accounts"
+msgstr "Облікові записи електронної пошти"
+
+msgctxt "@info"
+msgid "The accounts your apps use for mail and calendars"
+msgstr "Облікові записи, які ваші програми використовують для пошти й календарів"
+
+msgctxt "@title Control Panel item"
+msgid "Fonts"
+msgstr "Шрифти"
+
+msgctxt "@info"
+msgid "See, add and remove fonts"
+msgstr "Перегляд, додавання та видалення шрифтів"
+
+msgctxt "@title Control Panel item"
+msgid "Indexing Options"
+msgstr "Параметри індексування"
+
+msgctxt "@info"
+msgid "Where search looks for your files"
+msgstr "Де пошук шукає ваші файли"
+
+msgctxt "@title Control Panel item"
+msgid "Internet Options"
+msgstr "Параметри інтернету"
+
+msgctxt "@info"
+msgid "Proxy server for your connection"
+msgstr "Проксі-сервер для вашого підключення"
+
+msgctxt "@title Control Panel item"
+msgid "Keyboard"
+msgstr "Клавіатура"
+
+msgctxt "@info"
+msgid "Layouts, repeat speed and typing help"
+msgstr "Розкладки, швидкість повторення та помічник введення"
+
+msgctxt "@title Control Panel item"
+msgid "Mouse"
+msgstr "Миша"
+
+msgctxt "@info"
+msgid "Buttons, pointer speed and scrolling"
+msgstr "Кнопки, швидкість вказівника та прокручування"
+
+msgctxt "@title Control Panel item"
+msgid "Network and Sharing Center"
+msgstr "Центр мережних підключень і спільного доступу"
+
+msgctxt "@info"
+msgid "Your connections and how they are set up"
+msgstr "Ваші підключення та їх налаштування"
+
+msgctxt "@title Control Panel item"
+msgid "Personalization"
+msgstr "Персоналізація"
+
+msgctxt "@info"
+msgid "Background, colors, themes and lock screen"
+msgstr "Фон, кольори, теми та екран блокування"
+
+msgctxt "@title Control Panel item"
+msgid "Phone"
+msgstr "Телефон"
+
+msgctxt "@info"
+msgid "Link your phone to this PC"
+msgstr "Прив’язка телефону до цього ПК"
+
+msgctxt "@title Control Panel item"
+msgid "Power Options"
+msgstr "Електроживлення"
+
+msgctxt "@info"
+msgid "Sleep, screen off and energy saver"
+msgstr "Сон, вимкнення екрана та заощадження енергії"
+
+msgctxt "@title Control Panel item"
+msgid "Programs and Features"
+msgstr "Програми та засоби"
+
+msgctxt "@info"
+msgid "Uninstall or change a program"
+msgstr "Видалення або зміна програм"
+
+msgctxt "@title Control Panel item"
+msgid "Recovery"
+msgstr "Відновлення"
+
+msgctxt "@title Control Panel item"
+msgid "Region"
+msgstr "Регіон"
+
+msgctxt "@info"
+msgid "Language, formats and region"
+msgstr "Мова, формати та регіон"
+
+msgctxt "@title Control Panel item"
+msgid "Remote Desktop"
+msgstr "Віддалений робочий стіл"
+
+msgctxt "@info"
+msgid "Let another PC show and use this one"
+msgstr "Дозволити іншому ПК переглядати цей ПК і керувати ним"
+
+msgctxt "@title Control Panel item"
+msgid "Rift Update"
+msgstr "Оновлення Rift"
+
+msgctxt "@info"
+msgid "Updates for Rift and your apps"
+msgstr "Оновлення для Rift та ваших програм"
+
+msgctxt "@title Control Panel item"
+msgid "Security and Maintenance"
+msgstr "Безпека й обслуговування"
+
+msgctxt "@info"
+msgid "Secure Boot, encryption and protection status"
+msgstr "Безпечне завантаження, шифрування та стан захисту"
+
+msgctxt "@title Control Panel item"
+msgid "Virus and Threat Protection"
+msgstr "Захист від вірусів і загроз"
+
+msgctxt "@title Control Panel item"
+msgid "Sound"
+msgstr "Звук"
+
+msgctxt "@info"
+msgid "Speakers, microphones and volume"
+msgstr "Динаміки, мікрофони та гучність"
+
+msgctxt "@title Control Panel item"
+msgid "Startup Apps"
+msgstr "Програми автозавантаження"
+
+msgctxt "@info"
+msgid "Apps that start when you sign in"
+msgstr "Програми, які запускаються під час входу в систему"
+
+msgctxt "@title Control Panel item"
+msgid "Storage"
+msgstr "Сховище"
+
+msgctxt "@info"
+msgid "Free up space and see what uses it"
+msgstr "Звільнення місця та перегляд зайнятого простору"
+
+msgctxt "@title Control Panel item"
+msgid "System"
+msgstr "Система"
+
+msgctxt "@info"
+msgid "The name of this PC, its processor and memory"
+msgstr "Назва цього ПК, процесор і оперативна пам’ять"
+
+msgctxt "@title Control Panel item"
+msgid "Taskbar and Navigation"
+msgstr "Панель завдань і навігація"
+
+msgctxt "@info"
+msgid "Pinned apps, alignment and the system tray"
+msgstr "Закріплені програми, вирівнювання та область сповіщень"
+
+msgctxt "@title Control Panel item"
+msgid "Troubleshooting"
+msgstr "Виправлення неполадок"
+
+msgctxt "@info"
+msgid "Find and fix common problems"
+msgstr "Пошук і виправлення типових проблем"
+
+msgctxt "@title Control Panel item"
+msgid "User Accounts"
+msgstr "Облікові записи користувачів"
+
+msgctxt "@info"
+msgid "Add people and change their account type"
+msgstr "Додавання користувачів і зміна типу їхніх облікових записів"
+
+msgctxt "@title Control Panel item"
+msgid "Sign-in Options"
+msgstr "Параметри входу"
+
+msgctxt "@title Control Panel item"
+msgid "Windows Programs"
+msgstr "Програми Windows"
+
+msgctxt "@info"
+msgid "The Windows programs you have run on this PC"
+msgstr "Програми Windows, які ви запускали на цьому ПК"
+
+msgctxt "@title tool"
+msgid "Task Manager"
+msgstr "Диспетчер завдань"
+
+msgctxt "@info"
+msgid "Running apps, performance, startup apps and services"
+msgstr "Запущені програми, продуктивність, автозавантаження та служби"
+
+msgctxt "@title tool"
+msgid "Registry Editor"
+msgstr "Редактор реєстру"
+
+msgctxt "@info"
+msgid "See and change the settings files of apps and of the system"
+msgstr "Перегляд і зміна файлів налаштувань програм і системи"
+
+msgctxt "@title tool"
+msgid "System Information"
+msgstr "Відомості про систему"
+
+msgctxt "@info"
+msgid "Processor, memory, graphics and drives of this PC"
+msgstr "Процесор, пам’ять, графіка та диски цього ПК"
+
+msgctxt "@title tool"
+msgid "Disk Management"
+msgstr "Керування дисками"
+
+msgctxt "@info"
+msgid "Drives and partitions"
+msgstr "Диски та розділи"
+
+msgctxt "@title tool"
+msgid "Event Viewer"
+msgstr "Перегляд подій"
+
+msgctxt "@info"
+msgid "What the system has written in its logs"
+msgstr "Записи системи в її журналах"
+
+msgctxt "@title tool"
+msgid "Terminal"
+msgstr "Термінал"
+
+msgctxt "@info"
+msgid "Type commands"
+msgstr "Введення команд"
+
+msgid "Control Panel"
+msgstr "Панель керування"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "@title"
+msgid "All Control Panel Items"
+msgstr "Усі елементи панелі керування"
+
+msgctxt "@info:placeholder"
+msgid "Search Control Panel"
+msgstr "Пошук на панелі керування"
+
+msgctxt "@title"
+msgid "Adjust your computer's settings"
+msgstr "Налаштування параметрів комп’ютера"
+
+msgctxt "@title"
+msgid "Search results"
+msgstr "Результати пошуку"
+
+msgid "No items match your search."
+msgstr "Немає елементів, що відповідають вашому запиту."
+
+msgctxt "@label followed by Category, Large icons, Small icons"
+msgid "View by:"
+msgstr "Перегляд:"
+
+msgctxt "@option:radio view by"
+msgid "Category"
+msgstr "Категорія"
+
+msgctxt "@option:radio view by"
+msgid "Large icons"
+msgstr "Великі значки"
+
+msgctxt "@option:radio view by"
+msgid "Small icons"
+msgstr "Дрібні значки"
+
+msgctxt "@title"
+msgid "System Tools"
+msgstr "Системні засоби"
+
+msgid "None of these tools are installed."
+msgstr "Жоден із цих засобів не встановлено."
+
+msgctxt "@action:button"
+msgid "Check for updates"
+msgstr "Перевірити наявність оновлень"
+
+msgctxt "@action:button"
+msgid "View network status and tasks"
+msgstr "Переглянути стан мережі та завдання"
+
+msgctxt "@action:button"
+msgid "Set up a VPN"
+msgstr "Налаштувати VPN"
+
+msgctxt "@action:button"
+msgid "Change the theme"
+msgstr "Змінити тему"
+
+msgctxt "@action:button"
+msgid "Adjust screen resolution"
+msgstr "Налаштувати роздільну здатність екрана"
+
+msgctxt "@action:button"
+msgid "Turn on the magnifier"
+msgstr "Увімкнути екранну лупу"
+
+msgctxt "@title Control Panel item"
+msgid "System Tools"
+msgstr "Системні засоби"
+
+msgctxt "@info"
+msgid "Task Manager, Event Viewer, Disk Management and more"
+msgstr "Диспетчер завдань, Перегляд подій, Керування дисками тощо"
+
+msgctxt "@info:search words, comma separated"
+msgid "windows tools, system tools, services, resource monitor, character map"
+msgstr "засоби Windows, системні засоби, служби, монітор ресурсів, таблиця символів, windows tools, system tools"
+
+msgctxt "@action:button"
+msgid "Free up disk space"
+msgstr "Звільнити місце на диску"
+
+msgctxt "@action:button"
+msgid "Create and format hard disk partitions"
+msgstr "Створити та відформатувати розділи жорсткого диска"
+
+msgctxt "@action:button"
+msgid "View event logs"
+msgstr "Переглянути журнали подій"
+
+msgctxt "@action:button"
+msgid "Change default settings for media or devices"
+msgstr "Змінити типові параметри для носіїв або пристроїв"
+
+msgctxt "@title Control Panel item"
+msgid "Backup and Restore"
+msgstr "Резервне копіювання та відновлення"
+
+msgctxt "@info"
+msgid "Take the system back to an earlier state. Your files stay."
+msgstr "Поверніть систему до попереднього стану. Ваші файли залишаться."
+
+msgctxt "@info:search words, comma separated"
+msgid "restore point, system restore, snapshot, undo"
+msgstr "точка відновлення, відновлення системи, знімок, скасувати, restore point, system restore"
+
+msgctxt "@action:button"
+msgid "Choose what follows you to your other PCs"
+msgstr "Вибрати, що синхронізувати з іншими ПК"
+
+msgctxt "@action:button"
+msgid "Add a Bluetooth device"
+msgstr "Додати пристрій Bluetooth"
+
+msgctxt "@title Control Panel item"
+msgid "Game Controllers"
+msgstr "Ігрові контролери"
+
+msgctxt "@info"
+msgid "Gamepads and joysticks plugged into this PC"
+msgstr "Геймпади та джойстики, підключені до цього ПК"
+
+msgctxt "@action:button"
+msgid "Set up a game controller"
+msgstr "Налаштувати ігровий контролер"
+
+msgctxt "@title Control Panel item"
+msgid "Credential Manager"
+msgstr "Диспетчер облікових даних"
+
+msgctxt "@info"
+msgid "Passwords that apps saved on this PC"
+msgstr "Паролі, збережені програмами на цьому ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "password, wallet, keyring"
+msgstr "пароль, гаманець, в’язка ключів, password, wallet, keyring"
+
+msgctxt "@action:button"
+msgid "Manage saved passwords"
+msgstr "Керувати збереженими паролями"
+
+msgctxt "@action:button"
+msgid "Change the time zone"
+msgstr "Змінити часовий пояс"
+
+msgctxt "@action:button"
+msgid "Make a file type always open in a specific app"
+msgstr "Завжди відкривати певний тип файлів у вибраній програмі"
+
+msgctxt "@info:search words, comma separated"
+msgid "driver, hardware, graphics card, processor"
+msgstr "драйвер, устаткування, відеокарта, процесор, driver, graphics card"
+
+msgctxt "@action:button"
+msgid "View the hardware in this PC"
+msgstr "Переглянути устаткування цього ПК"
+
+msgctxt "@action:button"
+msgid "Update drivers"
+msgstr "Оновити драйвери"
+
+msgctxt "@title Control Panel item"
+msgid "Display"
+msgstr "Екран"
+
+msgctxt "@info"
+msgid "Resolution, scale, brightness and night light"
+msgstr "Роздільна здатність, масштаб, яскравість і нічне світло"
+
+msgctxt "@info:search words, comma separated"
+msgid "screen, monitor, resolution, refresh rate"
+msgstr "екран, монітор, роздільна здатність, частота оновлення, screen, refresh rate"
+
+msgctxt "@action:button"
+msgid "Turn on night light"
+msgstr "Увімкнути нічне світло"
+
+msgctxt "@action:button"
+msgid "Add a printer or scanner"
+msgstr "Додати принтер або сканер"
+
+msgctxt "@action:button"
+msgid "Mouse settings"
+msgstr "Параметри миші"
+
+msgctxt "@info:search words, comma separated"
+msgid "accessibility, contrast, zoom"
+msgstr "спеціальні можливості, контрастність, масштаб, accessibility, contrast"
+
+msgctxt "@action:button"
+msgid "Use color filters"
+msgstr "Використовувати кольорові фільтри"
+
+msgctxt "@action:button"
+msgid "Change how the keyboard works"
+msgstr "Змінити роботу клавіатури"
+
+msgctxt "@action:button"
+msgid "Change how the mouse works"
+msgstr "Змінити роботу миші"
+
+msgctxt "@title Control Panel item"
+msgid "Screen Reader"
+msgstr "Екранний диктор"
+
+msgctxt "@info"
+msgid "Hear what is on the screen read aloud"
+msgstr "Озвучування вмісту екрана вголос"
+
+msgctxt "@info:search words, comma separated"
+msgid "narrator, speech, voice, blind"
+msgstr "диктор, мовлення, голос, сліпий, незрячий, narrator, speech, voice"
+
+msgctxt "@action:button"
+msgid "Turn on the screen reader"
+msgstr "Увімкнути екранного диктора"
+
+msgctxt "@action:button"
+msgid "Show captions and audio alerts"
+msgstr "Показувати субтитри та звукові сповіщення"
+
+msgctxt "@action:button"
+msgid "Add an email account"
+msgstr "Додати обліковий запис електронної пошти"
+
+msgctxt "@title Control Panel item"
+msgid "Disk Encryption"
+msgstr "Шифрування диска"
+
+msgctxt "@info"
+msgid "Whether your disk is encrypted, and its recovery key"
+msgstr "Чи зашифровано ваш диск, і його ключ відновлення"
+
+msgctxt "@info:search words, comma separated"
+msgid "bitlocker, encrypt, recovery key, security chip, tpm"
+msgstr "bitlocker, шифрувати, ключ відновлення, модуль безпеки, tpm, encrypt, recovery key"
+
+msgctxt "@action:button"
+msgid "Check disk encryption"
+msgstr "Перевірити шифрування диска"
+
+msgctxt "@action:button"
+msgid "Back up your recovery key"
+msgstr "Створити резервну копію ключа відновлення"
+
+msgctxt "@title Control Panel item"
+msgid "File Explorer Options"
+msgstr "Параметри провідника"
+
+msgctxt "@info"
+msgid "Hidden files and file name extensions"
+msgstr "Приховані файли та розширення імен файлів"
+
+msgctxt "@info:search words, comma separated"
+msgid "folder options, files, extension, hidden"
+msgstr "параметри папок, файли, розширення, приховані, folder options, hidden"
+
+msgctxt "@action:button"
+msgid "Show hidden files and folders"
+msgstr "Показувати приховані файли й папки"
+
+msgctxt "@action:button"
+msgid "Show file name extensions"
+msgstr "Показувати розширення імен файлів"
+
+msgctxt "@title Control Panel item"
+msgid "Firewall"
+msgstr "Брандмауер"
+
+msgctxt "@info"
+msgid "Keep other computers from reaching this one"
+msgstr "Забороняє іншим комп’ютерам підключатися до цього"
+
+msgctxt "@action:button"
+msgid "Check firewall status"
+msgstr "Перевірити стан брандмауера"
+
+msgctxt "@action:button"
+msgid "Turn the firewall on or off"
+msgstr "Увімкнути або вимкнути брандмауер"
+
+msgctxt "@action:button"
+msgid "Preview, delete or show and hide fonts"
+msgstr "Переглядати, видаляти, показувати та приховувати шрифти"
+
+msgctxt "@action:button"
+msgid "Change where search looks"
+msgstr "Змінити області пошуку"
+
+msgctxt "@action:button"
+msgid "Change proxy settings"
+msgstr "Змінити параметри проксі-сервера"
+
+msgctxt "@action:button"
+msgid "Change keyboards or other input methods"
+msgstr "Змінити розкладки клавіатури або інші способи введення"
+
+msgctxt "@action:button"
+msgid "Change mouse settings"
+msgstr "Змінити параметри миші"
+
+msgctxt "@action:button"
+msgid "Change the mouse pointer"
+msgstr "Змінити вказівник миші"
+
+msgctxt "@title Control Panel item"
+msgid "Touchpad"
+msgstr "Сенсорна панель"
+
+msgctxt "@info"
+msgid "Taps, gestures and scrolling"
+msgstr "Дотики, жести та прокручування"
+
+msgctxt "@action:button"
+msgid "Change touchpad settings"
+msgstr "Змінити параметри сенсорної панелі"
+
+msgctxt "@title Control Panel item"
+msgid "Pen and Touch"
+msgstr "Перо та сенсорний ввід"
+
+msgctxt "@info"
+msgid "Pen buttons and the tablet area"
+msgstr "Кнопки пера та область планшета"
+
+msgctxt "@action:button"
+msgid "Change pen settings"
+msgstr "Змінити параметри пера"
+
+msgctxt "@info:search words, comma separated"
+msgid "ethernet, wifi, internet, adapter, ip address, dns"
+msgstr "ethernet, wifi, інтернет, адаптер, ip-адреса, dns, мережа"
+
+msgctxt "@action:button"
+msgid "Change adapter settings"
+msgstr "Змінити параметри адаптера"
+
+msgctxt "@action:button"
+msgid "Set up a mobile hotspot"
+msgstr "Налаштувати мобільну точку доступу"
+
+msgctxt "@action:button"
+msgid "Change the lock screen"
+msgstr "Змінити екран блокування"
+
+msgctxt "@action:button"
+msgid "Change system sounds"
+msgstr "Змінити системні звуки"
+
+msgctxt "@action:button"
+msgid "Link your phone"
+msgstr "Прив’язати телефон"
+
+msgctxt "@info:search words, comma separated"
+msgid "battery, sleep, hibernate, power plan"
+msgstr "батарея, акумулятор, сон, глибокий сон, схема живлення, battery, sleep, power plan"
+
+msgctxt "@action:button"
+msgid "Change when the PC sleeps"
+msgstr "Змінити час переходу ПК у режим сну"
+
+msgctxt "@action:button"
+msgid "Choose a power mode"
+msgstr "Вибрати режим живлення"
+
+msgctxt "@info:search words, comma separated"
+msgid "remove, uninstall, apps, software"
+msgstr "вилучити, видалити, програми, програмне забезпечення, remove, uninstall"
+
+msgctxt "@action:button"
+msgid "Turn Rift features on or off"
+msgstr "Увімкнути або вимкнути компоненти Rift"
+
+msgctxt "@action:button"
+msgid "View installed updates"
+msgstr "Переглянути встановлені оновлення"
+
+msgctxt "@info"
+msgid "Repair Rift, reset it or make a recovery drive"
+msgstr "Відновити Rift, скинути налаштування або створити диск відновлення"
+
+msgctxt "@action:button"
+msgid "Repair Rift"
+msgstr "Відновити Rift"
+
+msgctxt "@action:button"
+msgid "Create a recovery drive"
+msgstr "Створити диск відновлення"
+
+msgctxt "@action:button"
+msgid "Change the display language"
+msgstr "Змінити мову інтерфейсу"
+
+msgctxt "@action:button"
+msgid "Allow remote connections to this PC"
+msgstr "Дозволити віддалені підключення до цього ПК"
+
+msgctxt "@action:button"
+msgid "Connect to another PC"
+msgstr "Підключитися до іншого ПК"
+
+msgctxt "@action:button"
+msgid "View update history"
+msgstr "Переглянути журнал оновлень"
+
+msgctxt "@action:button"
+msgid "Optional updates and drivers"
+msgstr "Необов’язкові оновлення та драйвери"
+
+msgctxt "@info:search words, comma separated"
+msgid "secure boot, uefi, security chip, tpm"
+msgstr "безпечне завантаження, UEFI, модуль безпеки, TPM, secure boot, security chip"
+
+msgctxt "@action:button"
+msgid "Check Secure Boot"
+msgstr "Перевірити безпечне завантаження"
+
+msgctxt "@info"
+msgid "How Rift keeps your PC safe"
+msgstr "Як Rift захищає ваш ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "antivirus, malware, defender"
+msgstr "антивірус, шкідливе програмне забезпечення, захисник, malware, defender"
+
+msgctxt "@action:button"
+msgid "See how this PC is protected"
+msgstr "Переглянути стан захисту цього ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "audio, volume, speakers, headphones, microphone"
+msgstr "аудіо, гучність, динаміки, навушники, мікрофон, volume, speakers, headphones, microphone"
+
+msgctxt "@action:button"
+msgid "Adjust system volume"
+msgstr "Налаштувати системну гучність"
+
+msgctxt "@action:button"
+msgid "Manage audio devices"
+msgstr "Керувати аудіопристроями"
+
+msgctxt "@action:button"
+msgid "Choose which apps start when you sign in"
+msgstr "Вибрати програми для запуску під час входу"
+
+msgctxt "@info:search words, comma separated"
+msgid "disk cleanup, disk space, drive"
+msgstr "очищення диска, місце на диску, диск, накопичувач, disk cleanup, disk space, drive"
+
+msgctxt "@info:search words, comma separated"
+msgid "about, computer name, ram, version"
+msgstr "про систему, назва комп’ютера, озу, оперативна пам’ять, версія, about, computer name"
+
+msgctxt "@action:button"
+msgid "View amount of RAM and processor speed"
+msgstr "Переглянути обсяг ОЗП і частоту процесора"
+
+msgctxt "@action:button"
+msgid "See the name of this computer"
+msgstr "Переглянути назву цього комп’ютера"
+
+msgctxt "@action:button"
+msgid "Allow remote access"
+msgstr "Дозволити віддалений доступ"
+
+msgctxt "@action:button"
+msgid "Change taskbar settings"
+msgstr "Змінити параметри панелі завдань"
+
+msgctxt "@action:button"
+msgid "Change Start settings"
+msgstr "Змінити параметри меню «Пуск»"
+
+msgctxt "@action:button"
+msgid "Find and fix problems"
+msgstr "Знайти та виправити проблеми"
+
+msgctxt "@action:button"
+msgid "Add or remove user accounts"
+msgstr "Додати або видалити облікові записи користувачів"
+
+msgctxt "@info"
+msgid "Password, fingerprint and automatic sign-in"
+msgstr "Пароль, відбиток пальця та автоматичний вхід"
+
+msgctxt "@action:button"
+msgid "Change your password"
+msgstr "Змінити пароль"
+
+msgctxt "@action:button"
+msgid "Set up fingerprint sign-in"
+msgstr "Налаштувати вхід за відбитком пальця"
+
+msgctxt "@title Control Panel item"
+msgid "Sync Center"
+msgstr "Центр синхронізації"
+
+msgctxt "@info"
+msgid "What follows you to your other PCs"
+msgstr "Що синхронізується з іншими вашими ПК"
+
+msgctxt "@info:search words, comma separated"
+msgid "exe, setup, installer"
+msgstr "exe, встановлення, інсталятор, setup, installer"
+
+msgctxt "@action:button"
+msgid "See the Windows programs on this PC"
+msgstr "Переглянути програми Windows на цьому ПК"
+
+msgctxt "@title tool"
+msgid "Disk Cleanup"
+msgstr "Очищення диска"
+
+msgctxt "@info"
+msgid "Free up space on your drives"
+msgstr "Звільнення місця на дисках"
+
+msgctxt "@title tool"
+msgid "Character Map"
+msgstr "Таблиця символів"
+
+msgctxt "@info"
+msgid "Find a symbol or a letter and copy it"
+msgstr "Пошук і копіювання символів або літер"
+
+msgctxt "@title tool"
+msgid "Remote Desktop Connection"
+msgstr "Підключення до віддаленого робочого столу"
+
+msgctxt "@info"
+msgid "Show and use another PC from this one"
+msgstr "Перегляд і керування іншим ПК із цього"
+
+msgctxt "@action:button"
+msgid "Up one level"
+msgstr "На один рівень вище"
+
+msgctxt "@action:button"
+msgid "Control Panel Home"
+msgstr "Головна сторінка панелі керування"

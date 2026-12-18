@@ -1,0 +1,22 @@
+Source: rift-community
+Section: net
+Priority: optional
+Maintainer: Rift OS Maintainers <maintainers@rift.example>
+Build-Depends: debhelper-compat (= 13),
+               cmake, qt6-base-dev, qt6-declarative-dev, qt6-webengine-dev,
+               qt6-declarative-dev-tools, qml6-module-qttest,
+               qml6-module-qtquick, desktop-file-utils
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://rift.example
+
+Package: rift-community
+Architecture: any
+Depends: ${shlibs:Depends}, qml6-module-qtquick, qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts, qml6-module-qtquick-window,
+         qml6-module-qtwebengine, ${misc:Depends}
+Description: Rift Community, the chat of Rift OS
+ Talk with other people who use Rift, ask for help and keep up with the
+ Rift Team, signed in with your Rift account. The window keeps its own
+ sign-in, opens the chat and the Rift account sign-in only, and sends
+ every other link to your web browser.

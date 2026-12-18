@@ -1,0 +1,109 @@
+# Russian for Rift (picker).
+msgid ""
+msgstr ""
+"Project-Id-Version: picker\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "@title:window"
+msgid "Share your screen"
+msgstr "Поделиться экраном"
+
+msgctxt "@title %1 is the name of an app"
+msgid "%1 wants to share your screen"
+msgstr "%1 запрашивает доступ к экрану"
+
+msgctxt "@title %1 is the name of an app"
+msgid "%1 wants to share a window"
+msgstr "%1 запрашивает доступ к окну"
+
+msgctxt "@title %1 is the name of an app"
+msgid "%1 wants to share a new virtual screen"
+msgstr "%1 запрашивает доступ к новому виртуальному экрану"
+
+msgctxt "@info"
+msgid "Choose what you want to share."
+msgstr "Выберите, чем хотите поделиться."
+
+msgctxt "@info"
+msgid "You can choose more than one."
+msgstr "Можно выбрать несколько вариантов."
+
+msgctxt "@title:tab share a whole screen"
+msgid "Entire screen"
+msgstr "Весь экран"
+
+msgctxt "@title:tab share one window"
+msgid "Window"
+msgstr "Окно"
+
+msgctxt "@title:tab share a part of the screen"
+msgid "Area"
+msgstr "Область"
+
+msgctxt "@label %1 is the screen number, %2 × %3 its size in pixels"
+msgid "Screen %1 · %2 × %3"
+msgstr "Экран %1 · %2 × %3"
+
+msgctxt "@label %1 is the screen number"
+msgid "Screen %1"
+msgstr "Экран %1"
+
+msgctxt "@label a window without a title"
+msgid "Untitled window"
+msgstr "Окно без названия"
+
+msgctxt "@label share every screen at once"
+msgid "All screens"
+msgstr "Все экраны"
+
+msgctxt "@label"
+msgid "New virtual screen"
+msgstr "Новый виртуальный экран"
+
+msgctxt "@label share a part of the screen"
+msgid "Select an area"
+msgstr "Выбрать область"
+
+msgctxt "@info"
+msgid "Everything on all your screens"
+msgstr "Всё содержимое всех ваших экранов"
+
+msgctxt "@info"
+msgid "An extra screen, just for sharing"
+msgstr "Дополнительный экран только для демонстрации"
+
+msgctxt "@info"
+msgid "After Share, drag over the part of your screens to share."
+msgstr "После нажатия «Поделиться» выделите область экрана, которой хотите поделиться."
+
+msgctxt "@info"
+msgid "No windows to share"
+msgstr "Нет окон для демонстрации"
+
+msgctxt "@info"
+msgid "Nothing to share here"
+msgstr "Здесь нечем поделиться"
+
+msgctxt "@info"
+msgid "Open the window you want to share and it shows up here."
+msgstr "Откройте окно, которым хотите поделиться, и оно появится здесь."
+
+msgctxt "@option:check"
+msgid "Share the pointer"
+msgstr "Показывать указатель мыши"
+
+msgctxt "@option:check %1 is the name of an app"
+msgid "Remember this choice for %1"
+msgstr "Запомнить этот выбор для %1"
+
+msgctxt "@action:button"
+msgid "Share"
+msgstr "Поделиться"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Отмена"

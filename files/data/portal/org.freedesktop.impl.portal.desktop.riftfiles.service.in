@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.riftfiles
+Exec=@RIFT_PORTAL_BINARY@
+SystemdService=rift-files-portal.service

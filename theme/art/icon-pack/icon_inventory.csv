@@ -1,0 +1,19 @@
+id,name,usage,svg,png_512,png_256
+settings,Settings,System settings and preferences,icons/svg/settings.svg,icons/png/512/settings.png,icons/png/256/settings.png
+files,Files,File manager / Explorer,icons/svg/files.svg,icons/png/512/files.png,icons/png/256/files.png
+firefox,Firefox,Web browser,icons/svg/firefox.svg,icons/png/512/firefox.png,icons/png/256/firefox.png
+calendar,Calendar,Calendar and events,icons/svg/calendar.svg,icons/png/512/calendar.png,icons/png/256/calendar.png
+clock,Clock,"Clock, alarms, timers",icons/svg/clock.svg,icons/png/512/clock.png,icons/png/256/clock.png
+control-panel,Control Panel,Advanced system controls,icons/svg/control-panel.svg,icons/png/512/control-panel.png,icons/png/256/control-panel.png
+graphics-card,Graphics Card,GPU / graphics driver settings,icons/svg/graphics-card.svg,icons/png/512/graphics-card.png,icons/png/256/graphics-card.png
+install-rift-os,Install Rift OS,Rift OS installer,icons/svg/install-rift-os.svg,icons/png/512/install-rift-os.png,icons/png/256/install-rift-os.png
+registry-editor,Registry Editor,System registry editor,icons/svg/registry-editor.svg,icons/png/512/registry-editor.png,icons/png/256/registry-editor.png
+remote-viewer,Remote Viewer,Remote desktop viewer,icons/svg/remote-viewer.svg,icons/png/512/remote-viewer.png,icons/png/256/remote-viewer.png
+run,Run,Run command launcher,icons/svg/run.svg,icons/png/512/run.png,icons/png/256/run.png
+scan,Scan,Scanner / document scanning,icons/svg/scan.svg,icons/png/512/scan.png,icons/png/256/scan.png
+store,Store,App store,icons/svg/store.svg,icons/png/512/store.png,icons/png/256/store.png
+task-manager,Task Manager,Processes and performance,icons/svg/task-manager.svg,icons/png/512/task-manager.png,icons/png/256/task-manager.png
+music,Music,Music player,icons/svg/music.svg,icons/png/512/music.png,icons/png/256/music.png
+media-player,Media Player,Video / media player,icons/svg/media-player.svg,icons/png/512/media-player.png,icons/png/256/media-player.png
+photos,Photos,Image gallery,icons/svg/photos.svg,icons/png/512/photos.png,icons/png/256/photos.png
+terminal,Terminal,Command-line terminal,icons/svg/terminal.svg,icons/png/512/terminal.png,icons/png/256/terminal.png

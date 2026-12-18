@@ -1,0 +1,294 @@
+Source: rift-theme
+Section: x11
+Priority: optional
+Maintainer: Rift OS Maintainers <maintainers@rift.example>
+Build-Depends: debhelper-compat (= 13),
+               bluedevil <!nocheck>,
+               cmake,
+               dbus-daemon <!nocheck>,
+               git <!nocheck>,
+               extra-cmake-modules,
+               fonts-inter,
+               gettext,
+# rift-hyprland's tests parse its settings with Hyprland's own parser
+               hyprland <!nocheck>,
+               grub-common,
+               libkdecorations3-dev,
+               libkf6colorscheme-dev,
+               libkf6config-dev,
+               libkf6coreaddons-dev,
+               libkf6globalaccel-dev,
+               libkf6guiaddons-dev,
+               libkf6i18n-dev,
+               libkf6iconthemes-dev,
+               libkf6kcmutils-dev,
+               libkf6kio-dev,
+               libkf6package-dev,
+               libkf6service-dev,
+               libkf6style-dev,
+               libkf6windowsystem-dev,
+               locales <!nocheck>,
+               libkirigami-dev,
+               libkscreen-dev,
+               liblayershellqtinterface-dev,
+               libplasma-dev,
+               plasma-wayland-protocols,
+               libplasmaactivities-dev,
+               libplasmaactivitiesstats-dev,
+               libpolkit-agent-1-dev,
+               kwin-dev,
+# KWinConfig.cmake asks for these and kwin-dev does not depend on them
+               libdrm-dev,
+               libwayland-dev,
+               ninja-build,
+               plasma-integration,
+               plasma-desktop <!nocheck>,
+               plasma-nm <!nocheck>,
+               plasma-pa <!nocheck>,
+               plasma-workspace <!nocheck>,
+               plasma-workspace-dev,
+               powerdevil <!nocheck>,
+               python3,
+               python3-pytest,
+               qml-qt6,
+# The QML modules the 355 QML checks of lockscreen/, sddm/, signin/ and
+# session/polkit load. They happen to arrive with plasma-workspace today,
+# and a test that depends on another package's dependency list is a test
+# that breaks the day that list is tidied.
+# python3-pil and python3-numpy are <!nocheck>, and the build could not
+# be made without them. debian/rules broadened its test step to `pytest
+# tests/ grub/tests/ art/` on 2026-11-06 08:24 (61cad14, "the package build
+# named its test folders, and missed 346 tests") -- a correct change, and the
+# first one to put art/ inside the gate that decides whether the ISO ships.
+#
+# art/signin.py imports PIL at module level, so without it pytest dies
+# COLLECTING art/test_signin.py:
+#     ModuleNotFoundError: No module named 'PIL'
+#     Interrupted: 1 error during collection
+# and an interrupted collection runs nothing: 0 of art/'s 326 checks, not 13.
+# Measured 2026-11-07 -- it is what stopped the image build, 36 minutes in.
+#
+# numpy is the same gate, quieter: art/test_sounds.py does
+# `pytest.importorskip("numpy")` at module level, so without it those 12
+# checks SKIP instead of failing -- and they are real assertions about the
+# waveforms (finite samples, peak under 1.0, DC offset, fade-out). Twelve
+# tests silently absent from the release gate is exactly what 61cad14 was
+# written to stop, so adding PIL alone would have left the job half done.
+               python3-numpy <!nocheck>,
+               python3-pil <!nocheck>,
+               qml6-module-qtmultimedia <!nocheck>,
+               qml6-module-qttest <!nocheck>,
+               qml6-module-qtquick <!nocheck>,
+               qml6-module-qtquick-controls <!nocheck>,
+               qml6-module-qtquick-effects <!nocheck>,
+               qml6-module-qtquick-shapes <!nocheck>,
+               qml6-module-qtquick-templates <!nocheck>,
+               qml6-module-qtquick-virtualkeyboard <!nocheck>,
+               qml6-module-qtquick-window <!nocheck>,
+               qt6-base-dev,
+               qt6-base-private-dev,
+               qt6-declarative-dev,
+               qt6-declarative-dev-tools,
+               qt6-svg-dev,
+# qt6-svg-dev does not bring the SVG image plugin, and without it
+# art/icons/test_render.py cannot draw a single icon
+               qt6-svg-plugins <!nocheck>
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Vcs-Git: https://github.com/RiftOs-linux/theme.git
+
+Package: rift-theme
+Architecture: all
+# rift-desktop-layout is a virtual package that ONLY Rift's build of
+# plasma-desktop declares (rift/desktop, patches/plasma-desktop/0003). It is
+# named here, and not plasma-desktop-data, because Ubuntu's own build of that
+# package satisfies the real name and ships no layout at all: the dependency
+# has to be one that the stock archive cannot answer.
+#
+# Without it, `apt install rift-theme` on an upstream plasma-desktop gave a
+# first login with NO TASKBAR -- worse than the upstream bar the Rift layout
+# replaces. This look-and-feel deliberately ships no layouts/ of its own (see
+# tests/lookandfeel/test_no_layout.py), so the layout it needs must come from
+# the desktop's shell package, and apt has to refuse rather than hand over a
+# desktop that cannot draw its own bar.
+Depends: breeze,
+         fonts-cascadia-code,
+         fonts-inter,
+         libglib2.0-bin,
+         plasma-workspace,
+         plymouth-theme-rift,
+         python3,
+         qml6-module-org-kde-plasma-plasma5support,
+         qml6-module-qtcore,
+         qml6-module-qtmultimedia,
+         rift-desktop-layout,
+         rift-shell,
+         ${misc:Depends}
+Description: Rift OS desktop look
+ The Rift look for Plasma: dark colours with a gray accent, the Inter
+ font, six wallpapers and two animated ones, the Rift logo on the Start
+ button, a centred taskbar, the login splash and the login screen
+ background.
+ .
+ It carries the Rift Night and Rift Day colour schemes, which every
+ other piece of the desktop follows.
+
+Package: rift-style
+Architecture: any
+Depends: qml6-module-org-kde-kirigami,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Rift OS widget style and window decoration
+ The way buttons, fields, menus, scroll bars and title bars are drawn in
+ Rift: rounded corners, thin strokes, soft shadows and short animations,
+ on the Rift colours.
+ .
+ It also holds the Rift building blocks that Rift's own windows are made
+ of, so every Rift application looks the same.
+
+Package: rift-icon-theme
+Architecture: all
+Depends: breeze-icon-theme,
+         hicolor-icon-theme,
+         papirus-icon-theme,
+         ${misc:Depends}
+Description: Rift OS icons
+ The Rift icon set: folders and places, file types, drives, applications,
+ the Settings categories and the small monoline icons in the taskbar
+ tray. A light and a dark variant.
+
+Package: rift-cursor-theme
+Architecture: all
+Depends: ${misc:Depends}
+Description: Rift OS mouse pointers
+ The Rift pointers: a white arrow with a dark outline, a gray busy
+ ring, and the resize, text and hand shapes that go with them, at every
+ size a high resolution screen needs.
+
+Package: rift-sound-theme
+Architecture: all
+Depends: sound-theme-freedesktop,
+         ${misc:Depends}
+Description: Rift OS sounds
+ The short sounds Rift plays: signing in, a notification, plugging a
+ drive in or out, a low battery, an error, the volume changing and
+ emptying the bin. Nothing plays while the computer starts.
+
+Package: rift-shell
+Architecture: any
+# libcanberra-pulse: the volume sound goes to a sink by its index, which
+# the ALSA backend alone cannot do
+Depends: plasma-workspace (>= 4:6.6),
+         plasma-nm,
+         plasma-pa,
+         libcanberra-pulse,
+         bluedevil,
+         powerdevil,
+         kwin-wayland,
+         rift-style,
+         qml6-module-qtcore,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Breaks: plasma-workspace (>= 4:6.7~),
+        plasma-desktop (>= 4:6.7~),
+        kwin-wayland (>= 4:6.7~)
+Description: Rift OS desktop shell
+ The taskbar, the Start menu, quick settings, the clock and its
+ notifications, the window switcher and the on-screen displays for
+ volume and brightness.
+
+Package: rift-hyprland
+Architecture: any
+# The taskbar, Start, quick settings, toasts and the volume display are
+# rift-shell's own QML views: the two always come from one build.
+Depends: rift-shell (= ${binary:Version}),
+         rift-theme,
+         ${rift:QtPrivateAbi},
+         hyprland (>= 0.53),
+         hyprlock,
+         hypridle,
+         xdg-desktop-portal-hyprland,
+         qml6-module-org-kde-layershell,
+         grim,
+         slurp,
+         wl-clipboard,
+         wvkbd,
+         libnotify-bin,
+         wireplumber,
+         dbus-bin,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: brightnessctl,
+            playerctl,
+            xdg-user-dirs
+Description: Rift OS desktop on Hyprland
+ The Rift desktop on the Hyprland compositor, offered next to the Plasma
+ one at sign-in: the same centred taskbar, Start menu, quick settings and
+ notifications, the Windows keys, the lock screen and the Rift motion.
+ Windows float and open centred, as on the Plasma desktop, and Qt apps
+ get the Rift title bar.
+
+Package: rift-plasma-standard
+Architecture: all
+# the account switch and the view of /etc/xdg are rift-theme's (its own
+# Plasma session takes the account's Rift files back): one build
+Depends: rift-theme (= ${source:Version}),
+         plasma-workspace (>= 4:6.6),
+         libkf6service-bin,
+         qdbus-qt6,
+         rift-kde-dolphin,
+         dolphin-plugins,
+         ark,
+         ${misc:Depends}
+Description: KDE Plasma as KDE ships it, next to the Rift desktop
+ A third desktop at sign-in: KDE Plasma with KDE's own look, taskbar and
+ shortcuts, on the same Rift system (kernel, services, power and lock
+ settings, updates). Each account keeps its Rift desktop set aside and
+ gets it back as it was when it signs in to Rift again.
+
+Package: plymouth-theme-rift
+Architecture: all
+Depends: fonts-inter,
+         plymouth,
+         plymouth-label,
+         ${misc:Depends}
+Description: Rift OS boot screen
+ The Rift logo on the night background while the computer starts, with a
+ password prompt for encrypted disks.
+
+Package: grub-theme-rift
+Architecture: all
+Depends: grub-common,
+         ${misc:Depends}
+Description: Rift OS boot menu
+ The Rift look for the boot menu, which only shows up when another
+ system such as Windows is installed next to Rift.
+
+Package: sddm-theme-rift
+Architecture: all
+Depends: fonts-inter,
+         qml6-module-qtcore,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-virtualkeyboard,
+         rift-theme,
+         sddm,
+         ${misc:Depends}
+Description: Rift OS sign-in screen
+ The Rift lock and sign-in screen shown when the computer starts: the
+ time on the night picture, then the account picture, the password
+ field and the buttons to change user, keyboard and network.
+
+Package: rift-polkit-agent
+Architecture: any
+Depends: fonts-inter,
+         qml6-module-qtquick,
+         qml6-module-qtquick-templates,
+         rift-theme,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Rift OS root access prompt
+ The window that asks for permission when an application wants to change
+ the system as root: it names the application and who made it, and asks
+ for the password of a sudo user before anything happens.

@@ -1,0 +1,69 @@
+#!/bin/sh
+# The Rift look. Lines with "? " name parts that land later (see
+# debian/install-built); the others must be in the tree.
+exec debian/install-built <<'LIST'
+lookandfeel/org.rift.night.desktop usr/share/plasma/look-and-feel
+? lookandfeel/org.rift.day.desktop usr/share/plasma/look-and-feel
+wallpaper/Rift usr/share/wallpapers
+wallpaper/Rift-Strata usr/share/wallpapers
+wallpaper/Rift-Ridge usr/share/wallpapers
+wallpaper/Rift-Paper usr/share/wallpapers
+wallpaper/Rift-Dune usr/share/wallpapers
+wallpaper/Rift-Lumen usr/share/wallpapers
+wallpaper/Rift-Voxel usr/share/wallpapers
+wallpaper-animated/org.rift.animated usr/share/plasma/wallpapers
+wallpaper-animated/motion usr/share/rift/wallpapers
+assets/logo/rift-eye.png usr/share/pixmaps
+assets/logo/rift-logo.png usr/share/rift
+assets/logo/rift-logo-night.png usr/share/rift
+assets/signin usr/share/rift
+config/kdeglobals etc/xdg
+config/kded5rc etc/xdg
+config/kconf_update/rift-accent-repair.upd usr/share/kconf_update
+config/kconf_update/rift-accent-repair.sh usr/share/kconf_update
+tokens/accent.py usr/share/rift/tokens
+tokens/generate.py usr/share/rift/tokens
+tokens/rift-tokens.json usr/share/rift/tokens
+config/ksplashrc etc/xdg
+config/kscreenlockerrc etc/xdg
+config/powerdevilrc etc/xdg
+config/kcm-about-distrorc etc/xdg
+? config/kwinrc etc/xdg
+config/kwinrulesrc etc/xdg
+config/ksmserverrc etc/xdg
+config/kcminputrc etc/xdg
+config/klaunchrc etc/xdg
+? config/gtk-3.0 etc/xdg
+? config/gtk-4.0 etc/xdg
+? config/fonts/50-rift-fonts.conf etc/fonts/conf.d
+config/plasma-workspace/env/rift-apps-look.sh etc/xdg/plasma-workspace/env
+session/rift-first-login.sh etc/xdg/plasma-workspace/env
+session/standard/00-rift-desktop-profile.sh etc/xdg/plasma-workspace/env
+session/standard/rift-desktop-profile usr/libexec
+config/flatpak/overrides usr/share/rift-store/flatpak
+config/mime/rift-documents.xml usr/share/mime/packages
+colors/editor/RiftNight.theme usr/share/org.kde.syntax-highlighting/themes
+colors/editor/RiftDay.theme usr/share/org.kde.syntax-highlighting/themes
+? kwin/effects/rift_popups usr/share/kwin-wayland/effects
+? kwin/effects/rift_maximize usr/share/kwin-wayland/effects
+? kwin/effects/rift_windows usr/share/kwin-wayland/effects
+sddm/breeze/theme.conf.user usr/share/sddm/themes/breeze
+config/sddm-rift.conf etc/sddm.conf.d
+config/kglobalshortcutsrc usr/share/rift
+config/rift-shortcut-defaults usr/libexec
+config/systemd/user/plasma-kglobalaccel.service.d usr/lib/systemd/user
+config/systemd/user/plasma-kwin_wayland.service.d usr/lib/systemd/user
+fetch/rift.txt usr/share/rift/fetch
+fetch/config.jsonc etc/xdg/fastfetch
+colors/RiftNight.colors usr/share/color-schemes
+colors/RiftDay.colors usr/share/color-schemes
+konsole/RiftNight.colorscheme usr/share/konsole
+konsole/RiftDay.colorscheme usr/share/konsole
+konsole/Rift.profile usr/share/konsole
+konsole/konsolerc etc/xdg
+desktoptheme/rift usr/share/plasma/desktoptheme
+config/plasmarc etc/xdg
+config/plasmaparc etc/xdg
+session/rift-tray-defaults usr/libexec
+session/rift-tray-defaults.desktop etc/xdg/autostart
+LIST

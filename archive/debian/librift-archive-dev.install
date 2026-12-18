@@ -1,0 +1,3 @@
+usr/include/rift/archive
+usr/lib/*/librift-archive.so
+usr/lib/*/pkgconfig/rift-archive.pc

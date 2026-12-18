@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Binwalk
+Name[fr]=Binwalk
+Comment=Firmware image analysis.
+Comment[fr]=Analyse d'images de micrologiciels.
+Exec=binwalk
+Icon=utilities-terminal
+Terminal=true
+Categories=Utility;Security;
+StartupNotify=true

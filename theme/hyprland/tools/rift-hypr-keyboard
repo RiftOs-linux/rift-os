@@ -1,0 +1,32 @@
+#!/bin/sh
+# rift-hypr-keyboard [toggle|show|hide]: the on-screen keyboard of Rift on
+# Hyprland, from the keyboard button of the taskbar. wvkbd draws it on
+# top of the windows and types through Wayland's virtual keyboard; it is
+# started the first time, then shown (USR2) and hidden (USR1). wvkbd says
+# nothing about whether it is shown, so this script writes it down.
+set -u
+kb=wvkbd-mobintl
+state=${XDG_RUNTIME_DIR:-/tmp}/rift-hypr-keyboard
+action=${1:-toggle}
+case "$action" in
+    toggle|show|hide) ;;
+    *) echo "usage: rift-hypr-keyboard [toggle|show|hide]" >&2; exit 2 ;;
+esac
+me=$(id -u)
+if ! pgrep -u "$me" -x "$kb" >/dev/null; then
+    [ "$action" = hide ] && exit 0
+    # not running yet: it starts shown
+    "$kb" >/dev/null 2>&1 &
+    echo shown > "$state"
+    exit 0
+fi
+if [ "$action" = toggle ]; then
+    if [ "$(cat "$state" 2>/dev/null)" = hidden ]; then action=show; else action=hide; fi
+fi
+if [ "$action" = show ]; then
+    pkill -USR2 -u "$me" -x "$kb"
+    echo shown > "$state"
+else
+    pkill -USR1 -u "$me" -x "$kb"
+    echo hidden > "$state"
+fi

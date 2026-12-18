@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Try Rift OS
+Name[fr]=Essayer Rift OS
+Name[es]=Probar Rift OS
+Name[de]=Rift OS testen
+Name[pt_BR]=Experimentar o Rift OS
+Name[it]=Prova Rift OS
+Name[uk]=Спробувати Rift OS
+Comment=Rift OS from the USB stick, without installing it
+Comment[fr]=Rift OS depuis la clé USB, sans l'installer
+Comment[es]=Rift OS desde la memoria USB, sin instalarlo
+Comment[de]=Rift OS vom USB-Stick, ohne Installation
+Comment[pt_BR]=O Rift OS a partir do pen drive, sem instalar
+Comment[it]=Rift OS dalla chiavetta USB, senza installarlo
+Comment[uk]=Rift OS із USB-накопичувача, без встановлення
+Exec=/usr/libexec/rift-try-session
+DesktopNames=KDE

@@ -1,0 +1,431 @@
+# Ukrainian for Rift (regedit).
+msgid ""
+msgstr ""
+"Project-Id-Version: regedit\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Registry Editor"
+msgstr "Редактор реєстру"
+
+msgctxt "@item the name a new value starts with"
+msgid "New value"
+msgstr "Нове значення"
+
+msgctxt "@action:inmenu"
+msgid "Import…"
+msgstr "Імпортувати…"
+
+msgctxt "@action:inmenu"
+msgid "Export…"
+msgstr "Експортувати…"
+
+msgctxt "@action:inmenu"
+msgid "Exit"
+msgstr "Вийти"
+
+msgctxt "@action:inmenu"
+msgid "Text value"
+msgstr "Текстове значення"
+
+msgctxt "@action:inmenu"
+msgid "Number value"
+msgstr "Числове значення"
+
+msgctxt "@action:inmenu"
+msgid "Yes/No value"
+msgstr "Значення Так/Ні"
+
+msgctxt "@action:inmenu"
+msgid "List value"
+msgstr "Спискове значення"
+
+msgctxt "@action:inmenu"
+msgid "Modify…"
+msgstr "Змінити…"
+
+msgctxt "@item shortcut"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Видалити"
+
+msgctxt "@item shortcut"
+msgid "Del"
+msgstr "Del"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Скасувати"
+
+msgctxt "@item shortcut"
+msgid "Ctrl+Z"
+msgstr "Ctrl+Z"
+
+msgctxt "@action:inmenu"
+msgid "Copy key name"
+msgstr "Копіювати назву ключа"
+
+msgctxt "@action:inmenu"
+msgid "Find…"
+msgstr "Знайти…"
+
+msgctxt "@item shortcut"
+msgid "Ctrl+F"
+msgstr "Ctrl+F"
+
+msgctxt "@action:inmenu"
+msgid "Find next"
+msgstr "Знайти далі"
+
+msgctxt "@item shortcut"
+msgid "F3"
+msgstr "F3"
+
+msgctxt "@action:inmenu"
+msgid "Address bar"
+msgstr "Рядок адреси"
+
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr "Оновити"
+
+msgctxt "@item shortcut"
+msgid "F5"
+msgstr "F5"
+
+msgctxt "@action:inmenu"
+msgid "Add to Favorites…"
+msgstr "Додати до улюбленого…"
+
+msgctxt "@action:inmenu"
+msgid "Remove Favorite…"
+msgstr "Вилучити з улюбленого…"
+
+msgctxt "@action:inmenu"
+msgid "About Registry Editor"
+msgstr "Про Редактор реєстру"
+
+msgid "Finished searching through the registry."
+msgstr "Пошук у реєстрі завершено."
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Файл"
+
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Редагування"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Вигляд"
+
+msgctxt "@title:menu"
+msgid "Favorites"
+msgstr "Улюблене"
+
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Довідка"
+
+msgctxt "@label"
+msgid "Address"
+msgstr "Адреса"
+
+msgid "There is no key named %1."
+msgstr "Немає ключа з назвою %1."
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Назва"
+
+msgctxt "@title:column"
+msgid "Type"
+msgstr "Тип"
+
+msgctxt "@title:column"
+msgid "Data"
+msgstr "Дані"
+
+msgid "This key has no values. Right-click to add one."
+msgstr "Цей ключ не має значень. Клацніть правою кнопкою, щоб додати."
+
+msgid "This key has no values of its own. Open it to see what is inside."
+msgstr "Цей ключ не має власних значень. Відкрийте його, щоб побачити, що всередині."
+
+msgid "Waiting for the password…"
+msgstr "Очікування пароля…"
+
+msgid "Changes here apply to everyone on this PC and need root access."
+msgstr "Зміни тут застосовуються до всіх на цьому ПК і потребують прав root."
+
+msgid "These values are read only."
+msgstr "Ці значення лише для читання."
+
+msgid "A copy of each file is kept before it is changed. Ctrl+Z takes a change back."
+msgstr "Перед зміною зберігається копія кожного файлу. Ctrl+Z скасовує зміну."
+
+msgctxt "@action:inmenu"
+msgid "Copy data"
+msgstr "Копіювати дані"
+
+msgctxt "@title:window"
+msgid "Value"
+msgstr "Значення"
+
+msgctxt "@title:window"
+msgid "Edit value"
+msgstr "Редагувати значення"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Закрити"
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "Гаразд"
+
+msgctxt "@label"
+msgid "Value name"
+msgstr "Назва значення"
+
+msgctxt "@label"
+msgid "Value data"
+msgstr "Дані значення"
+
+msgid "This value is locked for everyone on this PC, or the file cannot be changed here."
+msgstr "Це значення заблоковане для всіх на цьому ПК або файл не можна змінити тут."
+
+msgctxt "@title:window"
+msgid "New number value"
+msgstr "Нове числове значення"
+
+msgctxt "@title:window"
+msgid "New Yes/No value"
+msgstr "Нове значення Так/Ні"
+
+msgctxt "@title:window"
+msgid "New list value"
+msgstr "Нове спискове значення"
+
+msgctxt "@title:window"
+msgid "New text value"
+msgstr "Нове текстове значення"
+
+msgid "Type true or false."
+msgstr "Введіть true або false."
+
+msgid "Write the list as ['one', 'two']."
+msgstr "Запишіть список у вигляді ['one', 'two']."
+
+msgctxt "@title:window"
+msgid "Delete this value?"
+msgstr "Видалити це значення?"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "%1 goes back to its default value in the apps that read it. Ctrl+Z puts it back."
+msgstr "%1 повернеться до типового значення в програмах, які його читають. Ctrl+Z поверне його назад."
+
+msgctxt "@title:window"
+msgid "Find"
+msgstr "Знайти"
+
+msgctxt "@action:button"
+msgid "Find next"
+msgstr "Знайти далі"
+
+msgctxt "@label"
+msgid "Find what"
+msgstr "Що шукати"
+
+msgctxt "@label"
+msgid "Look at"
+msgstr "Шукати в"
+
+msgctxt "@option:check"
+msgid "Keys"
+msgstr "Ключі"
+
+msgctxt "@option:check"
+msgid "Values"
+msgstr "Значення"
+
+msgctxt "@option:check"
+msgid "Data"
+msgstr "Дані"
+
+msgctxt "@option:check"
+msgid "Match whole string only"
+msgstr "Лише цілий рядок"
+
+msgctxt "@title:window"
+msgid "Add to Favorites"
+msgstr "Додати до улюбленого"
+
+msgctxt "@label"
+msgid "Favorite name"
+msgstr "Назва в улюбленому"
+
+msgctxt "@title:window"
+msgid "Remove Favorite"
+msgstr "Вилучити з улюбленого"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Вилучити"
+
+msgctxt "@title:window"
+msgid "Import into the registry?"
+msgstr "Імпортувати до реєстру?"
+
+msgctxt "@action:button"
+msgid "Import"
+msgstr "Імпортувати"
+
+msgid "Nothing in this file can be imported here."
+msgstr "Нічого з цього файлу не можна імпортувати сюди."
+
+msgid "One value will be changed. A copy of each file is kept first."
+msgid_plural "%1 values will be changed. A copy of each file is kept first."
+msgstr[0] "Буде змінено %1 значення. Спочатку зберігається копія кожного файлу."
+msgstr[1] "Буде змінено %1 значення. Спочатку зберігається копія кожного файлу."
+msgstr[2] "Буде змінено %1 значень. Спочатку зберігається копія кожного файлу."
+
+msgid "One value is skipped: its key is not here, or cannot be changed."
+msgid_plural "%1 values are skipped: their key is not here, or cannot be changed."
+msgstr[0] "Пропущено %1 значення: його ключа тут немає або його не можна змінити."
+msgstr[1] "Пропущено %1 значення: їхнього ключа тут немає або їх не можна змінити."
+msgstr[2] "Пропущено %1 значень: їхнього ключа тут немає або їх не можна змінити."
+
+msgctxt "@title:window"
+msgid "Registry Editor"
+msgstr "Редактор реєстру"
+
+msgid "Version %1"
+msgstr "Версія %1"
+
+msgid "Shows the settings of your apps and of the system as one tree, and changes them the careful way: only the value's line changes, a copy of the file is kept first, and Ctrl+Z takes a change back."
+msgstr "Показує параметри ваших програм і системи у вигляді одного дерева та змінює їх обережно: змінюється лише рядок значення, спочатку зберігається копія файлу, а Ctrl+Z скасовує зміну."
+
+msgctxt "@title:window"
+msgid "Export registry file"
+msgstr "Експортувати файл реєстру"
+
+msgctxt "@item file type"
+msgid "Registry files (*.riftreg)"
+msgstr "Файли реєстру (*.riftreg)"
+
+msgctxt "@title:window"
+msgid "Import registry file"
+msgstr "Імпортувати файл реєстру"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgctxt "@item value type"
+msgid "Number"
+msgstr "Число"
+
+msgctxt "@item value type"
+msgid "Yes/No"
+msgstr "Так/Ні"
+
+msgctxt "@item value type"
+msgid "List"
+msgstr "Список"
+
+msgctxt "@item value type"
+msgid "Text"
+msgstr "Текст"
+
+msgctxt "@item value type"
+msgid "Decimal number"
+msgstr "Десяткове число"
+
+msgctxt "@item value type"
+msgid "List of text"
+msgstr "Список тексту"
+
+msgctxt "@item value type, %1 is a GVariant type such as (ii)"
+msgid "Value (%1)"
+msgstr "Значення (%1)"
+
+msgid "This value must be of the type %1."
+msgstr "Це значення має бути типу %1."
+
+msgid "Type a whole number."
+msgstr "Введіть ціле число."
+
+msgid "Type yes or no."
+msgstr "Введіть yes або no."
+
+msgid "This value must stay on one line."
+msgstr "Це значення має залишатися в одному рядку."
+
+msgid "There is already a value named %1."
+msgstr "Значення з назвою %1 уже існує."
+
+msgid "Open a folder first, then add the value there."
+msgstr "Спочатку відкрийте папку, а потім додайте туди значення."
+
+msgid "This is not a valid value: %1"
+msgstr "Це недійсне значення: %1"
+
+msgid "The key %1 is no longer there."
+msgstr "Ключа %1 більше немає."
+
+msgid "The change was not allowed."
+msgstr "Зміну не дозволено."
+
+msgid "The value could not be changed."
+msgstr "Не вдалося змінити значення."
+
+msgid "The file could not be saved: %1"
+msgstr "Не вдалося зберегти файл: %1"
+
+msgid "Exported one key."
+msgid_plural "Exported %1 keys."
+msgstr[0] "Експортовано %1 ключ."
+msgstr[1] "Експортовано %1 ключі."
+msgstr[2] "Експортовано %1 ключів."
+
+msgid "The file could not be opened."
+msgstr "Не вдалося відкрити файл."
+
+msgid "This is not a file the Registry Editor made (line %1)."
+msgstr "Це не файл, створений Редактором реєстру (рядок %1)."
+
+msgid "Imported one value."
+msgid_plural "Imported %1 values."
+msgstr[0] "Імпортовано %1 значення."
+msgstr[1] "Імпортовано %1 значення."
+msgstr[2] "Імпортовано %1 значень."
+
+msgctxt "@item the top of the registry tree"
+msgid "Computer"
+msgstr "Комп’ютер"
+
+msgid "Read only: this file comes with the %1 package, and an edit here would stop updates from changing it."
+msgstr "Лише для читання: цей файл належить до пакунка %1, і редагування тут завадить оновленням змінювати його."
+
+msgid "%1 can't be changed in Registry Editor: a program running as root would load what it names."
+msgstr "%1 не можна змінити в Редакторі реєстру: програма, запущена від root, завантажить те, що вказано в ньому."
+
+msgid "This file comes with a package and is read only here."
+msgstr "Цей файл належить до пакунка і тут доступний лише для читання."
+
+msgid "This file can't be changed in Registry Editor."
+msgstr "Цей файл не можна змінити в Редакторі реєстру."
+
+msgid "%1 could not be changed."
+msgstr "Не вдалося змінити %1."

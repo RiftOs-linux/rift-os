@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic Rift Account -> Matrix role and room sync
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=2min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

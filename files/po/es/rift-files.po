@@ -1,0 +1,3184 @@
+# Spanish for Rift (rift-files).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-files\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@action:inmenu %1 is a folder name"
+msgid "Extract to “%1/”"
+msgstr "Extraer en “%1/”"
+
+msgctxt "@action:inmenu"
+msgid "Options"
+msgstr "Opciones"
+
+msgctxt "@action:inmenu"
+msgid "Compact view"
+msgstr "Vista compacta"
+
+msgctxt "@action:inmenu"
+msgid "Text document"
+msgstr "Documento de texto"
+
+msgctxt "@item the name of a new file, before .txt"
+msgid "New Text Document"
+msgstr "Nuevo documento de texto"
+
+msgctxt "@item the name of a new archive, before .zip"
+msgid "New Compressed (zipped) Folder"
+msgstr "Nueva carpeta comprimida (en zip)"
+
+msgctxt "@action:inmenu"
+msgid "Shortcut"
+msgstr "Acceso directo"
+
+msgctxt "@title:window"
+msgid "Choose what the shortcut opens"
+msgstr "Elige qué abre el acceso directo"
+
+msgctxt "@item %1 is the name of what a shortcut opens"
+msgid "%1 - Shortcut"
+msgstr "%1 - Acceso directo"
+
+msgctxt "@action"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@action"
+msgid "Edit the address"
+msgstr "Editar la dirección"
+
+msgctxt "@action:inmenu"
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+msgid "Files is running as the administrator. Be careful with what you change."
+msgstr "Archivos se está ejecutando como administrador. Ten cuidado con lo que cambias."
+
+msgctxt "@info:status"
+msgid "Web pages open in your browser."
+msgstr "Las páginas web se abren en el navegador."
+
+msgctxt "@info:status"
+msgid "Files can't show this location, so it opened in its own app."
+msgstr "Archivos no puede mostrar esta ubicación, así que se abrió en su propia aplicación."
+
+msgctxt "@label column"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@label column"
+msgid "Date created"
+msgstr "Fecha de creación"
+
+msgctxt "@label column"
+msgid "Date accessed"
+msgstr "Fecha de acceso"
+
+msgctxt "@label column"
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Files, based on Dolphin"
+msgstr "Archivos, basado en Dolphin"
+
+msgctxt "@info accessible name of the handle that resizes the search box"
+msgid "Resize the search box"
+msgstr "Cambiar el tamaño del cuadro de búsqueda"
+
+msgctxt "@action:button go to the previous location"
+msgid "Back"
+msgstr "Atrás"
+
+msgctxt "@action:button go to the next location"
+msgid "Forward"
+msgstr "Adelante"
+
+msgctxt "@action:button go to the folder that holds this one"
+msgid "Up"
+msgstr "Subir"
+
+msgctxt "@action:button load the folder again"
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgctxt "@action edit the address as text"
+msgid "Edit address"
+msgstr "Editar dirección"
+
+msgctxt "@action:button opens the list of folders in a part of the address"
+msgid "Show folders"
+msgstr "Mostrar carpetas"
+
+msgctxt "@info in the folder list of the address"
+msgid "This folder can't be opened."
+msgstr "Esta carpeta no se puede abrir."
+
+msgctxt "@info in the folder list of the address"
+msgid "No folders"
+msgstr "No hay carpetas"
+
+msgctxt "@info accessible name of the address box"
+msgid "Address"
+msgstr "Dirección"
+
+msgctxt "@action:button the hidden first parts of a long address"
+msgid "Earlier folders"
+msgstr "Carpetas anteriores"
+
+msgctxt "@info"
+msgid "Files can't open this archive. It may have been moved, or you don't have permission to open it."
+msgstr "Archivos no puede abrir este archivo comprimido. Puede que se haya movido o que no tengas permiso para abrirlo."
+
+msgctxt "@info"
+msgid "Files can't open this file. It isn't a compressed folder, or it uses a format Files can't read."
+msgstr "Archivos no puede abrir este archivo. No es una carpeta comprimida o usa un formato que Archivos no puede leer."
+
+msgctxt "@info"
+msgid "This compressed folder is damaged or incomplete."
+msgstr "Esta carpeta comprimida está dañada o incompleta."
+
+msgctxt "@info"
+msgid "This archive is protected. Enter the password."
+msgstr "Este archivo comprimido está protegido. Escribe la contraseña."
+
+msgctxt "@info"
+msgid "The password is incorrect. Try again."
+msgstr "La contraseña no es correcta. Inténtalo de nuevo."
+
+msgctxt "@info"
+msgid "This archive can't be extracted safely. It tries to put files outside the destination folder."
+msgstr "Este archivo comprimido no se puede extraer de forma segura. Intenta colocar archivos fuera de la carpeta de destino."
+
+msgctxt "@info"
+msgid "This archive expands to much more than its size. Extracting it could fill your drive."
+msgstr "Este archivo comprimido ocupa mucho más al extraerlo que su tamaño. Extraerlo podría llenar la unidad."
+
+msgctxt "@info"
+msgid "The operation was canceled."
+msgstr "La operación se canceló."
+
+msgctxt "@info"
+msgid "Files can't write here. The drive may be full, or you don't have permission."
+msgstr "Archivos no puede escribir aquí. Puede que la unidad esté llena o que no tengas permiso."
+
+msgctxt "@info"
+msgid "This item isn't in the archive any more."
+msgstr "Este elemento ya no está en el archivo comprimido."
+
+msgctxt "@info"
+msgid "Files can't do this with this kind of archive."
+msgstr "Archivos no puede hacer esto con este tipo de archivo comprimido."
+
+msgctxt "@info"
+msgid "A part of this archive is missing. Put all its parts in the same folder and try again."
+msgstr "Falta una parte de este archivo comprimido. Pon todas sus partes en la misma carpeta e inténtalo de nuevo."
+
+msgctxt "@info"
+msgid "Files can't add to this archive."
+msgstr "Archivos no puede agregar elementos a este archivo comprimido."
+
+msgctxt "@info %1 is a format name: RAR, 7z, ISO"
+msgid "Files can't add to %1 archives."
+msgstr "Archivos no puede agregar elementos a archivos %1."
+
+msgctxt "@title job"
+msgid "Extracting"
+msgstr "Extrayendo"
+
+msgctxt "The source of a job"
+msgid "From"
+msgstr "De"
+
+msgctxt "The destination of a job"
+msgid "To"
+msgstr "A"
+
+msgctxt "@title job"
+msgid "Compressing"
+msgstr "Comprimiendo"
+
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elemento"
+msgstr[1] "%1 elementos"
+
+msgctxt "@item folder an archive without extension goes into"
+msgid "%1 (extracted)"
+msgstr "%1 (extraído)"
+
+msgctxt "@info"
+msgid "Enter a folder to extract the files to."
+msgstr "Escribe una carpeta donde extraer los archivos."
+
+msgctxt "@info"
+msgid "This folder can't be used. Choose another one."
+msgstr "Esta carpeta no se puede usar. Elige otra."
+
+msgctxt "@info"
+msgid "There's already a file with this name. Choose another folder."
+msgstr "Ya hay un archivo con este nombre. Elige otra carpeta."
+
+msgctxt "@info"
+msgid "You don't have permission to extract to this folder."
+msgstr "No tienes permiso para extraer en esta carpeta."
+
+msgctxt "@item no compression"
+msgid "None"
+msgstr "Ninguna"
+
+msgctxt "@item dictionary size picked by the level"
+msgid "Automatic (%1)"
+msgstr "Automático (%1)"
+
+msgctxt "@item picked by the level"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "@item solid block size"
+msgid "Not solid"
+msgstr "No sólido"
+
+msgctxt "@item solid block size"
+msgid "One block"
+msgstr "Un bloque"
+
+msgctxt "@item one per processor"
+msgid "Automatic (%1)"
+msgstr "Automático (%1)"
+
+msgctxt "@info %2 is a size"
+msgid "%2 in %1 file"
+msgid_plural "%2 in %1 files"
+msgstr[0] "%2 en %1 archivo"
+msgstr[1] "%2 en %1 archivos"
+
+msgctxt "@info %1 is what is compressed, %2 and %3 sizes"
+msgid "%1 · about %2 of memory to compress, %3 to open"
+msgstr "%1 · unos %2 de memoria para comprimir, %3 para abrir"
+
+msgctxt "@info"
+msgid "Enter a name for the archive."
+msgstr "Escribe un nombre para el archivo comprimido."
+
+msgctxt "@info"
+msgid "This name can't be used. Choose another one."
+msgstr "Este nombre no se puede usar. Elige otro."
+
+msgctxt "@info"
+msgid "This folder doesn't exist."
+msgstr "Esta carpeta no existe."
+
+msgctxt "@info"
+msgid "You don't have permission to save in this folder."
+msgstr "No tienes permiso para guardar en esta carpeta."
+
+msgctxt "@info"
+msgid "There's already a file with this name."
+msgstr "Ya hay un archivo con este nombre."
+
+msgctxt "@info"
+msgid "The passwords don't match."
+msgstr "Las contraseñas no coinciden."
+
+msgctxt "@info"
+msgid "Enter a part size like 250 MB."
+msgstr "Escribe un tamaño de parte, como 250 MB."
+
+msgctxt "@info"
+msgid "An archive split into parts can't be updated. Create a new one."
+msgstr "Un archivo comprimido dividido en partes no se puede actualizar. Crea uno nuevo."
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "Aceptar"
+
+msgctxt "@title:window"
+msgid "Select a folder"
+msgstr "Seleccionar una carpeta"
+
+msgctxt "@title:window"
+msgid "Can't extract the files"
+msgstr "No se pueden extraer los archivos"
+
+msgctxt "@title:window"
+msgid "Can't create the archive"
+msgstr "No se puede crear el archivo comprimido"
+
+msgctxt "@title:window"
+msgid "Extract compressed (zipped) folders"
+msgstr "Extraer carpetas comprimidas (en zip)"
+
+msgctxt "@action:button"
+msgid "Extract"
+msgstr "Extraer"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "@title:window"
+msgid "Add to archive"
+msgstr "Agregar al archivo comprimido"
+
+msgctxt "@action:button"
+msgid "Create"
+msgstr "Crear"
+
+msgctxt "@title:window"
+msgid "Enter password"
+msgstr "Escribir contraseña"
+
+msgctxt "@title:window"
+msgid "Extract anyway?"
+msgstr "¿Extraer de todos modos?"
+
+msgctxt "@action:button"
+msgid "Extract anyway"
+msgstr "Extraer de todos modos"
+
+msgctxt "@info accessible name of the command bar"
+msgid "Commands"
+msgstr "Comandos"
+
+msgctxt "@action:button make a new folder or file"
+msgid "New"
+msgstr "Nuevo"
+
+msgctxt "@action:button"
+msgid "Cut"
+msgstr "Cortar"
+
+msgctxt "@action:button"
+msgid "Copy"
+msgstr "Copiar"
+
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Pegar"
+
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgctxt "@action:button"
+msgid "Share"
+msgstr "Compartir"
+
+msgctxt "@action:button send to the Recycle Bin"
+msgid "Delete"
+msgstr "Eliminar"
+
+msgctxt "@action:button sort the items"
+msgid "Sort"
+msgstr "Ordenar"
+
+msgctxt "@action:button how the items are shown"
+msgid "View"
+msgstr "Ver"
+
+msgctxt "@action:button more commands"
+msgid "See more"
+msgstr "Ver más"
+
+msgctxt "@action:button show or hide the details pane"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Deshacer"
+
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Rehacer"
+
+msgctxt "@action:inmenu add the folder to the navigation pane"
+msgid "Pin to Quick access"
+msgstr "Anclar a Acceso rápido"
+
+msgctxt "@action:inmenu"
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgctxt "@action:inmenu"
+msgid "Select none"
+msgstr "No seleccionar nada"
+
+msgctxt "@action:inmenu"
+msgid "Invert selection"
+msgstr "Invertir selección"
+
+msgctxt "@action:inmenu"
+msgid "Properties"
+msgstr "Propiedades"
+
+msgctxt "@action:inmenu folder options"
+msgid "Options"
+msgstr "Opciones"
+
+msgctxt "@action:inmenu"
+msgid "Open in Terminal"
+msgstr "Abrir en Terminal"
+
+msgctxt "@action:inmenu sort by"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@action:inmenu sort by"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@action:inmenu sort by"
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "@action:inmenu sort by"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "@action:inmenu other ways to sort"
+msgid "More"
+msgstr "Más"
+
+msgctxt "@action:inmenu sort order"
+msgid "Ascending"
+msgstr "Ascendente"
+
+msgctxt "@action:inmenu sort order"
+msgid "Descending"
+msgstr "Descendente"
+
+msgctxt "@action:inmenu"
+msgid "Group by"
+msgstr "Agrupar por"
+
+msgctxt "@action:inmenu no groups"
+msgid "(None)"
+msgstr "(Ninguno)"
+
+msgctxt "@action:inmenu view mode"
+msgid "Extra large icons"
+msgstr "Iconos muy grandes"
+
+msgctxt "@action:inmenu view mode"
+msgid "Large icons"
+msgstr "Iconos grandes"
+
+msgctxt "@action:inmenu view mode"
+msgid "Medium icons"
+msgstr "Iconos medianos"
+
+msgctxt "@action:inmenu view mode"
+msgid "Small icons"
+msgstr "Iconos pequeños"
+
+msgctxt "@action:inmenu view mode"
+msgid "List"
+msgstr "Lista"
+
+msgctxt "@action:inmenu view mode"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "@action:inmenu view mode"
+msgid "Tiles"
+msgstr "Mosaicos"
+
+msgctxt "@action:inmenu view mode"
+msgid "Content"
+msgstr "Contenido"
+
+msgctxt "@action:inmenu view mode"
+msgid "Icons"
+msgstr "Iconos"
+
+msgctxt "@action:inmenu less space between items"
+msgid "Compact view"
+msgstr "Vista compacta"
+
+msgctxt "@action:inmenu show or hide parts of the window"
+msgid "Show"
+msgstr "Mostrar"
+
+msgctxt "@action:inmenu"
+msgid "Navigation pane"
+msgstr "Panel de navegación"
+
+msgctxt "@action:inmenu"
+msgid "Details pane"
+msgstr "Panel de detalles"
+
+msgctxt "@action:inmenu"
+msgid "Preview pane"
+msgstr "Panel de vista previa"
+
+msgctxt "@action:inmenu"
+msgid "Item check boxes"
+msgstr "Casillas de elementos"
+
+msgctxt "@action:inmenu"
+msgid "File name extensions"
+msgstr "Extensiones de nombre de archivo"
+
+msgctxt "@action:inmenu"
+msgid "Hidden items"
+msgstr "Elementos ocultos"
+
+msgctxt "@action:inmenu a new shortcut to a file"
+msgid "Shortcut"
+msgstr "Acceso directo"
+
+msgctxt "@action:inmenu a new folder"
+msgid "Folder"
+msgstr "Carpeta"
+
+msgctxt "@action:inmenu a new empty text file"
+msgid "Text document"
+msgstr "Documento de texto"
+
+msgctxt "@action:inmenu"
+msgid "Compressed (zipped) folder"
+msgstr "Carpeta comprimida (en zip)"
+
+msgctxt "@action:button"
+msgid "Empty Recycle Bin"
+msgstr "Vaciar Papelera de reciclaje"
+
+msgctxt "@action:button"
+msgid "Restore all items"
+msgstr "Restaurar todos los elementos"
+
+msgctxt "@action:button"
+msgid "Restore the selected items"
+msgstr "Restaurar los elementos seleccionados"
+
+msgctxt "@action:button"
+msgid "Map network drive"
+msgstr "Conectar unidad de red"
+
+msgctxt "@action:button open the Settings app"
+msgid "Open Settings"
+msgstr "Abrir Configuración"
+
+msgctxt "@action:button use the selected picture as the desktop background"
+msgid "Set as background"
+msgstr "Establecer como fondo"
+
+msgctxt "@action:button"
+msgid "Rotate left"
+msgstr "Girar a la izquierda"
+
+msgctxt "@action:button"
+msgid "Rotate right"
+msgstr "Girar a la derecha"
+
+msgctxt "@action:button eject a drive or disc"
+msgid "Eject"
+msgstr "Expulsar"
+
+msgctxt "@action:button erase a drive and prepare it"
+msgid "Format"
+msgstr "Formatear"
+
+msgctxt "@title:window"
+msgid "File access"
+msgstr "Acceso a archivos"
+
+msgctxt "@title:window"
+msgid "Folder access"
+msgstr "Acceso a carpetas"
+
+msgctxt "@info"
+msgid "You don't currently have permission to access this folder.\n\nSelect Continue to get access."
+msgstr "Actualmente no tienes permiso para acceder a esta carpeta.\n\nSelecciona Continuar para obtener acceso."
+
+msgctxt "@info"
+msgid "You don't currently have permission to access this file.\n\nSelect Continue to get access."
+msgstr "Actualmente no tienes permiso para acceder a este archivo.\n\nSelecciona Continuar para obtener acceso."
+
+msgctxt "@action:button"
+msgid "Continue"
+msgstr "Continuar"
+
+msgctxt "@action:button"
+msgid "Skip"
+msgstr "Omitir"
+
+msgctxt "@title:window"
+msgid "File Access Denied"
+msgstr "Acceso denegado al archivo"
+
+msgctxt "@title:window"
+msgid "Folder Access Denied"
+msgstr "Acceso denegado a la carpeta"
+
+msgctxt "@title:window"
+msgid "Destination Folder Access Denied"
+msgstr "Acceso denegado a la carpeta de destino"
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to copy to this folder."
+msgstr "Necesitas permiso de administrador para copiar en esta carpeta."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to move to this folder."
+msgstr "Necesitas permiso de administrador para mover a esta carpeta."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create a link in this folder."
+msgstr "Necesitas permiso de administrador para crear un vínculo en esta carpeta."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create this folder."
+msgstr "Necesitas permiso de administrador para crear esta carpeta."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete these items."
+msgstr "Necesitas permiso de administrador para eliminar estos elementos."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this folder."
+msgstr "Necesitas permiso de administrador para eliminar esta carpeta."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this file."
+msgstr "Necesitas permiso de administrador para eliminar este archivo."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this folder."
+msgstr "Necesitas permiso de administrador para cambiar el nombre de esta carpeta."
+
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this file."
+msgstr "Necesitas permiso de administrador para cambiar el nombre de este archivo."
+
+msgctxt "@title:window"
+msgid "Delete file"
+msgstr "Eliminar archivo"
+
+msgctxt "@title:window"
+msgid "Delete folder"
+msgstr "Eliminar carpeta"
+
+msgctxt "@title:window"
+msgid "Delete multiple items"
+msgstr "Eliminar varios elementos"
+
+msgctxt "@action:button"
+msgid "Yes"
+msgstr "Sí"
+
+msgctxt "@info"
+msgid "Are you sure you want to move this folder to the Recycle Bin?"
+msgstr "¿Seguro que quieres mover esta carpeta a la Papelera de reciclaje?"
+
+msgctxt "@info"
+msgid "Are you sure you want to move this file to the Recycle Bin?"
+msgstr "¿Seguro que quieres mover este archivo a la Papelera de reciclaje?"
+
+msgctxt "@info"
+msgid "Are you sure you want to move this item to the Recycle Bin?"
+msgid_plural "Are you sure you want to move these %1 items to the Recycle Bin?"
+msgstr[0] "¿Seguro que quieres mover este elemento a la Papelera de reciclaje?"
+msgstr[1] "¿Seguro que quieres mover estos %1 elementos a la Papelera de reciclaje?"
+
+msgctxt "@info"
+msgid "This item is too big for the Recycle Bin. Do you want to permanently delete it?"
+msgid_plural "These %1 items are too big for the Recycle Bin. Do you want to permanently delete them?"
+msgstr[0] "Este elemento es demasiado grande para la Papelera de reciclaje. ¿Quieres eliminarlo permanentemente?"
+msgstr[1] "Estos %1 elementos son demasiado grandes para la Papelera de reciclaje. ¿Quieres eliminarlos permanentemente?"
+
+msgctxt "@info"
+msgid "This item can't be moved to the Recycle Bin. Do you want to permanently delete it?"
+msgid_plural "These %1 items can't be moved to the Recycle Bin. Do you want to permanently delete them?"
+msgstr[0] "Este elemento no se puede mover a la Papelera de reciclaje. ¿Quieres eliminarlo permanentemente?"
+msgstr[1] "Estos %1 elementos no se pueden mover a la Papelera de reciclaje. ¿Quieres eliminarlos permanentemente?"
+
+msgctxt "@title:window"
+msgid "Empty Recycle Bin"
+msgstr "Vaciar Papelera de reciclaje"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this item?"
+msgid_plural "Are you sure you want to permanently delete these %1 items?"
+msgstr[0] "¿Seguro que quieres eliminar este elemento permanentemente?"
+msgstr[1] "¿Seguro que quieres eliminar estos %1 elementos permanentemente?"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete everything in the Recycle Bin?"
+msgstr "¿Seguro que quieres eliminar permanentemente todo lo que hay en la Papelera de reciclaje?"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this folder?"
+msgstr "¿Seguro que quieres eliminar esta carpeta permanentemente?"
+
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this file?"
+msgstr "¿Seguro que quieres eliminar este archivo permanentemente?"
+
+msgctxt "@title:window"
+msgid "Merge folders"
+msgstr "Combinar carpetas"
+
+msgctxt "@title:window"
+msgid "Replace or skip files"
+msgstr "Reemplazar u omitir archivos"
+
+msgctxt "@label item type"
+msgid "File folder"
+msgstr "Carpeta de archivos"
+
+msgctxt "@action:button"
+msgid "No"
+msgstr "No"
+
+msgctxt "@title:window"
+msgid "Something went wrong"
+msgstr "Algo salió mal"
+
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Reintentar"
+
+msgctxt "@title:window"
+msgid "Files"
+msgstr "Archivos"
+
+msgctxt "@info"
+msgid "Copying %1 item from %2 to %3"
+msgid_plural "Copying %1 items from %2 to %3"
+msgstr[0] "Copiando %1 elemento de %2 a %3"
+msgstr[1] "Copiando %1 elementos de %2 a %3"
+
+msgctxt "@info"
+msgid "Copying %1 item to %2"
+msgid_plural "Copying %1 items to %2"
+msgstr[0] "Copiando %1 elemento a %2"
+msgstr[1] "Copiando %1 elementos a %2"
+
+msgctxt "@info"
+msgid "Copying %1 item"
+msgid_plural "Copying %1 items"
+msgstr[0] "Copiando %1 elemento"
+msgstr[1] "Copiando %1 elementos"
+
+msgctxt "@info"
+msgid "Moving %1 item from %2 to %3"
+msgid_plural "Moving %1 items from %2 to %3"
+msgstr[0] "Moviendo %1 elemento de %2 a %3"
+msgstr[1] "Moviendo %1 elementos de %2 a %3"
+
+msgctxt "@info"
+msgid "Moving %1 item to %2"
+msgid_plural "Moving %1 items to %2"
+msgstr[0] "Moviendo %1 elemento a %2"
+msgstr[1] "Moviendo %1 elementos a %2"
+
+msgctxt "@info"
+msgid "Moving %1 item"
+msgid_plural "Moving %1 items"
+msgstr[0] "Moviendo %1 elemento"
+msgstr[1] "Moviendo %1 elementos"
+
+msgctxt "@info"
+msgid "Creating %1 shortcut in %2"
+msgid_plural "Creating %1 shortcuts in %2"
+msgstr[0] "Creando %1 acceso directo en %2"
+msgstr[1] "Creando %1 accesos directos en %2"
+
+msgctxt "@info"
+msgid "Creating %1 shortcut"
+msgid_plural "Creating %1 shortcuts"
+msgstr[0] "Creando %1 acceso directo"
+msgstr[1] "Creando %1 accesos directos"
+
+msgctxt "@info"
+msgid "Deleting %1 item from %2"
+msgid_plural "Deleting %1 items from %2"
+msgstr[0] "Eliminando %1 elemento de %2"
+msgstr[1] "Eliminando %1 elementos de %2"
+
+msgctxt "@info"
+msgid "Deleting %1 item"
+msgid_plural "Deleting %1 items"
+msgstr[0] "Eliminando %1 elemento"
+msgstr[1] "Eliminando %1 elementos"
+
+msgctxt "@info"
+msgid "Permanently deleting %1 item from %2"
+msgid_plural "Permanently deleting %1 items from %2"
+msgstr[0] "Eliminando permanentemente %1 elemento de %2"
+msgstr[1] "Eliminando permanentemente %1 elementos de %2"
+
+msgctxt "@info"
+msgid "Permanently deleting %1 item"
+msgid_plural "Permanently deleting %1 items"
+msgstr[0] "Eliminando permanentemente %1 elemento"
+msgstr[1] "Eliminando permanentemente %1 elementos"
+
+msgctxt "@info"
+msgid "Working on your files"
+msgstr "Trabajando en tus archivos"
+
+msgctxt "@label the trash"
+msgid "Recycle Bin"
+msgstr "Papelera de reciclaje"
+
+msgctxt "@label the home folder"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@label the whole computer"
+msgid "This PC"
+msgstr "Este equipo"
+
+msgctxt "@info items left, then their size"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info progress"
+msgid "Paused - %1% complete"
+msgstr "En pausa - %1 % completado"
+
+msgctxt "@info progress, the copy is over and the drive is still being written"
+msgid "Finishing writing - %1% complete"
+msgstr "Terminando de escribir - %1 % completado"
+
+msgctxt "@info progress"
+msgid "%1% complete"
+msgstr "%1 % completado"
+
+msgctxt "@info"
+msgid "Speed: %1"
+msgstr "Velocidad: %1"
+
+msgctxt "@title:window progress of file operations"
+msgid "%1% complete"
+msgstr "%1 % completado"
+
+msgctxt "@info speed of a copy, %1 is like 112 MB"
+msgid "%1/s"
+msgstr "%1/s"
+
+msgctxt "@info time left"
+msgid "Calculating…"
+msgstr "Calculando…"
+
+msgctxt "@info time left"
+msgid "A few seconds"
+msgstr "Unos segundos"
+
+msgctxt "@info time left"
+msgid "About %1 second"
+msgid_plural "About %1 seconds"
+msgstr[0] "Aproximadamente %1 segundo"
+msgstr[1] "Aproximadamente %1 segundos"
+
+msgctxt "@info time left"
+msgid "About %1 minute"
+msgid_plural "About %1 minutes"
+msgstr[0] "Aproximadamente %1 minuto"
+msgstr[1] "Aproximadamente %1 minutos"
+
+msgctxt "@info time left"
+msgid "About %1 hour"
+msgid_plural "About %1 hours"
+msgstr[0] "Aproximadamente %1 hora"
+msgstr[1] "Aproximadamente %1 horas"
+
+msgctxt "@info"
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 hora"
+msgstr[1] "%1 horas"
+
+msgctxt "@info"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 minuto"
+msgstr[1] "%1 minutos"
+
+msgctxt "@info time left, %1 hours and %2 minutes"
+msgid "About %1 and %2"
+msgstr "Aproximadamente %1 y %2"
+
+msgctxt "@info %1 is a file name"
+msgid "Deleted %1"
+msgstr "Se eliminó %1"
+
+msgctxt "@info"
+msgid "Deleted %1 item"
+msgid_plural "Deleted %1 items"
+msgstr[0] "Se eliminó %1 elemento"
+msgstr[1] "Se eliminaron %1 elementos"
+
+msgctxt "@action:button"
+msgid "Undo"
+msgstr "Deshacer"
+
+msgctxt "@title:window"
+msgid "Protected archive"
+msgstr "Archivo comprimido protegido"
+
+msgctxt "@label the archive a password is asked for"
+msgid "Archive:"
+msgstr "Archivo comprimido:"
+
+msgctxt "@info"
+msgid "Files can't change a protected archive."
+msgstr "Archivos no puede cambiar un archivo comprimido protegido."
+
+msgctxt "@label the page with the drives and folders of the computer"
+msgid "This PC"
+msgstr "Este equipo"
+
+msgctxt "@label Files' start page"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@label the page with all pictures"
+msgid "Gallery"
+msgstr "Galería"
+
+msgctxt "@label computers and shared folders on the network"
+msgid "Network"
+msgstr "Red"
+
+msgctxt "@label recently used files"
+msgid "Recent"
+msgstr "Recientes"
+
+msgctxt "@label a drive with no name"
+msgid "Local Disk"
+msgstr "Disco local"
+
+msgctxt "@label a USB stick or disk with no name"
+msgid "USB Drive"
+msgstr "Unidad USB"
+
+msgctxt "@label known folder"
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgctxt "@label known folder"
+msgid "Documents"
+msgstr "Documentos"
+
+msgctxt "@label known folder"
+msgid "Downloads"
+msgstr "Descargas"
+
+msgctxt "@label known folder"
+msgid "Music"
+msgstr "Música"
+
+msgctxt "@label known folder"
+msgid "Pictures"
+msgstr "Imágenes"
+
+msgctxt "@label known folder"
+msgid "Videos"
+msgstr "Vídeos"
+
+msgctxt "@label the drive Rift is installed on"
+msgid "Rift"
+msgstr "Rift"
+
+msgctxt "@label phones and cameras plugged into the computer"
+msgid "Phones and cameras"
+msgstr "Teléfonos y cámaras"
+
+msgctxt "@label the results of a search"
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+msgctxt "@label %1 is the folder searched"
+msgid "Search results in %1"
+msgstr "Resultados de la búsqueda en %1"
+
+msgctxt "@action:inmenu"
+msgid "Cut"
+msgstr "Cortar"
+
+msgctxt "@action:inmenu"
+msgid "Copy"
+msgstr "Copiar"
+
+msgctxt "@action:inmenu"
+msgid "Paste"
+msgstr "Pegar"
+
+msgctxt "@action:inmenu"
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgctxt "@action:inmenu"
+msgid "Share"
+msgstr "Compartir"
+
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Eliminar"
+
+msgctxt "@action:inmenu"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@action:inmenu"
+msgid "Open with"
+msgstr "Abrir con"
+
+msgctxt "@action:inmenu"
+msgid "Open in new tab"
+msgstr "Abrir en una pestaña nueva"
+
+msgctxt "@action:inmenu"
+msgid "Open in new window"
+msgstr "Abrir en una ventana nueva"
+
+msgctxt "@action:inmenu"
+msgid "Open file location"
+msgstr "Abrir ubicación del archivo"
+
+msgctxt "@action:inmenu"
+msgid "Pin to Quick access"
+msgstr "Anclar a Acceso rápido"
+
+msgctxt "@action:inmenu"
+msgid "Map network drive…"
+msgstr "Conectar unidad de red…"
+
+msgctxt "@action:inmenu remove a network drive"
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgctxt "@action:inmenu"
+msgid "Add to Favorites"
+msgstr "Agregar a Favoritos"
+
+msgctxt "@action:inmenu"
+msgid "Compress to"
+msgstr "Comprimir en"
+
+msgctxt "@action:inmenu compress to"
+msgid "ZIP file"
+msgstr "Archivo ZIP"
+
+msgctxt "@action:inmenu compress to"
+msgid "7z file"
+msgstr "Archivo 7z"
+
+msgctxt "@action:inmenu compress to"
+msgid "tar.zst file"
+msgstr "Archivo tar.zst"
+
+msgctxt "@action:inmenu compress to"
+msgid "Additional options…"
+msgstr "Opciones adicionales…"
+
+msgctxt "@action:inmenu"
+msgid "Extract all…"
+msgstr "Extraer todo…"
+
+msgctxt "@action:inmenu"
+msgid "Extract here"
+msgstr "Extraer aquí"
+
+msgctxt "@action:inmenu"
+msgid "Extract to a new folder"
+msgstr "Extraer en una carpeta nueva"
+
+msgctxt "@action:inmenu"
+msgid "Set as desktop background"
+msgstr "Establecer como fondo de escritorio"
+
+msgctxt "@action:inmenu"
+msgid "Rotate right"
+msgstr "Girar a la derecha"
+
+msgctxt "@action:inmenu"
+msgid "Rotate left"
+msgstr "Girar a la izquierda"
+
+msgctxt "@action:inmenu"
+msgid "Copy as path"
+msgstr "Copiar como ruta de acceso"
+
+msgctxt "@action:inmenu"
+msgid "Create shortcut"
+msgstr "Crear acceso directo"
+
+msgctxt "@action:inmenu eject a drive or disc"
+msgid "Eject"
+msgstr "Expulsar"
+
+msgctxt "@action:inmenu erase a drive and prepare it"
+msgid "Format…"
+msgstr "Formatear…"
+
+msgctxt "@action:inmenu put back from the Recycle Bin"
+msgid "Restore"
+msgstr "Restaurar"
+
+msgctxt "@action:inmenu"
+msgid "Empty Recycle Bin"
+msgstr "Vaciar Papelera de reciclaje"
+
+msgctxt "@action:inmenu"
+msgid "View"
+msgstr "Ver"
+
+msgctxt "@action:inmenu"
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgctxt "@action:inmenu create a new item"
+msgid "New"
+msgstr "Nuevo"
+
+msgctxt "@action:inmenu"
+msgid "Show more options"
+msgstr "Mostrar más opciones"
+
+msgctxt "@action:inmenu open with"
+msgid "Choose another app"
+msgstr "Elegir otra aplicación"
+
+msgctxt "@action:inmenu"
+msgid "Open as administrator"
+msgstr "Abrir como administrador"
+
+msgctxt "@action:inmenu"
+msgid "Unpin from Quick access"
+msgstr "Desanclar de Acceso rápido"
+
+msgctxt "@action:inmenu"
+msgid "Remove from Favorites"
+msgstr "Quitar de Favoritos"
+
+msgctxt "@action:inmenu group by"
+msgid "(None)"
+msgstr "(Ninguno)"
+
+msgctxt "@action:inmenu group by"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@action:inmenu group by"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@action:inmenu group by"
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "@action:inmenu group by"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "@item the name of a new shortcut, %1 is the item's name"
+msgid "%1 - Shortcut"
+msgstr "%1 - Acceso directo"
+
+msgctxt "@item navigation pane"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@item navigation pane"
+msgid "Gallery"
+msgstr "Galería"
+
+msgctxt "@item navigation pane"
+msgid "This PC"
+msgstr "Este equipo"
+
+msgctxt "@item navigation pane"
+msgid "Network"
+msgstr "Red"
+
+msgctxt "@item navigation pane"
+msgid "Recycle Bin"
+msgstr "Papelera de reciclaje"
+
+msgctxt "@info:accessible"
+msgid "Navigation pane"
+msgstr "Panel de navegación"
+
+msgctxt "@action:inmenu"
+msgid "Eject"
+msgstr "Expulsar"
+
+msgctxt "@item the system drive"
+msgid "Rift"
+msgstr "Rift"
+
+msgctxt "@item a removable drive with no name"
+msgid "USB Drive"
+msgstr "Unidad USB"
+
+msgctxt "@info"
+msgid "Type the folder as \\\\server\\share."
+msgstr "Escribe la carpeta como \\\\servidor\\recurso."
+
+msgctxt "@info"
+msgid "Pick a folder inside your home folder."
+msgstr "Elige una carpeta dentro de tu carpeta personal."
+
+msgctxt "@info"
+msgid "%1 already has files in it. Pick an empty folder."
+msgstr "%1 ya tiene archivos. Elige una carpeta vacía."
+
+msgctxt "@info"
+msgid "%1 needs a user name and password."
+msgstr "%1 necesita un nombre de usuario y una contraseña."
+
+msgctxt "@title:window"
+msgid "Map network drive"
+msgstr "Conectar unidad de red"
+
+msgctxt "@action:button connect the network drive"
+msgid "Finish"
+msgstr "Finalizar"
+
+msgctxt "@action:button busy connecting"
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgctxt "@title:window"
+msgid "Choose where the drive goes"
+msgstr "Elige dónde va la unidad"
+
+msgctxt "@info"
+msgid "The user name or password for %1 is not right."
+msgstr "El nombre de usuario o la contraseña de %1 no son correctos."
+
+msgctxt "@info"
+msgid "%1 has no shared folder with that name."
+msgstr "%1 no tiene ninguna carpeta compartida con ese nombre."
+
+msgctxt "@info"
+msgid "Can't reach %1. Check the name and that the computer is on."
+msgstr "No se puede acceder a %1. Comprueba el nombre y que el equipo esté encendido."
+
+msgctxt "@info"
+msgid "The drive needs an empty folder of yours, in your home folder."
+msgstr "La unidad necesita una carpeta vacía tuya, en tu carpeta personal."
+
+msgctxt "@info"
+msgid "You aren't allowed to connect network drives."
+msgstr "No tienes permiso para conectar unidades de red."
+
+msgctxt "@info"
+msgid "Couldn't connect to %1."
+msgstr "No se pudo conectar a %1."
+
+msgctxt "@info"
+msgid "Couldn't disconnect %1. Close the files that are open on it, then try again."
+msgstr "No se pudo desconectar %1. Cierra los archivos abiertos en ella e inténtalo de nuevo."
+
+msgctxt "@title notification"
+msgid "Couldn't reconnect all network drives"
+msgstr "No se pudieron volver a conectar todas las unidades de red"
+
+msgctxt "@info notification"
+msgid "%2 isn't connected. Open Files to connect it again."
+msgid_plural "%2 aren't connected. Open Files to connect them again."
+msgstr[0] "%2 no está conectada. Abre Archivos para volver a conectarla."
+msgstr[1] "%2 no están conectadas. Abre Archivos para volver a conectarlas."
+
+msgctxt "@title:window"
+msgid "Select an app to open this .%1 file"
+msgstr "Selecciona una aplicación para abrir este archivo .%1"
+
+msgctxt "@title:window"
+msgid "Select an app to open this file"
+msgstr "Selecciona una aplicación para abrir este archivo"
+
+msgctxt "@action:button"
+msgid "Always"
+msgstr "Siempre"
+
+msgctxt "@action:button"
+msgid "Just once"
+msgstr "Solo una vez"
+
+msgctxt "@title:window"
+msgid "Look for an app on this PC"
+msgstr "Buscar una aplicación en este PC"
+
+msgctxt "@title:window"
+msgid "Folder options"
+msgstr "Opciones de carpeta"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Aplicar"
+
+msgctxt "@title the Home page of Files"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@title the Gallery page of Files"
+msgid "Gallery"
+msgstr "Galería"
+
+msgctxt "@title the This PC page of Files"
+msgid "This PC"
+msgstr "Este equipo"
+
+msgctxt "@title:window"
+msgid "Add a folder to Gallery"
+msgstr "Agregar una carpeta a Galería"
+
+msgctxt "@info drive space under its name"
+msgid "%1 free of %2"
+msgstr "%1 disponibles de %2"
+
+msgctxt "@item a shared folder, then the computer it is on"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info a network drive that is not connected right now"
+msgid "Disconnected"
+msgstr "Desconectada"
+
+msgctxt "@info a network drive that does not answer"
+msgid "Unavailable"
+msgstr "No disponible"
+
+msgctxt "@info a USB drive that is plugged in but not opened yet"
+msgid "Click to open"
+msgstr "Haz clic para abrir"
+
+msgctxt "@title section of This PC"
+msgid "Phones and cameras"
+msgstr "Teléfonos y cámaras"
+
+msgctxt "@title section of This PC"
+msgid "Network locations"
+msgstr "Ubicaciones de red"
+
+msgctxt "@title section of This PC"
+msgid "Computers on the network"
+msgstr "Equipos en la red"
+
+msgctxt "@title section of This PC"
+msgid "Devices and drives"
+msgstr "Dispositivos y unidades"
+
+msgctxt "@info"
+msgid "This drive could not be opened."
+msgstr "No se pudo abrir esta unidad."
+
+msgctxt "@title:window"
+msgid "Confirm Save As"
+msgstr "Confirmar Guardar como"
+
+msgctxt "@info %1 is a file name"
+msgid "%1 already exists. Do you want to replace it?"
+msgstr "%1 ya existe. ¿Quieres reemplazarlo?"
+
+msgctxt "@info"
+msgid "%1 file already exists. Do you want to replace it?"
+msgid_plural "%1 files already exist. Do you want to replace them?"
+msgstr[0] "%1 archivo ya existe. ¿Quieres reemplazarlo?"
+msgstr[1] "%1 archivos ya existen. ¿Quieres reemplazarlos?"
+
+msgctxt "@action:button replace the file"
+msgid "Yes"
+msgstr "Sí"
+
+msgctxt "@action:button keep the file"
+msgid "No"
+msgstr "No"
+
+msgctxt "@title:window"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@title:window"
+msgid "Select folder"
+msgstr "Seleccionar carpeta"
+
+msgctxt "@title:window"
+msgid "Save as"
+msgstr "Guardar como"
+
+msgctxt "@info:placeholder"
+msgid "Search this folder"
+msgstr "Buscar en esta carpeta"
+
+msgctxt "@action:button"
+msgid "New folder"
+msgstr "Nueva carpeta"
+
+msgctxt "@action:button how the files are shown"
+msgid "View"
+msgstr "Ver"
+
+msgctxt "@label:textbox"
+msgid "File name:"
+msgstr "Nombre de archivo:"
+
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr "Carpeta:"
+
+msgctxt "@info"
+msgid "%1 file will be saved in the folder on screen."
+msgid_plural "%1 files will be saved in the folder on screen."
+msgstr[0] "%1 archivo se guardará en la carpeta en pantalla."
+msgstr[1] "%1 archivos se guardarán en la carpeta en pantalla."
+
+msgctxt "@label:listbox"
+msgid "Save as type:"
+msgstr "Tipo:"
+
+msgctxt "@label:listbox"
+msgid "Type of file:"
+msgstr "Tipo de archivo:"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@action:button"
+msgid "Select folder"
+msgstr "Seleccionar carpeta"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Guardar"
+
+msgctxt "@info"
+msgid "Choose a file on this PC."
+msgstr "Elige un archivo de este PC."
+
+msgctxt "@info %1 is a file name"
+msgid "%1\nFile not found. Check the file name and try again."
+msgstr "%1\nNo se encontró el archivo. Comprueba el nombre e inténtalo de nuevo."
+
+msgctxt "@info"
+msgid "Choose one file."
+msgstr "Elige un archivo."
+
+msgctxt "@info"
+msgid "Choose one folder."
+msgstr "Elige una carpeta."
+
+msgctxt "@info"
+msgid "Choose a folder on this PC."
+msgstr "Elige una carpeta de este PC."
+
+msgctxt "@info %1 is a folder name"
+msgid "%1\nFolder not found. Check the name and try again."
+msgstr "%1\nNo se encontró la carpeta. Comprueba el nombre e inténtalo de nuevo."
+
+msgctxt "@info %1 is a folder"
+msgid "%1\nFolder not found. Check the name and try again."
+msgstr "%1\nNo se encontró la carpeta. Comprueba el nombre e inténtalo de nuevo."
+
+msgctxt "@title:window"
+msgid "New folder"
+msgstr "Nueva carpeta"
+
+msgctxt "@item:intext the name a new folder starts with"
+msgid "New folder"
+msgstr "Nueva carpeta"
+
+msgctxt "@title the part of the system that shows Open and Save dialogs"
+msgid "File dialogs"
+msgstr "Cuadros de diálogo de archivos"
+
+msgctxt "@info:shell"
+msgid "Ask which app opens these files, then open them."
+msgstr "Preguntar qué aplicación abre estos archivos y abrirlos."
+
+msgctxt "@info:shell"
+msgid "Files to open."
+msgstr "Archivos que abrir."
+
+msgctxt "@item:inlistbox a file type and its name patterns"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@item size, then the exact count of bytes"
+msgid "%1 (%2 bytes)"
+msgstr "%1 (%2 bytes)"
+
+msgctxt "@item a range of dates"
+msgid "%1 – %2"
+msgstr "%1 – %2"
+
+msgctxt "@label details pane"
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "@label details pane"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "@label details pane"
+msgid "Location"
+msgstr "Ubicación"
+
+msgctxt "@label details pane"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@label details pane"
+msgid "Date created"
+msgstr "Fecha de creación"
+
+msgctxt "@label details pane"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 elemento seleccionado"
+msgstr[1] "%1 elementos seleccionados"
+
+msgctxt "@label details pane, the size of every selected file"
+msgid "Total size"
+msgstr "Tamaño total"
+
+msgctxt "@item width × height in pixels"
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+msgctxt "@label details pane"
+msgid "Dimensions"
+msgstr "Dimensiones"
+
+msgctxt "@title details pane"
+msgid "Properties"
+msgstr "Propiedades"
+
+msgctxt "@info font sample, a sentence with every letter"
+msgid "The quick brown fox jumps over the lazy dog. 1234567890"
+msgstr "El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890"
+
+msgctxt "@info preview pane"
+msgid "Select a file to preview."
+msgstr "Selecciona un archivo para ver la vista previa."
+
+msgctxt "@info preview pane"
+msgid "No preview available."
+msgstr "No hay vista previa disponible."
+
+msgctxt "@info file size"
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 byte"
+msgstr[1] "%1 bytes"
+
+msgctxt "@label owner of a file: the person using the computer"
+msgid "You"
+msgstr "Tú"
+
+msgctxt "@label owner of a file: the system"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@info size of a file, then its exact size"
+msgid "%2 (%3 byte)"
+msgid_plural "%2 (%3 bytes)"
+msgstr[0] "%2 (%3 byte)"
+msgstr[1] "%2 (%3 bytes)"
+
+msgctxt "@info what a folder holds, e.g. 12 files, 3 folders"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 archivo"
+msgstr[1] "%1 archivos"
+
+msgctxt "@info"
+msgid "%1 folder"
+msgid_plural "%1 folders"
+msgstr[0] "%1 carpeta"
+msgstr[1] "%1 carpetas"
+
+msgctxt "@info a date then a time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@label size of a picture or video in pixels"
+msgid "Dimensions"
+msgstr "Dimensiones"
+
+msgctxt "@info width x height"
+msgid "%1 x %2"
+msgstr "%1 x %2"
+
+msgctxt "@info type of a drive"
+msgid "Local Disk"
+msgstr "Disco local"
+
+msgctxt "@info type of a folder"
+msgid "File folder"
+msgstr "Carpeta de archivos"
+
+msgctxt "@info file type, then its extension"
+msgid "%1 (.%2)"
+msgstr "%1 (.%2)"
+
+msgctxt "@info several files chosen"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elemento"
+msgstr[1] "%1 elementos"
+
+msgctxt "@info type of several items"
+msgid "Several types"
+msgstr "Varios tipos"
+
+msgctxt "@info items from different folders"
+msgid "Several locations"
+msgstr "Varias ubicaciones"
+
+msgctxt "@info type of a shared folder connected as a drive"
+msgid "Network drive"
+msgstr "Unidad de red"
+
+msgctxt "@info connected without a user name"
+msgid "Guest"
+msgstr "Invitado"
+
+msgctxt "@info type of a computer seen on the network"
+msgid "Computer on the network"
+msgstr "Equipo en la red"
+
+msgctxt "@info type of a shared folder not connected as a drive"
+msgid "Network location"
+msgstr "Ubicación de red"
+
+msgctxt "@info"
+msgid "You can't change who can open \"%1\"."
+msgstr "No puedes cambiar quién puede abrir “%1”."
+
+msgctxt "@info"
+msgid "A file name can't be empty or contain /."
+msgstr "Un nombre de archivo no puede estar vacío ni contener /."
+
+msgctxt "@info"
+msgid "There is already a file named \"%1\" here."
+msgstr "Ya hay un archivo llamado “%1” aquí."
+
+msgctxt "@info"
+msgid "\"%1\" could not be renamed."
+msgstr "No se pudo cambiar el nombre de “%1”."
+
+msgctxt "@info"
+msgid "\"%1\" could not be hidden."
+msgstr "No se pudo ocultar “%1”."
+
+msgctxt "@title:window, %1 is a file name"
+msgid "%1 Properties"
+msgstr "Propiedades de %1"
+
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Contraseña"
+
+msgctxt "@label archive file name"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@label the folder an archive is saved in"
+msgid "Save in"
+msgstr "Guardar en"
+
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr "Examinar…"
+
+msgctxt "@label archive format"
+msgid "Format"
+msgstr "Formato"
+
+msgctxt "@info"
+msgid "RAR archives open in Files but can't be made: the format is closed. 7z packs as tightly."
+msgstr "Los archivos RAR se abren en Archivos, pero no se pueden crear: el formato es cerrado. 7z comprime igual de bien."
+
+msgctxt "@label compression level"
+msgid "Level"
+msgstr "Nivel"
+
+msgctxt "@item compression level"
+msgid "Fastest"
+msgstr "Más rápido"
+
+msgctxt "@item compression level"
+msgid "Store"
+msgstr "Almacenar"
+
+msgctxt "@item compression level"
+msgid "Fast"
+msgstr "Rápido"
+
+msgctxt "@item compression level"
+msgid "Normal"
+msgstr "Normal"
+
+msgctxt "@item compression level"
+msgid "Maximum"
+msgstr "Máximo"
+
+msgctxt "@item compression level"
+msgid "Ultra"
+msgstr "Ultra"
+
+msgctxt "@label"
+msgid "Password"
+msgstr "Contraseña"
+
+msgctxt "@info:placeholder"
+msgid "No password"
+msgstr "Sin contraseña"
+
+msgctxt "@info:placeholder"
+msgid "tar can't be protected"
+msgstr "tar no se puede proteger"
+
+msgctxt "@info:placeholder"
+msgid "Type it again"
+msgstr "Escríbela de nuevo"
+
+msgctxt "@label"
+msgid "Confirm password"
+msgstr "Confirmar contraseña"
+
+msgctxt "@option:check"
+msgid "Hide file names too (AES-256)"
+msgstr "Ocultar también los nombres de archivo (AES-256)"
+
+msgctxt "@action:button"
+msgid "Advanced options ⌄"
+msgstr "Opciones avanzadas ⌄"
+
+msgctxt "@action:button"
+msgid "Fewer options ⌃"
+msgstr "Menos opciones ⌃"
+
+msgctxt "@label compression of a tar"
+msgid "Compression"
+msgstr "Compresión"
+
+msgctxt "@label compression method"
+msgid "Method"
+msgstr "Método"
+
+msgctxt "@label"
+msgid "Dictionary"
+msgstr "Diccionario"
+
+msgctxt "@label compression word size"
+msgid "Word size"
+msgstr "Tamaño de palabra"
+
+msgctxt "@label"
+msgid "Solid blocks"
+msgstr "Bloques sólidos"
+
+msgctxt "@label processor threads"
+msgid "Threads"
+msgstr "Subprocesos"
+
+msgctxt "@label"
+msgid "Split into parts"
+msgstr "Dividir en partes"
+
+msgctxt "@item part size"
+msgid "700 MB (CD)"
+msgstr "700 MB (CD)"
+
+msgctxt "@item no split"
+msgid "Don't split"
+msgstr "No dividir"
+
+msgctxt "@item part size"
+msgid "4 GB (FAT32 drive)"
+msgstr "4 GB (unidad FAT32)"
+
+msgctxt "@item part size"
+msgid "Other size…"
+msgstr "Otro tamaño…"
+
+msgctxt "@label what to do with an existing archive"
+msgid "If it exists"
+msgstr "Si ya existe"
+
+msgctxt "@item"
+msgid "Add and replace files"
+msgstr "Agregar y reemplazar archivos"
+
+msgctxt "@item"
+msgid "Make a new archive"
+msgstr "Crear un archivo comprimido nuevo"
+
+msgctxt "@item"
+msgid "Add newer files only"
+msgstr "Agregar solo archivos más recientes"
+
+msgctxt "@item"
+msgid "Synchronize"
+msgstr "Sincronizar"
+
+msgctxt "@label zip encryption"
+msgid "Encryption"
+msgstr "Cifrado"
+
+msgctxt "@label size of each part"
+msgid "Part size"
+msgstr "Tamaño de cada parte"
+
+msgctxt "@info:placeholder an example part size"
+msgid "250 MB"
+msgstr "250 MB"
+
+msgctxt "@item zip encryption"
+msgid "ZipCrypto (opens in Windows)"
+msgstr "ZipCrypto (se abre en Windows)"
+
+msgctxt "@label file name patterns to leave out"
+msgid "Leave out"
+msgstr "Excluir"
+
+msgctxt "@option:check"
+msgid "Delete the files after (to the Recycle Bin)"
+msgstr "Eliminar los archivos después (a la Papelera de reciclaje)"
+
+msgctxt "@option:check"
+msgid "Keep symbolic links"
+msgstr "Conservar los vínculos simbólicos"
+
+msgctxt "@option:check"
+msgid "Store last opened time"
+msgstr "Guardar la fecha del último acceso"
+
+msgctxt "@option:check"
+msgid "Store creation time"
+msgstr "Guardar la fecha de creación"
+
+msgctxt "@label saved settings"
+msgid "Profile"
+msgstr "Perfil"
+
+msgctxt "@item no saved profile picked"
+msgid "—"
+msgstr "—"
+
+msgctxt "@info:placeholder"
+msgid "Name for these settings"
+msgstr "Nombre para esta configuración"
+
+msgctxt "@label"
+msgid "Profile name"
+msgstr "Nombre del perfil"
+
+msgctxt "@label"
+msgid "Files will be extracted to this folder:"
+msgstr "Los archivos se extraerán en esta carpeta:"
+
+msgctxt "@info:placeholder"
+msgid "Folder"
+msgstr "Carpeta"
+
+msgctxt "@option:check"
+msgid "Show extracted files when complete"
+msgstr "Mostrar los archivos extraídos al terminar"
+
+msgctxt "@action:button the menu part of a split button"
+msgid "More options"
+msgstr "Más opciones"
+
+msgctxt "@action:button folders shown in Gallery"
+msgid "Collection"
+msgstr "Colección"
+
+msgctxt "@action:inmenu add a folder to Gallery"
+msgid "Add a folder…"
+msgstr "Agregar una carpeta…"
+
+msgctxt "@info empty Gallery"
+msgid "Pictures and videos you save in Pictures will show here."
+msgstr "Aquí aparecerán las fotos y los vídeos que guardes en Imágenes."
+
+msgctxt "@action:button"
+msgid "Pin to Quick access"
+msgstr "Anclar a Acceso rápido"
+
+msgctxt "@action:button"
+msgid "Unpin from Quick access"
+msgstr "Desanclar de Acceso rápido"
+
+msgctxt "@action:button"
+msgid "Open file location"
+msgstr "Abrir ubicación del archivo"
+
+msgctxt "@action:button"
+msgid "Add to Favorites"
+msgstr "Agregar a Favoritos"
+
+msgctxt "@action:button"
+msgid "Remove from Favorites"
+msgstr "Quitar de Favoritos"
+
+msgctxt "@title:group files to go back to"
+msgid "Continue"
+msgstr "Continuar"
+
+msgctxt "@title:group"
+msgid "Quick access"
+msgstr "Acceso rápido"
+
+msgctxt "@action:button"
+msgid "Show less"
+msgstr "Mostrar menos"
+
+msgctxt "@action:button"
+msgid "Show more"
+msgstr "Mostrar más"
+
+msgctxt "@info"
+msgid "Pin folders here to get to them quickly."
+msgstr "Ancla carpetas aquí para llegar a ellas rápido."
+
+msgctxt "@title:tab"
+msgid "Recent"
+msgstr "Recientes"
+
+msgctxt "@title:tab"
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@title:column"
+msgid "Date accessed"
+msgstr "Fecha de acceso"
+
+msgctxt "@title:column"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@title:column"
+msgid "Location"
+msgstr "Ubicación"
+
+msgctxt "@info"
+msgid "Files you open will show here."
+msgstr "Aquí aparecerán los archivos que abras."
+
+msgctxt "@info"
+msgid "Files you add to Favorites will show here."
+msgstr "Aquí aparecerán los archivos que agregues a Favoritos."
+
+msgctxt "@info"
+msgid "The destination already has a folder named \"%1\"."
+msgstr "El destino ya tiene una carpeta llamada “%1”."
+
+msgctxt "@info"
+msgid "The source and destination file names are the same."
+msgstr "Los nombres de archivo de origen y de destino son iguales."
+
+msgctxt "@info"
+msgid "The destination already has a file named \"%1\"."
+msgstr "El destino ya tiene un archivo llamado “%1”."
+
+msgctxt "@info"
+msgid "If files in it have the same names, you'll be asked about each of them. Merge the folders?"
+msgstr "Si contiene archivos con el mismo nombre, se te preguntará por cada uno. ¿Combinar las carpetas?"
+
+msgctxt "@info"
+msgid "Files go into the folder that is already there"
+msgstr "Los archivos van a la carpeta que ya existe"
+
+msgctxt "@action:button"
+msgid "Merge the folders"
+msgstr "Combinar las carpetas"
+
+msgctxt "@info"
+msgid "Leave both folders as they are"
+msgstr "Dejar las dos carpetas como están"
+
+msgctxt "@action:button"
+msgid "Skip this folder"
+msgstr "Omitir esta carpeta"
+
+msgctxt "@action:button"
+msgid "Replace the file in the destination"
+msgstr "Reemplazar el archivo en el destino"
+
+msgctxt "@info"
+msgid "Leave the file in the destination as it is"
+msgstr "Dejar el archivo del destino como está"
+
+msgctxt "@action:button"
+msgid "Skip this file"
+msgstr "Omitir este archivo"
+
+msgctxt "@info"
+msgid "Choose which files to keep"
+msgstr "Elegir qué archivos conservar"
+
+msgctxt "@action:button"
+msgid "Compare info for both files"
+msgstr "Comparar la información de ambos archivos"
+
+msgctxt "@title:column"
+msgid "Files from %1"
+msgstr "Archivos de %1"
+
+msgctxt "@title:column"
+msgid "Files to copy"
+msgstr "Archivos para copiar"
+
+msgctxt "@title:column"
+msgid "Files already in %1"
+msgstr "Archivos que ya están en %1"
+
+msgctxt "@title:column"
+msgid "Files already there"
+msgstr "Archivos que ya están ahí"
+
+msgctxt "@info"
+msgid "Newer"
+msgstr "Más reciente"
+
+msgctxt "@option:check"
+msgid "Do this for all current items"
+msgstr "Hacer esto para todos los elementos actuales"
+
+msgctxt "@label"
+msgid "Type: %1"
+msgstr "Tipo: %1"
+
+msgctxt "@label"
+msgid "Size: %1"
+msgstr "Tamaño: %1"
+
+msgctxt "@label"
+msgid "Date modified: %1"
+msgstr "Fecha de modificación: %1"
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Pausar"
+
+msgctxt "@action:button"
+msgid "Resume"
+msgstr "Reanudar"
+
+msgctxt "@label"
+msgid "Name:"
+msgstr "Nombre:"
+
+msgctxt "@label"
+msgid "Time remaining:"
+msgstr "Tiempo restante:"
+
+msgctxt "@label"
+msgid "Items remaining:"
+msgstr "Elementos restantes:"
+
+msgctxt "@info"
+msgid "The files are being written to the drive. Don't remove it until this is done."
+msgstr "Los archivos se están escribiendo en la unidad. No la quites hasta que termine."
+
+msgctxt "@action:button"
+msgid "Fewer details"
+msgstr "Menos detalles"
+
+msgctxt "@action:button"
+msgid "More details"
+msgstr "Más detalles"
+
+msgctxt "@info"
+msgid "Pick the shared folder and where it shows up. You'll find it in This PC and in the navigation pane."
+msgstr "Elige la carpeta compartida y dónde aparece. La encontrarás en Este equipo y en el panel de navegación."
+
+msgctxt "@label shared folder on another computer"
+msgid "Folder:"
+msgstr "Carpeta:"
+
+msgctxt "@info:placeholder a shared folder"
+msgid "\\\\server\\share"
+msgstr "\\\\servidor\\recurso"
+
+msgctxt "@info example of a shared folder"
+msgid "Example: \\\\server\\share"
+msgstr "Ejemplo: \\\\servidor\\recurso"
+
+msgctxt "@label name of the drive"
+msgid "Name:"
+msgstr "Nombre:"
+
+msgctxt "@label where the drive shows up"
+msgid "Location:"
+msgstr "Ubicación:"
+
+msgctxt "@action:button pick another folder"
+msgid "Browse…"
+msgstr "Examinar…"
+
+msgctxt "@option:check"
+msgid "Reconnect at sign-in"
+msgstr "Volver a conectar al iniciar sesión"
+
+msgctxt "@option:check"
+msgid "Connect using different credentials"
+msgstr "Conectar con otras credenciales"
+
+msgctxt "@label"
+msgid "User name:"
+msgstr "Nombre de usuario:"
+
+msgctxt "@info:placeholder"
+msgid "name or DOMAIN\\name"
+msgstr "nombre o DOMINIO\\nombre"
+
+msgctxt "@label"
+msgid "Password:"
+msgstr "Contraseña:"
+
+msgctxt "@option:check keep the password in the wallet"
+msgid "Remember my credentials"
+msgstr "Recordar mis credenciales"
+
+msgctxt "@title:group"
+msgid "Apps on this PC"
+msgstr "Aplicaciones de este PC"
+
+msgctxt "@title:group"
+msgid "Recommended apps"
+msgstr "Aplicaciones recomendadas"
+
+msgctxt "@info"
+msgid "No app on this PC opens this kind of file."
+msgstr "Ninguna aplicación de este PC abre este tipo de archivo."
+
+msgctxt "@title:group"
+msgid "More apps"
+msgstr "Más aplicaciones"
+
+msgctxt "@info the app now used for this type"
+msgid "Current default"
+msgstr "Predeterminada actual"
+
+msgctxt "@action:button"
+msgid "Look for an app on this PC"
+msgstr "Buscar una aplicación en este PC"
+
+msgctxt "@action:button"
+msgid "Find an app in the Store"
+msgstr "Buscar una aplicación en Store"
+
+msgctxt "@title:tab"
+msgid "General"
+msgstr "General"
+
+msgctxt "@title:tab"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@title:tab"
+msgid "View"
+msgstr "Ver"
+
+msgctxt "@title:group"
+msgid "Open Files to"
+msgstr "Abrir Archivos en"
+
+msgctxt "@option:radio"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@option:radio"
+msgid "This PC"
+msgstr "Este equipo"
+
+msgctxt "@title:group"
+msgid "Browse folders"
+msgstr "Examinar carpetas"
+
+msgctxt "@option:radio"
+msgid "Open each folder in the same window"
+msgstr "Abrir cada carpeta en la misma ventana"
+
+msgctxt "@option:radio"
+msgid "Open each folder in its own window"
+msgstr "Abrir cada carpeta en una ventana nueva"
+
+msgctxt "@title:group"
+msgid "Click items as follows"
+msgstr "Hacer clic en los elementos de la siguiente manera"
+
+msgctxt "@option:radio"
+msgid "Single-click to open an item (point to select)"
+msgstr "Un clic para abrir un elemento (seleccionar al señalar)"
+
+msgctxt "@option:radio"
+msgid "Double-click to open an item (single-click to select)"
+msgstr "Doble clic para abrir un elemento (un clic para seleccionar)"
+
+msgctxt "@title:group"
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgctxt "@option:check"
+msgid "Show recently used files"
+msgstr "Mostrar archivos usados recientemente"
+
+msgctxt "@option:check"
+msgid "Show frequently used folders"
+msgstr "Mostrar carpetas usadas con frecuencia"
+
+msgctxt "@option:check"
+msgid "Show files from Favorites"
+msgstr "Mostrar archivos de Favoritos"
+
+msgctxt "@label"
+msgid "Clear Files history"
+msgstr "Borrar el historial de Archivos"
+
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Borrar"
+
+msgctxt "@info the history is gone"
+msgid "Cleared"
+msgstr "Borrado"
+
+msgctxt "@action:button"
+msgid "Restore defaults"
+msgstr "Restaurar valores predeterminados"
+
+msgctxt "@title:group"
+msgid "Folder views"
+msgstr "Vistas de carpeta"
+
+msgctxt "@info"
+msgid "Folders you changed keep their own view. Reset folders to give them all the default view again."
+msgstr "Las carpetas que cambiaste conservan su propia vista. Restablece las carpetas para que todas vuelvan a la vista predeterminada."
+
+msgctxt "@action:button"
+msgid "Reset folders"
+msgstr "Restablecer carpetas"
+
+msgctxt "@info the folders were reset"
+msgid "Folders reset"
+msgstr "Carpetas restablecidas"
+
+msgctxt "@title:group"
+msgid "Advanced settings"
+msgstr "Configuración avanzada"
+
+msgctxt "@option:check"
+msgid "Always show icons, never thumbnails"
+msgstr "Mostrar siempre iconos, nunca miniaturas"
+
+msgctxt "@option:check"
+msgid "Show hidden files and folders"
+msgstr "Mostrar archivos y carpetas ocultos"
+
+msgctxt "@option:check"
+msgid "Hide extensions for known file types"
+msgstr "Ocultar las extensiones de archivo para tipos de archivo conocidos"
+
+msgctxt "@option:check"
+msgid "Show status bar"
+msgstr "Mostrar barra de estado"
+
+msgctxt "@option:check"
+msgid "Decrease space between items (compact view)"
+msgstr "Reducir el espacio entre elementos (vista compacta)"
+
+msgctxt "@option:check"
+msgid "Use check boxes to select items"
+msgstr "Usar casillas para seleccionar elementos"
+
+msgctxt "@title:group"
+msgid "Navigation pane"
+msgstr "Panel de navegación"
+
+msgctxt "@option:check"
+msgid "Show all folders"
+msgstr "Mostrar todas las carpetas"
+
+msgctxt "@option:check"
+msgid "Expand to open folder"
+msgstr "Expandir hasta la carpeta abierta"
+
+msgctxt "@title:group"
+msgid "When searching"
+msgstr "Al buscar"
+
+msgctxt "@option:check"
+msgid "Search file contents as well as names"
+msgstr "Buscar en el contenido de los archivos además de en los nombres"
+
+msgctxt "@info"
+msgid "Searches take longer to get ready when file contents are included."
+msgstr "Las búsquedas tardan más en prepararse cuando se incluye el contenido de los archivos."
+
+msgctxt "@action:button"
+msgid "Search settings"
+msgstr "Configuración de búsqueda"
+
+msgctxt "@title:tab"
+msgid "Security"
+msgstr "Seguridad"
+
+msgctxt "@title:tab"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "@label"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@label"
+msgid "Opens with:"
+msgstr "Se abre con:"
+
+msgctxt "@info no app opens this file"
+msgid "No app chosen"
+msgstr "Ninguna aplicación elegida"
+
+msgctxt "@action:button choose the app that opens a file"
+msgid "Change…"
+msgstr "Cambiar…"
+
+msgctxt "@label"
+msgid "Location:"
+msgstr "Ubicación:"
+
+msgctxt "@label"
+msgid "Size:"
+msgstr "Tamaño:"
+
+msgctxt "@info still counting"
+msgid "Counting…"
+msgstr "Contando…"
+
+msgctxt "@label"
+msgid "Size on disk:"
+msgstr "Tamaño en disco:"
+
+msgctxt "@label"
+msgid "Contains:"
+msgstr "Contiene:"
+
+msgctxt "@label"
+msgid "Created:"
+msgstr "Creado:"
+
+msgctxt "@label"
+msgid "Modified:"
+msgstr "Modificado:"
+
+msgctxt "@label"
+msgid "Accessed:"
+msgstr "Último acceso:"
+
+msgctxt "@label"
+msgid "Attributes:"
+msgstr "Atributos:"
+
+msgctxt "@option:check file attribute"
+msgid "Read-only"
+msgstr "Solo lectura"
+
+msgctxt "@option:check file attribute"
+msgid "Hidden"
+msgstr "Oculto"
+
+msgctxt "@label"
+msgid "File system:"
+msgstr "Sistema de archivos:"
+
+msgctxt "@label computer a share is on"
+msgid "Computer:"
+msgstr "Equipo:"
+
+msgctxt "@label network protocol"
+msgid "Connected through:"
+msgstr "Conectado mediante:"
+
+msgctxt "@label user name used for a share"
+msgid "Signed in as:"
+msgstr "Sesión iniciada como:"
+
+msgctxt "@label folder a network drive is in"
+msgid "Shown in:"
+msgstr "Se muestra en:"
+
+msgctxt "@label drive space"
+msgid "Used space:"
+msgstr "Espacio usado:"
+
+msgctxt "@label drive space"
+msgid "Free space:"
+msgstr "Espacio disponible:"
+
+msgctxt "@label drive space"
+msgid "Capacity:"
+msgstr "Capacidad:"
+
+msgctxt "@info"
+msgid "Free up space by removing temporary files, old updates and restore points you no longer need."
+msgstr "Libera espacio quitando archivos temporales, actualizaciones antiguas y puntos de restauración que ya no necesitas."
+
+msgctxt "@action:button free up space on a drive"
+msgid "Clean up"
+msgstr "Liberar espacio"
+
+msgctxt "@label"
+msgid "Owner:"
+msgstr "Propietario:"
+
+msgctxt "@label"
+msgid "Group:"
+msgstr "Grupo:"
+
+msgctxt "@title"
+msgid "Who can open this folder"
+msgstr "Quién puede abrir esta carpeta"
+
+msgctxt "@title"
+msgid "Who can open this file"
+msgstr "Quién puede abrir este archivo"
+
+msgctxt "@label permission for the owner"
+msgid "Owner (%1)"
+msgstr "Propietario (%1)"
+
+msgctxt "@label permission for the group"
+msgid "Group (%1)"
+msgstr "Grupo (%1)"
+
+msgctxt "@label permission for everyone else"
+msgid "Everyone else"
+msgstr "Todos los demás"
+
+msgctxt "@option permission"
+msgid "None"
+msgstr "Ninguno"
+
+msgctxt "@option permission"
+msgid "Read"
+msgstr "Lectura"
+
+msgctxt "@option permission"
+msgid "Read and write"
+msgstr "Lectura y escritura"
+
+msgctxt "@info"
+msgid "Only the owner can change who can open this."
+msgstr "Solo el propietario puede cambiar quién puede abrir esto."
+
+msgctxt "@action:button the full permissions dialog"
+msgid "Advanced settings…"
+msgstr "Configuración avanzada…"
+
+msgctxt "@title the targets of the share flyout"
+msgid "Share with"
+msgstr "Compartir con"
+
+msgctxt "@action:button every share target, in a list"
+msgid "More options"
+msgstr "Más opciones"
+
+msgctxt "@action:button back to the share row"
+msgid "Back"
+msgstr "Atrás"
+
+msgctxt "@title every share target"
+msgid "More options"
+msgstr "Más opciones"
+
+msgctxt "@info %1 is the reason"
+msgid "Couldn't share. %1"
+msgstr "No se pudo compartir. %1"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Atrás"
+
+msgctxt "@info This PC with no drive"
+msgid "No drives found."
+msgstr "No se encontraron unidades."
+
+msgctxt "@label"
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+msgctxt "@title"
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+msgctxt "@action:inmenu"
+msgid "Clear search history"
+msgstr "Borrar el historial de búsqueda"
+
+msgctxt "@label the search box"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@action:button the search options menu"
+msgid "Search options"
+msgstr "Opciones de búsqueda"
+
+msgctxt "@action:button"
+msgid "Close search"
+msgstr "Cerrar búsqueda"
+
+msgctxt "@title:menu"
+msgid "Search options"
+msgstr "Opciones de búsqueda"
+
+msgctxt "@title:menu"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@action:inmenu date modified"
+msgid "Any time"
+msgstr "En cualquier momento"
+
+msgctxt "@action:inmenu date modified"
+msgid "Today"
+msgstr "Hoy"
+
+msgctxt "@action:inmenu date modified"
+msgid "Yesterday"
+msgstr "Ayer"
+
+msgctxt "@action:inmenu date modified"
+msgid "This week"
+msgstr "Esta semana"
+
+msgctxt "@action:inmenu date modified"
+msgid "Last week"
+msgstr "La semana pasada"
+
+msgctxt "@action:inmenu date modified"
+msgid "This month"
+msgstr "Este mes"
+
+msgctxt "@action:inmenu date modified"
+msgid "Last month"
+msgstr "El mes pasado"
+
+msgctxt "@action:inmenu date modified"
+msgid "This year"
+msgstr "Este año"
+
+msgctxt "@action:inmenu date modified"
+msgid "Last year"
+msgstr "El año pasado"
+
+msgctxt "@title:menu file kind"
+msgid "Kind"
+msgstr "Tipo"
+
+msgctxt "@action:inmenu file kind"
+msgid "Any kind"
+msgstr "Cualquier tipo"
+
+msgctxt "@action:inmenu file kind"
+msgid "Folder"
+msgstr "Carpeta"
+
+msgctxt "@action:inmenu file kind"
+msgid "Document"
+msgstr "Documento"
+
+msgctxt "@action:inmenu file kind"
+msgid "Picture"
+msgstr "Imagen"
+
+msgctxt "@action:inmenu file kind"
+msgid "Music"
+msgstr "Música"
+
+msgctxt "@action:inmenu file kind"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "@action:inmenu file kind"
+msgid "Compressed folder"
+msgstr "Carpeta comprimida"
+
+msgctxt "@title:menu file size"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "@action:inmenu file size"
+msgid "Any size"
+msgstr "Cualquier tamaño"
+
+msgctxt "@action:inmenu file size"
+msgid "Empty (0 KB)"
+msgstr "Vacío (0 KB)"
+
+msgctxt "@action:inmenu file size"
+msgid "Tiny (0 – 16 KB)"
+msgstr "Diminuto (0 – 16 KB)"
+
+msgctxt "@action:inmenu file size"
+msgid "Small (16 KB – 1 MB)"
+msgstr "Pequeño (16 KB – 1 MB)"
+
+msgctxt "@action:inmenu file size"
+msgid "Medium (1 – 128 MB)"
+msgstr "Mediano (1 – 128 MB)"
+
+msgctxt "@action:inmenu file size"
+msgid "Large (128 MB – 1 GB)"
+msgstr "Grande (128 MB – 1 GB)"
+
+msgctxt "@action:inmenu file size"
+msgid "Huge (1 – 4 GB)"
+msgstr "Enorme (1 – 4 GB)"
+
+msgctxt "@action:inmenu file size"
+msgid "Gigantic (> 4 GB)"
+msgstr "Gigantesco (> 4 GB)"
+
+msgctxt "@action:inmenu"
+msgid "Search file contents"
+msgstr "Buscar en el contenido de los archivos"
+
+msgctxt "@action:inmenu where to search"
+msgid "Current folder"
+msgstr "Carpeta actual"
+
+msgctxt "@action:inmenu where to search"
+msgid "All subfolders"
+msgstr "Todas las subcarpetas"
+
+msgctxt "@info:placeholder the search box"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@info:placeholder the search box, %1 is the folder"
+msgid "Search %1"
+msgstr "Buscar en %1"
+
+msgctxt "@info"
+msgid "Sharing isn't available right now."
+msgstr "Compartir no está disponible ahora."
+
+msgctxt "@info the files being shared"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elemento"
+msgstr[1] "%1 elementos"
+
+msgctxt "@action:button share target: copy the files"
+msgid "Copy"
+msgstr "Copiar"
+
+msgctxt "@action:button share target: copy the address of network files"
+msgid "Copy link"
+msgstr "Copiar vínculo"
+
+msgctxt "@action:button share target: a phone or computer paired with this one"
+msgid "Nearby devices"
+msgstr "Dispositivos cercanos"
+
+msgctxt "@action:button share target"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@action:button share target: the mail app"
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgctxt "@action:button share target: save a copy somewhere else"
+msgid "Save a copy"
+msgstr "Guardar una copia"
+
+msgctxt "@action:button share target"
+msgid "QR code"
+msgstr "Código QR"
+
+msgctxt "@info:tooltip"
+msgid "Close tab (Ctrl+W)"
+msgstr "Cerrar pestaña (Ctrl+W)"
+
+msgctxt "@action:button"
+msgid "Close tab"
+msgstr "Cerrar pestaña"
+
+msgctxt "@action:inmenu"
+msgid "Close tab"
+msgstr "Cerrar pestaña"
+
+msgctxt "@action:inmenu"
+msgid "Close other tabs"
+msgstr "Cerrar las demás pestañas"
+
+msgctxt "@action:inmenu"
+msgid "Close tabs to the right"
+msgstr "Cerrar las pestañas de la derecha"
+
+msgctxt "@action:inmenu"
+msgid "Duplicate tab"
+msgstr "Duplicar pestaña"
+
+msgctxt "@action:inmenu"
+msgid "Move tab to new window"
+msgstr "Mover la pestaña a una ventana nueva"
+
+msgctxt "@action:button"
+msgid "New tab"
+msgstr "Nueva pestaña"
+
+msgctxt "@info:tooltip"
+msgid "New tab (Ctrl+T)"
+msgstr "Nueva pestaña (Ctrl+T)"
+
+msgctxt "@action:button"
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgctxt "@action:button"
+msgid "Maximize"
+msgstr "Maximizar"
+
+msgctxt "@action:button"
+msgid "Restore down"
+msgstr "Restaurar"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Cerrar"
+
+msgctxt "@item file size in whole kilobytes"
+msgid "%1 KB"
+msgstr "%1 KB"
+
+msgctxt "@item file type"
+msgid "File folder"
+msgstr "Carpeta de archivos"
+
+msgctxt "@item file type"
+msgid "Text document"
+msgstr "Documento de texto"
+
+msgctxt "@item file type"
+msgid "Log file"
+msgstr "Archivo de registro"
+
+msgctxt "@item file type"
+msgid "Markdown file"
+msgstr "Archivo Markdown"
+
+msgctxt "@item file type"
+msgid "CSV file"
+msgstr "Archivo CSV"
+
+msgctxt "@item file type"
+msgid "HTML document"
+msgstr "Documento HTML"
+
+msgctxt "@item file type"
+msgid "CSS file"
+msgstr "Archivo CSS"
+
+msgctxt "@item file type"
+msgid "JavaScript file"
+msgstr "Archivo JavaScript"
+
+msgctxt "@item file type"
+msgid "JSON file"
+msgstr "Archivo JSON"
+
+msgctxt "@item file type"
+msgid "XML document"
+msgstr "Documento XML"
+
+msgctxt "@item file type"
+msgid "YAML file"
+msgstr "Archivo YAML"
+
+msgctxt "@item file type"
+msgid "Python file"
+msgstr "Archivo de Python"
+
+msgctxt "@item file type"
+msgid "C source file"
+msgstr "Archivo de código fuente C"
+
+msgctxt "@item file type"
+msgid "C++ source file"
+msgstr "Archivo de código fuente C++"
+
+msgctxt "@item file type"
+msgid "C header file"
+msgstr "Archivo de encabezado C"
+
+msgctxt "@item file type"
+msgid "C++ header file"
+msgstr "Archivo de encabezado C++"
+
+msgctxt "@item file type"
+msgid "Rich text document"
+msgstr "Documento de texto enriquecido"
+
+msgctxt "@item file type"
+msgid "Calendar file"
+msgstr "Archivo de calendario"
+
+msgctxt "@item file type"
+msgid "Contact file"
+msgstr "Archivo de contacto"
+
+msgctxt "@item file type"
+msgid "PNG file"
+msgstr "Archivo PNG"
+
+msgctxt "@item file type"
+msgid "JPG file"
+msgstr "Archivo JPG"
+
+msgctxt "@item file type"
+msgid "GIF file"
+msgstr "Archivo GIF"
+
+msgctxt "@item file type"
+msgid "Bitmap image"
+msgstr "Imagen de mapa de bits"
+
+msgctxt "@item file type"
+msgid "WEBP file"
+msgstr "Archivo WEBP"
+
+msgctxt "@item file type"
+msgid "AVIF file"
+msgstr "Archivo AVIF"
+
+msgctxt "@item file type"
+msgid "HEIC file"
+msgstr "Archivo HEIC"
+
+msgctxt "@item file type"
+msgid "TIFF file"
+msgstr "Archivo TIFF"
+
+msgctxt "@item file type"
+msgid "SVG document"
+msgstr "Documento SVG"
+
+msgctxt "@item file type"
+msgid "Icon"
+msgstr "Icono"
+
+msgctxt "@item file type"
+msgid "PSD file"
+msgstr "Archivo PSD"
+
+msgctxt "@item file type"
+msgid "MP3 file"
+msgstr "Archivo MP3"
+
+msgctxt "@item file type"
+msgid "FLAC file"
+msgstr "Archivo FLAC"
+
+msgctxt "@item file type"
+msgid "WAV file"
+msgstr "Archivo WAV"
+
+msgctxt "@item file type"
+msgid "OGG file"
+msgstr "Archivo OGG"
+
+msgctxt "@item file type"
+msgid "OPUS file"
+msgstr "Archivo OPUS"
+
+msgctxt "@item file type"
+msgid "M4A file"
+msgstr "Archivo M4A"
+
+msgctxt "@item file type"
+msgid "AAC file"
+msgstr "Archivo AAC"
+
+msgctxt "@item file type"
+msgid "MP4 file"
+msgstr "Archivo MP4"
+
+msgctxt "@item file type"
+msgid "MKV file"
+msgstr "Archivo MKV"
+
+msgctxt "@item file type"
+msgid "WEBM file"
+msgstr "Archivo WEBM"
+
+msgctxt "@item file type"
+msgid "MOV file"
+msgstr "Archivo MOV"
+
+msgctxt "@item file type"
+msgid "AVI file"
+msgstr "Archivo AVI"
+
+msgctxt "@item file type"
+msgid "PDF document"
+msgstr "Documento PDF"
+
+msgctxt "@item file type"
+msgid "EPUB book"
+msgstr "Libro EPUB"
+
+msgctxt "@item file type"
+msgid "Word document"
+msgstr "Documento de Word"
+
+msgctxt "@item file type"
+msgid "Word 97-2003 document"
+msgstr "Documento de Word 97-2003"
+
+msgctxt "@item file type"
+msgid "Excel worksheet"
+msgstr "Hoja de cálculo de Excel"
+
+msgctxt "@item file type"
+msgid "Excel 97-2003 worksheet"
+msgstr "Hoja de cálculo de Excel 97-2003"
+
+msgctxt "@item file type"
+msgid "PowerPoint presentation"
+msgstr "Presentación de PowerPoint"
+
+msgctxt "@item file type"
+msgid "PowerPoint 97-2003 presentation"
+msgstr "Presentación de PowerPoint 97-2003"
+
+msgctxt "@item file type"
+msgid "OpenDocument text"
+msgstr "Texto OpenDocument"
+
+msgctxt "@item file type"
+msgid "OpenDocument spreadsheet"
+msgstr "Hoja de cálculo OpenDocument"
+
+msgctxt "@item file type"
+msgid "OpenDocument presentation"
+msgstr "Presentación OpenDocument"
+
+msgctxt "@item file type"
+msgid "Compressed (zipped) folder"
+msgstr "Carpeta comprimida (en zip)"
+
+msgctxt "@item file type"
+msgid "7Z archive"
+msgstr "Archivo comprimido 7Z"
+
+msgctxt "@item file type"
+msgid "RAR archive"
+msgstr "Archivo comprimido RAR"
+
+msgctxt "@item file type"
+msgid "TAR archive"
+msgstr "Archivo comprimido TAR"
+
+msgctxt "@item file type"
+msgid "TAR.GZ archive"
+msgstr "Archivo comprimido TAR.GZ"
+
+msgctxt "@item file type"
+msgid "TAR.XZ archive"
+msgstr "Archivo comprimido TAR.XZ"
+
+msgctxt "@item file type"
+msgid "TAR.BZ2 archive"
+msgstr "Archivo comprimido TAR.BZ2"
+
+msgctxt "@item file type"
+msgid "TAR.ZST archive"
+msgstr "Archivo comprimido TAR.ZST"
+
+msgctxt "@item file type"
+msgid "GZ archive"
+msgstr "Archivo comprimido GZ"
+
+msgctxt "@item file type"
+msgid "Disc image file"
+msgstr "Archivo de imagen de disco"
+
+msgctxt "@item file type"
+msgid "Application"
+msgstr "Aplicación"
+
+msgctxt "@item file type"
+msgid "Windows Installer package"
+msgstr "Paquete de Windows Installer"
+
+msgctxt "@item file type"
+msgid "Application extension"
+msgstr "Extensión de la aplicación"
+
+msgctxt "@item file type"
+msgid "Windows batch file"
+msgstr "Archivo por lotes de Windows"
+
+msgctxt "@item file type"
+msgid "Shell script"
+msgstr "Script de shell"
+
+msgctxt "@item file type"
+msgid "Shortcut"
+msgstr "Acceso directo"
+
+msgctxt "@item file type"
+msgid "Software package"
+msgstr "Paquete de software"
+
+msgctxt "@item file type"
+msgid "JAR file"
+msgstr "Archivo JAR"
+
+msgctxt "@item file type"
+msgid "SQLite database"
+msgstr "Base de datos SQLite"
+
+msgctxt "@item file type"
+msgid "TrueType font file"
+msgstr "Archivo de fuente TrueType"
+
+msgctxt "@item file type"
+msgid "OpenType font file"
+msgstr "Archivo de fuente OpenType"
+
+msgctxt "@item file type"
+msgid "Web font file"
+msgstr "Archivo de fuente web"
+
+msgctxt "@info:tooltip a command and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info:tooltip the menu part of a split button"
+msgid "More options"
+msgstr "Más opciones"
+
+msgctxt "@info accessible text of a drive usage bar"
+msgid "%1 % used"
+msgstr "%1 % usado"
+
+msgctxt "@title:group date"
+msgid "Today"
+msgstr "Hoy"
+
+msgctxt "@title:group date"
+msgid "Yesterday"
+msgstr "Ayer"
+
+msgctxt "@title:group date"
+msgid "Earlier this week"
+msgstr "Antes esta semana"
+
+msgctxt "@title:group date"
+msgid "Last week"
+msgstr "La semana pasada"
+
+msgctxt "@title:group date"
+msgid "Earlier this month"
+msgstr "Antes este mes"
+
+msgctxt "@title:group date"
+msgid "Last month"
+msgstr "El mes pasado"
+
+msgctxt "@title:group date"
+msgid "Earlier this year"
+msgstr "Antes este año"
+
+msgctxt "@title:group date"
+msgid "A long time ago"
+msgstr "Hace mucho tiempo"
+
+msgctxt "@title:group date"
+msgid "Tomorrow"
+msgstr "Mañana"
+
+msgctxt "@title:group date"
+msgid "Later this week"
+msgstr "Más adelante esta semana"
+
+msgctxt "@title:group date"
+msgid "Next week"
+msgstr "La próxima semana"
+
+msgctxt "@title:group date"
+msgid "Later this month"
+msgstr "Más adelante este mes"
+
+msgctxt "@title:group date"
+msgid "Next month"
+msgstr "El próximo mes"
+
+msgctxt "@title:group date"
+msgid "Later this year"
+msgstr "Más adelante este año"
+
+msgctxt "@title:group date"
+msgid "A long time from now"
+msgstr "Dentro de mucho tiempo"
+
+msgctxt "@action:button status bar"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "@action:button status bar"
+msgid "Large icons"
+msgstr "Iconos grandes"
+
+msgctxt "@info:status"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elemento"
+msgstr[1] "%1 elementos"
+
+msgctxt "@info:status"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 elemento seleccionado"
+msgstr[1] "%1 elementos seleccionados"
+
+msgctxt "@info:status size of empty files"
+msgid "0 bytes"
+msgstr "0 bytes"
+
+msgctxt "@info:status %1 is '3 items selected', %2 a size"
+msgid "%1  %2"
+msgstr "%1  %2"
+
+msgid "No items match your search."
+msgstr "Ningún elemento coincide con la búsqueda."
+
+msgid "This folder is empty."
+msgstr "Esta carpeta está vacía."
+

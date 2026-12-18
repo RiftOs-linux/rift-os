@@ -1,0 +1,330 @@
+# German for Rift (rift_shell_start).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_start\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Task view"
+msgstr "Aktive Anwendungen"
+
+msgid "Search for apps, settings and documents"
+msgstr "Nach Apps, Einstellungen und Dokumenten suchen"
+
+msgid "Open Search"
+msgstr "Suche öffnen"
+
+msgid "Open Search (second shortcut)"
+msgstr "Suche öffnen (zweite Tastenkombination)"
+
+msgid "Open the quick link menu"
+msgstr "Schnellzugriffsmenü öffnen"
+
+msgid "Open Start"
+msgstr "Start öffnen"
+
+msgid "Pinned"
+msgstr "Angeheftet"
+
+msgid "All apps"
+msgstr "Alle Apps"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Recommended"
+msgstr "Empfohlen"
+
+msgid "Recently added"
+msgstr "Zuletzt hinzugefügt"
+
+msgid "Your recent files and new apps will show up here."
+msgstr "Hier werden Ihre zuletzt verwendeten Dateien und neuen Apps angezeigt."
+
+msgid "Pin apps here: right-click an app in All apps and choose Pin to Start."
+msgstr "Heften Sie Apps hier an: Klicken Sie unter „Alle Apps“ mit der rechten Maustaste auf eine App, und wählen Sie „An Start anheften“."
+
+msgid "Pin to Start"
+msgstr "An Start anheften"
+
+msgid "Unpin from Start"
+msgstr "Von Start lösen"
+
+msgid "Pin to taskbar"
+msgstr "An Taskleiste anheften"
+
+msgid "Unpin from taskbar"
+msgstr "Von Taskleiste lösen"
+
+msgid "Move to front"
+msgstr "An den Anfang verschieben"
+
+msgid "App settings"
+msgstr "App-Einstellungen"
+
+msgid "Uninstall"
+msgstr "Deinstallieren"
+
+msgid "Change account settings"
+msgstr "Kontoeinstellungen ändern"
+
+msgid "Lock"
+msgstr "Sperren"
+
+msgid "Sign out"
+msgstr "Abmelden"
+
+msgid "Switch user"
+msgstr "Benutzer wechseln"
+
+msgid "Power"
+msgstr "Ein/Aus"
+
+msgid "Sleep"
+msgstr "Energie sparen"
+
+msgid "Shut down"
+msgstr "Herunterfahren"
+
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid "Update and shut down"
+msgstr "Aktualisieren und herunterfahren"
+
+msgid "Update and restart"
+msgstr "Aktualisieren und neu starten"
+
+msgid "Best match"
+msgstr "Höchste Übereinstimmung"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Get it from Rift Store"
+msgstr "In Rift Store herunterladen"
+
+msgid "Calculations"
+msgstr "Berechnungen"
+
+msgid "More results"
+msgstr "Weitere Ergebnisse"
+
+msgid "Top apps"
+msgstr "Top-Apps"
+
+msgid "Recent searches"
+msgstr "Letzte Suchvorgänge"
+
+msgid "No results for “%1”"
+msgstr "Keine Ergebnisse für „%1“"
+
+msgid "App"
+msgstr "App"
+
+msgid "Rift Settings"
+msgstr "Rift Settings"
+
+msgid "File"
+msgstr "Datei"
+
+msgid "Rift Store"
+msgstr "Rift Store"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+msgid "Get"
+msgstr "Herunterladen"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Open file location"
+msgstr "Dateipfad öffnen"
+
+msgid "Installed a&pps"
+msgstr "Installierte A&pps"
+
+msgid "P&ower options"
+msgstr "E&nergieoptionen"
+
+msgid "System &log"
+msgstr "System&protokoll"
+
+msgid "S&ystem"
+msgstr "S&ystem"
+
+msgid "De&vices"
+msgstr "&Geräte"
+
+msgid "Net&work connections"
+msgstr "Netzwerk&verbindungen"
+
+msgid "Dis&k management"
+msgstr "Daten&trägerverwaltung"
+
+msgid "Term&inal"
+msgstr "Term&inal"
+
+msgid "Termin&al (root)"
+msgstr "Termin&al (root)"
+
+msgid "&Task manager"
+msgstr "&Task-Manager"
+
+msgid "Setti&ngs"
+msgstr "Ei&nstellungen"
+
+msgid "Fil&es"
+msgstr "Datei&en"
+
+msgid "&Search"
+msgstr "&Suchen"
+
+msgid "&Run"
+msgstr "&Ausführen"
+
+msgid "Sh&ut down or sign out"
+msgstr "Herunterfahren oder a&bmelden"
+
+msgid "&Desktop"
+msgstr "&Desktop"
+
+msgid "&Back"
+msgstr "&Zurück"
+
+msgid "S&ign out"
+msgstr "A&bmelden"
+
+msgid "S&leep"
+msgstr "Energie &sparen"
+
+msgid "Shut d&own"
+msgstr "&Herunterfahren"
+
+msgid "&Restart"
+msgstr "Neu &starten"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Videos"
+msgstr "Videos"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "Personal folder"
+msgstr "Persönlicher Ordner"
+
+msgid "Most used"
+msgstr "Meistverwendet"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Grid"
+msgstr "Raster"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Restart to Windows"
+msgstr "In Windows neu starten"
+
+msgid "Type here to search"
+msgstr "Zur Suche Text hier eingeben"
+
+msgctxt "section of Start"
+msgid "Recently added"
+msgstr "Zuletzt hinzugefügt"
+
+msgid "Expand"
+msgstr "Erweitern"
+
+msgid "Collapse"
+msgstr "Reduzieren"
+
+msgid "Productivity"
+msgstr "Produktivität"
+
+msgid "Explore"
+msgstr "Entdecken"
+
+msgid "Name group"
+msgstr "Gruppe benennen"
+
+msgid "Drop here for a new group"
+msgstr "Hier ablegen für eine neue Gruppe"
+
+msgid "Resize"
+msgstr "Größe ändern"
+
+msgctxt "tile size"
+msgid "Small"
+msgstr "Klein"
+
+msgctxt "tile size"
+msgid "Medium"
+msgstr "Mittel"
+
+msgctxt "tile size"
+msgid "Wide"
+msgstr "Breit"
+
+msgctxt "tile size"
+msgid "Large"
+msgstr "Groß"
+
+
+msgid "Cybersecurity"
+msgstr "Cybersicherheit"
+
+msgid "Authorized use only"
+msgstr "Nur zur autorisierten Verwendung"
+
+msgid "Use these tools only on systems and networks you own or have explicit permission to assess."
+msgstr "Verwenden Sie diese Werkzeuge nur auf Systemen und Netzwerken, die Ihnen gehören oder für die Sie eine ausdrückliche Genehmigung zur Überprüfung haben."
+
+msgid "Search tools"
+msgstr "Werkzeuge suchen"
+
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+msgid "Not included in this ISO"
+msgstr "Nicht in diesem ISO enthalten"
+
+msgid "Included in this ISO"
+msgstr "In diesem ISO enthalten"
+
+msgid "No tools match your search."
+msgstr "Keine Werkzeuge entsprechen Ihrer Suche."

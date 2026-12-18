@@ -1,0 +1,6 @@
+#!/bin/sh
+# Made by art/sounds.py into sounds/rift; optional until it lands. See
+# debian/install-built.
+exec debian/install-built <<'LIST'
+? sounds/rift usr/share/sounds
+LIST

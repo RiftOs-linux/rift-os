@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="linearGradient362" x1="1488.7531" y1="32.718876" x2="1536.7655" y2="32.718876" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2407" x="-0.040786373" y="-0.042799142" width="1.0815727" height="1.1101186">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2405" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2405" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2405" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2406" />
+   <feComposite result="fbSourceGraphic" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2407" />
+   <feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix4236" />
+   <feFlood id="feFlood4236" result="flood" in="fbSourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" />
+   <feGaussianBlur id="feGaussianBlur4236" result="blur" in="fbSourceGraphic" stdDeviation="0.500000" />
+   <feOffset id="feOffset4236" result="offset" in="blur" dx="0.000000" dy="0.900000" />
+   <feComposite id="feComposite4237" result="comp1" operator="in" in="flood" in2="offset" />
+   <feComposite id="feComposite4238" result="comp2" operator="over" in="fbSourceGraphic" in2="comp1" />
+  </filter>
+ </defs>
+ <path d="m 1513.597,10.816123 6.2831,13.622143 a 0.89323752,0.89323752 36.000425 0 0 0.7059,0.512904 l 14.8967,1.766303 a 0.92252739,0.92252739 71.99984 0 1 0.5177,1.593408 l -11.013,10.18476 a 0.89329235,0.89329235 108.00075 0 0 -0.2697,0.829895 l 2.9229,14.712799 a 0.92255617,0.92255617 144.00099 0 1 -1.3555,0.984783 l -13.0895,-7.32692 a 0.89324758,0.89324758 0 0 0 -0.8726,0 l -13.0895,7.32692 a 0.92255617,0.92255617 35.999011 0 1 -1.3555,-0.984783 l 2.9229,-14.712799 a 0.89329235,0.89329235 71.999245 0 0 -0.2697,-0.829895 l -11.013,-10.18476 a 0.92252739,0.92252739 108.00016 0 1 0.5177,-1.593408 l 14.8967,-1.766303 a 0.89323752,0.89323752 143.99958 0 0 0.7059,-0.512904 l 6.2831,-13.622143 a 0.92248465,0.92248465 -180 0 1 1.6754,0 z" fill="url(#g2)" id="path4-8" style="fill:url(#linearGradient362);fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.973985;filter:url(#filter2407)" transform="matrix(1.0267095,0,0,1.0267095,-1521.1643,-1.1050162)" />
+</svg>

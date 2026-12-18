@@ -1,0 +1,388 @@
+# Russian for Rift (graphics).
+msgid ""
+msgstr ""
+"Project-Id-Version: graphics\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "@action:button while it works"
+msgid "Applying…"
+msgstr "Применение…"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Применить"
+
+msgctxt "@action:button"
+msgid "Discard changes"
+msgstr "Отменить изменения"
+
+msgctxt "@action:button"
+msgid "Restore defaults"
+msgstr "Восстановить по умолчанию"
+
+msgctxt "@info:tooltip a point of the fan curve"
+msgid "%1 °C, fan at %2%"
+msgstr "%1 °C, вентилятор %2%"
+
+msgctxt "@title"
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgctxt "@info"
+msgid "This card drives its fan itself and doesn't let it be changed."
+msgstr "Эта видеокарта управляет вентилятором самостоятельно и не позволяет менять его настройки."
+
+msgctxt "@info"
+msgid "This graphics card has no fan of its own: it is cooled with the rest of the PC."
+msgstr "У этой видеокарты нет собственного вентилятора: она охлаждается вместе с остальной системой."
+
+msgctxt "@label"
+msgid "Fan control"
+msgstr "Управление вентилятором"
+
+msgctxt "@info"
+msgid "The fan follows the curve below."
+msgstr "Вентилятор работает по кривой ниже."
+
+msgctxt "@info"
+msgid "The card speeds its fan up and down by itself."
+msgstr "Видеокарта сама регулирует скорость вентилятора."
+
+msgctxt "@item fan control"
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgctxt "@item fan control"
+msgid "Custom curve"
+msgstr "Пользовательская кривая"
+
+msgctxt "@label"
+msgid "Fan speed by hotspot temperature"
+msgstr "Скорость вентилятора по температуре горячей точки"
+
+msgctxt "@label"
+msgid "Fan speed by temperature"
+msgstr "Скорость вентилятора по температуре"
+
+msgctxt "@info temperature and fan speed now"
+msgid "Now %1, fan at %2"
+msgstr "Сейчас %1, вентилятор %2"
+
+msgctxt "@info temperature now"
+msgid "Now %1"
+msgstr "Сейчас %1"
+
+msgctxt "@info"
+msgid "The card follows this curve itself. Drag a point, or click it and use the arrow keys."
+msgstr "Видеокарта сама следует этой кривой. Перетащите точку или нажмите на неё и используйте клавиши со стрелками."
+
+msgctxt "@info"
+msgid "Above %1 the fan always runs at full speed. Drag a point, or click it and use the arrow keys."
+msgstr "Выше %1 вентилятор всегда работает на полной скорости. Перетащите точку или нажмите на неё и используйте клавиши со стрелками."
+
+msgctxt "@action:button"
+msgid "Reset curve"
+msgstr "Сбросить кривую"
+
+msgctxt "@info memory size in gibibytes"
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+msgctxt "@info memory size in mebibytes"
+msgid "%1 MB"
+msgstr "%1 МБ"
+
+msgctxt "@info a share, as a percentage"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info a clock speed"
+msgid "%1 MHz"
+msgstr "%1 МГц"
+
+msgctxt "@info a temperature"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgctxt "@info a power"
+msgid "%1 W"
+msgstr "%1 Вт"
+
+msgctxt "@info a fan speed in turns a minute"
+msgid "%1 RPM"
+msgstr "%1 об/мин"
+
+msgctxt "@item workload profile"
+msgid "Default"
+msgstr "По умолчанию"
+
+msgctxt "@item workload profile"
+msgid "Games in full screen"
+msgstr "Игры в полноэкранном режиме"
+
+msgctxt "@item workload profile"
+msgid "Games in a window"
+msgstr "Игры в оконном режиме"
+
+msgctxt "@item workload profile"
+msgid "Power saving"
+msgstr "Энергосбережение"
+
+msgctxt "@item workload profile"
+msgid "Video"
+msgstr "Видео"
+
+msgctxt "@item workload profile"
+msgid "Virtual reality"
+msgstr "Виртуальная реальность"
+
+msgctxt "@item workload profile"
+msgid "Compute"
+msgstr "Вычисления"
+
+msgctxt "@item workload profile"
+msgid "Capped"
+msgstr "С ограничением"
+
+msgctxt "@item workload profile"
+msgid "Uncapped"
+msgstr "Без ограничения"
+
+msgid "Graphics Card"
+msgstr "Видеокарта"
+
+msgctxt "@title:tab"
+msgid "Overview"
+msgstr "Обзор"
+
+msgctxt "@title:tab"
+msgid "Performance"
+msgstr "Производительность"
+
+msgctxt "@title:tab"
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgctxt "@info:tooltip"
+msgid "Close navigation"
+msgstr "Скрыть навигацию"
+
+msgctxt "@info:tooltip"
+msgid "Open navigation"
+msgstr "Открыть навигацию"
+
+msgctxt "@label"
+msgid "Graphics card"
+msgstr "Видеокарта"
+
+msgctxt "@title"
+msgid "Graphics card"
+msgstr "Видеокарта"
+
+msgctxt "@info"
+msgid "NVIDIA graphics"
+msgstr "Графика NVIDIA"
+
+msgctxt "@info"
+msgid "AMD Radeon graphics"
+msgstr "Графика AMD Radeon"
+
+msgctxt "@label"
+msgid "NVIDIA Control Panel"
+msgstr "Панель управления NVIDIA"
+
+msgctxt "@info"
+msgid "Change this card's settings: performance, displays, color and more."
+msgstr "Изменение параметров этой карты: производительность, дисплеи, цвет и другое."
+
+msgctxt "@info"
+msgid "It comes with the NVIDIA driver, which Rift installs when the PC is online. Check Settings > Rift Update > Optional updates."
+msgstr "Входит в состав драйвера NVIDIA, который Rift устанавливает при подключении к интернету. Проверьте «Параметры > Центр обновления Rift > Необязательные обновления»."
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Открыть"
+
+msgctxt "@info"
+msgid "The readings of this card show up here once the NVIDIA driver is installed."
+msgstr "Показатели этой видеокарты появятся здесь после установки драйвера NVIDIA."
+
+msgctxt "@info"
+msgid "No graphics card was found."
+msgstr "Видеокарта не найдена."
+
+msgctxt "@info"
+msgid "This PC has Intel graphics."
+msgstr "На этом ПК установлена графика Intel."
+
+msgctxt "@info"
+msgid "This graphics card isn't one this panel knows."
+msgstr "Эта видеокарта не поддерживается данной панелью."
+
+msgctxt "@info"
+msgid "This panel shows and changes the settings of AMD Radeon cards, and shows NVIDIA cards. Your card sets itself up: there is nothing to change here. Display settings are in Settings > Display."
+msgstr "Эта панель отображает и изменяет параметры карт AMD Radeon, а также отображает карты NVIDIA. Ваша карта настраивается автоматически: здесь менять нечего. Параметры экрана находятся в разделе «Параметры > Экран»."
+
+msgctxt "@info"
+msgid "This card runs on an older driver, so its settings can't be changed here."
+msgstr "Эта карта использует устаревший драйвер, поэтому её параметры нельзя изменить здесь."
+
+msgctxt "@label graphics card use"
+msgid "GPU"
+msgstr "ГП"
+
+msgctxt "@info"
+msgid "Memory controller %1"
+msgstr "Контроллер памяти %1"
+
+msgctxt "@label"
+msgid "Clock speed"
+msgstr "Тактовая частота"
+
+msgctxt "@info"
+msgid "Memory %1"
+msgstr "Память %1"
+
+msgctxt "@label"
+msgid "Video memory"
+msgstr "Видеопамять"
+
+msgctxt "@label"
+msgid "Reserved video memory"
+msgstr "Зарезервированная видеопамять"
+
+msgctxt "@info used of total"
+msgid "of %1"
+msgstr "из %1"
+
+msgctxt "@label"
+msgid "Shared memory"
+msgstr "Общая память"
+
+msgctxt "@label"
+msgid "Temperature"
+msgstr "Температура"
+
+msgctxt "@info hottest point of the chip"
+msgid "Hotspot %1"
+msgstr "Горячая точка %1"
+
+msgctxt "@label"
+msgid "Power"
+msgstr "Мощность"
+
+msgctxt "@info"
+msgid "Limit %1"
+msgstr "Предел %1"
+
+msgctxt "@label"
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgctxt "@info"
+msgid "Stopped while cool"
+msgstr "Остановлен при низкой температуре"
+
+msgctxt "@label"
+msgid "Driver"
+msgstr "Драйвер"
+
+msgctxt "@label"
+msgid "Location"
+msgstr "Расположение"
+
+msgctxt "@info PCI address"
+msgid "PCI %1"
+msgstr "PCI %1"
+
+msgctxt "@label card firmware"
+msgid "Firmware"
+msgstr "Прошивка"
+
+msgctxt "@item performance mode"
+msgid "Automatic (recommended)"
+msgstr "Автоматический (рекомендуется)"
+
+msgctxt "@item performance mode"
+msgid "Power saving"
+msgstr "Энергосбережение"
+
+msgctxt "@item performance mode"
+msgid "Maximum performance"
+msgstr "Максимальная производительность"
+
+msgctxt "@title"
+msgid "Performance"
+msgstr "Производительность"
+
+msgctxt "@label"
+msgid "Performance mode"
+msgstr "Режим производительности"
+
+msgctxt "@info"
+msgid "The workload profile below sets the card's speed. Set it back to Default to choose a mode here."
+msgstr "Профиль нагрузки ниже задаёт скорость видеокарты. Верните его в значение «По умолчанию», чтобы выбрать режим здесь."
+
+msgctxt "@info"
+msgid "Automatic speeds the card up when there is work and lets it rest when there is none."
+msgstr "Автоматический режим повышает производительность под нагрузкой и снижает её в простое."
+
+msgctxt "@label"
+msgid "Workload profile"
+msgstr "Профиль нагрузки"
+
+msgctxt "@info"
+msgid "Tunes how fast the card reacts for one kind of work. Default suits most people."
+msgstr "Настраивает скорость отклика видеокарты для конкретного типа задач. Значение «По умолчанию» подходит большинству пользователей."
+
+msgctxt "@label"
+msgid "Power limit"
+msgstr "Предел энергопотребления"
+
+msgctxt "@info"
+msgid "The most power the card may draw. Lower runs cooler and quieter, higher can be a little faster."
+msgstr "Максимальная мощность, которую может потреблять видеокарта. Меньшее значение снижает нагрев и шум, большее может немного повысить скорость."
+
+msgctxt "@action:button the card's own power limit"
+msgid "Default"
+msgstr "По умолчанию"
+
+msgctxt "@info"
+msgid "The card's own limit is %1."
+msgstr "Собственный предел видеокарты составляет %1."
+
+msgctxt "@info"
+msgid "This card doesn't let its performance settings be changed."
+msgstr "Эта видеокарта не позволяет менять настройки производительности."
+
+msgctxt "@info"
+msgid "The change was stopped before the end. Check the settings and try again."
+msgstr "Применение изменений было прервано. Проверьте настройки и повторите попытку."
+
+msgctxt "@info"
+msgid "The card is back on its own settings."
+msgstr "Видеокарта вернулась к своим стандартным настройкам."
+
+msgctxt "@info"
+msgid "Your settings are on. They come back each time the PC starts."
+msgstr "Ваши настройки применены. Они будут автоматически восстанавливаться при каждом запуске ПК."
+
+msgctxt "@info"
+msgid "This card can't be found anymore. Close the panel and open it again."
+msgstr "Не удаётся найти эту видеокарту. Закройте панель и откройте её снова."
+
+msgctxt "@info"
+msgid "The card doesn't accept these settings. Nothing was changed."
+msgstr "Видеокарта не принимает эти настройки. Ничего не изменено."
+
+msgctxt "@info"
+msgid "The card refused part of the change. Use Restore defaults if it misbehaves."
+msgstr "Видеокарта отклонила часть изменений. При сбоях нажмите «Восстановить по умолчанию»."
+
+msgctxt "@info"
+msgid "Root access is needed to change the card, and it can't be asked for here."
+msgstr "Для изменения параметров видеокарты требуются права суперпользователя (root), которые здесь нельзя запросить."

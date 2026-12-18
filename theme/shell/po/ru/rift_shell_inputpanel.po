@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_inputpanel\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Emoji and clipboard"
+msgstr "Эмодзи и буфер обмена"
+
+msgid "Emoji"
+msgstr "Эмодзи"
+
+msgid "Kaomoji"
+msgstr "Каомодзи"
+
+msgid "Symbols"
+msgstr "Символы"
+
+msgid "Clipboard history"
+msgstr "Журнал буфера обмена"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Search emoji"
+msgstr "Поиск эмодзи"
+
+msgid "Results"
+msgstr "Результаты"
+
+msgid "Most recently used"
+msgstr "Недавно использованные"
+
+msgid "Smileys and emotion"
+msgstr "Смайлики и эмоции"
+
+msgid "People"
+msgstr "Люди"
+
+msgid "Animals and nature"
+msgstr "Животные и природа"
+
+msgid "Food and drink"
+msgstr "Еда и напитки"
+
+msgid "Travel and places"
+msgstr "Путешествия и места"
+
+msgid "Activities"
+msgstr "Занятия"
+
+msgid "Objects"
+msgstr "Предметы"
+
+msgid "Flags"
+msgstr "Флаги"
+
+msgid "Skin tone"
+msgstr "Оттенок кожи"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Light"
+msgstr "Светлый"
+
+msgid "Medium-light"
+msgstr "Светло-средний"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Medium-dark"
+msgstr "Тёмно-средний"
+
+msgid "Dark"
+msgstr "Тёмный"
+
+msgid "No emoji found"
+msgstr "Эмодзи не найдены"
+
+msgid "Emoji couldn't be loaded."
+msgstr "Не удалось загрузить эмодзи."
+
+msgid "Emoji you use show up here."
+msgstr "Здесь будут отображаться используемые вами эмодзи."
+
+msgid "Happy"
+msgstr "Радость"
+
+msgid "Greetings"
+msgstr "Приветствия"
+
+msgid "Love"
+msgstr "Любовь"
+
+msgid "Sad"
+msgstr "Грусть"
+
+msgid "Angry"
+msgstr "Злость"
+
+msgid "Surprised"
+msgstr "Удивление"
+
+msgid "Shrug"
+msgstr "Пожимание плечами"
+
+msgid "Animals"
+msgstr "Животные"
+
+msgid "Classic"
+msgstr "Классические"
+
+msgid "Punctuation"
+msgstr "Пунктуация"
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Latin"
+msgstr "Латиница"
+
+msgid "Shapes"
+msgstr "Фигуры"
+
+msgid "Math"
+msgstr "Математика"
+
+msgid "Arrows"
+msgstr "Стрелки"
+
+msgid "Greek"
+msgstr "Греческие"
+
+msgid "Other"
+msgstr "Другие"
+
+msgid "Clear all"
+msgstr "Очистить все"
+
+msgid "Pin"
+msgstr "Закрепить"
+
+msgid "Unpin"
+msgstr "Открепить"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Nothing here yet"
+msgstr "Здесь пока пусто"
+
+msgid "Copy something and it will show up here."
+msgstr "Скопируйте что-нибудь, и оно появится здесь."
+
+msgid "Clipboard history isn't available right now."
+msgstr "Журнал буфера обмена сейчас недоступен."
+
+msgid "Open on the clipboard history"
+msgstr "Открыть журнал буфера обмена"
+
+msgid "Open on the emoji"
+msgstr "Открыть эмодзи"
+
+msgid "Open on the kaomoji"
+msgstr "Открыть каомодзи"
+
+msgid "Open on the symbols"
+msgstr "Открыть символы"
+
+msgid "Paste what you picked into the window you were typing in"
+msgstr "Вставить выбранный элемент в активное окно"

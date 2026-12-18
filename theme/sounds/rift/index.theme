@@ -1,0 +1,10 @@
+[Sound Theme]
+Name=Rift
+Comment=The sounds of Rift OS
+Comment[fr]=Les sons de Rift OS
+Inherits=freedesktop
+Directories=stereo
+Example=theme-demo
+
+[stereo]
+OutputProfile=stereo

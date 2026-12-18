@@ -1,0 +1,9 @@
+[Default Applications]
+application/x-ms-dos-executable=rift-run-windows.desktop
+application/x-msdownload=rift-run-windows.desktop
+application/vnd.microsoft.portable-executable=rift-run-windows.desktop
+application/x-msi=rift-run-windows.desktop
+application/msix=org.rift.windows.package.desktop
+application/appx=org.rift.windows.package.desktop
+application/msixbundle=org.rift.windows.package.desktop
+application/appxbundle=org.rift.windows.package.desktop

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+ </defs>
+ <path d="m 32.860119,10 6.450919,13.985984 a 0.91709545,0.91709545 0 0 0 0.724754,0.526603 l 15.294583,1.81348 a 0.94716764,0.94716764 0 0 1 0.531528,1.635967 l -11.307152,10.45679 a 0.91715174,0.91715174 0 0 0 -0.276904,0.852061 l 3.00097,15.105771 a 0.94719718,0.94719718 0 0 1 -1.391705,1.011086 L 32.447998,47.865123 a 0.91710578,0.91710578 0 0 0 -0.895907,0 l -13.439114,7.522619 a 0.94719718,0.94719718 0 0 1 -1.391705,-1.011086 l 3.00097,-15.105771 A 0.91715174,0.91715174 0 0 0 19.445338,38.418824 L 8.1381864,27.962034 a 0.94716764,0.94716764 0 0 1 0.5315275,-1.635967 l 15.2945831,-1.81348 a 0.91709545,0.91709545 0 0 0 0.724755,-0.526603 L 31.13997,10 a 0.94712375,0.94712375 0 0 1 1.720149,0 z" fill="url(#g2)" id="path4-8" style="fill:none;fill-opacity:1;fill-rule:nonzero;stroke:currentColor;stroke-width:5.33333;stroke-dasharray:none;stroke-opacity:1" class="ColorScheme-Text" />
+</svg>

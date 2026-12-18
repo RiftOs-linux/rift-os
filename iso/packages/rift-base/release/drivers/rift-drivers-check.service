@@ -1,0 +1,12 @@
+[Unit]
+Description=Look again for the drivers this computer needs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-drivers --again
+# then the devices whose driver Rift builds (Wi-Fi cards); never fails
+# the graphics check above
+ExecStart=-/usr/libexec/rift-hw-drivers --again
+TimeoutStartSec=20min

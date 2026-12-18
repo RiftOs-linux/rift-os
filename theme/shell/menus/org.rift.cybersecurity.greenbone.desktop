@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Greenbone / GVM
+Name[fr]=Greenbone / GVM
+Comment=Vulnerability management and scanning for authorized assets.
+Comment[fr]=Gestion des vulnérabilités et analyse d'actifs autorisés.
+Exec=gvm-start
+Icon=security-medium
+Terminal=true
+Categories=Network;Security;Utility;
+StartupNotify=true

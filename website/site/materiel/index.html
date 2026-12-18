@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le matériel, et ce que j'ai mesuré · Rift OS</title>
+<meta name="description" content="La configuration minimale de Rift OS, les mesures avec leur machine et leur date, et les PC sur lesquels il a été essayé.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141318">
+<link rel="canonical" href="https://www.rift.example/materiel/">
+<link rel="alternate" hreflang="fr" href="https://www.rift.example/materiel/">
+<link rel="alternate" hreflang="en" href="https://www.rift.example/en/hardware/">
+<link rel="alternate" hreflang="x-default" href="https://www.rift.example/materiel/">
+<link rel="icon" href="/assets/favicon.svg?v=de3ed8fdee" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=99bbfa47c8">
+<link rel="stylesheet" href="/assets/v1.css?v=8f7f10b6ca">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rift OS">
+<meta property="og:title" content="Le matériel, et ce que j'ai mesuré · Rift OS">
+<meta property="og:description" content="La configuration minimale de Rift OS, les mesures avec leur machine et leur date, et les PC sur lesquels il a été essayé.">
+<meta property="og:url" content="https://www.rift.example/materiel/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:image" content="https://www.rift.example/assets/shots/desktop-fr-1600.jpg?v=1f60029020">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/lang.js?v=62c18d6627"></script>
+<script src="/assets/app.js?v=022bbeeae9" defer></script>
+<script src="/assets/support.js?v=4cc97a9ac9" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Accueil",
+   "item": "https://www.rift.example/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Matériel",
+   "item": "https://www.rift.example/materiel/"
+  }
+ ]
+}
+</script>
+</head>
+<body class="v1 page-hardware">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="/" aria-label="Rift OS, accueil">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28"><span>Rift OS</span></a>
+<nav class="nav" aria-label="Pages">
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/communaute/">Communauté</a></li>
+</ul>
+</nav>
+<div class="topbar-end">
+<a class="lang-switch" href="/en/hardware/" hreflang="en" lang="en"
+   data-set-lang="en" aria-label="Read this page in English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.6 2.6-2.6 15.4 0 18M12 3c2.6 2.6 2.6 15.4 0 18"/></svg><span>English</span></a>
+<a class="btn btn-accent btn-small" href="/telecharger/">Télécharger</a>
+</div>
+</div>
+</header>
+<main id="main">
+<header class="page-head">
+<p class="eyebrow">Avant d'installer</p>
+<h1>Le matériel, et ce que j'ai mesuré</h1>
+<p class="lede">Voici ce que demande Rift OS, ce qui a été mesuré sur nos machines de test et ce que des utilisateurs ont essayé sur leurs propres PC — y compris des PC modestes avec Intel Celeron et 4 Go de mémoire.</p>
+</header>
+<div class="article">
+<h2 id="needs">Ce qu'il faut</h2>
+<ul class="text-list">
+<li>Un processeur Intel ou AMD 64 bits double cœur, de 2008 ou plus récent (un Core 2 Duo suffit ; l'installateur prévient qu'il est ancien, sans bloquer), et un PC qui démarre en mode UEFI (la plupart des PC depuis 2012) ou dans l'ancien mode BIOS, disques MBR compris : voir <a href="/vieux-pc/">Vieux PC</a>.</li>
+<li>3 Go de mémoire au minimum (8 Go conseillés pour le multitâche et les programmes lourds). Essayé par notre communauté sur un portable de 2009 (Core 2 Duo, 3 Go de mémoire, disque dur).</li>
+<li>25 Go d'espace disque libre : c'est ce que l'installateur exige lui-même. Un disque dur suffit, un SSD est conseillé.</li>
+<li>Une carte graphique prise en charge par Mesa (Intel, AMD ou NVIDIA).</li>
+<li>Une clé USB de 8 Go ou plus pour l'installation.</li>
+<li>Secure Boot et une puce TPM sont pris en charge, sans être obligatoires.</li>
+</ul>
+<h2 id="measures">Les mesures</h2>
+<div class="table-scroll">
+<table class="measures">
+<thead>
+<tr><th scope="col">Mesure</th><th scope="col">Valeur</th><th scope="col">Machine et date</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Mémoire au repos<span class="how">3 min après l'ouverture de la session, moyenne de 3 relevés</span></th>
+<td class="num">850 Mo</td>
+<td>Mesuré le 19 novembre 2026, version 1.0 Beta 2, sur la machine de test (machine virtuelle, 8 cœurs, 16 Go, sans carte graphique).</td>
+</tr>
+<tr>
+<th scope="row">Écran noir au démarrage<span class="how">entre le micrologiciel et l'image de Rift, une capture toutes les 250 ms ; 18,3 s en 0.2</span></th>
+<td class="num">2,75 à 3 s</td>
+<td>Mesuré le 11 novembre 2026, version 0.3, sur la machine de test (machine virtuelle, 8 cœurs, 16 Go, sans carte graphique).</td>
+</tr>
+<tr>
+<th scope="row">Durée de l'installation<span class="how">du clic sur Installer à « Redémarrage », disque de 64 Go chiffré</span></th>
+<td class="num">5 min 50 s</td>
+<td>Mesuré le 11 novembre 2026, version 0.3, sur la machine de test (machine virtuelle, 8 cœurs, 16 Go, sans carte graphique).</td>
+</tr>
+<tr>
+<th scope="row">Redémarrage pour une mise à jour<span class="how">de l'image de démarrage à l'écran de connexion, pour le thème du bureau</span></th>
+<td class="num">24 s</td>
+<td>Mesuré le 11 novembre 2026, version 0.3, sur la machine de test (machine virtuelle, 8 cœurs, 16 Go, sans carte graphique).</td>
+</tr>
+<tr>
+<th scope="row">Recherche des mises à jour<span class="how">recherche et téléchargement de 42 mises à jour, 60 Mo en tout</span></th>
+<td class="num">22 s</td>
+<td>Mesuré le 11 novembre 2026, version 0.3, sur la machine de test (machine virtuelle, 8 cœurs, 16 Go, sans carte graphique).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Lisez chaque chiffre à côté de la machine d'où il vient. La machine de test n'a pas de carte graphique : tout le bureau y est dessiné par le processeur, ce qui gonfle sa mémoire. Environ 120 Mo des 850 Mo sont une réserve du noyau qui grandit avec la mémoire de la machine. Le chiffre est pris trois minutes après l'ouverture de la session, avec <code>free -m</code>.</p>
+<p>Le micrologiciel de la machine de test lit le disque à environ 7 Mo/s : ses temps de démarrage servent à comparer deux versions, pas à vous promettre une vitesse. Et après l'image de Rift, un second écran noir, de 3 à 5 s, reste avant l'écran de connexion à chaque démarrage.</p>
+<p>Mon but était 1 Go de mémoire au repos : la machine de test est passée dessous. Les Go et Mo de ce site se comptent comme Windows les compte, par 1 024.</p>
+<h2 id="machines">Les machines essayées</h2>
+<p><strong>La machine de test</strong> : une machine virtuelle à 8 cœurs et 16 Go de mémoire, sans carte graphique, avec deux écrans virtuels (1280×800 et 1920×1080), Secure Boot activé et une puce TPM 2.0. C'est sur elle que j'installe une version de zéro et que je la mets à jour depuis la précédente, avant de la publier. Je ne l'ai pas toujours fait : les deux séries de correctifs de la 0.2 Bêta 2 n'ont eu que l'essai de mise à jour.</p>
+<p><strong>Un Dell Latitude 5420</strong>, 16 Go, avec son écran de 1366×768 et un écran externe de 1920×1080 en HDMI, Wi-Fi et Ethernet Intel. Rift y tourne depuis le 1er novembre 2026 et y reçoit ses mises à jour.</p>
+<p><strong>PC de la communauté</strong> : depuis la sortie de la 1.0, des utilisateurs ont aussi installé et fait tourner Rift OS sur du matériel modeste, y compris des PC Intel Celeron 64 bits avec 4 Go de mémoire et un portable LG Xnote R510 de 2009 (Core 2 Duo P8400, 2,8 Go de mémoire, disque dur) : voir <a href="/vieux-pc/">Vieux PC</a>.</p>
+<aside class="limits" aria-labelledby="limits-machines machines">
+<p class="limits-title" id="limits-machines">Ce qui manque encore</p>
+<ul>
+<li>Sur le Latitude, la mise en veille échoue parfois, et le Wi-Fi comme l'Ethernet mettent du temps à revenir après la veille.</li>
+<li>La mise à jour de son BIOS par Rift Update a échoué une fois, faute d'une pièce ajoutée depuis ; je ne l'ai pas encore vue réussir.</li>
+</ul>
+</aside>
+<h2 id="untried">Ce que je n'ai pas essayé</h2>
+<p>Je n'ai pas encore fait de mesures chronométrées contre Windows sur le même PC, ni mesuré le démarrage sur un vrai disque NVMe, l'autonomie sur batterie, ni un jeu sur chaque carte graphique AMD ou NVIDIA. Si vous avez essayé Rift sur votre PC, dites-moi comment ça s'est passé : <a href="mailto:bonjour@rift.example">bonjour@rift.example</a>.</p>
+</div>
+<nav class="next wrap" aria-label="La suite">
+<a href="/installer/"><span>La suite</span><strong>Installer</strong></a>
+</nav>
+</main>
+<footer class="footer v1-footer">
+<div class="wrap">
+<div class="footer-cols">
+<div class="footer-brand">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28">
+<p>© 2026 Rift OS<br><a href="mailto:bonjour@rift.example">bonjour@rift.example</a></p>
+<p><a class="btn btn-quiet btn-small" href="https://discord.gg/rift" rel="noopener">Discord</a></p>
+</div>
+<div>
+<h2>Découvrir</h2>
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/deux-bureaux/">Deux bureaux</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/mises-a-jour/">Mises à jour</a></li>
+<li><a href="/securite/">Sécurité et vie privée</a></li>
+</ul>
+</div>
+<div>
+<h2>Avant d'installer</h2>
+<ul>
+<li><a href="/materiel/">Matériel</a></li>
+<li><a href="/vieux-pc/">Vieux PC</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/telecharger/">Télécharger</a></li>
+</ul>
+</div>
+<div>
+<h2>Le projet</h2>
+<ul>
+<li><a href="/nouveautes/">Dans la V1</a></li>
+<li><a href="/versions/">Versions</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/a-propos/">À propos</a></li>
+<li><a href="/code-source/">Code source</a></li>
+</ul>
+</div>
+<div>
+<h2>Communauté</h2>
+<ul>
+<li><a href="/communaute/">Communauté</a></li>
+<li><a href="/insider/">Rift Insider</a></li>
+<li><a href="/rejoindre/">Rejoindre l'équipe</a></li>
+<li><a href="/equipe/">Équipe</a></li>
+<li><a href="/regles/">Règles de la communauté</a></li>
+</ul>
+</div>
+<div>
+<h2>Légal</h2>
+<ul>
+<li><a href="/confidentialite/">Confidentialité</a></li>
+<li><a href="/conditions/">Conditions d'utilisation</a></li>
+<li><a href="/temoins/">Témoins (cookies)</a></li>
+<li><a href="/conditions-beta/">Conditions du programme bêta</a></li>
+<li><a href="/mentions-legales/">Mentions légales</a></li>
+<li><a href="/licences/">Licences</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+#!/bin/sh
+# Once, when the AMD RGBA8888 fix comes in: a PC the graphics ladder left
+# on a fallback level (09_rift_graphics: amdgpu.dc=0, or nomodeset at
+# 800x600 without acceleration) goes back to the normal level, if its card
+# is one the fix covers (rift-amd-cursor --covered). Many of those black
+# screens were that bug. If the screen still stays black, the ladder steps
+# down again by itself after two starts.
+#
+# rift-graphics-retry --driver: the same, at once and as often as asked,
+# for any card, when a graphics driver came in or changed
+# (rift-gpu-driver-changed, rift-drivers). The fallback level was chosen
+# while the old driver left the screen black; the new one must get its
+# chance, or a PC with a working NVIDIA driver stays at nomodeset (no
+# acceleration, a few frames per second in games) for good.
+#
+# rift-graphics-retry --no-amd: once, on a PC with no AMD display device
+# (or only a newer AMD one, see rift-amd-dce), level 1 goes back to level 0. Up to 1.0 Beta the ladder took two starts
+# that only reached the sign-in screen (an update restart at night, its own
+# second start) for a black screen, and left such PCs on level 1 for good:
+# no boot screen, an update screen in plain text. amdgpu.dc=0 does nothing
+# on another card, so level 1 there only took the boot screen away. Level 2
+# (nomodeset, reached by two more black starts) is kept, except on a newer
+# AMD card, where level 1's amdgpu.dc=0 made those starts black. A PC still on
+# level 0 with such tries counted (the update's own start is one) has them
+# forgotten, or the first start of the new system would step down to level 1
+# after this one-time repair has run.
+#
+# Only the ladder's own level is touched: nomodeset or amdgpu.dc= written
+# by the user in /etc/default/grub or grub.d stays as it is. Run by
+# rift-system's postinst; the mark makes sure it never runs twice.
+set -u
+ENV=${RIFT_GRUBENV:-/boot/grub/grubenv}
+MARK=${RIFT_GFX_RETRY_MARK:-/var/lib/rift-system/gfx-retry-rgba8888}
+DEFAULTS=${RIFT_GRUB_DEFAULTS:-/etc/default}
+AMD_CURSOR=${RIFT_AMD_CURSOR:-/usr/libexec/rift-amd-cursor}
+AMD_DCE=${RIFT_AMD_DCE:-/usr/libexec/rift-amd-dce}
+
+driver= no_amd=
+[ "${1-}" = --driver ] && driver=yes
+[ "${1-}" = --no-amd ] && no_amd=yes
+[ -n "$no_amd" ] && MARK=${RIFT_GFX_LEVEL1_MARK:-/var/lib/rift-system/gfx-retry-level1-no-amd}
+if [ -n "$driver" ]; then
+    done_once() { exit 0; }
+else
+    [ -e "$MARK" ] && exit 0
+    done_once() { mkdir -p "${MARK%/*}" && : > "$MARK"; exit 0; }
+fi
+
+fs=$(${grub_probe:-grub-probe} --target=fs "${RIFT_BOOT_DIR:-/boot}" 2>/dev/null || true)
+case $fs in
+ext2|ext3|ext4|fat) ;;
+*) done_once ;;
+esac
+[ -e "$ENV" ] || done_once
+
+level=$(grub-editenv "$ENV" list 2>/dev/null | sed -n 's/^rift_gfx_level=//p')
+fails=$(grub-editenv "$ENV" list 2>/dev/null | sed -n 's/^rift_gfx_fails=//p')
+if [ -n "$no_amd" ]; then
+    case $level in
+    1) ;;
+    # nomodeset is kept: two more black starts led there. Not on a newer
+    # AMD card: the two black starts were level 1's amdgpu.dc=0 itself, which
+    # leaves such a card black whatever works, so they prove nothing, and
+    # nomodeset (800x600, no acceleration) would stay for good
+    2) "$AMD_DCE" --newer || done_once ;;
+    # still on the normal level, with tries the old count made: the first
+    # start of the new system would turn them into level 1
+    *) case $fails in '' | 0) done_once ;; esac ;;
+    esac
+else
+    case $level in
+    1 | 2) ;;
+    *) done_once ;;
+    esac
+fi
+
+if cat "$DEFAULTS/grub" "$DEFAULTS"/grub.d/*.cfg 2>/dev/null |
+        grep -v '^[[:space:]]*#' |
+        grep -q -E '(^|[^[:alnum:]_.])(nomodeset([^[:alnum:]_.]|$)|amdgpu\.dc=)'; then
+    done_once
+fi
+
+# --no-amd: an AMD card with the older display engine keeps level 1,
+# amdgpu.dc=0 may be what lets it show a picture (rift-amd-dce, which reads
+# RIFT_SYS too). On a newer AMD card (RX 5000 and later, Ryzen graphics since
+# Raven) amdgpu.dc=0 is a black screen, never a fix: level 1 goes back to 0.
+if [ -n "$no_amd" ]; then
+    "$AMD_DCE" && done_once
+elif [ -z "$driver" ]; then
+    "$AMD_CURSOR" --covered || done_once
+fi
+
+# a failed write leaves no mark: the next upgrade tries again. A new
+# driver also gets its own trials of the better level (rift-graphics-ok)
+if [ -n "$driver" ]; then
+    grub-editenv "$ENV" set rift_gfx_level=0 rift_gfx_fails=0 rift_gfx_try= rift_gfx_trying= \
+        rift_gfx_try_fails=0 rift_gfx_tried= rift_gfx_tried1= || exit 0
+else
+    grub-editenv "$ENV" set rift_gfx_level=0 rift_gfx_fails=0 || exit 0
+fi
+done_once

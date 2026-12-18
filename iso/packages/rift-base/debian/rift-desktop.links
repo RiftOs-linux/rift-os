@@ -1,0 +1,3 @@
+usr/libexec/rift-amd-cursor-guard usr/lib/systemd/user-environment-generators/90-rift-amd-cursor
+usr/libexec/rift-light-mode usr/lib/systemd/system-generators/rift-light-mode
+usr/libexec/rift-light-mode usr/lib/systemd/user-generators/rift-light-mode

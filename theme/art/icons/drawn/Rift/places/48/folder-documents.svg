@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56">
+   <stop offset="0" stop-color="#515151" id="stop1" />
+   <stop offset="1" stop-color="#5d5d5d" id="stop2" />
+  </linearGradient>
+  <linearGradient id="linearGradient9" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56" gradientTransform="translate(296)">
+   <stop offset="0" stop-color="#515151" />
+   <stop offset="1" stop-color="#5d5d5d" />
+  </linearGradient>
+  <linearGradient id="linearGradient382" x1="300" y1="35" x2="356" y2="35" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2447" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2445" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2445" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2445" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2446" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2447" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4240" x="-0.034285714" y="-0.025531915" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4238" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4238" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4238" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4239" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4240" />
+  </filter>
+ </defs>
+ <g id="g3734" style="filter:url(#filter4240)" transform="translate(-296)">
+  <path d="m 300,13 a 4,4 0 0 1 4,-4 h 16 l 8,4 h 24 a 4,4 0 0 1 4,4 v 35 a 4,4 0 0 1 -4,4 h -48 a 4,4 0 0 1 -4,-4 z" fill="url(#g2)" id="path8-61" style="fill:url(#linearGradient9)" />
+  <path id="path222-5" style="fill:url(#linearGradient382);filter:url(#filter2447)" d="m 328,14 -8,4 h -20 v 7 21 6 a 4,4 0 0 0 4,4 h 48 a 4,4 0 0 0 4,-4 V 46 25 18 a 4,4 0 0 0 -4,-4 h -8 z" />
+  <g id="g25" style="opacity:0.8;stroke-width:0.888213" transform="matrix(1.1258567,0,0,1.1258567,-41.280998,-8.6628938)">
+   <path style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#ffffff;stroke-width:1.77643;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1" d="m 320,45 a 1.3329999,1.3329999 0 0 0 -1.33203,1.332032 1.3329999,1.3329999 0 0 0 1.33203,1.33203 h 16 a 1.3329999,1.3329999 0 0 0 1.33203,-1.33203 A 1.3329999,1.3329999 0 0 0 336,45 Z" id="path9" />
+   <path style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#ffffff;stroke-width:1.77643;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1" d="m 320,39.667969 a 1.3329999,1.3329999 0 0 0 -1.33203,1.332032 1.3329999,1.3329999 0 0 0 1.33203,1.33203 h 16 a 1.3329999,1.3329999 0 0 0 1.33203,-1.33203 A 1.3329999,1.3329999 0 0 0 336,39.667969 Z" id="path12" />
+   <path d="m 319.9996,34.336596 a 1.3329999,1.3329999 0 0 0 -1.33082,1.330824 1.3329999,1.3329999 0 0 0 1.18829,1.323955 h 5.41775 a 1.3329999,1.3329999 0 0 0 1.33082,-1.330824 1.3329999,1.3329999 0 0 0 -1.1883,-1.323955 z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#ffffff;stroke-width:1.77643;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1" id="path29" />
+   <path d="m 325.37613,31.664644 a 1.3329999,1.3329999 0 0 0 1.22951,-1.329107 1.3329999,1.3329999 0 0 0 -1.1883,-1.323955 h -5.51905 a 1.3329999,1.3329999 0 0 0 -1.22951,1.329107 1.3329999,1.3329999 0 0 0 1.18829,1.323955 z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#ffffff;stroke-width:1.77643;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1" id="path30" />
+   <rect style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:25.2067" id="rect25" width="9.1099997" height="9.1097565" x="329.44501" y="24" ry="1.5445549" rx="1.5445549" transform="matrix(0.87920258,0,0,0.87920258,39.621554,8.0034481)" />
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,17 @@
+# Rift's default apps, read before the desktop's own list
+# (/usr/share/applications/kde-mimeapps.list). A user's choice in
+# ~/.config/mimeapps.list still wins.
+
+[Default Applications]
+# Firefox is the browser
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+text/html=firefox.desktop
+application/xhtml+xml=firefox.desktop
+# "Get" links in search results open the Rift Store
+x-scheme-handler/appstream=org.rift.store.desktop
+# a .deb opens the small installer of the Rift Store
+application/vnd.debian.binary-package=org.rift.store.install.desktop
+# SPICE consoles open in Remote Viewer
+application/x-virt-viewer=remote-viewer.desktop
+x-scheme-handler/spice=remote-viewer.desktop

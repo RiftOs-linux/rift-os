@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Run
+Exec=org.rift.run
+Categories=Qt;KDE;System;

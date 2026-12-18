@@ -1,0 +1,420 @@
+#!/usr/bin/python3
+"""Gives every app entry in the account's own folder an icon that works.
+
+Two things write entries that point at nothing:
+
+- a browser in a sandbox installing a site as an app. It writes the path
+  of the icon as it sees it (~/.var/app/<id>/data/icons/...), which is
+  not there outside the sandbox, though the same icon also landed in
+  ~/.local/share/icons. The taskbar button of that app is then empty.
+- a browser making itself the default. It registers a made-up entry
+  (userapp-<name>-XXXXXX.desktop) with no icon at all.
+
+It also ties each site a browser installed as an app to its own entry.
+Recent browsers name the site's window with an extra underscore that the
+entry they write does not have (window brave-_<id>-Default or crx__<id>,
+entry brave-<id>-Default.desktop with StartupWMClass=crx_<id>), so the
+taskbar takes the window for the browser and shows the browser's icon.
+A KWin rule per site gives the window its entry back.
+
+rift-app-icons.path runs this when ~/.local/share/applications changes,
+rift-taskbar-sync at login. An entry that works is never rewritten.
+"""
+
+import glob
+import os
+import re
+import shlex
+import subprocess
+import sys
+
+GROUP = "[Desktop Entry]"
+ICON_TYPES = (".png", ".svg", ".svgz", ".xpm")
+LAST_RESORT = "application-x-executable"
+# Programs in these folders have nothing to do with each other
+SHARED_BIN = {"/bin", "/sbin", "/usr/bin", "/usr/sbin", "/usr/local/bin", "/usr/local/sbin"}
+
+
+def read_entry(text):
+    """The keys of the [Desktop Entry] group."""
+    keys = {}
+    inside = False
+    for line in text.splitlines():
+        if line.startswith("["):
+            inside = line.strip() == GROUP
+        elif inside and "=" in line and not line.startswith("#"):
+            key, value = line.split("=", 1)
+            keys.setdefault(key.strip(), value.strip())
+    return keys
+
+
+def with_icon(text, icon):
+    """text with Icon= of the [Desktop Entry] group set to icon."""
+    lines = text.split("\n")
+    inside = False
+    header = None
+    for at, line in enumerate(lines):
+        if line.startswith("["):
+            inside = line.strip() == GROUP
+            if inside:
+                header = at
+        elif inside and line.split("=", 1)[0].strip() == "Icon":
+            lines[at] = "Icon=" + icon
+            return "\n".join(lines)
+    if header is None:
+        return text
+    lines.insert(header + 1, "Icon=" + icon)
+    return "\n".join(lines)
+
+
+class Icons:
+    """Which icon names exist. Looks in the folders the themes list in
+    their index.theme instead of reading every icon file: the big themes
+    hold hundreds of thousands."""
+
+    def __init__(self, data_dirs):
+        self.data_dirs = data_dirs
+        self.dirs = None
+        self.known = {}
+
+    def _theme_dirs(self, theme):
+        listed = []
+        index = os.path.join(theme, "index.theme")
+        try:
+            with open(index, encoding="utf-8") as f:
+                for line in f:
+                    key, _, value = line.partition("=")
+                    if key.strip() in ("Directories", "ScaledDirectories"):
+                        listed += [d.strip() for d in value.split(",") if d.strip()]
+        except (OSError, UnicodeDecodeError):
+            pass
+        if listed:
+            return [os.path.join(theme, d) for d in listed]
+        # no index (a browser's own ~/.local/share/icons/hicolor): look at it all
+        return [root for root, _, _ in os.walk(theme, followlinks=True)]
+
+    def _load(self):
+        self.dirs = []
+        for base in self.data_dirs:
+            top = os.path.join(base, "icons")
+            self.dirs.append(top)
+            try:
+                themes = sorted(os.scandir(top), key=lambda e: e.name)
+            except OSError:
+                themes = []
+            for theme in themes:
+                if theme.is_dir():
+                    self.dirs += self._theme_dirs(theme.path)
+            self.dirs.append(os.path.join(base, "pixmaps"))
+        self.dirs = [d for d in dict.fromkeys(self.dirs) if os.path.isdir(d)]
+
+    def has(self, name):
+        if "/" in name or not name:
+            return False
+        if name not in self.known:
+            if self.dirs is None:
+                self._load()
+            self.known[name] = any(os.path.exists(os.path.join(d, name + ext))
+                                   for d in self.dirs for ext in ICON_TYPES)
+        return self.known[name]
+
+
+def program_of(exec_line):
+    try:
+        words = shlex.split(exec_line)
+    except ValueError:
+        return []
+    return [w for w in words if not w.startswith("%")]
+
+
+def flatpak_app(words):
+    """The app of "flatpak run [options] <app>", or ""."""
+    if not words or os.path.basename(words[0]) != "flatpak" or "run" not in words:
+        return ""
+    for word in words[words.index("run") + 1:]:
+        if not word.startswith("-"):
+            return word
+    return ""
+
+
+def program_home(path):
+    """(real file, its folder unless the folder is shared by everything)."""
+    found = path if os.path.isabs(path) else ""
+    if not found:
+        for folder in os.environ.get("PATH", "/usr/bin:/bin").split(os.pathsep):
+            if os.path.exists(os.path.join(folder, path)):
+                found = os.path.join(folder, path)
+                break
+    if not found:
+        return "", ""
+    real = os.path.realpath(found)
+    folder = os.path.dirname(real)
+    return real, "" if folder in SHARED_BIN else folder
+
+
+def same_program_icon(words, data_dirs, icons):
+    """The icon of a system entry that runs the same program."""
+    real, home = program_home(words[0])
+    if not real:
+        return ""
+    for base in data_dirs:
+        for path in sorted(glob.glob(os.path.join(base, "applications", "*.desktop"))):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    keys = read_entry(f.read())
+            except (OSError, UnicodeDecodeError):
+                continue
+            other = program_of(keys.get("Exec", ""))
+            icon = keys.get("Icon", "")
+            if not other or not icon or not icons.has(icon):
+                continue
+            other_real, other_home = program_home(other[0])
+            if other_real == real or (home and other_home == home):
+                return icon
+    return ""
+
+
+def working(icon, icons):
+    if not icon:
+        return False
+    return os.path.exists(icon) if os.path.isabs(icon) else icons.has(icon)
+
+
+def icon_for(keys, data_dirs, icons):
+    """The icon this entry should have instead of the one it has."""
+    current = keys.get("Icon", "")
+    if os.path.isabs(current):
+        stem = os.path.splitext(os.path.basename(current))[0]
+        if icons.has(stem):
+            return stem
+    words = program_of(keys.get("Exec", ""))
+    candidates = [keys.get("X-Flatpak-Part-Of", ""), keys.get("X-Flatpak", ""), flatpak_app(words)]
+    for name in candidates:
+        if name and icons.has(name):
+            return name
+    if words:
+        icon = same_program_icon(words, data_dirs, icons)
+        if icon:
+            return icon
+        program = os.path.basename(words[0])
+        names = [program]
+        for tail in ("-bin", ".bin", "-stable"):
+            if program.endswith(tail):
+                names.append(program[: -len(tail)])
+        names.append(keys.get("Name", "").lower())
+        for name in names:
+            if name and icons.has(name):
+                return name
+    return LAST_RESORT
+
+
+def write_keeping_mode(path, text):
+    mode = os.stat(path).st_mode & 0o7777
+    tmp = path + ".rift-tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def fix_all(folders, data_dirs):
+    """Fixes the entries of folders; returns the files it changed."""
+    icons = Icons(data_dirs)
+    changed = []
+    for folder in folders:
+        for path in sorted(glob.glob(os.path.join(glob.escape(folder), "*.desktop"))):
+            if os.path.islink(path):
+                continue
+            try:
+                with open(path, encoding="utf-8") as f:
+                    text = f.read()
+                keys = read_entry(text)
+                if keys.get("Type", "Application") != "Application" or GROUP not in text:
+                    continue
+                if working(keys.get("Icon", ""), icons):
+                    continue
+                write_keeping_mode(path, with_icon(text, icon_for(keys, data_dirs, icons)))
+                changed.append(path)
+            except (OSError, UnicodeDecodeError) as e:
+                print("rift-app-icons: %s: %s" % (path, e), file=sys.stderr)
+    return changed
+
+
+# --- sites installed as apps ----------------------------------------------
+
+WEB_APP_ID = re.compile(r"--app-id=([a-p]{32})(?![a-z])")
+PLAIN = re.compile(r"[A-Za-z0-9_-]+")
+RULE_PREFIX = "rift-webapp-"
+
+
+def web_app(stem, keys):
+    """(browser, site id, profile) of an entry a Chromium-family browser
+    wrote for a site, from its name <browser>-<id>-<profile>; else None."""
+    found = WEB_APP_ID.search(keys.get("Exec", ""))
+    if not found:
+        return None
+    site = found.group(1)
+    marker = "-" + site + "-"
+    at = stem.rfind(marker)
+    if at <= 0:
+        return None
+    # a sandboxed browser puts its own id in front: com.brave.Browser.flextop.brave
+    browser = stem[:at].rsplit(".", 1)[-1]
+    profile = stem[at + len(marker):]
+    if not PLAIN.fullmatch(browser) or not PLAIN.fullmatch(profile):
+        return None
+    return browser, site, profile
+
+
+def window_pattern(browser, site, profile):
+    """What KWin matches against "<resource name> <resource class>" of the
+    site's windows: crx_<id> on X11, <browser>-<id>-<profile> on Wayland,
+    with any number of underscores before the id. No backslash: KConfig
+    would read it as an escape."""
+    return "(?i)(^|[ .])(crx_+%s|%s-_*%s-%s)($| )" % (site, browser, site, profile)
+
+
+def one_line(text):
+    return "".join(c for c in text if c >= " " and c != "\\").strip()
+
+
+def web_app_rules(folders):
+    """{group: [lines]} of the KWin rules the sites in folders need."""
+    rules = {}
+    for folder in folders:
+        for path in sorted(glob.glob(os.path.join(glob.escape(folder), "*.desktop"))):
+            stem = os.path.basename(path)[: -len(".desktop")]
+            try:
+                with open(path, encoding="utf-8") as f:
+                    keys = read_entry(f.read())
+            except (OSError, UnicodeDecodeError):
+                continue
+            site = web_app(stem, keys)
+            if not site or not PLAIN.fullmatch(stem.replace(".", "_")):
+                continue
+            rules[RULE_PREFIX + stem] = [
+                "Description=" + (one_line(keys.get("Name", "")) or stem),
+                "desktopfile=" + stem,
+                "desktopfilerule=2",
+                "wmclass=" + window_pattern(*site),
+                "wmclasscomplete=true",
+                "wmclassmatch=3",
+            ]
+    return rules
+
+
+def split_groups(text):
+    """(lines before any group, [(name, [lines])]) of a KConfig file."""
+    head, groups = [], []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            groups.append((stripped[1:-1], []))
+        elif groups:
+            groups[-1][1].append(line)
+        else:
+            head.append(line)
+    return head, groups
+
+
+def key_of(lines, key):
+    for line in lines:
+        k, sep, v = line.partition("=")
+        if sep and k.strip() == key:
+            return v.strip()
+    return None
+
+
+def merged_rules(text, ours):
+    """kwinrulesrc text with the rules of the user kept as they are and
+    ours (from web_app_rules) put after them in place of the old ones."""
+    head, groups = split_groups(text)
+    general = next((lines for name, lines in groups if name == "General"), [])
+    listed = key_of(general, "rules")
+    if listed:
+        order = [r for r in re.split(r"(?<!\\),", listed) if r]
+    else:
+        # files from before the rules list number their groups 1..count
+        try:
+            order = [str(i) for i in range(1, int(key_of(general, "count") or 0) + 1)]
+        except ValueError:
+            order = []
+    order = [r for r in order if not r.startswith(RULE_PREFIX)] + sorted(ours)
+
+    kept = [l for l in general if l.partition("=")[0].strip() not in ("rules", "count")]
+    while kept and not kept[-1].strip():
+        kept.pop()
+    out = head + ["[General]", "count=%d" % len(order), "rules=" + ",".join(order)] + kept
+    blocks = [(n, l) for n, l in groups if n != "General" and not n.startswith(RULE_PREFIX)]
+    blocks += [(n, ours[n]) for n in sorted(ours)]
+    for name, lines in blocks:
+        while lines and not lines[-1].strip():
+            lines = lines[:-1]
+        out += ["", "[%s]" % name] + lines
+    return "\n".join(out) + "\n"
+
+
+def sync_web_app_rules(folders, rules_file):
+    """Writes the rules the sites need into rules_file (kwinrulesrc).
+    Returns True when the file changed and KWin has to read it again."""
+    ours = web_app_rules(folders)
+    try:
+        with open(rules_file, encoding="utf-8") as f:
+            old = f.read()
+    except FileNotFoundError:
+        old = None
+    if not ours and (old is None or "[" + RULE_PREFIX not in old):
+        return False
+    new = merged_rules(old or "", ours)
+    if new == old:
+        return False
+    if old is None:
+        os.makedirs(os.path.dirname(rules_file), exist_ok=True)
+        fd = os.open(rules_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        os.close(fd)
+    write_keeping_mode(rules_file, new)
+    return True
+
+
+def main():
+    home = os.path.expanduser("~")
+    data_home = os.environ.get("XDG_DATA_HOME") or os.path.join(home, ".local/share")
+    system = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    data_dirs = [data_home] + [d for d in system.split(":") if d]
+    # flatpak exports, when the service runs without the session's list
+    for extra in (os.path.join(data_home, "flatpak/exports/share"), "/var/lib/flatpak/exports/share"):
+        if extra not in data_dirs:
+            data_dirs.append(extra)
+    changed = fix_all([os.path.join(data_home, "applications")], data_dirs)
+    if changed:
+        print("rift-app-icons: fixed %d entries" % len(changed))
+
+    config_home = os.environ.get("XDG_CONFIG_HOME") or os.path.join(home, ".config")
+    try:
+        rules_changed = sync_web_app_rules([os.path.join(data_home, "applications")],
+                                           os.path.join(config_home, "kwinrulesrc"))
+    except (OSError, UnicodeDecodeError) as e:
+        print("rift-app-icons: kwinrulesrc: %s" % e, file=sys.stderr)
+        rules_changed = False
+    if changed or rules_changed:
+        # the taskbar and Start read the app list from this cache; a rule
+        # pointing at an entry the cache does not have yet would find nothing
+        try:
+            subprocess.run(["kbuildsycoca6"], stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=60, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    if rules_changed:
+        # open windows are matched again too
+        try:
+            subprocess.run(["busctl", "--user", "call", "org.kde.KWin", "/KWin",
+                            "org.kde.KWin", "reconfigure"], stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=10, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

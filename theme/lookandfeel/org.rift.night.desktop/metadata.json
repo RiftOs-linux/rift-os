@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "riftos" } ],
+        "Description": "The Rift OS desktop, dark",
+        "Description[fr]": "Le bureau de Rift OS, sombre",
+        "Id": "org.rift.night.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Rift Night",
+        "Name[fr]": "Rift Nuit",
+        "Version": "0.2"
+    },
+    "X-Plasma-APIVersion": "2"
+}

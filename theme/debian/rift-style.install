@@ -1,0 +1,22 @@
+#!/bin/sh
+# The Rift Qt style, the window decoration and their settings (style/),
+# and the org.rift.ui QML module (qml/). Every line is optional: the
+# style tree is built only once debian/rules lists it as ready, and the
+# QML module grows package by package. See debian/install-built.
+exec debian/install-built <<'LIST'
+? usr/lib/*/qt6/plugins/styles/rift*.so
+? usr/lib/*/qt6/plugins/kstyle_config/rift*.so
+? usr/lib/*/qt6/plugins/org.kde.kdecoration3/org.rift.decoration.so
+? usr/lib/*/qt6/plugins/org.kde.kdecoration3.kcm/kcm_riftdecoration.so
+? usr/lib/*/qt6/plugins/plasma/kcms/*/kcm_rift*.so
+? usr/lib/*/qt6/qml/org/rift/ui
+? usr/bin/rift-style-settings
+? usr/share/applications/kcm_riftdecoration.desktop
+? usr/share/applications/riftstyleconfig.desktop
+? usr/share/icons/hicolor/*/apps/rift-style-settings.*
+? usr/share/kstyle/themes/rift.themerc
+? etc/xdg/riftrc
+? etc/xdg/riftdecorationrc
+? usr/share/locale/*/LC_MESSAGES/rift_style*.mo
+? usr/share/locale/*/LC_MESSAGES/rift_decoration*.mo
+LIST

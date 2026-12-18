@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=The Sleuth Kit
+Name[fr]=The Sleuth Kit
+Comment=Filesystem forensic utilities.
+Comment[fr]=Utilitaires de criminalistique pour systèmes de fichiers.
+Exec=fls
+Icon=utilities-log-viewer
+Terminal=true
+Categories=Utility;Security;
+StartupNotify=true

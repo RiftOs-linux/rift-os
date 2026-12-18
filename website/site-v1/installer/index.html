@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Rift, étape par étape · Rift OS</title>
+<meta name="description" content="Préparer la clé USB, l&#x27;installateur étape par étape, garder Windows à côté, et ce que l&#x27;installateur ne fait pas.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141318">
+<link rel="canonical" href="https://www.rift.example/installer/">
+<link rel="alternate" hreflang="fr" href="https://www.rift.example/installer/">
+<link rel="alternate" hreflang="en" href="https://www.rift.example/en/install/">
+<link rel="alternate" hreflang="x-default" href="https://www.rift.example/installer/">
+<link rel="icon" href="/assets/favicon.svg?v=de3ed8fdee" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=99bbfa47c8">
+<link rel="stylesheet" href="/assets/v1.css?v=5d23802821">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rift OS">
+<meta property="og:title" content="Installer Rift, étape par étape · Rift OS">
+<meta property="og:description" content="Préparer la clé USB, l&#x27;installateur étape par étape, garder Windows à côté, et ce que l&#x27;installateur ne fait pas.">
+<meta property="og:url" content="https://www.rift.example/installer/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:image" content="https://www.rift.example/assets/shots/desktop-fr-1600.jpg?v=3b80df1d12">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/lang.js?v=02fd27ec47"></script>
+<script src="/assets/app.js?v=022bbeeae9" defer></script>
+<script src="/assets/support.js?v=4cc97a9ac9" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Accueil",
+   "item": "https://www.rift.example/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Installer",
+   "item": "https://www.rift.example/installer/"
+  }
+ ]
+}
+</script>
+</head>
+<body class="v1 page-install">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="/" aria-label="Rift OS, accueil">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28"><span>Rift OS</span></a>
+<nav class="nav" aria-label="Pages">
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/installer/" aria-current="page">Installer</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/communaute/">Communauté</a></li>
+</ul>
+</nav>
+<div class="topbar-end">
+<a class="lang-switch" href="/en/install/" hreflang="en" lang="en"
+   data-set-lang="en" aria-label="Read this page in English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.6 2.6-2.6 15.4 0 18M12 3c2.6 2.6 2.6 15.4 0 18"/></svg><span>English</span></a>
+<a class="btn btn-accent btn-small" href="/telecharger/">Télécharger</a>
+</div>
+</div>
+</header>
+<main id="main">
+<header class="page-head">
+<p class="eyebrow">Avant d'installer</p>
+<h1>Installer Rift, étape par étape</h1>
+<p class="lede">L'installateur pose ses questions en six étapes, que sa barre du haut affiche, et l'installation elle-même a pris 5 min 50 s sur la machine de test. Avant de commencer, sauvegardez vos fichiers. Je le dirais pour n'importe quel système ; je le dis deux fois pour un système aussi jeune.</p>
+</header>
+<div class="article">
+<h2 id="before">Avant de commencer</h2>
+<p>Vérifiez que votre PC a ce qu'il faut (page <a href="/materiel/">Matériel</a>). Une connexion Internet pendant l'installation est utile, pas obligatoire. Si vous gardez Windows, éteignez-le vraiment : désactivez le démarrage rapide et la veille prolongée. L'installateur vous prévient si Windows n'a pas été complètement arrêté.</p>
+<p>Si Windows est chiffré, par BitLocker ou par le « Chiffrement de l'appareil » que beaucoup de PC vendus avec Windows 11 ont d'office, Rift ne peut pas réduire sa partition. Désactivez ce chiffrement dans Windows et attendez la fin du déchiffrement, en gardant votre clé de récupération BitLocker. L'installateur dit encore de « suspendre la protection » : ça ne suffit pas, la partition reste chiffrée.</p>
+<h2 id="usb">La clé USB</h2>
+<ol class="step-list">
+<li>
+<h3>Téléchargez l'image</h3>
+<p>Une fois l'image publiée, la page Télécharger donne le fichier, sa somme de contrôle et la façon de la vérifier.</p>
+</li>
+<li>
+<h3>Écrivez-la sur la clé</h3>
+<p>Avec Rufus, choisissez le <strong>mode image DD</strong> quand il le demande : le mode ISO donne une clé qui ne démarre pas. balenaEtcher marche aussi. Tout ce que la clé contient sera effacé.</p>
+</li>
+<li>
+<h3>Démarrez sur la clé</h3>
+<p>À l'allumage, souvent avec F12, F11, F8 ou Échap. Le menu de la clé, en anglais seulement, démarre par défaut sur « Try Rift OS without installing » : une session d'essai qui ne touche pas au disque. L'icône « Install Rift OS » est sur le bureau et en tête de Démarrer, et ouvre l'installateur en plein écran. Sur la ligne d'en dessous du menu, « Install Rift OS » l'ouvre directement ; « Safe graphics » aide quand l'écran reste noir.</p>
+</li>
+</ol>
+<figure class="shot">
+<div class="shot-todo" data-shot="try-rift">
+<p class="todo-label">Capture à prendre · <code>try-rift</code></p>
+<p class="todo-what">La session d'essai de Rift, lancée depuis la clé USB : le bureau avec l'icône Installer Rift OS posée dessus.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="pages">L'installateur, étape par étape</h2>
+<ol class="step-list">
+<li>
+<h3>Région</h3>
+<p>Français ou anglais, le fuseau horaire, puis la disposition du clavier.</p>
+</li>
+<li>
+<h3>Réseau</h3>
+<p>La page suit votre connexion en direct : un câble branché apparaît tout de suite.</p>
+</li>
+<li>
+<h3>Disque</h3>
+<p>Quatre choix : effacer le disque, installer à côté de Windows en réduisant sa partition, utiliser l'espace libre, ou remplacer une partition. La case « Chiffrer le système Rift » est sur la même page : cochée, elle vous fait choisir un mot de passe du disque. Avec une puce TPM, vous n'aurez pas à le taper au démarrage.</p>
+</li>
+<li>
+<h3>Compte</h3>
+<p>Le nom du PC, puis votre nom et votre mot de passe. La page du compte Rift se passe avec « Utiliser plutôt un compte local ».</p>
+</li>
+<li>
+<h3>Confidentialité</h3>
+<p>La position et les statistiques d'usage, que vous pourrez changer plus tard dans les Paramètres.</p>
+</li>
+<li>
+<h3>Installation</h3>
+<p>« Prêt pour l'installation » dit tout ce qui va se passer, avec un bandeau rouge si quelque chose va être effacé.</p>
+</li>
+</ol>
+<figure class="shot">
+<div class="shot-todo" data-shot="setup-disk">
+<p class="todo-label">Capture à prendre · <code>setup-disk</code></p>
+<p class="todo-what">La page Disque de l'installateur, sur « Installer à côté de Windows », avec la réglette qui partage le disque.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<p>Juste avant d'écrire, l'installateur relit le disque. Si quoi que ce soit a changé depuis votre choix, il s'arrête au lieu de continuer.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="setup-summary">
+<p class="todo-label">Capture à prendre · <code>setup-summary</code></p>
+<p class="todo-what">Le résumé « Prêt pour l'installation » de l'installateur, avec le bandeau rouge qui dit ce qui sera effacé.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="alongside">Garder Windows à côté</h2>
+<p>« Installer à côté de Windows » réduit la partition Windows pour faire de la place, et les deux systèmes partagent la partition de démarrage. Au démarrage, un menu propose Rift OS et Windows pendant 10 secondes. Depuis Rift, « Redémarrer sous Windows », dans Démarrer, redémarre directement dans Windows, une fois.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="boot-menu">
+<p class="todo-label">Capture à prendre · <code>boot-menu</code></p>
+<p class="todo-what">Le menu de démarrage avec deux choix, Rift OS et Windows, et le compte à rebours.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-alongside alongside">
+<p class="limits-title" id="limits-alongside">Ce qui manque encore</p>
+<ul>
+<li>Je l'ai prouvé sur une partition Windows de test, dans la machine de test : 50 Go réduits à 23 Go, et chaque fichier de Windows identique avant et après. Pas encore sur un vrai Windows réduit puis redémarré. Sauvegardez avant.</li>
+<li>Le menu de démarrage affiche encore « Rift OS GNU/Linux » au lieu de « Rift OS ».</li>
+<li>Sur un PC en mode BIOS d'autrefois, j'ai vu la clé démarrer jusqu'à l'installateur, pas l'installation complète : voir la page <a href="/vieux-pc/">Vieux PC</a>.</li>
+</ul>
+</aside>
+<h2 id="not">Ce que l'installateur ne fait pas</h2>
+<ul class="text-list">
+<li>Pas de partitionnement à la main.</li>
+<li>Seule une partition Windows (NTFS) non chiffrée peut être réduite.</li>
+<li>Un disque qui porte déjà un autre Linux n'a que le choix « Effacer » : pas de troisième système.</li>
+<li>Pas de PC 32 bits.</li>
+</ul>
+<h2 id="key">La clé de Rift et l'écran bleu</h2>
+<p>Le noyau de Rift est signé avec une clé de Rift. Pour que Secure Boot l'accepte, il faut inscrire cette clé une seule fois, et c'est le micrologiciel de votre PC qui le demande, sur un écran bleu au redémarrage, pas Rift. Avant de redémarrer, Rift vous montre un code à six chiffres à retenir.</p>
+<ol class="step-list">
+<li>
+<h3>Appuyez sur une touche</h3>
+<p>Vous avez environ 10 secondes à l'écran bleu pour appuyer sur une touche.</p>
+</li>
+<li>
+<h3>Choisissez Enroll MOK</h3>
+<p>Puis Continue, puis Yes.</p>
+</li>
+<li>
+<h3>Tapez le code</h3>
+<p>Le code à six chiffres que Rift vous a montré, puis Reboot.</p>
+</li>
+</ol>
+<figure class="shot">
+<div class="shot-todo" data-shot="enroll-key">
+<p class="todo-label">Capture à prendre · <code>enroll-key</code></p>
+<p class="todo-what">L'écran bleu du démarrage où l'on inscrit la clé de Rift : la liste « Enroll MOK » et le champ du code à six chiffres.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<p>Si vous manquez l'écran bleu, rien de grave : le PC démarre comme avant, avec le noyau du système de base, et Rift vous le redemandera. Sans Secure Boot, il n'y a pas d'écran bleu.</p>
+<aside class="limits" aria-labelledby="limits-key key">
+<p class="limits-title" id="limits-key">Ce qui manque encore</p>
+<ul>
+<li>Je l'ai vu marcher dans la machine de test, avec Secure Boot et une puce TPM virtuelle : écran bleu manqué, puis écran bleu réussi, puis démarrage sur le noyau de Rift. Pas encore sur un vrai PC.</li>
+<li>La clé USB d'essai garde le noyau signé d'origine : on n'inscrit rien pour essayer Rift.</li>
+</ul>
+</aside>
+<h2 id="after">Après</h2>
+<p>Au premier démarrage, si vous avez chiffré le disque, la puce TPM l'ouvre (sans puce, Rift demande le mot de passe du disque), puis vous tapez le mot de passe de votre compte. La clé de récupération s'affiche à la première connexion (voir <a href="/securite/">Sécurité</a>). Deux minutes plus tard, Rift prépare l'espace des programmes Windows en arrière-plan.</p>
+<aside class="limits" aria-labelledby="limits-after after">
+<p class="limits-title" id="limits-after">Ce qui manque encore</p>
+<ul>
+<li>Sans chiffrement, le menu de démarrage reste affiché 5 secondes à chaque démarrage.</li>
+</ul>
+</aside>
+<h2 id="back">Revenir à Windows</h2>
+<p>Si vous avez gardé Windows à côté, il reste là : choisissez-le dans le menu de démarrage, ou « Redémarrer sous Windows » dans Démarrer. Retirer Rift du disque pour rendre toute la place à Windows n'a pas encore d'outil, et je n'ai pas encore essayé de marche à suivre : je ne vous en donne donc pas une.</p>
+</div>
+<nav class="next wrap" aria-label="La suite">
+<a href="/telecharger/"><span>La suite</span><strong>Télécharger</strong></a>
+</nav>
+</main>
+<footer class="footer v1-footer">
+<div class="wrap">
+<div class="footer-cols">
+<div class="footer-brand">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28">
+<p>© 2026 Rift OS<br><a href="mailto:bonjour@rift.example">bonjour@rift.example</a></p>
+<p><a class="btn btn-quiet btn-small" href="https://discord.gg/TrxhUkabyB" rel="noopener">Discord</a></p>
+</div>
+<div>
+<h2>Découvrir</h2>
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/deux-bureaux/">Deux bureaux</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/mises-a-jour/">Mises à jour</a></li>
+<li><a href="/securite/">Sécurité et vie privée</a></li>
+</ul>
+</div>
+<div>
+<h2>Avant d'installer</h2>
+<ul>
+<li><a href="/materiel/">Matériel</a></li>
+<li><a href="/vieux-pc/">Vieux PC</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/telecharger/">Télécharger</a></li>
+</ul>
+</div>
+<div>
+<h2>Le projet</h2>
+<ul>
+<li><a href="/nouveautes/">Dans la V1</a></li>
+<li><a href="/ensuite/">Ensuite</a></li>
+<li><a href="/feuille-de-route/">Feuille de route</a></li>
+<li><a href="/versions/">Versions</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/a-propos/">À propos</a></li>
+<li><a href="/code-source/">Code source</a></li>
+</ul>
+</div>
+<div>
+<h2>Communauté</h2>
+<ul>
+<li><a href="/communaute/">Communauté</a></li>
+<li><a href="/insider/">Rift Insider</a></li>
+<li><a href="/rejoindre/">Rejoindre l'équipe</a></li>
+<li><a href="/regles/">Règles de la communauté</a></li>
+</ul>
+</div>
+<div>
+<h2>Légal</h2>
+<ul>
+<li><a href="/confidentialite/">Confidentialité</a></li>
+<li><a href="/conditions/">Conditions d'utilisation</a></li>
+<li><a href="/temoins/">Témoins (cookies)</a></li>
+<li><a href="/conditions-beta/">Conditions du programme bêta</a></li>
+<li><a href="/mentions-legales/">Mentions légales</a></li>
+<li><a href="/licences/">Licences</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

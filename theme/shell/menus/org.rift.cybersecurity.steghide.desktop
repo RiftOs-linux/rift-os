@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Steghide
+Name[fr]=Steghide
+Comment=Steganography inspection and extraction.
+Comment[fr]=Inspection et extraction stéganographiques.
+Exec=steghide
+Icon=utilities-terminal
+Terminal=true
+Categories=Utility;Security;
+StartupNotify=true

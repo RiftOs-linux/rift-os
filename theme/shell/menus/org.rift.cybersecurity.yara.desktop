@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=YARA
+Name[fr]=YARA
+Comment=Rule-based file classification and detection.
+Comment[fr]=Classification et détection de fichiers par règles.
+Exec=yara
+Icon=tools-report-bug
+Terminal=true
+Categories=Utility;Security;
+StartupNotify=true

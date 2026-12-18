@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -Dm755 src/rift_update.py debian/rift-update/usr/libexec/rift-update
+
+override_dh_auto_test:
+	python3 -m pytest -q tests
+
+override_dh_installsystemd:
+	dh_installsystemd --name=rift-update rift-update.timer
+	dh_installsystemd --name=rift-update --no-enable --no-start rift-update.service
+	dh_installsystemd --name=rift-update-restart rift-update-restart.timer
+	dh_installsystemd --name=rift-update-restart --no-enable --no-start rift-update-restart.service
+	dh_installsystemd --name=rift-update-shutdown-screen --no-start rift-update-shutdown-screen.service
+	# started at install so its ExecStop runs at the next shutdown; never
+	# stopped or restarted by an upgrade (catch-up --stopping does nothing
+	# then anyway)
+	dh_installsystemd --name=rift-update-catch-up --no-stop-on-upgrade --no-restart-after-upgrade rift-update-catch-up.service
+	# runs only at start-up in system-update.target, never started by hand
+	# and never stopped by an upgrade of this package: that would kill the
+	# install it is part of
+	dh_installsystemd --name=rift-update-install --no-start --no-stop-on-upgrade rift-update-install.service
+	# at start-up only, before the sign-in screen; never started by the
+	# upgrade itself (it would restart the PC in the middle of it)
+	dh_installsystemd --name=rift-update-kernel-switch --no-start --no-stop-on-upgrade rift-update-kernel-switch.service
+
+override_dh_installsystemduser:
+	dh_installsystemduser --name=rift-update-notify
+	dh_installsystemduser --name=rift-update-progress rift-update-progress.path

@@ -1,0 +1,46 @@
+Source: rift-store
+Section: admin
+Priority: optional
+Maintainer: Rift OS Maintainers <maintainers@rift.example>
+Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, ninja-build,
+               pkgconf, python3, gpg, gpg-agent, gpgv,
+               qt6-base-dev, qt6-declarative-dev, libkf6coreaddons-dev,
+               libkf6i18n-dev, libkf6notifications-dev, libkirigami-dev,
+               libkf6dbusaddons-dev, libkf6windowsystem-dev, gettext,
+               kirigami-addons-dev, libappstreamqt-dev, libappstream-dev,
+               libflatpak-dev, libpackagekitqt6-dev,
+               qml6-module-org-kde-kirigami, qml6-module-qtquick-controls,
+               qml6-module-qtquick-layouts, qml6-module-qtquick-templates,
+               qml6-module-qtquick-effects,
+               qml6-module-org-kde-kirigamiaddons-components,
+               qml6-module-org-kde-kirigamiaddons-formcard
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Vcs-Git: https://github.com/RiftOs-linux/store.git
+
+Package: rift-store
+Architecture: amd64
+Depends: flatpak, packagekit, appstream, polkitd, pkexec, kio-extras, kde-cli-tools, rift-style, gpgv,
+         qml6-module-org-kde-kirigami, qml6-module-qtquick-layouts,
+         qml6-module-qtquick-controls, qml6-module-qtquick-effects,
+         qml6-module-org-kde-kirigamiaddons-components,
+         qml6-module-org-kde-kirigamiaddons-formcard,
+         qt6-image-formats-plugins,
+         ${shlibs:Depends}, ${misc:Depends}
+Conflicts: plasma-discover
+# its Windows setups run out of sight through this runner's --args
+Breaks: rift-windows-apps (<< 0.5.5~beta1)
+Description: Rift OS app store
+ Finds, installs, removes and updates apps: Flathub apps and the
+ system's own packages in one list, with their descriptions and
+ screenshots. App updates live here, system updates in Rift Update.
+
+Package: rift-windows-ui
+Architecture: amd64
+Depends: rift-store (= ${binary:Version}),
+         ${shlibs:Depends}, ${misc:Depends}
+Description: Windows programs on Rift OS: windows and tools
+ What a Windows program shows around itself on Rift OS: the window
+ while its space is set up, the window while it is removed, the one
+ that says it closed unexpectedly, and the rift-windows tool that lists
+ and uninstalls installed Windows programs.

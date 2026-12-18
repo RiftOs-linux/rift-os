@@ -1,0 +1,184 @@
+# Brazilian Portuguese for Rift (scan).
+msgid ""
+msgstr ""
+"Project-Id-Version: scan\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@info"
+msgid "The scanner is busy. Try again in a moment."
+msgstr "O scanner está ocupado. Tente novamente em instantes."
+
+msgctxt "@info"
+msgid "Put a page in the scanner, then try again."
+msgstr "Coloque uma página no scanner e tente novamente."
+
+msgctxt "@info"
+msgid "The scan was canceled."
+msgstr "A digitalização foi cancelada."
+
+msgctxt "@info"
+msgid "The scanner didn't accept those settings. Try another resolution."
+msgstr "O scanner não aceitou essas configurações. Tente outra resolução."
+
+msgctxt "@info"
+msgid "The scanner stopped answering. Check that it is on and connected."
+msgstr "O scanner parou de responder. Verifique se ele está ligado e conectado."
+
+msgctxt "@info"
+msgid "No scanner found."
+msgstr "Nenhum scanner encontrado."
+
+msgctxt "@info"
+msgid "The scan didn't work."
+msgstr "A digitalização não funcionou."
+
+msgctxt "@info"
+msgid "A scanned page could not be read back."
+msgstr "Não foi possível ler de volta uma página digitalizada."
+
+msgctxt "@info"
+msgid "The PDF could not be written."
+msgstr "Não foi possível gravar o PDF."
+
+msgctxt "@info"
+msgid "The file could not be saved there."
+msgstr "Não foi possível salvar o arquivo ali."
+
+msgctxt "@info"
+msgid "There is nothing to save yet. Scan a page first."
+msgstr "Ainda não há nada para salvar. Digitalize uma página primeiro."
+
+msgctxt "@info"
+msgid "No scanner found. Turn it on, then look again."
+msgstr "Nenhum scanner encontrado. Ligue-o e procure novamente."
+
+msgctxt "@info"
+msgid "Previewing…"
+msgstr "Visualizando…"
+
+msgctxt "@info"
+msgid "Scanning…"
+msgstr "Digitalizando…"
+
+msgctxt "@info"
+msgid "The scanner sent nothing readable. Try again."
+msgstr "O scanner não enviou nada legível. Tente novamente."
+
+msgctxt "@info"
+msgid "The page could not be kept. Is the disk full?"
+msgstr "Não foi possível manter a página. O disco está cheio?"
+
+msgctxt "@info"
+msgid "Pick a folder on this computer."
+msgstr "Escolha uma pasta neste computador."
+
+msgctxt "@info %1 is a file name"
+msgid "Saved as %1."
+msgstr "Salvo como %1."
+
+msgid "Scan"
+msgstr "Digitalizar"
+
+msgid "Scan with this scanner"
+msgstr "Digitalizar com este scanner"
+
+msgid "Save the scan"
+msgstr "Salvar a digitalização"
+
+msgid "PDF document (*.pdf)"
+msgstr "Documento PDF (*.pdf)"
+
+msgid "JPEG picture (*.jpg)"
+msgstr "Imagem JPEG (*.jpg)"
+
+msgid "PNG picture (*.png)"
+msgstr "Imagem PNG (*.png)"
+
+msgctxt "@label"
+msgid "Scanner"
+msgstr "Scanner"
+
+msgid "Looking for scanners…"
+msgstr "Procurando scanners…"
+
+msgid "No scanner found"
+msgstr "Nenhum scanner encontrado"
+
+msgctxt "@action:button"
+msgid "Look for scanners"
+msgstr "Procurar scanners"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Cor"
+
+msgid "Color"
+msgstr "Colorido"
+
+msgid "Grayscale"
+msgstr "Escala de cinza"
+
+msgctxt "@label"
+msgid "Resolution"
+msgstr "Resolução"
+
+msgid "%1 dpi"
+msgstr "%1 dpi"
+
+msgctxt "@label"
+msgid "Save as"
+msgstr "Salvar como"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "JPEG"
+msgstr "JPEG"
+
+msgid "PNG"
+msgstr "PNG"
+
+msgctxt "@action:button"
+msgid "Preview"
+msgstr "Visualizar"
+
+msgctxt "@action:button"
+msgid "Scan another page"
+msgstr "Digitalizar outra página"
+
+msgctxt "@action:button"
+msgid "Scan"
+msgstr "Digitalizar"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "The scanned picture"
+msgstr "A imagem digitalizada"
+
+msgid "Ready to scan"
+msgstr "Pronto para digitalizar"
+
+msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
+msgstr "Ligue o scanner e conecte-o à sua rede ou a uma porta USB; depois procure novamente."
+
+msgid "Put your page in the scanner, then press Preview or Scan."
+msgstr "Coloque a página no scanner e pressione Visualizar ou Digitalizar."
+
+msgctxt "@action:button"
+msgid "Remove this page"
+msgstr "Remover esta página"
+
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Salvar…"
+
+msgctxt "@action:button"
+msgid "Start over"
+msgstr "Começar de novo"
+

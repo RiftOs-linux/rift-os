@@ -1,0 +1,9 @@
+[Unit]
+Description=Restart the rift.example backend when its SMTP settings change
+
+[Path]
+PathChanged=/etc/rift-site/smtp.env
+Unit=rift-site-smtp.service
+
+[Install]
+WantedBy=multi-user.target

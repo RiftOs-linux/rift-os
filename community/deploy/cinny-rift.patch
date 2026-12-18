@@ -1,0 +1,3039 @@
+diff --git a/src/app/components/editor/autocomplete/UserMentionAutocomplete.tsx b/src/app/components/editor/autocomplete/UserMentionAutocomplete.tsx
+index 7a8012e..7880e31 100644
+--- a/src/app/components/editor/autocomplete/UserMentionAutocomplete.tsx
++++ b/src/app/components/editor/autocomplete/UserMentionAutocomplete.tsx
+@@ -119,8 +119,13 @@ export function UserMentionAutocomplete({
+ 
+   useKeyDown(window, (evt: KeyboardEvent) => {
+     onTabPress(evt, () => {
+-      if (query.text === 'room') {
+-        handleAutocomplete(roomAliasOrId, '@room');
++      const qLow = query.text.toLowerCase();
++      if (qLow === 'everyone' || qLow === 'room') {
++        handleAutocomplete(roomAliasOrId, '@everyone');
++        return;
++      }
++      if (qLow === 'here') {
++        handleAutocomplete(roomAliasOrId, '@here');
+         return;
+       }
+       if (autoCompleteMembers.length === 0) {
+@@ -138,10 +143,17 @@ export function UserMentionAutocomplete({
+ 
+   return (
+     <AutocompleteMenu headerContent={<Text size="L400">Mentions</Text>} requestClose={requestClose}>
+-      {query.text === 'room' && (
++      {('everyone'.startsWith(query.text.toLowerCase()) || query.text.toLowerCase() === 'room') && (
++        <UnknownMentionItem
++          userId={roomAliasOrId}
++          name="@everyone"
++          handleAutocomplete={handleAutocomplete}
++        />
++      )}
++      {'here'.startsWith(query.text.toLowerCase()) && (
+         <UnknownMentionItem
+           userId={roomAliasOrId}
+-          name="@room"
++          name="@here"
+           handleAutocomplete={handleAutocomplete}
+         />
+       )}
+diff --git a/src/app/components/editor/output.ts b/src/app/components/editor/output.ts
+index 2942a83..fcecca5 100644
+--- a/src/app/components/editor/output.ts
++++ b/src/app/components/editor/output.ts
+@@ -212,7 +212,8 @@ export const getMentions = (mx: MatrixClient, roomId: string, editor: Editor): M
+     if (node.type === BlockType.CodeBlock) return;
+ 
+     if (node.type === BlockType.Mention) {
+-      if (node.name === '@room') {
++      // @here is resolved when the message is sent: the members online now
++      if (node.name === '@room' || node.name === '@everyone') {
+         mentionData.room = true;
+       }
+ 
+diff --git a/src/app/components/room-intro/RoomIntro.tsx b/src/app/components/room-intro/RoomIntro.tsx
+index ce55099..cf107c3 100644
+--- a/src/app/components/room-intro/RoomIntro.tsx
++++ b/src/app/components/room-intro/RoomIntro.tsx
+@@ -77,9 +77,7 @@ export const RoomIntro = as<'div', RoomIntroProps>(({ room, ...props }, ref) =>
+           )}
+         </Box>
+         <Box gap="200" wrap="Wrap">
+-          <Button onClick={() => setInvitePrompt(true)} variant="Secondary" size="300" radii="300">
+-            <Text size="B300">Invite Member</Text>
+-          </Button>
++
+ 
+           {invitePrompt && (
+             <InviteUserPrompt room={room} requestClose={() => setInvitePrompt(false)} />
+diff --git a/src/app/components/splash-screen/SplashScreen.tsx b/src/app/components/splash-screen/SplashScreen.tsx
+index 27adadb..d97e784 100644
+--- a/src/app/components/splash-screen/SplashScreen.tsx
++++ b/src/app/components/splash-screen/SplashScreen.tsx
+@@ -21,7 +21,7 @@ export function SplashScreen({ children }: SplashScreenProps) {
+         justifyContent="Center"
+       >
+         <Text size="H2" align="Center">
+-          Cinny
++          Rift OS
+         </Text>
+       </Box>
+     </Box>
+diff --git a/src/app/components/user-avatar/UserAvatar.tsx b/src/app/components/user-avatar/UserAvatar.tsx
+index d9de9b7..b3cff79 100644
+--- a/src/app/components/user-avatar/UserAvatar.tsx
++++ b/src/app/components/user-avatar/UserAvatar.tsx
+@@ -1,5 +1,5 @@
+ import { AvatarFallback, AvatarImage, color } from 'folds';
+-import React, { ReactEventHandler, ReactNode, useState } from 'react';
++import React, { ReactEventHandler, ReactNode, useEffect, useState } from 'react';
+ import classNames from 'classnames';
+ import * as css from './UserAvatar.css';
+ import colorMXID from '../../../util/colorMXID';
+@@ -13,6 +13,22 @@ type UserAvatarProps = {
+ };
+ export function UserAvatar({ className, userId, src, alt, renderFallback }: UserAvatarProps) {
+   const [error, setError] = useState(false);
++  const [retryCount, setRetryCount] = useState(0);
++
++  useEffect(() => {
++    setError(false);
++    setRetryCount(0);
++  }, [src]);
++
++  useEffect(() => {
++    if (!error || !src || retryCount >= 2) return undefined;
++    const delay = retryCount === 0 ? 700 : 2000;
++    const timer = window.setTimeout(() => {
++      setError(false);
++      setRetryCount((c) => c + 1);
++    }, delay);
++    return () => window.clearTimeout(timer);
++  }, [error, src, retryCount]);
+ 
+   const handleLoad: ReactEventHandler<HTMLImageElement> = (evt) => {
+     evt.currentTarget.setAttribute('data-image-loaded', 'true');
+@@ -31,6 +47,7 @@ export function UserAvatar({ className, userId, src, alt, renderFallback }: User
+ 
+   return (
+     <AvatarImage
++      key={`${src}#${retryCount}`}
+       className={classNames(css.UserAvatar, className)}
+       src={src}
+       alt={alt}
+diff --git a/src/app/components/user-profile/UserHero.tsx b/src/app/components/user-profile/UserHero.tsx
+index 0e7fb74..9beb72b 100644
+--- a/src/app/components/user-profile/UserHero.tsx
++++ b/src/app/components/user-profile/UserHero.tsx
+@@ -40,7 +40,7 @@ export function UserHero({ userId, avatarUrl, presence }: UserHeroProps) {
+         }}
+       >
+         {avatarUrl && (
+-          <img className={css.UserHeroCover} src={avatarUrl} alt={userId} draggable="false" />
++          <img className={css.UserHeroCover} src={avatarUrl} alt={userId.replace(/^@rift-/, '@').replace(/:.*$/, '')} draggable="false" />
+         )}
+       </div>
+       <div className={css.UserHeroAvatarContainer}>
+@@ -58,9 +58,9 @@ export function UserHero({ userId, avatarUrl, presence }: UserHeroProps) {
+           >
+             <UserAvatar
+               className={css.UserHeroAvatarImg}
+-              userId={userId}
++              userId={userId.replace(/^@rift-/, '@').replace(/:.*$/, '')}
+               src={avatarUrl}
+-              alt={userId}
++              alt={userId.replace(/^@rift-/, '@').replace(/:.*$/, '')}
+               renderFallback={() => <Icon size="500" src={Icons.User} filled />}
+             />
+           </Avatar>
+@@ -79,7 +79,7 @@ export function UserHero({ userId, avatarUrl, presence }: UserHeroProps) {
+                 <Modal size="500" onContextMenu={(evt: any) => evt.stopPropagation()}>
+                   <ImageViewer
+                     src={viewAvatar}
+-                    alt={userId}
++                    alt={userId.replace(/^@rift-/, '@').replace(/:.*$/, '')}
+                     requestClose={() => setViewAvatar(undefined)}
+                   />
+                 </Modal>
+diff --git a/src/app/components/user-profile/UserRoomProfile.tsx b/src/app/components/user-profile/UserRoomProfile.tsx
+index 78d201e..af7f75e 100644
+--- a/src/app/components/user-profile/UserRoomProfile.tsx
++++ b/src/app/components/user-profile/UserRoomProfile.tsx
+@@ -78,24 +78,8 @@ export function UserRoomProfile({ userId }: UserRoomProfileProps) {
+         <Box direction="Column" gap="400">
+           <Box gap="400" alignItems="Start">
+             <UserHeroName displayName={displayName} userId={userId} />
+-            {userId !== myUserId && (
+-              <Box shrink="No">
+-                <Button
+-                  size="300"
+-                  variant="Primary"
+-                  fill="Solid"
+-                  radii="300"
+-                  before={<Icon size="50" src={Icons.Message} filled />}
+-                  onClick={handleMessage}
+-                >
+-                  <Text size="B300">Message</Text>
+-                </Button>
+-              </Box>
+-            )}
+           </Box>
+           <Box alignItems="Center" gap="200" wrap="Wrap">
+-            {server && <ServerChip server={server} />}
+-            <ShareChip userId={userId} />
+             {creator ? <CreatorChip /> : <PowerChip userId={userId} />}
+             {userId !== myUserId && <MutualRoomsChip userId={userId} />}
+             {userId !== myUserId && <OptionsChip userId={userId} />}
+diff --git a/src/app/features/room-settings/RoomSettings.tsx b/src/app/features/room-settings/RoomSettings.tsx
+index 8601c36..f1806e4 100644
+--- a/src/app/features/room-settings/RoomSettings.tsx
++++ b/src/app/features/room-settings/RoomSettings.tsx
+@@ -47,11 +47,6 @@ const useRoomSettingsMenuItems = (): RoomSettingsMenuItem[] =>
+         name: 'Emojis & Stickers',
+         icon: Icons.Smile,
+       },
+-      {
+-        page: RoomSettingsPage.DeveloperToolsPage,
+-        name: 'Developer Tools',
+-        icon: Icons.Terminal,
+-      },
+     ],
+     []
+   );
+diff --git a/src/app/features/room-settings/permissions/usePermissionItems.ts b/src/app/features/room-settings/permissions/usePermissionItems.ts
+index d0500b8..bd33312 100644
+--- a/src/app/features/room-settings/permissions/usePermissionItems.ts
++++ b/src/app/features/room-settings/permissions/usePermissionItems.ts
+@@ -30,7 +30,7 @@ export const usePermissionGroups = (): PermissionGroup[] => {
+             notification: true,
+             key: 'room',
+           },
+-          name: 'Ping @room',
++          name: 'Ping @everyone / @here',
+         },
+         {
+           location: {
+diff --git a/src/app/features/room/MembersDrawer.tsx b/src/app/features/room/MembersDrawer.tsx
+index d920507..d924f78 100644
+--- a/src/app/features/room/MembersDrawer.tsx
++++ b/src/app/features/room/MembersDrawer.tsx
+@@ -32,6 +32,7 @@ import classNames from 'classnames';
+ 
+ import * as css from './MembersDrawer.css';
+ import { useMatrixClient } from '../../hooks/useMatrixClient';
++import { Presence, useUserPresence } from '../../hooks/useUserPresence';
+ import { UseStateProvider } from '../../components/UseStateProvider';
+ import {
+   SearchItemStrGetter,
+@@ -70,9 +71,16 @@ function MemberDrawerHeader({ room }: MemberDrawerHeaderProps) {
+     <Header className={css.MembersDrawerHeader} variant="Background" size="600">
+       <Box grow="Yes" alignItems="Center" gap="200">
+         <Box grow="Yes" alignItems="Center" gap="200">
+-          <Text title={`${room.getJoinedMemberCount()} Members`} size="H5" truncate>
+-            {`${millify(room.getJoinedMemberCount())} Members`}
+-          </Text>
++          {(() => {
++            const rawCount = room.getJoinedMemberCount();
++            const sysCount = room.getJoinedMembers().filter((m) => m.userId.startsWith('@rift-admin:') || m.userId.startsWith('@provisioner:')).length;
++            const visibleCount = Math.max(0, rawCount - sysCount);
++            return (
++              <Text title={`${visibleCount} Members`} size="H5" truncate>
++                {`${millify(visibleCount)} Members`}
++              </Text>
++            );
++          })()}
+         </Box>
+         <Box shrink="No" alignItems="Center">
+           <TooltipProvider
+@@ -125,6 +133,19 @@ function MemberItem({
+   const avatarUrl = avatarMxcUrl
+     ? mx.mxcUrlToHttp(avatarMxcUrl, 100, 100, 'crop', undefined, false, useAuthentication)
+     : undefined;
++  const userPresence = useUserPresence(member.userId);
++  const isRiftBot =
++    member.userId.startsWith('@rift-assistant:') || member.userId.startsWith('@rift-staff:');
++  const effectivePresence: Presence = isRiftBot
++    ? Presence.Online
++    : userPresence?.presence ??
++      (member.userId === mx.getUserId() ? Presence.Online : Presence.Offline);
++  const dotStyle: React.CSSProperties =
++    effectivePresence === Presence.Online
++      ? { backgroundColor: '#23a55a' }
++      : effectivePresence === Presence.Unavailable
++        ? { backgroundColor: '#f0b232' }
++        : { backgroundColor: '#141414', boxShadow: 'inset 0 0 0 2.5px #80848e' };
+ 
+   return (
+     <MenuItem
+@@ -135,14 +156,31 @@ function MemberItem({
+       radii="400"
+       onClick={onClick}
+       before={
+-        <Avatar size="200">
+-          <UserAvatar
+-            userId={member.userId}
+-            src={avatarUrl ?? undefined}
+-            alt={name}
+-            renderFallback={() => <Icon size="50" src={Icons.User} filled />}
++        <span style={{ position: 'relative', display: 'inline-flex', flexShrink: 0 }}>
++          <Avatar size="200" style={{ borderRadius: '50%', overflow: 'hidden' }}>
++            <UserAvatar
++              userId={member.userId}
++              src={avatarUrl ?? undefined}
++              alt={name}
++              renderFallback={() => <Icon size="50" src={Icons.User} filled />}
++            />
++          </Avatar>
++          <span
++            aria-label={effectivePresence}
++            style={{
++              position: 'absolute',
++              bottom: -2,
++              right: -2,
++              width: 10,
++              height: 10,
++              borderRadius: '50%',
++              border: '2px solid #141414',
++              boxSizing: 'border-box',
++              pointerEvents: 'none',
++              ...dotStyle,
++            }}
+           />
+-        </Avatar>
++        </span>
+       }
+       after={
+         typing && (
+@@ -152,10 +190,20 @@ function MemberItem({
+         )
+       }
+     >
+-      <Box grow="Yes">
++      <Box grow="Yes" alignItems="Center" gap="200">
+         <Text size="T400" truncate>
+           {name}
+         </Text>
++        {(member.powerLevel === 60 ||
++          member.powerLevel === 95 ||
++          member.userId.startsWith('@rift-assistant:') ||
++          member.userId.startsWith('@rift-staff:')) && (
++          <Badge size="400" variant="Primary" fill="Solid" radii="300">
++            <Text as="span" size="L400">
++              BOT
++            </Text>
++          </Badge>
++        )}
+       </Box>
+     </MenuItem>
+   );
+@@ -203,9 +251,37 @@ export function MembersDrawer({ room, members }: MembersDrawerProps) {
+ 
+   const typingMembers = useRoomTypingMember(room.roomId);
+ 
++  const isRiftBotMember = useCallback(
++    (m: RoomMember) =>
++      m.powerLevel === 60 ||
++      m.powerLevel === 95 ||
++      m.userId.startsWith('@rift-assistant:') ||
++      m.userId.startsWith('@rift-staff:'),
++    []
++  );
++  const displayPowerSort = useCallback(
++    (a: RoomMember, b: RoomMember) => {
++      const aBot = isRiftBotMember(a);
++      const bBot = isRiftBotMember(b);
++      if (aBot && bBot) return 0;
++      const rawA = getPowerLevel(a.userId);
++      const rawB = getPowerLevel(b.userId);
++      const aPl = aBot ? 60 : rawA >= 75 ? 100 : rawA;
++      const bPl = bBot ? 60 : rawB >= 75 ? 100 : rawB;
++      if (aPl !== bPl) return bPl - aPl;
++      return memberPowerSort(a, b);
++    },
++    [isRiftBotMember, getPowerLevel, memberPowerSort]
++  );
++
+   const filteredMembers = useMemo(
+-    () => members.filter(membershipFilter.filterFn).sort(memberSort.sortFn).sort(memberPowerSort),
+-    [members, membershipFilter, memberSort, memberPowerSort]
++    () =>
++      members
++        .filter((m) => !m.userId.startsWith('@rift-admin:') && !m.userId.startsWith('@provisioner:'))
++        .filter(membershipFilter.filterFn)
++        .sort(memberSort.sortFn)
++        .sort(displayPowerSort),
++    [members, membershipFilter, memberSort, displayPowerSort]
+   );
+ 
+   const [result, search, resetSearch] = useAsyncSearch(
+@@ -217,7 +293,16 @@ export function MembersDrawer({ room, members }: MembersDrawerProps) {
+ 
+   const processMembers = result ? result.items : filteredMembers;
+ 
+-  const PLTagOrRoomMember = useFlattenPowerTagMembers(processMembers, getPowerTag);
++  const unifiedGetPowerTag = useCallback(
++    (powerLevel: number) => {
++      if (powerLevel === 95 || powerLevel === 60) return getPowerTag(60);
++      if (powerLevel >= 75) return getPowerTag(100);
++      return getPowerTag(powerLevel);
++    },
++    [getPowerTag]
++  );
++
++  const PLTagOrRoomMember = useFlattenPowerTagMembers(processMembers, unifiedGetPowerTag);
+ 
+   const virtualizer = useVirtualizer({
+     count: PLTagOrRoomMember.length,
+diff --git a/src/app/features/room/RiftChannelBanner.tsx b/src/app/features/room/RiftChannelBanner.tsx
+new file mode 100644
+index 0000000..821e14c
+--- /dev/null
++++ b/src/app/features/room/RiftChannelBanner.tsx
+@@ -0,0 +1,316 @@
++import React, { useMemo, useState } from 'react';
++import { Badge, Box, Button, Input, Text, config, toRem } from 'folds';
++import { EventType, Room } from 'matrix-js-sdk';
++import { useMatrixClient } from '../../hooks/useMatrixClient';
++import RiftLogo from '../../../../public/rift-logo.png';
++
++const TICKET_CATEGORIES = [
++  { id: 'help', label: 'Help' },
++  { id: 'bug', label: 'Bug Report' },
++  { id: 'appeal', label: 'Appeal' },
++  { id: 'team', label: 'Team' },
++  { id: 'press', label: 'Press' },
++];
++
++const FORUM_CONFIG: Record<string, { title: string; subtitle: string; tags: string[]; placeholder: string }> = {
++  '#help:': {
++    title: 'Help Forum',
++    subtitle: 'Browse questions or start a new post — Rift Assistant (AI) and the community reply in threads.',
++    tags: ['General', 'Hardware', 'NVIDIA/GPU', 'Install', 'Windows Apps', 'Network'],
++    placeholder: 'Question title (e.g. Wi-Fi adapter not detected after install)…',
++  },
++  '#bugs:': {
++    title: 'Bug Reports Forum',
++    subtitle: 'Report bugs with steps to reproduce, expected vs actual behavior, and screenshots.',
++    tags: ['Desktop', 'Settings', 'Store', 'Installer', 'Gaming', 'Audio/Display'],
++    placeholder: 'Bug summary (e.g. Display resets to 60 Hz after reboot)…',
++  },
++  '#ideas:': {
++    title: 'Ideas & Suggestions Forum',
++    subtitle: 'Share your feature ideas for Rift OS — community ideas come first on the roadmap!',
++    tags: ['UI/UX', 'Feature', 'Performance', 'Gaming', 'Community'],
++    placeholder: 'Idea title (e.g. Add compact taskbar mode)…',
++  },
++  '#game-optimization-requests:': {
++    title: 'Game Optimization Requests',
++    subtitle: 'Request a Windows game or app to be optimized for Rift OS. Search existing posts first.',
++    tags: ['Steam', 'Epic/EA', 'Anti-Cheat', 'Windows App', 'Performance'],
++    placeholder: 'Game or app name (e.g. Valorant / Adobe Photoshop)…',
++  },
++};
++
++export function RiftChannelBanner({ room }: { room: Room }) {
++  const mx = useMatrixClient();
++  const alias = (room.getCanonicalAlias() || '').toLowerCase();
++  const isSupport = alias.startsWith('#support:');
++  const forumKey = Object.keys(FORUM_CONFIG).find((k) => alias.startsWith(k));
++  const forum = forumKey ? FORUM_CONFIG[forumKey] : null;
++
++  const [open, setOpen] = useState(false);
++  const [showPosts, setShowPosts] = useState(true);
++  const [search, setSearch] = useState('');
++  const [category, setCategory] = useState('help');
++  const [selectedTag, setSelectedTag] = useState('');
++  const [title, setTitle] = useState('');
++  const [details, setDetails] = useState('');
++  const [sending, setSending] = useState(false);
++  const [notice, setNotice] = useState('');
++
++  const forumPosts = useMemo(() => {
++    if (!forum) return [];
++    const events = room.getLiveTimeline().getEvents();
++    const posts: Array<{ id: string; title: string; preview: string; author: string; ts: number }> = [];
++    for (let i = events.length - 1; i >= 0; i -= 1) {
++      const ev = events[i];
++      if (ev.getType() !== EventType.RoomMessage || ev.isRedacted()) continue;
++      const content = ev.getContent();
++      if (content['m.relates_to']) continue; // replies/threads stay inside their post
++      const body = typeof content.body === 'string' ? content.body.trim() : '';
++      if (!body || body.startsWith('!')) continue;
++      const lines = body.split('\n').filter((l) => l.trim());
++      const firstLine = (lines[0] || '').replace(/^\*\*|\*\*$/g, '').slice(0, 90);
++      const preview = lines.slice(1).join(' ').slice(0, 120);
++      const sender = ev.getSender() || '';
++      const member = room.getMember(sender);
++      posts.push({
++        id: ev.getId() || String(i),
++        title: firstLine,
++        preview,
++        author: member?.name || sender.split(':')[0].replace(/^@rift-/, ''),
++        ts: ev.getTs(),
++      });
++      if (posts.length >= 25) break;
++    }
++    const q = search.trim().toLowerCase();
++    if (!q) return posts.slice(0, 6);
++    return posts.filter((p) => p.title.toLowerCase().includes(q) || p.preview.toLowerCase().includes(q)).slice(0, 8);
++  }, [forum, room, search, sending]);
++
++  if (!isSupport && !forum) return null;
++
++  const submitTicket = async () => {
++    const subj = title.trim();
++    if (!subj || sending) return;
++    setSending(true);
++    setNotice('');
++    try {
++      await mx.sendTextMessage(room.roomId, `!ticket ${category} ${subj}`);
++      setTitle('');
++      setOpen(false);
++      setNotice('Ticket requested! Your private ticket channel will appear in the sidebar in a moment.');
++    } catch {
++      setNotice('Could not open ticket. Please try again.');
++    } finally {
++      setSending(false);
++    }
++  };
++
++  const submitForumPost = async () => {
++    const subj = title.trim();
++    const body = details.trim();
++    if (!subj || sending) return;
++    setSending(true);
++    setNotice('');
++    try {
++      const prefix = selectedTag ? `[${selectedTag}] ` : '';
++      const text = body ? `**${prefix}${subj}**\n\n${body}` : `**${prefix}${subj}**`;
++      await mx.sendTextMessage(room.roomId, text);
++      setTitle('');
++      setDetails('');
++      setSelectedTag('');
++      setOpen(false);
++      setNotice('Post created! Replies will appear in the thread below.');
++    } catch {
++      setNotice('Could not create post. Please try again.');
++    } finally {
++      setSending(false);
++    }
++  };
++
++  return (
++    <Box
++      direction="Column"
++      gap="200"
++      style={{
++        margin: `${config.space.S200} ${config.space.S400} 0`,
++        padding: config.space.S300,
++        borderRadius: config.radii.R400,
++        background: 'rgba(107, 107, 107, 0.09)',
++        border: '1px solid rgba(148, 148, 148, 0.28)',
++      }}
++    >
++      <Box alignItems="Center" justifyContent="SpaceBetween" gap="300" wrap="Wrap">
++        <Box alignItems="Center" gap="200">
++          <img src={RiftLogo} alt="Rift" width="32" height="32" style={{ borderRadius: toRem(8) }} />
++          <Box direction="Column" gap="50">
++            <Box alignItems="Center" gap="200">
++              <Text size="H5">{isSupport ? 'Rift Support Tickets' : forum?.title}</Text>
++              {forum && (
++                <Badge size="300" variant="Primary" fill="Soft" radii="Pill">
++                  <Text size="L400">Forum</Text>
++                </Badge>
++              )}
++            </Box>
++            <Text size="T200" priority="300">
++              {isSupport
++                ? 'Need private assistance from the Rift Team? Click below to open a private ticket.'
++                : forum?.subtitle}
++            </Text>
++          </Box>
++        </Box>
++        <Box gap="200" alignItems="Center">
++          {forum && (
++            <Button size="300" variant="SurfaceVariant" fill="Soft" onClick={() => setShowPosts((v) => !v)}>
++              <Text size="B300">{showPosts ? 'Hide Posts' : 'Show Posts'}</Text>
++            </Button>
++          )}
++          <Button
++            size="300"
++            variant="Primary"
++            onClick={() => {
++              setOpen((v) => !v);
++              setNotice('');
++            }}
++          >
++            <Text size="B300">{open ? 'Close' : isSupport ? 'Create a Ticket' : '+ New Post'}</Text>
++          </Button>
++        </Box>
++      </Box>
++
++      {notice && (
++        <Text size="T200" style={{ color: '#949494' }}>
++          {notice}
++        </Text>
++      )}
++
++      {open && isSupport && (
++        <Box direction="Column" gap="200" style={{ paddingTop: config.space.S100 }}>
++          <Box gap="100" wrap="Wrap">
++            {TICKET_CATEGORIES.map((c) => (
++              <Button
++                key={c.id}
++                size="300"
++                variant={category === c.id ? 'Primary' : 'SurfaceVariant'}
++                fill={category === c.id ? 'Soft' : 'None'}
++                onClick={() => setCategory(c.id)}
++              >
++                <Text size="B300">{c.label}</Text>
++              </Button>
++            ))}
++          </Box>
++          <Box gap="200" alignItems="Center">
++            <Box grow="Yes">
++              <Input
++                size="300"
++                variant="SurfaceVariant"
++                placeholder="Describe your issue briefly (e.g. Wi-Fi not detected after update)…"
++                value={title}
++                maxLength={140}
++                onChange={(e) => setTitle(e.target.value)}
++                onKeyDown={(e) => {
++                  if (e.key === 'Enter') {
++                    e.preventDefault();
++                    submitTicket();
++                  }
++                }}
++              />
++            </Box>
++            <Button size="300" variant="Primary" disabled={sending || !title.trim()} onClick={submitTicket}>
++              <Text size="B300">{sending ? 'Opening…' : 'Open Ticket'}</Text>
++            </Button>
++          </Box>
++        </Box>
++      )}
++
++      {open && forum && (
++        <Box direction="Column" gap="200" style={{ paddingTop: config.space.S100 }}>
++          <Box gap="100" wrap="Wrap">
++            {forum.tags.map((tag) => (
++              <Button
++                key={tag}
++                size="300"
++                variant={selectedTag === tag ? 'Primary' : 'SurfaceVariant'}
++                fill={selectedTag === tag ? 'Soft' : 'None'}
++                onClick={() => setSelectedTag((cur) => (cur === tag ? '' : tag))}
++              >
++                <Text size="B300">{tag}</Text>
++              </Button>
++            ))}
++          </Box>
++          <Input
++            size="300"
++            variant="SurfaceVariant"
++            placeholder={forum.placeholder}
++            value={title}
++            maxLength={140}
++            onChange={(e) => setTitle(e.target.value)}
++          />
++          <Input
++            size="300"
++            variant="SurfaceVariant"
++            placeholder="Details: steps, hardware, Rift version…"
++            value={details}
++            maxLength={800}
++            onChange={(e) => setDetails(e.target.value)}
++            onKeyDown={(e) => {
++              if (e.key === 'Enter') {
++                e.preventDefault();
++                submitForumPost();
++              }
++            }}
++          />
++          <Box justifyContent="End">
++            <Button size="300" variant="Primary" disabled={sending || !title.trim()} onClick={submitForumPost}>
++              <Text size="B300">{sending ? 'Posting…' : 'Create Forum Post'}</Text>
++            </Button>
++          </Box>
++        </Box>
++      )}
++
++      {forum && showPosts && !open && (
++        <Box direction="Column" gap="100" style={{ paddingTop: config.space.S100 }}>
++          <Input
++            size="300"
++            variant="SurfaceVariant"
++            placeholder={`Search ${forum.title.toLowerCase()}…`}
++            value={search}
++            onChange={(e) => setSearch(e.target.value)}
++          />
++          {forumPosts.length > 0 && (
++            <Box
++              style={{
++                display: 'grid',
++                gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
++                gap: config.space.S200,
++                maxHeight: toRem(170),
++                overflowY: 'auto',
++              }}
++            >
++              {forumPosts.map((post) => (
++                <Box
++                  key={post.id}
++                  direction="Column"
++                  gap="50"
++                  style={{
++                    padding: config.space.S200,
++                    borderRadius: config.radii.R300,
++                    background: 'rgba(255, 255, 255, 0.04)',
++                    border: '1px solid rgba(255, 255, 255, 0.08)',
++                  }}
++                >
++                  <Text size="H6" truncate>{post.title}</Text>
++                  {post.preview && (
++                    <Text size="T200" priority="300" truncate>{post.preview}</Text>
++                  )}
++                  <Text size="T200" priority="200">
++                    {post.author} · {new Date(post.ts).toLocaleDateString()}
++                  </Text>
++                </Box>
++              ))}
++            </Box>
++          )}
++        </Box>
++      )}
++    </Box>
++  );
++}
+diff --git a/src/app/features/room/Room.tsx b/src/app/features/room/Room.tsx
+index ae42da8..8023780 100644
+--- a/src/app/features/room/Room.tsx
++++ b/src/app/features/room/Room.tsx
+@@ -1,13 +1,14 @@
+-import React, { useCallback } from 'react';
++import React, { useCallback, useEffect } from 'react';
+ import { Box, Line } from 'folds';
+ import { useParams } from 'react-router-dom';
+ import { isKeyHotkey } from 'is-hotkey';
+-import { useAtomValue } from 'jotai';
++import { useAtom, useAtomValue } from 'jotai';
+ import { RoomView } from './RoomView';
+ import { MembersDrawer } from './MembersDrawer';
+ import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
+ import { useSetting } from '../../state/hooks/settings';
+ import { settingsAtom } from '../../state/settings';
++import { mobileDrawerAtom } from '../../state/mobileDrawer';
+ import { PowerLevelsContextProvider, usePowerLevels } from '../../hooks/usePowerLevels';
+ import { useRoom } from '../../hooks/useRoom';
+ import { useKeyDown } from '../../hooks/useKeyDown';
+@@ -32,24 +33,94 @@ export function Room() {
+ 
+   const [isDrawer] = useSetting(settingsAtom, 'isPeopleDrawer');
+   const [hideActivity] = useSetting(settingsAtom, 'hideActivity');
++  const [mobileDrawer, setMobileDrawer] = useAtom(mobileDrawerAtom);
+   const screenSize = useScreenSizeContext();
+   const powerLevels = usePowerLevels(room);
+   const members = useRoomMembers(mx, room.roomId);
+   const chat = useAtomValue(callChatAtom);
+ 
++  useEffect(() => {
++    setMobileDrawer('none');
++  }, [room.roomId, setMobileDrawer]);
++
++  // Smooth Discord-style horizontal swipe gestures on mobile & tablet:
++  // Swipe right -> open channels (or close members); swipe left -> open members (or close channels).
++  useEffect(() => {
++    if (screenSize === ScreenSize.Desktop) return undefined;
++
++    let startX = 0;
++    let startY = 0;
++    let startTime = 0;
++    let tracking = false;
++
++    const onTouchStart = (e: TouchEvent) => {
++      if (e.touches.length !== 1) {
++        tracking = false;
++        return;
++      }
++      const target = e.target as HTMLElement | null;
++      if (target && target.closest('pre, code, table, input[type="range"], [data-no-swipe]')) {
++        tracking = false;
++        return;
++      }
++      startX = e.touches[0].clientX;
++      startY = e.touches[0].clientY;
++      startTime = Date.now();
++      tracking = true;
++    };
++
++    const onTouchEnd = (e: TouchEvent) => {
++      if (!tracking || e.changedTouches.length === 0) return;
++      tracking = false;
++
++      const dx = e.changedTouches[0].clientX - startX;
++      const dy = e.changedTouches[0].clientY - startY;
++      const dt = Date.now() - startTime;
++      const absX = Math.abs(dx);
++      const absY = Math.abs(dy);
++
++      if (dt > 700 || absX < 52 || absX < absY * 1.35) return;
++
++      setMobileDrawer((cur) => {
++        if (dx > 0) {
++          // Swiped right
++          if (cur === 'members') return 'none';
++          if (cur === 'none' && screenSize === ScreenSize.Mobile) return 'channels';
++          return cur;
++        }
++        // Swiped left
++        if (cur === 'channels') return 'none';
++        if (cur === 'none') return 'members';
++        return cur;
++      });
++    };
++
++    window.addEventListener('touchstart', onTouchStart, { passive: true });
++    window.addEventListener('touchend', onTouchEnd, { passive: true });
++    return () => {
++      window.removeEventListener('touchstart', onTouchStart);
++      window.removeEventListener('touchend', onTouchEnd);
++    };
++  }, [screenSize, setMobileDrawer]);
++
+   useKeyDown(
+     window,
+     useCallback(
+       (evt) => {
+         if (isKeyHotkey('escape', evt)) {
++          if (mobileDrawer !== 'none') {
++            setMobileDrawer('none');
++            return;
++          }
+           markAsRead(mx, room.roomId, hideActivity);
+         }
+       },
+-      [mx, room.roomId, hideActivity]
++      [mx, room.roomId, hideActivity, mobileDrawer, setMobileDrawer]
+     )
+   );
+ 
+   const callView = callEmbed?.roomId === room.roomId || room.isCallRoom() || callMembers.length > 0;
++  const mobileMembersOpen = !callView && screenSize !== ScreenSize.Desktop && mobileDrawer === 'members';
+ 
+   return (
+     <PowerLevelsContextProvider value={powerLevels}>
+@@ -85,6 +156,44 @@ export function Room() {
+             <MembersDrawer key={room.roomId} room={room} members={members} />
+           </>
+         )}
++        {!callView && screenSize !== ScreenSize.Desktop && (
++          <>
++            <div
++              aria-hidden={!mobileMembersOpen}
++              onClick={() => setMobileDrawer('none')}
++              style={{
++                position: 'fixed',
++                inset: 0,
++                zIndex: 890,
++                backgroundColor: 'rgba(0, 0, 0, 0.58)',
++                opacity: mobileMembersOpen ? 1 : 0,
++                pointerEvents: mobileMembersOpen ? 'auto' : 'none',
++                transition: 'opacity 200ms ease',
++              }}
++            />
++            <div
++              aria-hidden={!mobileMembersOpen}
++              style={{
++                position: 'fixed',
++                top: 0,
++                bottom: 0,
++                right: 0,
++                width: 'min(84vw, 290px)',
++                height: '100dvh',
++                zIndex: 900,
++                display: 'flex',
++                backgroundColor: '#121212',
++                boxShadow: mobileMembersOpen ? '-10px 0 32px rgba(0, 0, 0, 0.65)' : 'none',
++                transform: mobileMembersOpen ? 'translate3d(0, 0, 0)' : 'translate3d(105%, 0, 0)',
++                transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
++                willChange: 'transform',
++                pointerEvents: mobileMembersOpen ? 'auto' : 'none',
++              }}
++            >
++              <MembersDrawer key={room.roomId} room={room} members={members} />
++            </div>
++          </>
++        )}
+       </Box>
+     </PowerLevelsContextProvider>
+   );
+diff --git a/src/app/features/room/RoomInput.tsx b/src/app/features/room/RoomInput.tsx
+index 4667542..c3fe79e 100644
+--- a/src/app/features/room/RoomInput.tsx
++++ b/src/app/features/room/RoomInput.tsx
+@@ -343,6 +343,33 @@ export const RoomInput = forwardRef<HTMLDivElement, RoomInputProps>(
+       const body = plainText;
+       const formattedBody = customHtml;
+       const mentionData = getMentions(mx, roomId, editor);
++      // @everyone notifies the whole channel; @here only the members online now,
++      // as on Discord. Both need the channel's "notify everyone" level, which the
++      // server checks for @everyone; @here is checked here, before it is sent.
++      const pingAll = /(^|\s)@(everyone|room)\b/i.test(body);
++      const pingHere = /(^|\s)@here\b/i.test(body);
++      if (pingAll || pingHere) {
++        const levels =
++          room.currentState.getStateEvents('m.room.power_levels', '')?.getContent() ?? {};
++        const need =
++          typeof levels.notifications?.room === 'number' ? levels.notifications.room : 50;
++        const mine = room.getMember(mx.getUserId() ?? '')?.powerLevel ?? 0;
++        if (mine >= need) {
++          if (pingAll) {
++            mentionData.room = true;
++          } else {
++            room.getJoinedMembers().forEach((member) => {
++              const presence = mx.getUser(member.userId)?.presence;
++              if (
++                member.userId !== mx.getUserId() &&
++                (presence === 'online' || presence === 'unavailable')
++              ) {
++                mentionData.users.add(member.userId);
++              }
++            });
++          }
++        }
++      }
+ 
+       const content: IContent = {
+         msgtype: msgType,
+diff --git a/src/app/features/room/RoomTimeline.tsx b/src/app/features/room/RoomTimeline.tsx
+index c533528..b540b53 100644
+--- a/src/app/features/room/RoomTimeline.tsx
++++ b/src/app/features/room/RoomTimeline.tsx
+@@ -438,8 +438,9 @@ export function RoomTimeline({ room, eventId, roomInputRef, editor }: RoomTimeli
+   const [messageSpacing] = useSetting(settingsAtom, 'messageSpacing');
+   const [legacyUsernameColor] = useSetting(settingsAtom, 'legacyUsernameColor');
+   const direct = useIsDirectRoom();
+-  const [hideMembershipEvents] = useSetting(settingsAtom, 'hideMembershipEvents');
+-  const [hideNickAvatarEvents] = useSetting(settingsAtom, 'hideNickAvatarEvents');
++  const isWelcomeRoom = (room.getCanonicalAlias() || '').toLowerCase().startsWith('#welcome:');
++  const hideMembershipEvents = !isWelcomeRoom;
++  const hideNickAvatarEvents = true;
+   const [mediaAutoLoad] = useSetting(settingsAtom, 'mediaAutoLoad');
+   const [urlPreview] = useSetting(settingsAtom, 'urlPreview');
+   const [encUrlPreview] = useSetting(settingsAtom, 'encUrlPreview');
+@@ -1656,9 +1657,10 @@ export function RoomTimeline({ room, eventId, roomInputRef, editor }: RoomTimeli
+       prevEvent.getType() === mEvent.getType() &&
+       minuteDifference(prevEvent.getTs(), mEvent.getTs()) < 2;
+ 
+-    const eventJSX = reactionOrEditEvent(mEvent)
+-      ? null
+-      : renderMatrixEvent(
++    const eventJSX =
++      reactionOrEditEvent(mEvent) || (typeof mEvent.getStateKey() === 'string' && !(isWelcomeRoom && mEvent.getType() === StateEvent.RoomMember && mEvent.getContent()?.membership === 'join'))
++        ? null
++        : renderMatrixEvent(
+           mEvent.getType(),
+           typeof mEvent.getStateKey() === 'string',
+           mEventId,
+diff --git a/src/app/features/room/RoomView.tsx b/src/app/features/room/RoomView.tsx
+index a4f0d7a..08411de 100644
+--- a/src/app/features/room/RoomView.tsx
++++ b/src/app/features/room/RoomView.tsx
+@@ -10,6 +10,7 @@ import { useMatrixClient } from '../../hooks/useMatrixClient';
+ import { useEditor } from '../../components/editor';
+ import { RoomInputPlaceholder } from './RoomInputPlaceholder';
+ import { RoomTimeline } from './RoomTimeline';
++import { RiftChannelBanner } from './RiftChannelBanner';
+ import { RoomViewTyping } from './RoomViewTyping';
+ import { RoomTombstone } from './RoomTombstone';
+ import { RoomInput } from './RoomInput';
+@@ -93,6 +94,7 @@ export function RoomView({ eventId }: { eventId?: string }) {
+   return (
+     <Page ref={roomViewRef}>
+       <Box grow="Yes" direction="Column">
++        <RiftChannelBanner room={room} />
+         <RoomTimeline
+           key={roomId}
+           room={room}
+diff --git a/src/app/features/room/RoomViewHeader.tsx b/src/app/features/room/RoomViewHeader.tsx
+index 8089b5e..93226b4 100644
+--- a/src/app/features/room/RoomViewHeader.tsx
++++ b/src/app/features/room/RoomViewHeader.tsx
+@@ -34,6 +34,8 @@ import { StateEvent } from '../../../types/matrix/room';
+ import { useMatrixClient } from '../../hooks/useMatrixClient';
+ import { useIsDirectRoom, useRoom } from '../../hooks/useRoom';
+ import { useSetting } from '../../state/hooks/settings';
++import { useAtom } from 'jotai';
++import { mobileDrawerAtom } from '../../state/mobileDrawer';
+ import { settingsAtom } from '../../state/settings';
+ import { useSpaceOptionally } from '../../hooks/useSpace';
+ import { getHomeSearchPath, getSpaceSearchPath, withSearchParam } from '../../pages/pathUtils';
+@@ -162,30 +164,7 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ room, requestClose
+       </Box>
+       <Line variant="Surface" size="300" />
+       <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+-        <MenuItem
+-          onClick={handleInvite}
+-          variant="Primary"
+-          fill="None"
+-          size="300"
+-          after={<Icon size="100" src={Icons.UserPlus} />}
+-          radii="300"
+-          aria-pressed={invitePrompt}
+-          disabled={!canInvite}
+-        >
+-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-            Invite
+-          </Text>
+-        </MenuItem>
+-        <MenuItem
+-          onClick={handleCopyLink}
+-          size="300"
+-          after={<Icon size="100" src={Icons.Link} />}
+-          radii="300"
+-        >
+-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-            Copy Link
+-          </Text>
+-        </MenuItem>
++
+         <MenuItem
+           onClick={handleOpenSettings}
+           size="300"
+@@ -224,35 +203,6 @@ const RoomMenu = forwardRef<HTMLDivElement, RoomMenuProps>(({ room, requestClose
+           )}
+         </UseStateProvider>
+       </Box>
+-      <Line variant="Surface" size="300" />
+-      <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+-        <UseStateProvider initial={false}>
+-          {(promptLeave, setPromptLeave) => (
+-            <>
+-              <MenuItem
+-                onClick={() => setPromptLeave(true)}
+-                variant="Critical"
+-                fill="None"
+-                size="300"
+-                after={<Icon size="100" src={Icons.ArrowGoLeft} />}
+-                radii="300"
+-                aria-pressed={promptLeave}
+-              >
+-                <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-                  Leave Room
+-                </Text>
+-              </MenuItem>
+-              {promptLeave && (
+-                <LeaveRoomPrompt
+-                  roomId={room.roomId}
+-                  onDone={requestClose}
+-                  onCancel={() => setPromptLeave(false)}
+-                />
+-              )}
+-            </>
+-          )}
+-        </UseStateProvider>
+-      </Box>
+     </Menu>
+   );
+ });
+@@ -363,6 +313,7 @@ function CallButton() {
+           <FocusTrap
+             focusTrapOptions={{
+               initialFocus: false,
++                fallbackFocus: () => document.body,
+               returnFocusOnDeactivate: false,
+               onDeactivate: () => setMenuAnchor(undefined),
+               clickOutsideDeactivates: true,
+@@ -416,6 +367,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
+     : undefined;
+ 
+   const [peopleDrawer, setPeopleDrawer] = useSetting(settingsAtom, 'isPeopleDrawer');
++  const [mobileDrawer, setMobileDrawer] = useAtom(mobileDrawerAtom);
+ 
+   const handleSearchClick = () => {
+     const searchParams: _SearchPathSearchParams = {
+@@ -452,15 +404,18 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
+     >
+       <Box grow="Yes" gap="300">
+         {screenSize === ScreenSize.Mobile && (
+-          <BackRouteHandler>
+-            {(onBack) => (
+-              <Box shrink="No" alignItems="Center">
+-                <IconButton fill="None" onClick={onBack}>
+-                  <Icon src={Icons.ArrowLeft} />
+-                </IconButton>
+-              </Box>
+-            )}
+-          </BackRouteHandler>
++          <Box shrink="No" alignItems="Center">
++            <IconButton
++              fill="None"
++              aria-label="Channels"
++              aria-pressed={mobileDrawer === 'channels'}
++              onClick={() =>
++                setMobileDrawer((cur) => (cur === 'channels' ? 'none' : 'channels'))
++              }
++            >
++              <Icon src={Icons.ArrowLeft} />
++            </IconButton>
++          </Box>
+         )}
+         <Box grow="Yes" alignItems="Center" gap="300">
+           {screenSize !== ScreenSize.Mobile && (
+@@ -488,6 +443,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
+                         <FocusTrap
+                           focusTrapOptions={{
+                             initialFocus: false,
++                fallbackFocus: () => document.body,
+                             clickOutsideDeactivates: true,
+                             onDeactivate: () => setViewTopic(false),
+                             escapeDeactivates: stopPropagation,
+@@ -582,6 +538,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
+               <FocusTrap
+                 focusTrapOptions={{
+                   initialFocus: false,
++                fallbackFocus: () => document.body,
+                   returnFocusOnDeactivate: false,
+                   onDeactivate: () => setPinMenuAnchor(undefined),
+                   clickOutsideDeactivates: true,
+@@ -597,27 +554,41 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
+           {!room.isCallRoom() && livekitSupported && rtcSupported && hasCallPermission && (
+             <CallButton />
+           )}
+-          {screenSize === ScreenSize.Desktop && (
+-            <TooltipProvider
+-              position="Bottom"
+-              offset={4}
+-              tooltip={
+-                <Tooltip>
+-                  {callView ? (
+-                    <Text>Members</Text>
+-                  ) : (
+-                    <Text>{peopleDrawer ? 'Hide Members' : 'Show Members'}</Text>
+-                  )}
+-                </Tooltip>
+-              }
+-            >
+-              {(triggerRef) => (
+-                <IconButton fill="None" ref={triggerRef} onClick={handleMemberToggle}>
+-                  <Icon size="400" src={Icons.User} />
+-                </IconButton>
+-              )}
+-            </TooltipProvider>
+-          )}
++          <TooltipProvider
++            position="Bottom"
++            offset={4}
++            tooltip={
++              <Tooltip>
++                {callView ? (
++                  <Text>Members</Text>
++                ) : (
++                  <Text>
++                    {(screenSize === ScreenSize.Desktop
++                      ? peopleDrawer
++                      : mobileDrawer === 'members')
++                      ? 'Hide Members'
++                      : 'Show Members'}
++                  </Text>
++                )}
++              </Tooltip>
++            }
++          >
++            {(triggerRef) => (
++              <IconButton
++                fill="None"
++                ref={triggerRef}
++                onClick={() => {
++                  if (screenSize === ScreenSize.Desktop) {
++                    handleMemberToggle();
++                  } else {
++                    setMobileDrawer((cur) => (cur === 'members' ? 'none' : 'members'));
++                  }
++                }}
++              >
++                <Icon size="400" src={Icons.User} />
++              </IconButton>
++            )}
++          </TooltipProvider>
+ 
+           <TooltipProvider
+             position="Bottom"
+@@ -648,6 +619,7 @@ export function RoomViewHeader({ callView }: { callView?: boolean }) {
+               <FocusTrap
+                 focusTrapOptions={{
+                   initialFocus: false,
++                fallbackFocus: () => document.body,
+                   returnFocusOnDeactivate: false,
+                   onDeactivate: () => setMenuAnchor(undefined),
+                   clickOutsideDeactivates: true,
+diff --git a/src/app/features/room/message/Message.tsx b/src/app/features/room/message/Message.tsx
+index 2d87e9b..00ab447 100644
+--- a/src/app/features/room/message/Message.tsx
++++ b/src/app/features/room/message/Message.tsx
+@@ -1,5 +1,6 @@
+ import {
+   Avatar,
++  Badge,
+   Box,
+   Button,
+   Dialog,
+@@ -60,6 +61,7 @@ import {
+ } from '../../../utils/matrix';
+ import { MessageLayout, MessageSpacing } from '../../../state/settings';
+ import { useMatrixClient } from '../../../hooks/useMatrixClient';
++import { Presence, useUserPresence } from '../../../hooks/useUserPresence';
+ import { useRecentEmoji } from '../../../hooks/useRecentEmoji';
+ import * as css from './styles.css';
+ import { EventReaders } from '../../../components/event-readers';
+@@ -323,31 +325,7 @@ export const MessageCopyLinkItem = as<
+     mEvent: MatrixEvent;
+     onClose?: () => void;
+   }
+->(({ room, mEvent, onClose, ...props }, ref) => {
+-  const mx = useMatrixClient();
+-
+-  const handleCopy = () => {
+-    const eventId = mEvent.getId();
+-    if (!eventId) return;
+-    copyToClipboard(getMatrixToRoomEvent(room.roomId, eventId, getViaServers(room)));
+-    onClose?.();
+-  };
+-
+-  return (
+-    <MenuItem
+-      size="300"
+-      after={<Icon size="100" src={Icons.Link} />}
+-      radii="300"
+-      onClick={handleCopy}
+-      {...props}
+-      ref={ref}
+-    >
+-      <Text className={css.MessageMenuItemText} as="span" size="T300" truncate>
+-        Copy Link
+-      </Text>
+-    </MenuItem>
+-  );
+-});
++>(() => null);
+ 
+ export const MessagePinItem = as<
+   'button',
+@@ -765,19 +743,18 @@ export const Message = as<'div', MessageProps>(
+               <UsernameBold>{senderDisplayName}</UsernameBold>
+             </Text>
+           </Username>
++          {(memberPowerTag?.name === 'Bot' ||
++            senderId.startsWith('@rift-assistant:') ||
++            senderId.startsWith('@rift-staff:')) && (
++            <Badge size="400" variant="Primary" fill="Solid" radii="300">
++              <Text as="span" size="L400">
++                BOT
++              </Text>
++            </Badge>
++          )}
+           {tagIconSrc && <PowerIcon size="100" iconSrc={tagIconSrc} />}
+         </Box>
+         <Box shrink="No" gap="100">
+-          {messageLayout === MessageLayout.Modern && hover && (
+-            <>
+-              <Text as="span" size="T200" priority="300">
+-                {senderId}
+-              </Text>
+-              <Text as="span" size="T200" priority="300">
+-                |
+-              </Text>
+-            </>
+-          )}
+           <Time
+             ts={mEvent.getTs()}
+             compact={messageLayout === MessageLayout.Compact}
+@@ -788,28 +765,60 @@ export const Message = as<'div', MessageProps>(
+       </Box>
+     );
+ 
++    const senderPresence = useUserPresence(senderId);
++    const isSenderRiftBot =
++      senderId.startsWith('@rift-assistant:') || senderId.startsWith('@rift-staff:');
++    const effectiveSenderPresence: Presence = isSenderRiftBot
++      ? Presence.Online
++      : senderPresence?.presence ??
++        (senderId === mx.getUserId() ? Presence.Online : Presence.Offline);
++    const senderDotStyle: React.CSSProperties =
++      effectiveSenderPresence === Presence.Online
++        ? { backgroundColor: '#23a55a' }
++        : effectiveSenderPresence === Presence.Unavailable
++          ? { backgroundColor: '#f0b232' }
++          : { backgroundColor: '#141414', boxShadow: 'inset 0 0 0 2.5px #80848e' };
++
+     const avatarJSX = !collapse && messageLayout !== MessageLayout.Compact && (
+       <AvatarBase
+         className={messageLayout === MessageLayout.Bubble ? css.BubbleAvatarBase : undefined}
+       >
+-        <Avatar
+-          className={css.MessageAvatar}
+-          as="button"
+-          size="300"
+-          data-user-id={senderId}
+-          onClick={onUserClick}
+-        >
+-          <UserAvatar
+-            userId={senderId}
+-            src={
+-              senderAvatarMxc
+-                ? mxcUrlToHttp(mx, senderAvatarMxc, useAuthentication, 48, 48, 'crop') ?? undefined
+-                : undefined
+-            }
+-            alt={senderDisplayName}
+-            renderFallback={() => <Icon size="200" src={Icons.User} filled />}
++        <span style={{ position: 'relative', display: 'inline-flex', flexShrink: 0 }}>
++          <Avatar
++            className={css.MessageAvatar}
++            as="button"
++            size="300"
++            data-user-id={senderId}
++            onClick={onUserClick}
++            style={{ borderRadius: '50%', overflow: 'hidden' }}
++          >
++            <UserAvatar
++              userId={senderId}
++              src={
++                senderAvatarMxc
++                  ? mxcUrlToHttp(mx, senderAvatarMxc, useAuthentication, 48, 48, 'crop') ?? undefined
++                  : undefined
++              }
++              alt={senderDisplayName}
++              renderFallback={() => <Icon size="200" src={Icons.User} filled />}
++            />
++          </Avatar>
++          <span
++            aria-label={effectiveSenderPresence}
++            style={{
++              position: 'absolute',
++              bottom: -1,
++              right: -1,
++              width: 12,
++              height: 12,
++              borderRadius: '50%',
++              border: '2px solid #141414',
++              boxSizing: 'border-box',
++              pointerEvents: 'none',
++              ...senderDotStyle,
++            }}
+           />
+-        </Avatar>
++        </span>
+       </AvatarBase>
+     );
+ 
+diff --git a/src/app/features/settings/Settings.tsx b/src/app/features/settings/Settings.tsx
+index 5e1a20f..d648a2e 100644
+--- a/src/app/features/settings/Settings.tsx
++++ b/src/app/features/settings/Settings.tsx
+@@ -78,11 +78,6 @@ const useSettingsMenuItems = (): SettingsMenuItem[] =>
+         name: 'Emojis & Stickers',
+         icon: Icons.Smile,
+       },
+-      {
+-        page: SettingsPages.DeveloperToolsPage,
+-        name: 'Developer Tools',
+-        icon: Icons.Terminal,
+-      },
+       {
+         page: SettingsPages.AboutPage,
+         name: 'About',
+@@ -225,9 +220,6 @@ export function Settings({ initialPage, requestClose }: SettingsProps) {
+       {activePage === SettingsPages.EmojisStickersPage && (
+         <EmojisStickers requestClose={handlePageRequestClose} />
+       )}
+-      {activePage === SettingsPages.DeveloperToolsPage && (
+-        <DeveloperTools requestClose={handlePageRequestClose} />
+-      )}
+       {activePage === SettingsPages.AboutPage && <About requestClose={handlePageRequestClose} />}
+     </PageRoot>
+   );
+diff --git a/src/app/features/settings/about/About.tsx b/src/app/features/settings/about/About.tsx
+index d3dcde9..83f0e5d 100644
+--- a/src/app/features/settings/about/About.tsx
++++ b/src/app/features/settings/about/About.tsx
+@@ -1,10 +1,10 @@
+ import React from 'react';
+-import { Box, Text, IconButton, Icon, Icons, Scroll, Button, config, toRem } from 'folds';
++import { Box, Text, IconButton, Icon, Icons, Scroll, Button, toRem } from 'folds';
+ import { Page, PageContent, PageHeader } from '../../../components/page';
+ import { SequenceCard } from '../../../components/sequence-card';
+ import { SequenceCardStyle } from '../styles.css';
+ import { SettingTile } from '../../../components/setting-tile';
+-import CinnySVG from '../../../../../public/res/svg/cinny.svg';
++import RiftLogo from '../../../../../public/rift-logo.png';
+ import { clearCacheAndReload } from '../../../../client/initMatrix';
+ import { useMatrixClient } from '../../../hooks/useMatrixClient';
+ 
+@@ -38,45 +38,31 @@ export function About({ requestClose }: AboutProps) {
+                 <Box shrink="No">
+                   <img
+                     style={{ width: toRem(60), height: toRem(60) }}
+-                    src={CinnySVG}
+-                    alt="Cinny logo"
++                    src={RiftLogo}
++                    alt="Rift OS logo"
+                   />
+                 </Box>
+                 <Box direction="Column" gap="300">
+                   <Box direction="Column" gap="100">
+                     <Box gap="100" alignItems="End">
+-                      <Text size="H3">Cinny</Text>
+-                      <Text size="T200">v4.12.8</Text>
++                      <Text size="H3">Rift Community</Text>
++                      <Text size="T200">v1.0.0</Text>
+                     </Box>
+-                    <Text>Yet another matrix client.</Text>
++                    <Text>The official community for Rift OS.</Text>
+                   </Box>
+ 
+                   <Box gap="200" wrap="Wrap">
+                     <Button
+                       as="a"
+-                      href="https://github.com/cinnyapp/cinny"
++                      href="https://rift.example"
+                       rel="noreferrer noopener"
+                       target="_blank"
+-                      variant="Secondary"
++                      variant="Primary"
+                       fill="Soft"
+                       size="300"
+                       radii="300"
+-                      before={<Icon src={Icons.Code} size="100" filled />}
+                     >
+-                      <Text size="B300">Source Code</Text>
+-                    </Button>
+-                    <Button
+-                      as="a"
+-                      href="https://cinny.in/#sponsor"
+-                      rel="noreferrer noopener"
+-                      target="_blank"
+-                      variant="Critical"
+-                      fill="Soft"
+-                      size="300"
+-                      radii="300"
+-                      before={<Icon src={Icons.Heart} size="100" filled />}
+-                    >
+-                      <Text size="B300">Support</Text>
++                      <Text size="B300">rift.example</Text>
+                     </Button>
+                   </Box>
+                 </Box>
+@@ -91,7 +77,7 @@ export function About({ requestClose }: AboutProps) {
+                 >
+                   <SettingTile
+                     title="Clear Cache & Reload"
+-                    description="Clear all your locally stored data and reload from server."
++                    description="Clear locally cached data and reload Rift Community."
+                     after={
+                       <Button
+                         onClick={() => clearCacheAndReload(mx)}
+@@ -107,134 +93,6 @@ export function About({ requestClose }: AboutProps) {
+                   />
+                 </SequenceCard>
+               </Box>
+-              <Box direction="Column" gap="100">
+-                <Text size="L400">Credits</Text>
+-                <SequenceCard
+-                  className={SequenceCardStyle}
+-                  variant="SurfaceVariant"
+-                  direction="Column"
+-                  gap="400"
+-                >
+-                  <Box
+-                    as="ul"
+-                    direction="Column"
+-                    gap="200"
+-                    style={{
+-                      margin: 0,
+-                      paddingLeft: config.space.S400,
+-                    }}
+-                  >
+-                    <li>
+-                      <Text size="T300">
+-                        The{' '}
+-                        <a
+-                          href="https://github.com/matrix-org/matrix-js-sdk"
+-                          rel="noreferrer noopener"
+-                          target="_blank"
+-                        >
+-                          matrix-js-sdk
+-                        </a>{' '}
+-                        is ©{' '}
+-                        <a
+-                          href="https://matrix.org/foundation"
+-                          rel="noreferrer noopener"
+-                          target="_blank"
+-                        >
+-                          The Matrix.org Foundation C.I.C
+-                        </a>{' '}
+-                        used under the terms of{' '}
+-                        <a
+-                          href="http://www.apache.org/licenses/LICENSE-2.0"
+-                          rel="noreferrer noopener"
+-                          target="_blank"
+-                        >
+-                          Apache 2.0
+-                        </a>
+-                        .
+-                      </Text>
+-                    </li>
+-                    <li>
+-                      <Text size="T300">
+-                        The{' '}
+-                        <a
+-                          href="https://github.com/mozilla/twemoji-colr"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          twemoji-colr
+-                        </a>{' '}
+-                        font is ©{' '}
+-                        <a href="https://mozilla.org/" target="_blank" rel="noreferrer noopener">
+-                          Mozilla Foundation
+-                        </a>{' '}
+-                        used under the terms of{' '}
+-                        <a
+-                          href="http://www.apache.org/licenses/LICENSE-2.0"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          Apache 2.0
+-                        </a>
+-                        .
+-                      </Text>
+-                    </li>
+-                    <li>
+-                      <Text size="T300">
+-                        The{' '}
+-                        <a
+-                          href="https://twemoji.twitter.com"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          Twemoji
+-                        </a>{' '}
+-                        emoji art is ©{' '}
+-                        <a
+-                          href="https://twemoji.twitter.com"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          Twitter, Inc and other contributors
+-                        </a>{' '}
+-                        used under the terms of{' '}
+-                        <a
+-                          href="https://creativecommons.org/licenses/by/4.0/"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          CC-BY 4.0
+-                        </a>
+-                        .
+-                      </Text>
+-                    </li>
+-                    <li>
+-                      <Text size="T300">
+-                        The{' '}
+-                        <a
+-                          href="https://material.io/design/sound/sound-resources.html"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          Material sound resources
+-                        </a>{' '}
+-                        are ©{' '}
+-                        <a href="https://google.com" target="_blank" rel="noreferrer noopener">
+-                          Google
+-                        </a>{' '}
+-                        used under the terms of{' '}
+-                        <a
+-                          href="https://creativecommons.org/licenses/by/4.0/"
+-                          target="_blank"
+-                          rel="noreferrer noopener"
+-                        >
+-                          CC-BY 4.0
+-                        </a>
+-                        .
+-                      </Text>
+-                    </li>
+-                  </Box>
+-                </SequenceCard>
+-              </Box>
+             </Box>
+           </PageContent>
+         </Scroll>
+diff --git a/src/app/features/settings/account/Account.tsx b/src/app/features/settings/account/Account.tsx
+index c4b56e4..4135b2d 100644
+--- a/src/app/features/settings/account/Account.tsx
++++ b/src/app/features/settings/account/Account.tsx
+@@ -1,9 +1,7 @@
+ import React from 'react';
+ import { Box, Text, IconButton, Icon, Icons, Scroll } from 'folds';
+ import { Page, PageContent, PageHeader } from '../../../components/page';
+-import { MatrixId } from './MatrixId';
+ import { Profile } from './Profile';
+-import { ContactInformation } from './ContactInfo';
+ import { IgnoredUserList } from './IgnoredUserList';
+ 
+ type AccountProps = {
+@@ -31,8 +29,6 @@ export function Account({ requestClose }: AccountProps) {
+           <PageContent>
+             <Box direction="Column" gap="700">
+               <Profile />
+-              <MatrixId />
+-              <ContactInformation />
+               <IgnoredUserList />
+             </Box>
+           </PageContent>
+diff --git a/src/app/features/settings/account/Profile.tsx b/src/app/features/settings/account/Profile.tsx
+index e982a79..0976c94 100644
+--- a/src/app/features/settings/account/Profile.tsx
++++ b/src/app/features/settings/account/Profile.tsx
+@@ -1,324 +1,62 @@
+-import React, {
+-  ChangeEventHandler,
+-  FormEventHandler,
+-  useCallback,
+-  useEffect,
+-  useMemo,
+-  useState,
+-} from 'react';
+-import {
+-  Box,
+-  Text,
+-  IconButton,
+-  Icon,
+-  Icons,
+-  Input,
+-  Avatar,
+-  Button,
+-  Overlay,
+-  OverlayBackdrop,
+-  OverlayCenter,
+-  Modal,
+-  Dialog,
+-  Header,
+-  config,
+-  Spinner,
+-} from 'folds';
+-import FocusTrap from 'focus-trap-react';
++import React from 'react';
++import { Avatar, Box, Button, Text } from 'folds';
+ import { SequenceCard } from '../../../components/sequence-card';
+ import { SequenceCardStyle } from '../styles.css';
+ import { SettingTile } from '../../../components/setting-tile';
+ import { useMatrixClient } from '../../../hooks/useMatrixClient';
+-import { UserProfile, useUserProfile } from '../../../hooks/useUserProfile';
++import { useUserProfile } from '../../../hooks/useUserProfile';
+ import { getMxIdLocalPart, mxcUrlToHttp } from '../../../utils/matrix';
+-import { UserAvatar } from '../../../components/user-avatar';
+ import { useMediaAuthentication } from '../../../hooks/useMediaAuthentication';
++import { UserAvatar } from '../../../components/user-avatar';
+ import { nameInitials } from '../../../utils/common';
+-import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
+-import { useFilePicker } from '../../../hooks/useFilePicker';
+-import { useObjectURL } from '../../../hooks/useObjectURL';
+-import { stopPropagation } from '../../../utils/keyboard';
+-import { ImageEditor } from '../../../components/image-editor';
+-import { ModalWide } from '../../../styles/Modal.css';
+-import { createUploadAtom, UploadSuccess } from '../../../state/upload';
+-import { CompactUploadCardRenderer } from '../../../components/upload-card';
+-import { useCapabilities } from '../../../hooks/useCapabilities';
+ 
+-type ProfileProps = {
+-  profile: UserProfile;
+-  userId: string;
+-};
+-function ProfileAvatar({ profile, userId }: ProfileProps) {
++export function Profile() {
+   const mx = useMatrixClient();
+   const useAuthentication = useMediaAuthentication();
+-  const capabilities = useCapabilities();
+-  const [alertRemove, setAlertRemove] = useState(false);
+-  const disableSetAvatar = capabilities['m.set_avatar_url']?.enabled === false;
+-
+-  const defaultDisplayName = profile.displayName ?? getMxIdLocalPart(userId) ?? userId;
++  const userId = mx.getUserId()!;
++  const profile = useUserProfile(userId);
++  const displayName = profile.displayName ?? getMxIdLocalPart(userId) ?? userId;
+   const avatarUrl = profile.avatarUrl
+     ? mxcUrlToHttp(mx, profile.avatarUrl, useAuthentication, 96, 96, 'crop') ?? undefined
+     : undefined;
+ 
+-  const [imageFile, setImageFile] = useState<File>();
+-  const imageFileURL = useObjectURL(imageFile);
+-  const uploadAtom = useMemo(() => {
+-    if (imageFile) return createUploadAtom(imageFile);
+-    return undefined;
+-  }, [imageFile]);
+-
+-  const pickFile = useFilePicker(setImageFile, false);
+-
+-  const handleRemoveUpload = useCallback(() => {
+-    setImageFile(undefined);
+-  }, []);
+-
+-  const handleUploaded = useCallback(
+-    (upload: UploadSuccess) => {
+-      const { mxc } = upload;
+-      mx.setAvatarUrl(mxc);
+-      handleRemoveUpload();
+-    },
+-    [mx, handleRemoveUpload]
+-  );
+-
+-  const handleRemoveAvatar = () => {
+-    mx.setAvatarUrl('');
+-    setAlertRemove(false);
+-  };
+-
+-  return (
+-    <SettingTile
+-      title={
+-        <Text as="span" size="L400">
+-          Avatar
+-        </Text>
+-      }
+-      after={
+-        <Avatar size="500" radii="300">
+-          <UserAvatar
+-            userId={userId}
+-            src={avatarUrl}
+-            renderFallback={() => <Text size="H4">{nameInitials(defaultDisplayName)}</Text>}
+-          />
+-        </Avatar>
+-      }
+-    >
+-      {uploadAtom ? (
+-        <Box gap="200" direction="Column">
+-          <CompactUploadCardRenderer
+-            uploadAtom={uploadAtom}
+-            onRemove={handleRemoveUpload}
+-            onComplete={handleUploaded}
+-          />
+-        </Box>
+-      ) : (
+-        <Box gap="200">
+-          <Button
+-            onClick={() => pickFile('image/*')}
+-            size="300"
+-            variant="Secondary"
+-            fill="Soft"
+-            outlined
+-            radii="300"
+-            disabled={disableSetAvatar}
+-          >
+-            <Text size="B300">Upload</Text>
+-          </Button>
+-          {avatarUrl && (
+-            <Button
+-              size="300"
+-              variant="Critical"
+-              fill="None"
+-              radii="300"
+-              disabled={disableSetAvatar}
+-              onClick={() => setAlertRemove(true)}
+-            >
+-              <Text size="B300">Remove</Text>
+-            </Button>
+-          )}
+-        </Box>
+-      )}
+-
+-      {imageFileURL && (
+-        <Overlay open={false} backdrop={<OverlayBackdrop />}>
+-          <OverlayCenter>
+-            <FocusTrap
+-              focusTrapOptions={{
+-                initialFocus: false,
+-                onDeactivate: handleRemoveUpload,
+-                clickOutsideDeactivates: true,
+-                escapeDeactivates: stopPropagation,
+-              }}
+-            >
+-              <Modal className={ModalWide} variant="Surface" size="500">
+-                <ImageEditor
+-                  name={imageFile?.name ?? 'Unnamed'}
+-                  url={imageFileURL}
+-                  requestClose={handleRemoveUpload}
+-                />
+-              </Modal>
+-            </FocusTrap>
+-          </OverlayCenter>
+-        </Overlay>
+-      )}
+-
+-      <Overlay open={alertRemove} backdrop={<OverlayBackdrop />}>
+-        <OverlayCenter>
+-          <FocusTrap
+-            focusTrapOptions={{
+-              initialFocus: false,
+-              onDeactivate: () => setAlertRemove(false),
+-              clickOutsideDeactivates: true,
+-              escapeDeactivates: stopPropagation,
+-            }}
+-          >
+-            <Dialog variant="Surface">
+-              <Header
+-                style={{
+-                  padding: `0 ${config.space.S200} 0 ${config.space.S400}`,
+-                  borderBottomWidth: config.borderWidth.B300,
+-                }}
+-                variant="Surface"
+-                size="500"
+-              >
+-                <Box grow="Yes">
+-                  <Text size="H4">Remove Avatar</Text>
+-                </Box>
+-                <IconButton size="300" onClick={() => setAlertRemove(false)} radii="300">
+-                  <Icon src={Icons.Cross} />
+-                </IconButton>
+-              </Header>
+-              <Box style={{ padding: config.space.S400 }} direction="Column" gap="400">
+-                <Box direction="Column" gap="200">
+-                  <Text priority="400">Are you sure you want to remove profile avatar?</Text>
+-                </Box>
+-                <Button variant="Critical" onClick={handleRemoveAvatar}>
+-                  <Text size="B400">Remove</Text>
+-                </Button>
+-              </Box>
+-            </Dialog>
+-          </FocusTrap>
+-        </OverlayCenter>
+-      </Overlay>
+-    </SettingTile>
+-  );
+-}
+-
+-function ProfileDisplayName({ profile, userId }: ProfileProps) {
+-  const mx = useMatrixClient();
+-  const capabilities = useCapabilities();
+-  const disableSetDisplayname = capabilities['m.set_displayname']?.enabled === false;
+-
+-  const defaultDisplayName = profile.displayName ?? getMxIdLocalPart(userId) ?? userId;
+-  const [displayName, setDisplayName] = useState<string>(defaultDisplayName);
+-
+-  const [changeState, changeDisplayName] = useAsyncCallback(
+-    useCallback((name: string) => mx.setDisplayName(name), [mx])
+-  );
+-  const changingDisplayName = changeState.status === AsyncStatus.Loading;
+-
+-  useEffect(() => {
+-    setDisplayName(defaultDisplayName);
+-  }, [defaultDisplayName]);
+-
+-  const handleChange: ChangeEventHandler<HTMLInputElement> = (evt) => {
+-    const name = evt.currentTarget.value;
+-    setDisplayName(name);
+-  };
+-
+-  const handleReset = () => {
+-    setDisplayName(defaultDisplayName);
+-  };
+-
+-  const handleSubmit: FormEventHandler<HTMLFormElement> = (evt) => {
+-    evt.preventDefault();
+-    if (changingDisplayName) return;
+-
+-    const target = evt.target as HTMLFormElement | undefined;
+-    const displayNameInput = target?.displayNameInput as HTMLInputElement | undefined;
+-    const name = displayNameInput?.value;
+-    if (!name) return;
+-
+-    changeDisplayName(name);
+-  };
+-
+-  const hasChanges = displayName !== defaultDisplayName;
+-  return (
+-    <SettingTile
+-      title={
+-        <Text as="span" size="L400">
+-          Display Name
+-        </Text>
+-      }
+-    >
+-      <Box direction="Column" grow="Yes" gap="100">
+-        <Box
+-          as="form"
+-          onSubmit={handleSubmit}
+-          gap="200"
+-          aria-disabled={changingDisplayName || disableSetDisplayname}
+-        >
+-          <Box grow="Yes" direction="Column">
+-            <Input
+-              required
+-              name="displayNameInput"
+-              value={displayName}
+-              onChange={handleChange}
+-              variant="Secondary"
+-              radii="300"
+-              style={{ paddingRight: config.space.S200 }}
+-              readOnly={changingDisplayName || disableSetDisplayname}
+-              after={
+-                hasChanges &&
+-                !changingDisplayName && (
+-                  <IconButton
+-                    type="reset"
+-                    onClick={handleReset}
+-                    size="300"
+-                    radii="300"
+-                    variant="Secondary"
+-                  >
+-                    <Icon src={Icons.Cross} size="100" />
+-                  </IconButton>
+-                )
+-              }
+-            />
+-          </Box>
+-          <Button
+-            size="400"
+-            variant={hasChanges ? 'Success' : 'Secondary'}
+-            fill={hasChanges ? 'Solid' : 'Soft'}
+-            outlined
+-            radii="300"
+-            disabled={!hasChanges || changingDisplayName}
+-            type="submit"
+-          >
+-            {changingDisplayName && <Spinner variant="Success" fill="Solid" size="300" />}
+-            <Text size="B400">Save</Text>
+-          </Button>
+-        </Box>
+-      </Box>
+-    </SettingTile>
+-  );
+-}
+-
+-export function Profile() {
+-  const mx = useMatrixClient();
+-  const userId = mx.getUserId()!;
+-  const profile = useUserProfile(userId);
+-
+   return (
+     <Box direction="Column" gap="100">
+-      <Text size="L400">Profile</Text>
++      <Text size="L400">Rift Account</Text>
+       <SequenceCard
+         className={SequenceCardStyle}
+         variant="SurfaceVariant"
+         direction="Column"
+         gap="400"
+       >
+-        <ProfileAvatar userId={userId} profile={profile} />
+-        <ProfileDisplayName userId={userId} profile={profile} />
++        <SettingTile
++          title={displayName}
++          description="Your display name and profile picture are synced automatically from your Rift Account."
++          before={
++            <Avatar size="400">
++              <UserAvatar
++                userId={userId}
++                src={avatarUrl}
++                alt={displayName}
++                renderFallback={() => <Text size="H4">{nameInitials(displayName)}</Text>}
++              />
++            </Avatar>
++          }
++          after={
++            <Button
++              as="a"
++              href="https://account.rift.example"
++              rel="noreferrer noopener"
++              target="_blank"
++              variant="Primary"
++              fill="Soft"
++              size="300"
++              radii="300"
++            >
++              <Text size="B300">Manage Account</Text>
++            </Button>
++          }
++        />
+       </SequenceCard>
+     </Box>
+   );
+diff --git a/src/app/features/settings/notifications/SpecialMessages.tsx b/src/app/features/settings/notifications/SpecialMessages.tsx
+index cbebf64..0322047 100644
+--- a/src/app/features/settings/notifications/SpecialMessages.tsx
++++ b/src/app/features/settings/notifications/SpecialMessages.tsx
+@@ -190,7 +190,7 @@ export function SpecialMessagesNotifications() {
+         gap="400"
+       >
+         <SettingTile
+-          title="Mention @room"
++          title="Mention @everyone / @here"
+           after={
+             <MentionModeSwitcher
+               pushRules={pushRules}
+@@ -207,7 +207,7 @@ export function SpecialMessagesNotifications() {
+         gap="400"
+       >
+         <SettingTile
+-          title="Contains @room"
++          title="Contains @everyone / @here"
+           after={
+             <MentionModeSwitcher
+               pushRules={pushRules}
+diff --git a/src/app/features/settings/notifications/SystemNotification.tsx b/src/app/features/settings/notifications/SystemNotification.tsx
+index e0df06d..7961a4a 100644
+--- a/src/app/features/settings/notifications/SystemNotification.tsx
++++ b/src/app/features/settings/notifications/SystemNotification.tsx
+@@ -27,7 +27,7 @@ function EmailNotification() {
+             device_display_name: email,
+             lang: 'en',
+             data: {
+-              brand: 'Cinny',
++              brand: 'Rift OS',
+             },
+             append: true,
+           });
+diff --git a/src/app/features/space-settings/SpaceSettings.tsx b/src/app/features/space-settings/SpaceSettings.tsx
+index b5fefc9..3ec0202 100644
+--- a/src/app/features/space-settings/SpaceSettings.tsx
++++ b/src/app/features/space-settings/SpaceSettings.tsx
+@@ -47,11 +47,6 @@ const useSpaceSettingsMenuItems = (): SpaceSettingsMenuItem[] =>
+         name: 'Emojis & Stickers',
+         icon: Icons.Smile,
+       },
+-      {
+-        page: SpaceSettingsPage.DeveloperToolsPage,
+-        name: 'Developer Tools',
+-        icon: Icons.Terminal,
+-      },
+     ],
+     []
+   );
+diff --git a/src/app/hooks/usePowerLevelTags.ts b/src/app/hooks/usePowerLevelTags.ts
+index 0a6cca5..30e7331 100644
+--- a/src/app/hooks/usePowerLevelTags.ts
++++ b/src/app/hooks/usePowerLevelTags.ts
+@@ -46,29 +46,44 @@ export const getUsedPowers = (powerLevels: IPowerLevels): Set<number> => {
+ };
+ 
+ const DEFAULT_TAGS: PowerLevelTags = {
+-  9001: {
+-    name: 'Goku',
+-    color: '#ff6a00',
+-  },
+-  150: {
+-    name: 'Manager',
+-    color: '#ff6a7f',
+-  },
+-  101: {
+-    name: 'Founder',
+-    color: '#4c4c4c',
+-  },
+   100: {
+-    name: 'Admin',
+-    color: '#0088ff',
++    name: 'Rift Team',
++    color: '#6b6b6b',
++  },
++  60: {
++    name: 'Bot',
++    color: '#7a7a7a',
+   },
+   50: {
+     name: 'Moderator',
+-    color: '#1fd81f',
++    color: '#2ecc71',
++  },
++  40: {
++    name: 'Developer',
++    color: '#38bdf8',
++  },
++  35: {
++    name: 'Translator',
++    color: '#f59e0b',
++  },
++  30: {
++    name: 'Designer',
++    color: '#ec4899',
++  },
++  25: {
++    name: 'Contributor',
++    color: '#06b6d4',
++  },
++  15: {
++    name: 'Beta Tester',
++    color: '#808080',
++  },
++  10: {
++    name: 'OG Tester',
++    color: '#eab308',
+   },
+   0: {
+-    name: 'Member',
+-    color: '#91cfdf',
++    name: 'Members',
+   },
+   [-1]: {
+     name: 'Muted',
+@@ -94,9 +109,18 @@ export const usePowerLevelTags = (room: Room, powerLevels: IPowerLevels): PowerL
+     const content = tagsEvent?.getContent<PowerLevelTags>();
+     const powerToTags: PowerLevelTags = { ...content };
+ 
++    const riftTeamTag = powerToTags[100] ?? DEFAULT_TAGS[100];
++    const botTag = powerToTags[60] ?? DEFAULT_TAGS[60];
++    powerToTags[100] = riftTeamTag;
++    powerToTags[60] = botTag;
++
+     const powers = getUsedPowers(powerLevels);
+     Array.from(powers).forEach((power) => {
+-      if (powerToTags[power]?.name === undefined) {
++      if (power === 95 || power === 60) {
++        powerToTags[power] = botTag;
++      } else if (power >= 75) {
++        powerToTags[power] = riftTeamTag;
++      } else if (powerToTags[power]?.name === undefined) {
+         powerToTags[power] = DEFAULT_TAGS[power] ?? generateFallbackTag(DEFAULT_TAGS, power);
+       }
+     });
+@@ -107,10 +131,14 @@ export const usePowerLevelTags = (room: Room, powerLevels: IPowerLevels): PowerL
+   return powerLevelTags;
+ };
+ 
++const normalizeRiftPower = (p: number) => (p === 95 ? 60 : p >= 75 ? 100 : p);
++
+ export const getPowerLevelTag = (
+   powerLevelTags: PowerLevelTags,
+   powerLevel: number
+ ): MemberPowerTag => {
+-  const tag: MemberPowerTag | undefined = powerLevelTags[powerLevel];
+-  return tag ?? generateFallbackTag(powerLevelTags, powerLevel);
++  const normalized = normalizeRiftPower(powerLevel);
++  const tag: MemberPowerTag | undefined =
++    powerLevelTags[normalized] ?? DEFAULT_TAGS[normalized] ?? powerLevelTags[powerLevel];
++  return tag ?? generateFallbackTag(powerLevelTags, normalized);
+ };
+diff --git a/src/app/hooks/useUserPresence.ts b/src/app/hooks/useUserPresence.ts
+index 5137950..cb933d0 100644
+--- a/src/app/hooks/useUserPresence.ts
++++ b/src/app/hooks/useUserPresence.ts
+@@ -29,6 +29,7 @@ export const useUserPresence = (userId: string): UserPresence | undefined => {
+   const [presence, setPresence] = useState(() => (user ? getUserPresence(user) : undefined));
+ 
+   useEffect(() => {
++    setPresence(user ? getUserPresence(user) : undefined);
+     const updatePresence: UserEventHandlerMap[UserEvent.Presence] = (event, u) => {
+       if (u.userId === user?.userId) {
+         setPresence(getUserPresence(user));
+diff --git a/src/app/pages/MobileFriendly.tsx b/src/app/pages/MobileFriendly.tsx
+index ca947ac..cb0502d 100644
+--- a/src/app/pages/MobileFriendly.tsx
++++ b/src/app/pages/MobileFriendly.tsx
+@@ -1,6 +1,8 @@
+-import { ReactNode } from 'react';
+-import { useMatch } from 'react-router-dom';
++import React, { ReactNode, useEffect } from 'react';
++import { useLocation, useMatch } from 'react-router-dom';
++import { useAtom } from 'jotai';
+ import { ScreenSize, useScreenSizeContext } from '../hooks/useScreenSize';
++import { mobileDrawerAtom } from '../state/mobileDrawer';
+ import { DIRECT_PATH, EXPLORE_PATH, HOME_PATH, INBOX_PATH, SPACE_PATH } from './paths';
+ 
+ type MobileFriendlyClientNavProps = {
+@@ -35,9 +37,55 @@ export function MobileFriendlyPageNav({ path, children }: MobileFriendlyPageNavP
+     caseSensitive: true,
+     end: true,
+   });
++  const location = useLocation();
++  const [mobileDrawer, setMobileDrawer] = useAtom(mobileDrawerAtom);
++
++  useEffect(() => {
++    if (screenSize === ScreenSize.Mobile) {
++      setMobileDrawer('none');
++    }
++  }, [location.pathname, screenSize, setMobileDrawer]);
+ 
+   if (screenSize === ScreenSize.Mobile && !exactPath) {
+-    return null;
++    const open = mobileDrawer === 'channels';
++    return (
++      <>
++        <div
++          aria-hidden={!open}
++          onClick={() => setMobileDrawer('none')}
++          style={{
++            position: 'fixed',
++            inset: 0,
++            zIndex: 890,
++            backgroundColor: 'rgba(0, 0, 0, 0.58)',
++            opacity: open ? 1 : 0,
++            pointerEvents: open ? 'auto' : 'none',
++            transition: 'opacity 200ms ease',
++          }}
++        />
++        <div
++          aria-hidden={!open}
++          style={{
++            position: 'fixed',
++            top: 0,
++            bottom: 0,
++            left: 0,
++            width: 'min(84vw, 310px)',
++            height: '100dvh',
++            zIndex: 900,
++            display: 'flex',
++            backgroundColor: '#121212',
++            boxShadow: open ? '10px 0 32px rgba(0, 0, 0, 0.65)' : 'none',
++            transform: open ? 'translate3d(0, 0, 0)' : 'translate3d(-105%, 0, 0)',
++            transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
++            willChange: 'transform',
++            pointerEvents: open ? 'auto' : 'none',
++          }}
++        >
++          {children}
++        </div>
++      </>
++    );
+   }
+ 
+   return children;
+diff --git a/src/app/pages/auth/AuthFooter.tsx b/src/app/pages/auth/AuthFooter.tsx
+index b0b9431..9b2be6a 100644
+--- a/src/app/pages/auth/AuthFooter.tsx
++++ b/src/app/pages/auth/AuthFooter.tsx
+@@ -1,27 +1,11 @@
+ import React from 'react';
+ import { Box, Text } from 'folds';
+-import * as css from './styles.css';
+ 
+ export function AuthFooter() {
+   return (
+-    <Box className={css.AuthFooter} justifyContent="Center" gap="400" wrap="Wrap">
+-      <Text as="a" size="T300" href="https://cinny.in" target="_blank" rel="noreferrer">
+-        About
+-      </Text>
+-      <Text
+-        as="a"
+-        size="T300"
+-        href="https://github.com/ajbura/cinny/releases"
+-        target="_blank"
+-        rel="noreferrer"
+-      >
+-        v4.12.8
+-      </Text>
+-      <Text as="a" size="T300" href="https://twitter.com/cinnyapp" target="_blank" rel="noreferrer">
+-        Twitter
+-      </Text>
+-      <Text as="a" size="T300" href="https://matrix.org" target="_blank" rel="noreferrer">
+-        Powered by Matrix
++    <Box gap="400" justifyContent="Center" wrap="Wrap">
++      <Text as="a" size="T300" href="https://rift.example" target="_blank" rel="noreferrer">
++        Rift OS
+       </Text>
+     </Box>
+   );
+diff --git a/src/app/pages/auth/AuthLayout.tsx b/src/app/pages/auth/AuthLayout.tsx
+index 3943f42..ed9e756 100644
+--- a/src/app/pages/auth/AuthLayout.tsx
++++ b/src/app/pages/auth/AuthLayout.tsx
+@@ -20,7 +20,7 @@ import {
+ } from '../../hooks/useClientConfig';
+ import { AsyncStatus, useAsyncCallback } from '../../hooks/useAsyncCallback';
+ import { LOGIN_PATH, REGISTER_PATH, RESET_PASSWORD_PATH } from '../paths';
+-import CinnySVG from '../../../../public/res/svg/cinny.svg';
++import CinnySVG from '../../../../public/rift-logo.png';
+ import { ServerPicker } from './ServerPicker';
+ import { AutoDiscoveryAction, autoDiscovery } from '../../cs-api';
+ import { SpecVersionsLoader } from '../../components/SpecVersionsLoader';
+@@ -134,48 +134,48 @@ export function AuthLayout() {
+         <Box direction="Column" className={css.AuthCard}>
+           <Header className={css.AuthHeader} size="600" variant="Surface">
+             <Box grow="Yes" direction="Row" gap="300" alignItems="Center">
+-              <img className={css.AuthLogo} src={CinnySVG} alt="Cinny Logo" />
+-              <Text size="H3">Cinny</Text>
++              <img className={css.AuthLogo} src={CinnySVG} alt="Rift Community" />
++              <Text size="H3">Rift Community</Text>
+             </Box>
+           </Header>
+           <Box className={css.AuthCardContent} direction="Column">
+             <Box direction="Column" gap="100">
+               <Text as="label" size="L400" priority="300">
+-                Homeserver
++                Server
+               </Text>
+               <ServerPicker
+                 server={server}
+-                serverList={clientConfig.homeserverList ?? []}
+-                allowCustomServer={clientConfig.allowCustomHomeservers}
++                serverList={clientConfig.serverList ?? []}
++                allowCustomServer={clientConfig.allowCustomServers}
+                 onServerChange={selectServer}
+               />
+             </Box>
+             {discoveryState.status === AsyncStatus.Loading && (
+-              <AuthLayoutLoading message="Looking for homeserver..." />
++              <AuthLayoutLoading message="Looking for server..." />
+             )}
+             {discoveryState.status === AsyncStatus.Error && (
+-              <AuthLayoutError message="Failed to find homeserver." />
++              <AuthLayoutError message="Failed to find server." />
+             )}
+             {autoDiscoveryError?.action === AutoDiscoveryAction.FAIL_PROMPT && (
+               <AuthLayoutError
+-                message={`Failed to connect. Homeserver configuration found with ${autoDiscoveryError.host} appears unusable.`}
++                message={`Failed to connect. Server configuration found with ${autoDiscoveryError.host} appears unusable.`}
+               />
+             )}
+             {autoDiscoveryError?.action === AutoDiscoveryAction.FAIL_ERROR && (
+-              <AuthLayoutError message="Failed to connect. Homeserver configuration base_url appears invalid." />
++              <AuthLayoutError message="Failed to connect. Server configuration base_url appears invalid." />
+             )}
+             {discoveryState.status === AsyncStatus.Success && autoDiscoveryInfo && (
+               <AuthServerProvider value={discoveryState.data.serverName}>
+                 <AutoDiscoveryInfoProvider value={autoDiscoveryInfo}>
+                   <SpecVersionsLoader
+-                    baseUrl={autoDiscoveryInfo['m.homeserver'].base_url}
++                    baseUrl={autoDiscoveryInfo['m.server'].base_url}
+                     fallback={() => (
+                       <AuthLayoutLoading
+-                        message={`Connecting to ${autoDiscoveryInfo['m.homeserver'].base_url}`}
++                        message={`Connecting to ${autoDiscoveryInfo['m.server'].base_url}`}
+                       />
+                     )}
+                     error={() => (
+-                      <AuthLayoutError message="Failed to connect. Either homeserver is unavailable at this moment or does not exist." />
++                      <AuthLayoutError message="Failed to connect. Either server is unavailable at this moment or does not exist." />
+                     )}
+                   >
+                     {(specVersions) => (
+diff --git a/src/app/pages/auth/login/PasswordLoginForm.tsx b/src/app/pages/auth/login/PasswordLoginForm.tsx
+index 62f46dd..1b5d275 100644
+--- a/src/app/pages/auth/login/PasswordLoginForm.tsx
++++ b/src/app/pages/auth/login/PasswordLoginForm.tsx
+@@ -133,7 +133,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
+         user: username,
+       },
+       password,
+-      initial_device_display_name: 'Cinny Web',
++      initial_device_display_name: 'Rift Community Web',
+     });
+   };
+ 
+@@ -151,7 +151,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
+         user: mxIdUsername,
+       },
+       password,
+-      initial_device_display_name: 'Cinny Web',
++      initial_device_display_name: 'Rift Community Web',
+     });
+   };
+   const handleEmailLogin = (email: string, password: string) => {
+@@ -163,7 +163,7 @@ export function PasswordLoginForm({ defaultUsername, defaultEmail }: PasswordLog
+         address: email,
+       },
+       password,
+-      initial_device_display_name: 'Cinny Web',
++      initial_device_display_name: 'Rift Community Web',
+     });
+   };
+ 
+diff --git a/src/app/pages/auth/login/TokenLogin.tsx b/src/app/pages/auth/login/TokenLogin.tsx
+index 761d5dc..2b6e6fe 100644
+--- a/src/app/pages/auth/login/TokenLogin.tsx
++++ b/src/app/pages/auth/login/TokenLogin.tsx
+@@ -57,7 +57,7 @@ export function TokenLogin({ token }: TokenLoginProps) {
+     startLogin(baseUrl, {
+       type: 'm.login.token',
+       token,
+-      initial_device_display_name: 'Cinny Web',
++      initial_device_display_name: 'Rift Community Web',
+     });
+   }, [baseUrl, token, startLogin]);
+ 
+diff --git a/src/app/pages/auth/register/PasswordRegisterForm.tsx b/src/app/pages/auth/register/PasswordRegisterForm.tsx
+index 9f17342..e3bc22e 100644
+--- a/src/app/pages/auth/register/PasswordRegisterForm.tsx
++++ b/src/app/pages/auth/register/PasswordRegisterForm.tsx
+@@ -109,7 +109,7 @@ function RegisterUIAFlow({
+         auth: authDict,
+         password,
+         username,
+-        initial_device_display_name: 'Cinny Web',
++        initial_device_display_name: 'Rift Community Web',
+       });
+     },
+     [onRegister, formData]
+@@ -250,7 +250,7 @@ export function PasswordRegisterForm({
+       auth: {
+         session: authData.session,
+       },
+-      initial_device_display_name: 'Cinny Web',
++      initial_device_display_name: 'Rift Community Web',
+     });
+   };
+ 
+diff --git a/src/app/pages/client/ClientNonUIFeatures.tsx b/src/app/pages/client/ClientNonUIFeatures.tsx
+index ce952bf..928f2ca 100644
+--- a/src/app/pages/client/ClientNonUIFeatures.tsx
++++ b/src/app/pages/client/ClientNonUIFeatures.tsx
+@@ -3,9 +3,9 @@ import React, { ReactNode, useCallback, useEffect, useRef } from 'react';
+ import { useNavigate } from 'react-router-dom';
+ import { RoomEvent, RoomEventHandlerMap } from 'matrix-js-sdk';
+ import { roomToUnreadAtom, unreadEqual, unreadInfoToUnread } from '../../state/room/roomToUnread';
+-import LogoSVG from '../../../../public/res/svg/cinny.svg';
+-import LogoUnreadSVG from '../../../../public/res/svg/cinny-unread.svg';
+-import LogoHighlightSVG from '../../../../public/res/svg/cinny-highlight.svg';
++import LogoSVG from '../../../../public/rift-logo.png';
++import LogoUnreadSVG from '../../../../public/rift-logo.png';
++import LogoHighlightSVG from '../../../../public/rift-logo.png';
+ import NotificationSound from '../../../../public/sound/notification.ogg';
+ import InviteSound from '../../../../public/sound/invite.ogg';
+ import { notificationPermission, setFavicon } from '../../utils/dom';
+@@ -14,7 +14,7 @@ import { settingsAtom } from '../../state/settings';
+ import { allInvitesAtom } from '../../state/room-list/inviteList';
+ import { usePreviousValue } from '../../hooks/usePreviousValue';
+ import { useMatrixClient } from '../../hooks/useMatrixClient';
+-import { getInboxInvitesPath, getInboxNotificationsPath } from '../pathUtils';
++import { getInboxInvitesPath } from '../pathUtils';
+ import {
+   getMemberDisplayName,
+   getNotificationType,
+@@ -23,6 +23,7 @@ import {
+ } from '../../utils/room';
+ import { NotificationType, UnreadInfo } from '../../../types/matrix/room';
+ import { getMxIdLocalPart, mxcUrlToHttp } from '../../utils/matrix';
++import { useRoomNavigate } from '../../hooks/useRoomNavigate';
+ import { useSelectedRoom } from '../../hooks/router/useSelectedRoom';
+ import { useInboxNotificationsSelected } from '../../hooks/router/useInbox';
+ import { useMediaAuthentication } from '../../hooks/useMediaAuthentication';
+@@ -137,7 +138,28 @@ function MessageNotifications() {
+   const [showNotifications] = useSetting(settingsAtom, 'showNotifications');
+   const [notificationSound] = useSetting(settingsAtom, 'isNotificationSounds');
+ 
+-  const navigate = useNavigate();
++  const { navigateRoom } = useRoomNavigate();
++
++  // Browsers only show notifications once the person allows them, and only ask
++  // after a click: ask once, on the first click or key press after sign-in, so a
++  // mention really notifies. The desktop app allows them on its own.
++  useEffect(() => {
++    if (!showNotifications || !('Notification' in window)) return undefined;
++    if (window.Notification.permission !== 'default') return undefined;
++    const ask = () => {
++      window.removeEventListener('pointerdown', ask);
++      window.removeEventListener('keydown', ask);
++      if (window.Notification.permission === 'default') {
++        window.Notification.requestPermission().catch(() => undefined);
++      }
++    };
++    window.addEventListener('pointerdown', ask);
++    window.addEventListener('keydown', ask);
++    return () => {
++      window.removeEventListener('pointerdown', ask);
++      window.removeEventListener('keydown', ask);
++    };
++  }, [showNotifications]);
+   const notificationSelected = useInboxNotificationsSelected();
+   const selectedRoomId = useSelectedRoom();
+ 
+@@ -146,22 +168,26 @@ function MessageNotifications() {
+       roomName,
+       roomAvatar,
+       username,
++      roomId,
++      eventId,
++      excerpt,
+     }: {
+       roomName: string;
+       roomAvatar?: string;
+       username: string;
+       roomId: string;
+       eventId: string;
++      excerpt: string;
+     }) => {
+       const noti = new window.Notification(roomName, {
+         icon: roomAvatar,
+         badge: roomAvatar,
+-        body: `New inbox notification from ${username}`,
++        body: `${username}: ${excerpt}`,
+         silent: true,
+       });
+ 
+       noti.onclick = () => {
+-        if (!window.closed) navigate(getInboxNotificationsPath());
++        if (!window.closed) navigateRoom(roomId, eventId);
+         noti.close();
+         notifRef.current = undefined;
+       };
+@@ -169,7 +195,7 @@ function MessageNotifications() {
+       notifRef.current?.close();
+       notifRef.current = noti;
+     },
+-    [navigate]
++    [navigateRoom]
+   );
+ 
+   const playSound = useCallback(() => {
+@@ -223,6 +249,10 @@ function MessageNotifications() {
+           username: getMemberDisplayName(room, sender) ?? getMxIdLocalPart(sender) ?? sender,
+           roomId: room.roomId,
+           eventId,
++          excerpt: (() => {
++            const body = mEvent.getContent().body;
++            return typeof body === 'string' ? body.replace(/\s+/g, ' ').slice(0, 140) : 'New message';
++          })(),
+         });
+       }
+ 
+diff --git a/src/app/pages/client/SidebarNav.tsx b/src/app/pages/client/SidebarNav.tsx
+index a2e1b68..a456c7d 100644
+--- a/src/app/pages/client/SidebarNav.tsx
++++ b/src/app/pages/client/SidebarNav.tsx
+@@ -14,6 +14,7 @@ import {
+   InboxTab,
+   ExploreTab,
+   SettingsTab,
++  StatusTab,
+   UnverifiedTab,
+   SearchTab,
+ } from './sidebar';
+@@ -27,16 +28,8 @@ export function SidebarNav() {
+       <SidebarContent
+         scrollable={
+           <Scroll ref={scrollRef} variant="Background" size="0">
+-            <SidebarStack>
+-              <HomeTab />
+-              <DirectTab />
+-            </SidebarStack>
+             <SpaceTabs scrollRef={scrollRef} />
+-            <SidebarStackSeparator />
+-            <SidebarStack>
+-              <ExploreTab />
+-              <CreateTab />
+-            </SidebarStack>
++
+           </Scroll>
+         }
+         sticky={
+@@ -44,8 +37,7 @@ export function SidebarNav() {
+             <SidebarStackSeparator />
+             <SidebarStack>
+               <SearchTab />
+-              <UnverifiedTab />
+-              <InboxTab />
++              <StatusTab />
+               <SettingsTab />
+             </SidebarStack>
+           </>
+diff --git a/src/app/pages/client/SpecVersions.tsx b/src/app/pages/client/SpecVersions.tsx
+index 84eecf7..a2922a6 100644
+--- a/src/app/pages/client/SpecVersions.tsx
++++ b/src/app/pages/client/SpecVersions.tsx
+@@ -22,7 +22,7 @@ export function SpecVersions({ baseUrl, children }: { baseUrl: string; children:
+             <Dialog>
+               <Box direction="Column" gap="400" style={{ padding: config.space.S400 }}>
+                 <Text>
+-                  Unable to connect to the homeserver. The homeserver or your internet connection may be down.
++                  Unable to connect to Rift Community. The server or your internet connection may be down.
+                 </Text>
+                 <Button variant="Critical" onClick={retry}>
+                   <Text as="span" size="B400">
+diff --git a/src/app/pages/client/SyncStatus.tsx b/src/app/pages/client/SyncStatus.tsx
+index 9cd4b0b..70ce744 100644
+--- a/src/app/pages/client/SyncStatus.tsx
++++ b/src/app/pages/client/SyncStatus.tsx
+@@ -31,9 +31,7 @@ export function SyncStatus({ mx }: SyncStatusProps) {
+   );
+ 
+   if (
+-    (stateData.current === SyncState.Prepared ||
+-      stateData.current === SyncState.Syncing ||
+-      stateData.current === SyncState.Catchup) &&
++    (stateData.current === SyncState.Prepared || stateData.current === SyncState.Catchup) &&
+     stateData.previous !== SyncState.Syncing
+   ) {
+     return (
+diff --git a/src/app/pages/client/WelcomePage.tsx b/src/app/pages/client/WelcomePage.tsx
+index 6a25392..13dd68d 100644
+--- a/src/app/pages/client/WelcomePage.tsx
++++ b/src/app/pages/client/WelcomePage.tsx
+@@ -1,62 +1,27 @@
+ import React from 'react';
+-import { Box, Button, Icon, Icons, Text, config, toRem } from 'folds';
++import { Box, Text, toRem } from 'folds';
+ import { Page, PageHero, PageHeroSection } from '../../components/page';
+-import CinnySVG from '../../../../public/res/svg/cinny.svg';
++import RiftLogo from '../../../../public/rift-logo.png';
+ 
+ export function WelcomePage() {
+   return (
+     <Page>
+       <Box
+         grow="Yes"
+-        style={{ padding: config.space.S400, paddingBottom: config.space.S700 }}
+         alignItems="Center"
+         justifyContent="Center"
++        style={{ padding: toRem(24) }}
+       >
+         <PageHeroSection>
+           <PageHero
+-            icon={<img width="70" height="70" src={CinnySVG} alt="Cinny Logo" />}
+-            title="Welcome to Cinny"
++            icon={<img width="70" height="70" src={RiftLogo} alt="Rift Community" />}
++            title="Rift Community"
+             subTitle={
+-              <span>
+-                Yet another matrix client.{' '}
+-                <a
+-                  href="https://github.com/cinnyapp/cinny/releases"
+-                  target="_blank"
+-                  rel="noreferrer noopener"
+-                >
+-                  v4.12.8
+-                </a>
+-              </span>
++              <Text size="T400" priority="300">
++                Select a channel from the sidebar to start chatting.
++              </Text>
+             }
+-          >
+-            <Box justifyContent="Center">
+-              <Box grow="Yes" style={{ maxWidth: toRem(300) }} direction="Column" gap="300">
+-                <Button
+-                  as="a"
+-                  href="https://github.com/cinnyapp/cinny"
+-                  target="_blank"
+-                  rel="noreferrer noopener"
+-                  before={<Icon size="200" src={Icons.Code} />}
+-                >
+-                  <Text as="span" size="B400" truncate>
+-                    Source Code
+-                  </Text>
+-                </Button>
+-                <Button
+-                  as="a"
+-                  href="https://cinny.in/#sponsor"
+-                  target="_blank"
+-                  rel="noreferrer noopener"
+-                  fill="Soft"
+-                  before={<Icon size="200" src={Icons.Heart} />}
+-                >
+-                  <Text as="span" size="B400" truncate>
+-                    Support
+-                  </Text>
+-                </Button>
+-              </Box>
+-            </Box>
+-          </PageHero>
++          />
+         </PageHeroSection>
+       </Box>
+     </Page>
+diff --git a/src/app/pages/client/direct/Direct.tsx b/src/app/pages/client/direct/Direct.tsx
+index 04edf10..e85effe 100644
+--- a/src/app/pages/client/direct/Direct.tsx
++++ b/src/app/pages/client/direct/Direct.tsx
+@@ -155,13 +155,7 @@ function DirectEmpty() {
+             You do not have any direct messages yet.
+           </Text>
+         }
+-        options={
+-          <Button variant="Secondary" size="300" onClick={() => navigate(getDirectCreatePath())}>
+-            <Text size="B300" truncate>
+-              Direct Message
+-            </Text>
+-          </Button>
+-        }
++        options={undefined}
+       />
+     </NavEmptyCenter>
+   );
+diff --git a/src/app/pages/client/home/Home.tsx b/src/app/pages/client/home/Home.tsx
+index d87db96..008aa87 100644
+--- a/src/app/pages/client/home/Home.tsx
++++ b/src/app/pages/client/home/Home.tsx
+@@ -171,21 +171,8 @@ function HomeEmpty() {
+         }
+         options={
+           <>
+-            <Button onClick={() => navigate(getHomeCreatePath())} variant="Secondary" size="300">
+-              <Text size="B300" truncate>
+-                Create Room
+-              </Text>
+-            </Button>
+-            <Button
+-              onClick={() => navigate(getExplorePath())}
+-              variant="Secondary"
+-              fill="Soft"
+-              size="300"
+-            >
+-              <Text size="B300" truncate>
+-                Explore Community Rooms
+-              </Text>
+-            </Button>
++            
++            
+           </>
+         }
+       />
+diff --git a/src/app/pages/client/sidebar/StatusTab.tsx b/src/app/pages/client/sidebar/StatusTab.tsx
+new file mode 100644
+index 0000000..102239b
+--- /dev/null
++++ b/src/app/pages/client/sidebar/StatusTab.tsx
+@@ -0,0 +1,188 @@
++import React, { MouseEventHandler, useEffect, useState } from 'react';
++import {
++  Badge,
++  Box,
++  Button,
++  config,
++  Input,
++  Menu,
++  PopOut,
++  RectCords,
++  Text,
++} from 'folds';
++import FocusTrap from 'focus-trap-react';
++import { SidebarAvatar, SidebarItem, SidebarItemTooltip } from '../../../components/sidebar';
++import { Presence, usePresenceLabel, useUserPresence } from '../../../hooks/useUserPresence';
++import { useMatrixClient } from '../../../hooks/useMatrixClient';
++import { stopPropagation } from '../../../utils/keyboard';
++import { ContainerColor } from '../../../styles/ContainerColor.css';
++
++const OPTIONS: Array<{ value: Presence; label: string; color: 'Success' | 'Warning' | 'Secondary' }> = [
++  { value: Presence.Online, label: 'Online', color: 'Success' },
++  { value: Presence.Unavailable, label: 'Idle / Busy', color: 'Warning' },
++  { value: Presence.Offline, label: 'Invisible', color: 'Secondary' },
++];
++
++export function StatusTab() {
++  const mx = useMatrixClient();
++  const userId = mx.getSafeUserId();
++  const current = useUserPresence(userId);
++  const labels = usePresenceLabel();
++
++  const [menuCords, setMenuCords] = useState<RectCords>();
++  const [selected, setSelected] = useState<Presence>(current?.presence ?? Presence.Online);
++  const [statusMsg, setStatusMsg] = useState<string>(current?.status ?? '');
++  const [saving, setSaving] = useState(false);
++
++  useEffect(() => {
++    if (!menuCords && current) {
++      setSelected(current.presence);
++      setStatusMsg(current.status ?? '');
++    }
++  }, [current, menuCords]);
++
++  const activePresence = current?.presence ?? selected;
++  const activeColor =
++    activePresence === Presence.Online
++      ? 'Success'
++      : activePresence === Presence.Unavailable
++        ? 'Warning'
++        : 'Secondary';
++
++  const tooltipText = current?.status
++    ? `${labels[activePresence]} • ${current.status}`
++    : `Status: ${labels[activePresence]}`;
++
++  const handleToggle: MouseEventHandler<HTMLButtonElement> = (evt) => {
++    setMenuCords(menuCords ? undefined : evt.currentTarget.getBoundingClientRect());
++  };
++
++  const applyPresence = async (nextPresence: Presence, nextMsg: string) => {
++    setSaving(true);
++    try {
++      const trimmed = nextMsg.trim().slice(0, 120);
++      await mx.setPresence({
++        presence: nextPresence,
++        ...(trimmed ? { status_msg: trimmed } : { status_msg: '' }),
++      });
++      setSelected(nextPresence);
++      setStatusMsg(trimmed);
++      setMenuCords(undefined);
++    } catch {
++      // keep popover open on transient error
++    } finally {
++      setSaving(false);
++    }
++  };
++
++  return (
++    <SidebarItem active={Boolean(menuCords)}>
++      <SidebarItemTooltip tooltip={tooltipText}>
++        {(triggerRef) => (
++          <PopOut
++            anchor={menuCords}
++            position="Right"
++            align="End"
++            content={
++              <FocusTrap
++                focusTrapOptions={{
++                  returnFocusOnDeactivate: false,
++                  initialFocus: false,
++                  fallbackFocus: () => document.body,
++                  onDeactivate: () => setMenuCords(undefined),
++                  clickOutsideDeactivates: true,
++                  escapeDeactivates: stopPropagation,
++                }}
++              >
++                <Menu tabIndex={-1}>
++                  <Box
++                    direction="Column"
++                    gap="200"
++                    style={{ padding: config.space.S300, width: '250px' }}
++                  >
++                    <Text size="H6">Set Status</Text>
++                    <Box direction="Column" gap="100">
++                      {OPTIONS.map((opt) => (
++                        <Button
++                          key={opt.value}
++                          size="300"
++                          variant={selected === opt.value ? 'Primary' : 'SurfaceVariant'}
++                          fill={selected === opt.value ? 'Soft' : 'None'}
++                          disabled={saving}
++                          onClick={() => setSelected(opt.value)}
++                          before={
++                            <Badge
++                              size="300"
++                              variant={opt.color}
++                              fill={opt.value === Presence.Offline ? 'Soft' : 'Solid'}
++                              radii="Pill"
++                            />
++                          }
++                        >
++                          <Text size="B300" truncate>
++                            {opt.label}
++                          </Text>
++                        </Button>
++                      ))}
++                    </Box>
++                    <Input
++                      size="300"
++                      variant="SurfaceVariant"
++                      placeholder="Custom status…"
++                      maxLength={120}
++                      value={statusMsg}
++                      onChange={(e) => setStatusMsg(e.target.value)}
++                      onKeyDown={(e) => {
++                        if (e.key === 'Enter') {
++                          e.preventDefault();
++                          applyPresence(selected, statusMsg);
++                        }
++                      }}
++                    />
++                    <Box gap="200" justifyContent="End">
++                      {statusMsg && (
++                        <Button
++                          size="300"
++                          variant="SurfaceVariant"
++                          fill="Soft"
++                          disabled={saving}
++                          onClick={() => applyPresence(selected, '')}
++                        >
++                          <Text size="B300">Clear</Text>
++                        </Button>
++                      )}
++                      <Button
++                        size="300"
++                        variant="Primary"
++                        disabled={saving}
++                        onClick={() => applyPresence(selected, statusMsg)}
++                      >
++                        <Text size="B300">Save</Text>
++                      </Button>
++                    </Box>
++                  </Box>
++                </Menu>
++              </FocusTrap>
++            }
++          >
++            <SidebarAvatar
++              className={menuCords ? ContainerColor({ variant: 'Surface' }) : undefined}
++              as="button"
++              ref={triggerRef}
++              outlined
++              onClick={handleToggle}
++              aria-label="Set Status"
++            >
++              <Badge
++                size="400"
++                variant={activeColor}
++                fill={activePresence === Presence.Offline ? 'Soft' : 'Solid'}
++                radii="Pill"
++              />
++            </SidebarAvatar>
++          </PopOut>
++        )}
++      </SidebarItemTooltip>
++    </SidebarItem>
++  );
++}
+diff --git a/src/app/pages/client/sidebar/index.ts b/src/app/pages/client/sidebar/index.ts
+index d44cfaa..c1b8147 100644
+--- a/src/app/pages/client/sidebar/index.ts
++++ b/src/app/pages/client/sidebar/index.ts
+@@ -6,3 +6,4 @@ export * from './ExploreTab';
+ export * from './SettingsTab';
+ export * from './UnverifiedTab';
+ export * from './SearchTab';
++export * from './StatusTab';
+diff --git a/src/app/pages/client/space/Space.tsx b/src/app/pages/client/space/Space.tsx
+index 2a7c619..cb3e9c8 100644
+--- a/src/app/pages/client/space/Space.tsx
++++ b/src/app/pages/client/space/Space.tsx
+@@ -139,7 +139,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ room, requestClo
+   };
+ 
+   return (
+-    <Menu ref={ref} style={{ maxWidth: toRem(160), width: '100vw' }}>
++    <Menu ref={ref} tabIndex={-1} style={{ maxWidth: toRem(160), width: '100vw' }}>
+       <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+         {invitePrompt && room && (
+           <InviteUserPrompt
+@@ -162,84 +162,7 @@ const SpaceMenu = forwardRef<HTMLDivElement, SpaceMenuProps>(({ room, requestClo
+           </Text>
+         </MenuItem>
+       </Box>
+-      <Line variant="Surface" size="300" />
+-      <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+-        <MenuItem
+-          onClick={handleInvite}
+-          variant="Primary"
+-          fill="None"
+-          size="300"
+-          after={<Icon size="100" src={Icons.UserPlus} />}
+-          radii="300"
+-          aria-pressed={invitePrompt}
+-          disabled={!canInvite}
+-        >
+-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-            Invite
+-          </Text>
+-        </MenuItem>
+-        <MenuItem
+-          onClick={handleCopyLink}
+-          size="300"
+-          after={<Icon size="100" src={Icons.Link} />}
+-          radii="300"
+-        >
+-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-            Copy Link
+-          </Text>
+-        </MenuItem>
+-        <MenuItem
+-          onClick={handleRoomSettings}
+-          size="300"
+-          after={<Icon size="100" src={Icons.Setting} />}
+-          radii="300"
+-        >
+-          <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-            Space Settings
+-          </Text>
+-        </MenuItem>
+-        {developerTools && (
+-          <MenuItem
+-            onClick={handleOpenTimeline}
+-            size="300"
+-            after={<Icon size="100" src={Icons.Terminal} />}
+-            radii="300"
+-          >
+-            <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-              Event Timeline
+-            </Text>
+-          </MenuItem>
+-        )}
+-      </Box>
+-      <Line variant="Surface" size="300" />
+-      <Box direction="Column" gap="100" style={{ padding: config.space.S100 }}>
+-        <UseStateProvider initial={false}>
+-          {(promptLeave, setPromptLeave) => (
+-            <>
+-              <MenuItem
+-                onClick={() => setPromptLeave(true)}
+-                variant="Critical"
+-                fill="None"
+-                size="300"
+-                after={<Icon size="100" src={Icons.ArrowGoLeft} />}
+-                radii="300"
+-                aria-pressed={promptLeave}
+-              >
+-                <Text style={{ flexGrow: 1 }} as="span" size="T300" truncate>
+-                  Leave Space
+-                </Text>
+-              </MenuItem>
+-              {promptLeave && (
+-                <LeaveSpacePrompt
+-                  roomId={room.roomId}
+-                  onDone={requestClose}
+-                  onCancel={() => setPromptLeave(false)}
+-                />
+-              )}
+-            </>
+-          )}
+-        </UseStateProvider>
+-      </Box>
++
+     </Menu>
+   );
+ });
+@@ -289,6 +212,7 @@ function SpaceHeader() {
+             <FocusTrap
+               focusTrapOptions={{
+                 initialFocus: false,
++                fallbackFocus: () => document.body,
+                 returnFocusOnDeactivate: false,
+                 onDeactivate: () => setMenuAnchor(undefined),
+                 clickOutsideDeactivates: true,
+@@ -451,22 +375,6 @@ export function Space() {
+             />
+           )}
+           <NavCategory>
+-            <NavItem variant="Background" radii="400" aria-selected={lobbySelected}>
+-              <NavLink to={getSpaceLobbyPath(getCanonicalAliasOrRoomId(mx, space.roomId))}>
+-                <NavItemContent>
+-                  <Box as="span" grow="Yes" alignItems="Center" gap="200">
+-                    <Avatar size="200" radii="400">
+-                      <Icon src={Icons.Flag} size="100" filled={lobbySelected} />
+-                    </Avatar>
+-                    <Box as="span" grow="Yes">
+-                      <Text as="span" size="Inherit" truncate>
+-                        Lobby
+-                      </Text>
+-                    </Box>
+-                  </Box>
+-                </NavItemContent>
+-              </NavLink>
+-            </NavItem>
+             <NavItem variant="Background" radii="400" aria-selected={searchSelected}>
+               <NavLink to={getSpaceSearchPath(getCanonicalAliasOrRoomId(mx, space.roomId))}>
+                 <NavItemContent>
+diff --git a/src/app/state/mobileDrawer.ts b/src/app/state/mobileDrawer.ts
+new file mode 100644
+index 0000000..fed1f0d
+--- /dev/null
++++ b/src/app/state/mobileDrawer.ts
+@@ -0,0 +1,5 @@
++import { atom } from 'jotai';
++
++export type MobileDrawer = 'none' | 'channels' | 'members';
++
++export const mobileDrawerAtom = atom<MobileDrawer>('none');
+diff --git a/src/client/initMatrix.ts b/src/client/initMatrix.ts
+index 498d4f7..7c401ee 100644
+--- a/src/client/initMatrix.ts
++++ b/src/client/initMatrix.ts
+@@ -63,7 +63,12 @@ export const logoutClient = async (mx: MatrixClient) => {
+   }
+   await mx.clearStores();
+   window.localStorage.clear();
+-  window.location.reload();
++  try {
++    window.sessionStorage.setItem('rift_community_signed_out', '1');
++  } catch {
++    // ignore storage errors
++  }
++  window.location.replace('/matrix-sign-in?signedout=1');
+ };
+ 
+ export const clearLoginData = async () => {

@@ -1,0 +1,193 @@
+# Brazilian Portuguese for Rift (rift_shell_clock).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_clock\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1 new notification"
+msgid_plural "%1 new notifications"
+msgstr[0] "%1 nova notificação"
+msgstr[1] "%1 novas notificações"
+
+msgid "Do not disturb is on"
+msgstr "Não incomodar está ativado"
+
+msgid "Notifications"
+msgstr "Notificações"
+
+msgid "Clear all"
+msgstr "Limpar tudo"
+
+msgid "Turn on do not disturb"
+msgstr "Ativar Não incomodar"
+
+msgid "Turn off do not disturb"
+msgstr "Desativar Não incomodar"
+
+msgid "No new notifications"
+msgstr "Nenhuma notificação nova"
+
+msgid "Clear these notifications"
+msgstr "Limpar estas notificações"
+
+msgid "Now"
+msgstr "Agora"
+
+msgctxt "minutes ago, short"
+msgid "%1m"
+msgstr "%1 min"
+
+msgid "Yesterday"
+msgstr "Ontem"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgctxt "progress of a file copy"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Show the calendar"
+msgstr "Mostrar o calendário"
+
+msgid "Hide the calendar"
+msgstr "Ocultar o calendário"
+
+msgid "Alarms & clock"
+msgstr "Alarmes e Relógio"
+
+msgid "Previous month"
+msgstr "Mês anterior"
+
+msgid "Next month"
+msgstr "Próximo mês"
+
+msgid "Less time"
+msgstr "Menos tempo"
+
+msgid "More time"
+msgstr "Mais tempo"
+
+msgid "%1 min"
+msgid_plural "%1 mins"
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
+
+msgctxt "time left of a focus session"
+msgid "Focus, %1 left"
+msgstr "Foco, %1 restante(s)"
+
+msgid "End session"
+msgstr "Encerrar sessão"
+
+msgid "Focus"
+msgstr "Foco"
+
+msgid "Adjust date and time"
+msgstr "Ajustar data e hora"
+
+msgid "Notification settings"
+msgstr "Configurações de notificação"
+
+msgid "Task Manager"
+msgstr "Gerenciador de Tarefas"
+
+msgid "Taskbar settings"
+msgstr "Configurações da barra de tarefas"
+
+msgid "Show desktop"
+msgstr "Mostrar área de trabalho"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "Storage"
+msgstr "Armazenamento"
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+msgid "Passwords"
+msgstr "Senhas"
+
+msgid "Security"
+msgstr "Segurança"
+
+msgid "Files"
+msgstr "Arquivos"
+
+msgid "Connected to %1"
+msgstr "Conectado a %1"
+
+msgid "Disconnected from %1"
+msgstr "Desconectado de %1"
+
+msgid "More options"
+msgstr "Mais opções"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "See more"
+msgstr "Ver mais"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Resume"
+msgstr "Retomar"
+
+msgid "Reply"
+msgstr "Responder"
+
+msgid "Write a reply"
+msgstr "Escreva uma resposta"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Turn off notifications from %1"
+msgstr "Desativar as notificações de %1"
+
+msgid "Today"
+msgstr "Hoje"
+
+msgid "Tomorrow"
+msgstr "Amanhã"
+
+msgid "Add an event"
+msgstr "Adicionar um evento"
+
+msgid "No events"
+msgstr "Nenhum evento"
+
+msgid "All day"
+msgstr "Dia inteiro"
+
+msgid "%1 more"
+msgid_plural "%1 more"
+msgstr[0] "mais %1"
+msgstr[1] "mais %1"
+

@@ -1,0 +1,34 @@
+# Window rules for every user (installed to /etc/xdg/kwinrulesrc).
+#
+# A window opens centred on the screen in use, never where it was last left.
+# Wayland apps cannot place themselves; this is for the others, which can ask
+# for a position, and do, often the one they had when they closed. Rule 3 is
+# "apply initially": the first map only, so a Windows program that moves its
+# own window later still can. Type 1 is normal windows: apps place their
+# dialogs and tool windows next to the main one, and that stays theirs.
+# Apps open at their own size, centred, never maximized on their own (the
+# owner tried it in November 2026 and turned it back off).
+[General]
+count=2
+rules=rift-new-windows,rift-setup-fullscreen
+
+[rift-new-windows]
+Description=New windows open centred
+ignoregeometry=true
+ignoregeometryrule=3
+types=1
+
+# Rift Setup (Calamares) fills the screen it is on, with no frame, and cannot be
+# moved or resized. Its own "fullscreen" only maximizes, and a maximized window
+# could be dragged off its place: the accessibility box, drawn from the bottom
+# of the screen, then landed away from Setup's own bar. Rule 2 is "force".
+[rift-setup-fullscreen]
+Description=Rift Setup fills the screen
+wmclass=calamares
+wmclassmatch=2
+wmclasscomplete=false
+types=1
+fullscreen=true
+fullscreenrule=2
+noborder=true
+noborderrule=2

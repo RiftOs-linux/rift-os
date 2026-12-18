@@ -1,0 +1,51 @@
+# Brazilian Portuguese for Rift (rift_shell_taskbar).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_taskbar\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Running apps"
+msgstr "Aplicativos em execução"
+
+msgid "Show more apps"
+msgstr "Mostrar mais aplicativos"
+
+msgid "Move the focus to the taskbar"
+msgstr "Mover o foco para a barra de tarefas"
+
+msgid "%1 new item"
+msgid_plural "%1 new items"
+msgstr[0] "%1 novo item"
+msgstr[1] "%1 novos itens"
+
+msgid "Pin to taskbar"
+msgstr "Fixar na barra de tarefas"
+
+msgid "Unpin from taskbar"
+msgstr "Desafixar da barra de tarefas"
+
+msgid "Close window"
+msgstr "Fechar janela"
+
+msgid "Close all windows"
+msgstr "Fechar todas as janelas"
+
+msgid "Recent"
+msgstr "Recentes"
+
+msgid "Tasks"
+msgstr "Tarefas"
+
+msgid "End task"
+msgstr "Finalizar tarefa"
+
+msgid "Task Manager"
+msgstr "Gerenciador de Tarefas"
+
+msgid "Taskbar settings"
+msgstr "Configurações da barra de tarefas"
+

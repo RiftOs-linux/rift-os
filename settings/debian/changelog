@@ -1,0 +1,502 @@
+rift-settings (2.0.0+rift2) resolute; urgency=medium
+
+  * Rift Update shows the installed and offered Rift OS versions, the
+    release notes and the Rift OS release channel (Stable or Beta), with
+    Check for updates, Download and install and Restart.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Fri, 18 Dec 2026 00:00:00 +0000
+
+rift-settings (2.0.0+rift1) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-settings (2.0.0) resolute; urgency=medium
+
+  * Raye Linux 2.0: Settings takes the release's number.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 13:33:39 +0000
+
+raye-settings (1.0.18) resolute; urgency=medium
+
+  * Turning the on-screen keyboard on also turns it back on in KWin when
+    it was turned off elsewhere, and the page says how to open it.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 11 Dec 2026 03:52:19 +0000
+
+raye-settings (1.0.17) resolute; urgency=medium
+
+  * Settings opens at the size its home page needs, centred and inside the
+    screen's work area, maximized on a small screen. A size the person
+    chose is kept; a smaller size saved by an older Settings is dropped.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 10 Dec 2026 15:37:24 +0000
+
+raye-settings (1.0.16) resolute; urgency=medium
+
+  * Personalization > Desktop environment installs, picks and removes KDE
+    Plasma (standard).
+  * KDE Plasma (standard) opens KDE's own System Settings.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 18:31:34 +0000
+
+raye-settings (1.0.15) resolute; urgency=medium
+
+  * When Plasma on Wayland stops right after sign-in (a graphics driver it
+    cannot use), the next sign-in opens Plasma on X11 and says why, once.
+  * Search finds the "Display to adjust" picker on the Display page.
+  * Choosing a desktop no longer leaves the sign-in screen with two last
+    sessions, the old one winning.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 09:03:30 +0000
+
+raye-settings (1.0.14) resolute; urgency=medium
+
+  * Add DankMaterialShell setup option for Hyprland in Settings.
+  * Add Ukrainian localization for Raye Settings.
+  * Bluetooth: show the reason when a device fails to connect.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 06 Dec 2026 21:40:00 +0000
+
+raye-settings (1.0.13) resolute; urgency=medium
+
+  * Accessibility: the on-screen keyboard switch follows the installed keyboard.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 04 Dec 2026 15:29:40 +0000
+
+raye-settings (1.0.12) resolute; urgency=medium
+
+  * Raye Insider: the channel is read from the first suite, so Dev and Beta still
+    show their channel now that they also list the higher channels.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 04 Dec 2026 12:48:54 +0000
+
+raye-settings (1.0.11) resolute; urgency=medium
+
+  * Device Portal: it now actually starts once turned on (its service failed to start
+    in the user session, so nothing answered on port 50443). Settings shows when the
+    portal is not running instead of its addresses, and turning it off and on retries.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 12:42:16 +0000
+
+raye-settings (1.0.10) resolute; urgency=medium
+
+  * Time & language: Display language now lists every language the desktop can show,
+    not only the ones whose system locale was already installed. Picking one installs
+    its locale; Raye's own words stay English where Raye is not translated yet.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 06:31:08 +0000
+
+raye-settings (1.0.9) resolute; urgency=medium
+
+  * Gaming > Windows programs: Remove now really removes the program, its
+    Start entry and its icon. Programs that share a space get their own rows.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 04:06:56 -0000
+
+raye-settings (1.0.8) resolute; urgency=medium
+
+  * Personalization > Start: choose the size of the Start menu's icons.
+  * Personalization > Lock screen: choose whether it shows the clock, the
+    date and the media card.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:53:22 +0000
+
+raye-settings (1.0.7) resolute; urgency=medium
+
+  * Device security: turning on Secure Boot is two guided steps. Raye's key is
+    added first (code shown big, with the blue-screen steps), then the firmware
+    steps, so the PC always starts again.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 03 Dec 2026 01:33:04 +0000
+
+raye-settings (1.0.6) resolute; urgency=medium
+
+  * The Raye team badge opens the Beta and Dev channels in Raye Insider.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 19:32:56 +0000
+
+raye-settings (1.0.5) resolute; urgency=medium
+
+  * Drivers: the NVIDIA driver is offered and installs on the Raye kernel,
+    with the kernel modules built for it.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 16:02:32 +0000
+
+raye-settings (1.0.4) resolute; urgency=medium
+
+  * Saved passwords follow a new sign-in password: the wallet no longer
+    asks for the old one after the password is changed.
+  * Bluetooth devices with no screen (adapters, headphones) pair without
+    asking for a PIN; a code to type or confirm is shown in the dialog.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
+
+raye-settings (1.0.1) resolute; urgency=high
+
+  * Raye Insider unlocks Beta or Dev as soon as the Raye Team accepts you,
+    without a sync or signing out.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 27 Nov 2026 01:36:43 +0000
+
+raye-settings (1.0~rc3) resolute; urgency=medium
+
+  * Raye backup: a new "Sync my settings" switch above the categories.
+  * Printers & scanners finds printers on your network, and USB printers
+    that speak IPP, when you press Add: pick one and it is set up. Printers
+    already set up are not offered again.
+  * Printers & scanners lists your scanners and opens Scan on the one you
+    pick.
+  * On a laptop, Energy saver now turns on by itself when you unplug the
+    charger, and your usual mode comes back when you plug it in. Power &
+    battery says so in one line.
+  * Raye Update > Raye Insider: pick your update channel. Public Beta is
+    open to everyone; Beta and Dev open for Raye accounts accepted by the
+    Raye Team.
+  * The Raye Update page shows which channel you're on.
+  * Restart now pressed while updates install in use: the page says the PC
+    restarts once they are installed.
+  * Settings > Personalization > Taskbar: new "Taskbar location on screen"
+    choice (Bottom, Top, Left, Right), applied at once on Plasma and on
+    Hyprland. The bottom stays the default.
+  * Settings > System > For developers shows tools to install in one
+    click, opens the system logs, and shows whether Secure Boot is on,
+    whether the Raye signing key is enrolled, and whether a driver without a
+    valid signature is loaded.
+  * Device Portal turns itself off after 1, 2, 4 or 8 hours without a visit
+    (4 by default), only answers devices on a private network, and its
+    overview shows the updates waiting and whether Remote Desktop is on.
+  * Settings is now available in Spanish, German, Brazilian Portuguese and
+    Italian, page names and search included.
+  * The display language list shows Brazilian Portuguese once.
+  * Administrator prompts are now available in Spanish, German, Brazilian
+    Portuguese and Italian.
+  * Raye Insider opens Beta and Dev to accounts with the matching badge.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 03:00:00 +0000
+
+raye-settings (1.0~rc2) resolute; urgency=medium
+
+  * Double-clicking a WireGuard .conf file opens the Add VPN window with the
+    file already chosen.
+  * Settings > System > Storage opens at once even when a network share or
+    an automatic mount does not answer.
+  * Settings > Personalization > Taskbar on Hyprland shows the options its
+    taskbar follows, without the "can't reach the taskbar" warning.
+  * Wobbly windows is grayed out, with the reason, when your PC's graphics
+    can't show the effect.
+  * The PC picture in About and the Start icon in Personalization show the
+    new Raye logo.
+  * Drivers says that Raye uses its own kernel, signed for Secure Boot.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
+
+raye-settings (1.0~rc1) resolute; urgency=medium
+
+  * Gaming > Windows programs lists every Windows space, Store programs
+    included, with name, icon and size.
+  * Settings > Personalization > Taskbar: new sliders for icon size and
+    taskbar height; alignment is no longer locked in the Windows 10 style;
+    the options work on Hyprland too.
+  * Double-clicking a WireGuard .conf file now opens Settings with the Add
+    VPN window ready; just press Save.
+  * Info Center now opens Raye's About page, and its System Monitor opens
+    Task Manager.
+  * Updated logo and account picture.
+  * Added a "Wobbly windows" switch to Performance options. It is off by
+    default, turns off with animations and with Best performance, and is
+    grayed out outside KDE Plasma.
+  * Desktop environment: Open my Hyprland settings opens your own Hyprland
+    file, and Hyprland guide opens the manual.
+  * Night light and Multitasking say Available on KDE Plasma on Hyprland
+    instead of looking like they work.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
+
+raye-settings (1.0~beta2.1) resolute; urgency=medium
+
+  * Gaming > Game Mode lists only what is installed: Windows programs whose
+    space really holds one (never the "default" space), Steam games whose
+    files are there and Store apps still installed. A space a program was
+    never installed in, or one played then removed, no longer shows.
+  * Switching desktops from Settings covers every screen fully, over the
+    taskbar, until the other desktop draws: the desktop no longer shows
+    around the animation, and no text screen flashes in between.
+  * The saved passwords (Wi-Fi, websites, accounts) stay unlocked after a
+    switch: the page asks for your password once, on the page, instead of
+    the KDE wallet window asking later.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 21 Nov 2026 12:00:00 +0000
+
+raye-settings (1.0~beta2) resolute; urgency=medium
+
+  * New page, Accounts > Files from Windows: copy Documents, Pictures, Music,
+    Videos, Downloads and the Desktop of each Windows account (or from a USB
+    drive), with the wallpaper and browser favorites; the Windows drive is
+    opened read-only, every file is checked after copying, a stopped copy
+    picks up where it was, and after the first sign-in a notification
+    offers it when Windows is on the PC.
+  * New page, Personalization > Desktop environment: KDE Plasma or Hyprland
+    with a picture of each, the one in use marked. Switch now goes to the
+    other desktop with a short transition, no password and no sign-in
+    screen (one automatic sign-in, for you only, never left on), and your
+    open apps open again there; the page says first, without a popup,
+    which apps are open and to save your work. Or keep it for your next
+    sign-in. A missing desktop is installed first; Hyprland can be
+    removed there when it is not in use. Automatic sign-in opens the
+    chosen desktop.
+  * Personalization offers a Windows 10 desktop style; Taskbar alignment
+    stays on the left in it. The "Windows open and close" switch now
+    follows Raye's own window effect.
+  * Gaming > Game Mode: a switch for Game Mode, what it does while you
+    play, and every game it found, each of which can be turned off (or on,
+    for a Windows program).
+  * Settings gives back the memory of pages you have left, and more of it
+    while minimized.
+  * NVIDIA Control Panel link in Display and Graphics when the NVIDIA
+    driver and panel are installed.
+  * Storage Sense can run every day, week or month or when space is low,
+    and clean old files out of Downloads.
+  * Do not disturb can turn on by itself during set hours, every day, on
+    weekdays or on weekends.
+  * New settings: smaller taskbar buttons, recent searches, right-click in
+    the touchpad corner, find the pointer with Ctrl, touch indicator,
+    underline access keys, shortcut warning and sound, restart apps after
+    sign-in, a keyboard layout per window, highlight misspelled words and
+    the spelling language.
+  * Network profile type, random hardware addresses and encrypted DNS
+    (Cloudflare, Quad9, Google) in network properties; turning the
+    firewall off is remembered.
+  * System > Power says when Raye turned sleep off because this PC did not
+    wake up from it, and has a "Turn sleep back on" button; while sleep is
+    off, the lid turns the screen off and Sleep is not offered.
+  * Optional updates: an NVIDIA card shows only its recommended driver (open
+    and NVIDIA kernel module), one NVIDIA driver at a time, with its Control
+    Panel and graphics switching; not offered on the Raye kernel.
+  * Check for updates shows Checking at once and always ends with an
+    answer, also right after the install, when the update folder did not
+    exist yet and the page missed the check it had started; a check that
+    never begins says so instead of doing nothing.
+  * Switch now works from Settings when the switch itself opened it again:
+    it found no session to leave, so the button did nothing.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
+
+raye-settings (1.0~beta1.1) resolute; urgency=high
+
+  * Optional updates: an NVIDIA card shows only its recommended driver (open
+    and NVIDIA kernel module), one NVIDIA driver at a time, with its Control
+    Panel and graphics switching; not offered on the Raye kernel.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 20 Nov 2026 01:15:00 +0000
+
+raye-settings (1.0~beta1) resolute; urgency=medium
+
+  * New page, System > Performance options: one choice turns animations,
+    transparency and shadows off for a slow PC, or set each effect on its
+    own. The Settings window follows Transparency effects.
+  * Raye Update shows how far the check got, the size of what it found, the
+    download speed and time left, where each update is while they install,
+    says when a restart is still needed, and folds Raye's own updates under
+    one row.
+  * The mouse wheel scrolls every page by a Windows-sized step.
+  * The Raye kernel is not offered on PCs with NVIDIA's driver, and says why.
+  * Lists with a saved choice (Colors mode and others) show it again.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 06:00:00 +0000
+
+raye-settings (0.5.8~beta1) resolute; urgency=medium
+
+  * Raye Update: "Restart now" shows 2.5 seconds after the updates finish,
+    not on the same frame.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 15:56:05 +0000
+
+raye-settings (0.5.7~beta1) resolute; urgency=medium
+
+  * Raye Update goes straight from downloading to installing: no "Install
+    now" in between unless the install waits (charger, metered network,
+    game); "Restart now" comes only at the very end.
+  * Back from a font's details (mouse, Alt+Left, Backspace) goes to the
+    fonts list, not out of Personalization.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 14:36:39 +0000
+
+raye-settings (0.5.6~beta1) resolute; urgency=medium
+
+  * Raye Update shows "Restart now" only once the updates that need no
+    restart are installed, so a restart never cuts them off.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 16 Nov 2026 13:24:45 +0000
+
+raye-settings (0.5.5~beta1) resolute; urgency=medium
+
+  * Raye Update: a direct link to Optional updates (drivers, Raye kernel).
+  * Search: Raye Update shows once, and the Raye kernel result says it is
+    an optional update.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 15 Nov 2026 19:02:45 +0000
+
+raye-settings (0.5.4~beta1) resolute; urgency=medium
+
+  * Your info shows your Raye account like Windows shows a Microsoft
+    account, with a way to sign in to one instead of a local account.
+    The header shows the account's name, email and picture.
+    The phone page starts phone linking when it isn't running.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 21:00:00 +0000
+
+raye-settings (0.5.3~beta1) resolute; urgency=medium
+
+  * Raye backup has a fifth switch, Other settings: sound, notifications,
+    power, privacy, default apps, multitasking and the rest now follow
+    your account too.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sat, 14 Nov 2026 15:00:00 +0000
+
+raye-settings (0.5~beta1) resolute; urgency=medium
+
+  * New For developers section in System > Advanced: Developer Mode,
+    Device Portal (a web page to manage this PC from the local network,
+    with pairing, sessions and a connection log), device discovery and
+    OpenSSH with keys only.
+  * Menus, drop-down lists, flyouts and tooltips are solid again, and
+    "..." menus open with nothing picked.
+  * No Wi-Fi card: no Wi-Fi, Known networks or Mobile hotspot pages, and
+    the network pages stop mentioning Wi-Fi. A USB Wi-Fi key plugged in
+    brings them back.
+  * Password prompts ask for root access; account types are Sudo user
+    and Standard user.
+  * Going back to the point before an update no longer installs that
+    update again.
+  * Install now says when it waits for the charger: "Plug in your PC to
+    install these updates."
+  * Greyed-out settings are easier to read, and the placeholder, night
+    light, AutoPlay and app list pages are tidier.
+  * A newer background choice is kept when a video finishes converting.
+  * American spelling in page names, summaries and messages.
+  * A Windows program's page says which profile it runs with: Optimized
+    for Raye, or Default.
+  * Restart, Shut down and End task in Device Portal take the sudo
+    password typed in the page; no prompt shows up on the PC instead.
+  * Sounds and Controllers are Raye pages now: pick and hear the sound
+    scheme, turn event sounds off, see each controller and try its
+    buttons and sticks.
+  * Virus & threat protection shows the firewall, security updates, Store
+    apps and Windows programs and how each stands, instead of a
+    placeholder.
+  * New switch in For developers: debug messages of Windows programs.
+  * On a PC without Wi-Fi the Network tile says "Ethernet, VPN, proxy".
+  * Rows for features Raye doesn't have (dynamic lighting, widgets,
+    casting, mono audio, voice typing) and the More accessibility options
+    module are gone; Email & accounts only shows when an account service
+    is installed.
+  * Device security: turn device encryption on or off with the PC on,
+    with its progress, a recovery key shown once (save it to a file or
+    print it), the Secure Boot steps with a restart into the firmware
+    settings, and the TPM version.
+  * Sound has a switch for the sound played when you change the volume,
+    and the Volume slider plays it when you let go.
+  * Encryption progress reads "50%" in English.
+  * Identify shows one number on each screen, in its bottom left corner,
+    for three seconds; clicking again no longer stacks a second one. The
+    line under your name says Standard user for a non-sudo account.
+  * Device security shows the disk as encrypted as soon as the
+    background run ends, without opening the page again.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:42:05 +0000
+
+raye-settings (0.3~beta1) resolute; urgency=medium
+
+  * Raye Update marks each update that needs a restart, offers Install
+    now when none does, and shows the install progress.
+  * Firmware that is already up to date is listed as up to date, and
+    raye-kernel no longer counts as a second kernel.
+  * Recovery: restore points are named after what made them, Create a
+    restore point is one click away, and Go back shows on a real
+    install.
+  * Personalization > Background can show an animation, Raye's or your
+    own GIF, MP4 or WebM. A video is trimmed once to 30 frames a second
+    and 1080 lines.
+  * The background type no longer says "Picture" when a slideshow is on.
+  * Calmer greys, with the navigation tiles and page glyphs in the flat
+    accent colour.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 11 Nov 2026 13:00:18 +0000
+
+raye-settings (0.2~beta2.1) resolute; urgency=medium
+
+  * Raye Update: the status icon stays upright after a check.
+  * Battery: hide estimates longer than a day ("full in 978 h").
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 09 Nov 2026 03:30:00 +0000
+
+raye-settings (0.2~beta1) resolute; urgency=medium
+
+  * New pages: Start, Lock screen, Text input, Gaming, Mouse, Touchpad and
+    Pen, Printers, Phone, Cameras, Drivers, Firmware, AutoPlay, Raye Update
+    and Taskbar.
+  * Account pages: your info, sign-in options and other users. Automatic
+    sign-in follows what the sign-in screen really reads.
+  * A new display language brings its formats and reaches the sign-in
+    screen, even when the password takes a while.
+  * Every new page is in English and French.
+  * A system wallpaper can be chosen for the lock screen, and the Recovery
+    key card shows again.
+  * Settings no longer says you are up to date when the Raye archive could
+    not be read.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 08 Nov 2026 11:07:43 +0000
+
+raye-settings (0.1~dev6) resolute; urgency=medium
+
+  * Layout v2 with every page of the new Settings, a router with back and
+    forward, settings: links and --page, one window only.
+  * kcmshell6 now opens Raye pages too; a link to a settings module opens
+    that module.
+  * Meta+I opens Settings.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 30 Oct 2026 08:20:00 +0000
+
+raye-settings (0.1~dev5) resolute; urgency=medium
+
+  * Raye Update page: pause updates for one to five weeks, and resume.
+  * Opening a page directly (raye-settings raye:update) selects its
+    category in the side bar.
+  * Raye Settings answers for KDE System Settings: Plasma's "Configure..."
+    links and the settings KRunner finds open it on the same module; KDE's
+    window leaves the menu and stays one click away as "Advanced settings".
+  * Drivers page: a Raye kernel card to switch to it or back, with the
+    one-time code to type at the key enrollment screen.
+  * The Raye kernel card follows the trial boot: it says when a restart
+    tries the kernel (and that an encrypted disk asks for its password
+    that one time), and offers to try again if it did not start.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 02:20:00 -0400
+
+raye-settings (0.1~dev4) resolute; urgency=medium
+
+  * The window opens again: QML module moved where Qt looks for it.
+  * Build test that loads the interface, so this cannot come back.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 29 Oct 2026 00:16:00 -0400
+
+raye-settings (0.1~dev3) resolute; urgency=medium
+
+  * Device security, Drivers and Gaming pages.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:18:25 -0400
+
+raye-settings (0.1~dev2) resolute; urgency=medium
+
+  * Raye Update page: what is waiting, check now, restart to install.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:04:30 -0400
+
+raye-settings (0.1~dev1) resolute; urgency=medium
+
+  * First version: the window, the categories and the cards, opening
+    Plasma's settings modules inside the window.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 28 Oct 2026 21:00:00 -0400

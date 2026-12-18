@@ -1,0 +1,31 @@
+# Spanish for Rift (rift_shell_project).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_project\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Project"
+msgstr "Proyectar"
+
+msgid "PC screen only"
+msgstr "Solo pantalla de PC"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Extend"
+msgstr "Extender"
+
+msgid "Second screen only"
+msgstr "Solo segunda pantalla"
+
+msgid "Connect another screen to use these."
+msgstr "Conecta otra pantalla para usar estas opciones."
+
+msgid "Display settings"
+msgstr "Configuración de pantalla"
+

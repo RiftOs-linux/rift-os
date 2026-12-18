@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Rift defaults for KDE Plasma (standard)
+Exec=/usr/libexec/rift-standard-defaults
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

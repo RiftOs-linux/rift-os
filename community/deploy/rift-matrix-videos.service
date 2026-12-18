@@ -1,0 +1,18 @@
+[Unit]
+Description=Auto-post new Rift OS YouTube videos to Matrix #videos
+After=network-online.target tuwunel.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=rift-matrix-videos
+StateDirectoryMode=0700
+Environment=RIFT_YOUTUBE_CHANNEL_ID=UCRhAhrvQ6_uqSi2etAoO6zQ
+Environment=RIFT_MATRIX_HOMESERVER=http://127.0.0.1:8008
+Environment=RIFT_MATRIX_DOMAIN=rift.example
+LoadCredential=matrix-staff-token:/etc/rift-community/matrix-staff-token
+ExecStart=/usr/bin/python3 -E -s -B /opt/rift/community/tools/matrix-videos-sync.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

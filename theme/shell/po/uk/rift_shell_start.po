@@ -1,0 +1,329 @@
+# Ukrainian for Rift (rift_shell_start).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_start\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Start"
+msgstr "Пуск"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Task view"
+msgstr "Подання завдань"
+
+msgid "Search for apps, settings and documents"
+msgstr "Пошук програм, налаштувань і документів"
+
+msgid "Open Search"
+msgstr "Відкрити пошук"
+
+msgid "Open Search (second shortcut)"
+msgstr "Відкрити пошук (друге сполучення клавіш)"
+
+msgid "Open the quick link menu"
+msgstr "Відкрити меню швидкого доступу"
+
+msgid "Open Start"
+msgstr "Відкрити меню «Пуск»"
+
+msgid "Pinned"
+msgstr "Закріплено"
+
+msgid "All apps"
+msgstr "Усі програми"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Recommended"
+msgstr "Рекомендовано"
+
+msgid "Recently added"
+msgstr "Нещодавно додані"
+
+msgid "Your recent files and new apps will show up here."
+msgstr "Тут з’являться ваші нещодавні файли та нові програми."
+
+msgid "Pin apps here: right-click an app in All apps and choose Pin to Start."
+msgstr "Закріплюйте програми тут: клацніть правою кнопкою миші на програмі в розділі «Усі програми» та виберіть «Закріпити в меню «Пуск»»."
+
+msgid "Pin to Start"
+msgstr "Закріпити в меню «Пуск»"
+
+msgid "Unpin from Start"
+msgstr "Відкріпити від меню «Пуск»"
+
+msgid "Pin to taskbar"
+msgstr "Закріпити на панелі завдань"
+
+msgid "Unpin from taskbar"
+msgstr "Відкріпити від панелі завдань"
+
+msgid "Move to front"
+msgstr "Перемістити на початок"
+
+msgid "App settings"
+msgstr "Налаштування програми"
+
+msgid "Uninstall"
+msgstr "Видалити"
+
+msgid "Change account settings"
+msgstr "Змінити налаштування облікового запису"
+
+msgid "Lock"
+msgstr "Заблокувати"
+
+msgid "Sign out"
+msgstr "Вийти"
+
+msgid "Switch user"
+msgstr "Змінити користувача"
+
+msgid "Power"
+msgstr "Живлення"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "Shut down"
+msgstr "Завершення роботи"
+
+msgid "Restart"
+msgstr "Перезавантаження"
+
+msgid "Update and shut down"
+msgstr "Оновити та завершити роботу"
+
+msgid "Update and restart"
+msgstr "Оновити та перезавантажити"
+
+msgid "Best match"
+msgstr "Найкращий збіг"
+
+msgid "Apps"
+msgstr "Програми"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Documents"
+msgstr "Документи"
+
+msgid "Get it from Rift Store"
+msgstr "Отримати в Rift Store"
+
+msgid "Calculations"
+msgstr "Обчислення"
+
+msgid "More results"
+msgstr "Більше результатів"
+
+msgid "Top apps"
+msgstr "Популярні програми"
+
+msgid "Recent searches"
+msgstr "Останні пошукові запити"
+
+msgid "No results for “%1”"
+msgstr "Немає результатів для «%1»"
+
+msgid "App"
+msgstr "Програма"
+
+msgid "Rift Settings"
+msgstr "Налаштування Rift"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Rift Store"
+msgstr "Rift Store"
+
+msgid "Result"
+msgstr "Результат"
+
+msgid "Get"
+msgstr "Отримати"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Open file location"
+msgstr "Відкрити розташування файлу"
+
+msgid "Installed a&pps"
+msgstr "Установлені п&рограми"
+
+msgid "P&ower options"
+msgstr "Параметри &живлення"
+
+msgid "System &log"
+msgstr "Системний &журнал"
+
+msgid "S&ystem"
+msgstr "&Система"
+
+msgid "De&vices"
+msgstr "&Пристрої"
+
+msgid "Net&work connections"
+msgstr "&Мережеві підключення"
+
+msgid "Dis&k management"
+msgstr "&Керування дисками"
+
+msgid "Term&inal"
+msgstr "&Термінал"
+
+msgid "Termin&al (root)"
+msgstr "Термін&ал (root)"
+
+msgid "&Task manager"
+msgstr "&Диспетчер завдань"
+
+msgid "Setti&ngs"
+msgstr "&Налаштування"
+
+msgid "Fil&es"
+msgstr "&Файли"
+
+msgid "&Search"
+msgstr "П&ошук"
+
+msgid "&Run"
+msgstr "&Виконати"
+
+msgid "Sh&ut down or sign out"
+msgstr "Завершення &роботи або вихід"
+
+msgid "&Desktop"
+msgstr "&Стільниця"
+
+msgid "&Back"
+msgstr "&Назад"
+
+msgid "S&ign out"
+msgstr "&Вийти"
+
+msgid "S&leep"
+msgstr "&Сон"
+
+msgid "Shut d&own"
+msgstr "&Завершення роботи"
+
+msgid "&Restart"
+msgstr "&Перезавантаження"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "Music"
+msgstr "Музика"
+
+msgid "Pictures"
+msgstr "Зображення"
+
+msgid "Videos"
+msgstr "Відео"
+
+msgid "Network"
+msgstr "Мережа"
+
+msgid "Personal folder"
+msgstr "Особиста тека"
+
+msgid "Most used"
+msgstr "Найчастіше використовувані"
+
+msgid "Category"
+msgstr "Категорія"
+
+msgid "Grid"
+msgstr "Сітка"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Restart to Windows"
+msgstr "Перезавантажити у Windows"
+
+msgid "Type here to search"
+msgstr "Введіть запит для пошуку"
+
+msgctxt "section of Start"
+msgid "Recently added"
+msgstr "Нещодавно додані"
+
+msgid "Expand"
+msgstr "Розгорнути"
+
+msgid "Collapse"
+msgstr "Згорнути"
+
+msgid "Productivity"
+msgstr "Продуктивність"
+
+msgid "Explore"
+msgstr "Огляд"
+
+msgid "Name group"
+msgstr "Назвати групу"
+
+msgid "Drop here for a new group"
+msgstr "Перетягніть сюди, щоб створити нову групу"
+
+msgid "Resize"
+msgstr "Змінити розмір"
+
+msgctxt "tile size"
+msgid "Small"
+msgstr "Малий"
+
+msgctxt "tile size"
+msgid "Medium"
+msgstr "Середній"
+
+msgctxt "tile size"
+msgid "Wide"
+msgstr "Широкий"
+
+msgctxt "tile size"
+msgid "Large"
+msgstr "Великий"
+
+msgid "Cybersecurity"
+msgstr "Кібербезпека"
+
+msgid "Authorized use only"
+msgstr "Лише для дозволеного використання"
+
+msgid "Use these tools only on systems and networks you own or have explicit permission to assess."
+msgstr "Використовуйте ці інструменти лише в системах і мережах, якими ви володієте або на оцінювання яких маєте чіткий дозвіл."
+
+msgid "Search tools"
+msgstr "Пошук інструментів"
+
+msgid "All categories"
+msgstr "Усі категорії"
+
+msgid "Not included in this ISO"
+msgstr "Не включено до цього ISO"
+
+msgid "Included in this ISO"
+msgstr "Включено до цього ISO"
+
+msgid "No tools match your search."
+msgstr "Жоден інструмент не відповідає вашому запиту."

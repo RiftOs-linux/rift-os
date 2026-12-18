@@ -1,0 +1,20 @@
+[Unit]
+Description=Install updates that need no restart
+Documentation=https://github.com/RiftOs-linux/update
+# %i: "auto" after a download, "now" from the Install button. Never named in
+# debian/rules: dpkg must not stop it while it upgrades this very package.
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-update install-live %i
+# killed (out of memory, the 2 h limit): it is not installing any more
+ExecStopPost=/usr/libexec/rift-update live-ended
+Nice=10
+IOSchedulingClass=idle
+# a restart or shutdown waits for dpkg to finish instead of cutting it, 5
+# minutes at most (an install in use takes about one); one cut short is
+# finished by the next start (dpkg --configure -a)
+KillSignal=SIGCONT
+TimeoutStopSec=5min
+TimeoutStartSec=2h

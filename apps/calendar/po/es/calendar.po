@@ -1,0 +1,557 @@
+# Spanish for Rift (calendar).
+msgid ""
+msgstr ""
+"Project-Id-Version: calendar\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "Nothing in the next three months"
+msgstr "Nada en los próximos tres meses"
+
+msgctxt "@title day"
+msgid "Today"
+msgstr "Hoy"
+
+msgctxt "@title day"
+msgid "Tomorrow"
+msgstr "Mañana"
+
+msgctxt "@info"
+msgid "Holiday"
+msgstr "Festivo"
+
+msgctxt "@info"
+msgid "All day"
+msgstr "Todo el día"
+
+msgctxt "@info an event with no title"
+msgid "(No title)"
+msgstr "(Sin título)"
+
+msgctxt "@item reminder"
+msgid "None"
+msgstr "Ninguno"
+
+msgctxt "@item reminder"
+msgid "When it starts"
+msgstr "Cuando empieza"
+
+msgctxt "@item reminder"
+msgid "5 minutes before"
+msgstr "5 minutos antes"
+
+msgctxt "@item reminder"
+msgid "10 minutes before"
+msgstr "10 minutos antes"
+
+msgctxt "@item reminder"
+msgid "15 minutes before"
+msgstr "15 minutos antes"
+
+msgctxt "@item reminder"
+msgid "30 minutes before"
+msgstr "30 minutos antes"
+
+msgctxt "@item reminder"
+msgid "1 hour before"
+msgstr "1 hora antes"
+
+msgctxt "@item reminder"
+msgid "2 hours before"
+msgstr "2 horas antes"
+
+msgctxt "@item reminder"
+msgid "1 day before"
+msgstr "1 día antes"
+
+msgctxt "@item reminder"
+msgid "1 week before"
+msgstr "1 semana antes"
+
+msgctxt "@item reminder"
+msgid "On the day, at 9:00 AM"
+msgstr "El mismo día, a las 9:00"
+
+msgctxt "@item reminder"
+msgid "The day before, at 9:00 AM"
+msgstr "El día anterior, a las 9:00"
+
+msgctxt "@item reminder"
+msgid "A week before, at 9:00 AM"
+msgstr "Una semana antes, a las 9:00"
+
+msgctxt "@item repeat"
+msgid "Does not repeat"
+msgstr "No se repite"
+
+msgctxt "@item repeat"
+msgid "Every day"
+msgstr "Todos los días"
+
+msgctxt "@item repeat"
+msgid "Every week on %1"
+msgstr "Todas las semanas el %1"
+
+msgctxt "@item repeat"
+msgid "Every month on day %1"
+msgstr "Todos los meses el día %1"
+
+msgctxt "@item repeat"
+msgid "Every year on %1"
+msgstr "Todos los años el %1"
+
+msgctxt "@title"
+msgid "New event"
+msgstr "Nuevo evento"
+
+msgctxt "@title"
+msgid "Edit event"
+msgstr "Editar evento"
+
+msgctxt "@info:placeholder"
+msgid "Add a title"
+msgstr "Agregar un título"
+
+msgctxt "@label"
+msgid "All day"
+msgstr "Todo el día"
+
+msgctxt "@label"
+msgid "Starts"
+msgstr "Empieza"
+
+msgctxt "@label"
+msgid "Ends"
+msgstr "Termina"
+
+msgctxt "@label"
+msgid "Repeat"
+msgstr "Repetir"
+
+msgctxt "@label"
+msgid "Reminder"
+msgstr "Aviso"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Color"
+
+msgctxt "@info colour of an event"
+msgid "Accent color"
+msgstr "Color de énfasis"
+
+msgctxt "@info colour of an event"
+msgid "Color %1"
+msgstr "Color %1"
+
+msgctxt "@label"
+msgid "Location"
+msgstr "Ubicación"
+
+msgctxt "@info:placeholder"
+msgid "Add a place"
+msgstr "Agregar un lugar"
+
+msgctxt "@info:placeholder"
+msgid "Add a note"
+msgstr "Agregar una nota"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Eliminar"
+
+msgctxt "@action:inmenu delete"
+msgid "Only this one"
+msgstr "Solo este"
+
+msgctxt "@action:inmenu delete"
+msgid "Every time it repeats"
+msgstr "Cada vez que se repite"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgctxt "@title:tab"
+msgid "Day"
+msgstr "Día"
+
+msgctxt "@title:tab"
+msgid "Week"
+msgstr "Semana"
+
+msgctxt "@title:tab"
+msgid "Month"
+msgstr "Mes"
+
+msgctxt "@title:tab"
+msgid "Agenda"
+msgstr "Agenda"
+
+msgctxt "@info"
+msgid "One event added"
+msgid_plural "%1 events added"
+msgstr[0] "Se agregó un evento"
+msgstr[1] "Se agregaron %1 eventos"
+
+msgctxt "@title"
+msgid "From %1"
+msgstr "De %1"
+
+msgctxt "@action:button"
+msgid "New event"
+msgstr "Nuevo evento"
+
+msgctxt "@label"
+msgid "Holidays"
+msgstr "Festivos"
+
+msgctxt "@info"
+msgid "Your events stay on this computer."
+msgstr "Tus eventos se quedan en este equipo."
+
+msgctxt "@info:tooltip"
+msgid "Hide the side pane"
+msgstr "Ocultar el panel lateral"
+
+msgctxt "@info:tooltip"
+msgid "Show the side pane"
+msgstr "Mostrar el panel lateral"
+
+msgctxt "@action:button"
+msgid "Today"
+msgstr "Hoy"
+
+msgctxt "@info:tooltip"
+msgid "Previous"
+msgstr "Anterior"
+
+msgctxt "@info:tooltip"
+msgid "Next"
+msgstr "Siguiente"
+
+msgctxt "@info:tooltip"
+msgid "More"
+msgstr "Más"
+
+msgctxt "@action:inmenu"
+msgid "Import a calendar file…"
+msgstr "Importar un archivo de calendario…"
+
+msgctxt "@action:inmenu"
+msgid "Export my calendar…"
+msgstr "Exportar mi calendario…"
+
+msgctxt "@info"
+msgid "Saved"
+msgstr "Guardado"
+
+msgctxt "@title:window"
+msgid "Import a calendar file"
+msgstr "Importar un archivo de calendario"
+
+msgctxt "@item file type"
+msgid "Calendar files (*.ics)"
+msgstr "Archivos de calendario (*.ics)"
+
+msgctxt "@title:window"
+msgid "Export my calendar"
+msgstr "Exportar mi calendario"
+
+msgctxt "@info file name, no extension"
+msgid "My calendar"
+msgstr "Mi calendario"
+
+msgctxt "@info"
+msgid "Calendar exported"
+msgstr "Calendario exportado"
+
+msgctxt "@info:tooltip"
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgctxt "@info:tooltip"
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgctxt "@action:button events of a day that do not fit"
+msgid "+%1 more"
+msgid_plural "+%1 more"
+msgstr[0] "+%1 más"
+msgstr[1] "+%1 más"
+
+msgctxt "@info:tooltip"
+msgid "Pick a time"
+msgstr "Elegir una hora"
+
+msgctxt "@info"
+msgid "Your calendar could not be saved: %1"
+msgstr "No se pudo guardar el calendario: %1"
+
+msgctxt "@item no holidays"
+msgid "None"
+msgstr "Ninguno"
+
+msgctxt "@info"
+msgid "The file could not be read: %1"
+msgstr "No se pudo leer el archivo: %1"
+
+msgctxt "@info"
+msgid "The file could not be written: %1"
+msgstr "No se pudo escribir el archivo: %1"
+
+msgctxt "@info holiday"
+msgid "New Year's Day"
+msgstr "Año Nuevo"
+
+msgctxt "@info holiday"
+msgid "Good Friday"
+msgstr "Viernes Santo"
+
+msgctxt "@info holiday"
+msgid "Easter Monday"
+msgstr "Lunes de Pascua"
+
+msgctxt "@info holiday"
+msgid "National Patriots' Day"
+msgstr "Día Nacional de los Patriotas"
+
+msgctxt "@info holiday"
+msgid "Victoria Day"
+msgstr "Día de la Reina Victoria"
+
+msgctxt "@info holiday"
+msgid "Saint-Jean-Baptiste Day"
+msgstr "Día de San Juan Bautista"
+
+msgctxt "@info holiday"
+msgid "Canada Day"
+msgstr "Día de Canadá"
+
+msgctxt "@info holiday"
+msgid "Labour Day"
+msgstr "Día del Trabajo"
+
+msgctxt "@info holiday"
+msgid "Truth and Reconciliation Day"
+msgstr "Día de la Verdad y la Reconciliación"
+
+msgctxt "@info holiday"
+msgid "Thanksgiving"
+msgstr "Acción de Gracias"
+
+msgctxt "@info holiday"
+msgid "Remembrance Day"
+msgstr "Día del Recuerdo"
+
+msgctxt "@info holiday"
+msgid "Christmas Day"
+msgstr "Navidad"
+
+msgctxt "@info holiday"
+msgid "Boxing Day"
+msgstr "Día de San Esteban"
+
+msgctxt "@info holiday"
+msgid "Labour Day (May 1)"
+msgstr "Día del Trabajo (1 de mayo)"
+
+msgctxt "@info holiday"
+msgid "Victory in Europe Day"
+msgstr "Día de la Victoria en Europa"
+
+msgctxt "@info holiday"
+msgid "Ascension Day"
+msgstr "Ascensión"
+
+msgctxt "@info holiday"
+msgid "Whit Monday"
+msgstr "Lunes de Pentecostés"
+
+msgctxt "@info holiday"
+msgid "Bastille Day"
+msgstr "Día de la Toma de la Bastilla"
+
+msgctxt "@info holiday"
+msgid "Assumption Day"
+msgstr "Asunción"
+
+msgctxt "@info holiday"
+msgid "All Saints' Day"
+msgstr "Todos los Santos"
+
+msgctxt "@info holiday"
+msgid "Armistice Day"
+msgstr "Día del Armisticio"
+
+msgctxt "@info holiday"
+msgid "Belgian National Day"
+msgstr "Fiesta Nacional de Bélgica"
+
+msgctxt "@info holiday"
+msgid "Swiss National Day"
+msgstr "Fiesta Nacional de Suiza"
+
+msgctxt "@info holiday"
+msgid "St. Stephen's Day"
+msgstr "Día de San Esteban"
+
+msgctxt "@info holiday"
+msgid "Martin Luther King Jr. Day"
+msgstr "Día de Martin Luther King Jr."
+
+msgctxt "@info holiday"
+msgid "Presidents' Day"
+msgstr "Día de los Presidentes"
+
+msgctxt "@info holiday"
+msgid "Memorial Day"
+msgstr "Día de los Caídos"
+
+msgctxt "@info holiday"
+msgid "Juneteenth"
+msgstr "Juneteenth"
+
+msgctxt "@info holiday"
+msgid "Independence Day"
+msgstr "Día de la Independencia"
+
+msgctxt "@info holiday"
+msgid "Labor Day"
+msgstr "Día del Trabajo"
+
+msgctxt "@info holiday"
+msgid "Columbus Day"
+msgstr "Día de Colón"
+
+msgctxt "@info holiday"
+msgid "Veterans Day"
+msgstr "Día de los Veteranos"
+
+msgctxt "@info holiday"
+msgid "Thanksgiving Day"
+msgstr "Día de Acción de Gracias"
+
+msgctxt "@info holiday"
+msgid "Early May bank holiday"
+msgstr "Festivo bancario de principios de mayo"
+
+msgctxt "@info holiday"
+msgid "Spring bank holiday"
+msgstr "Festivo bancario de primavera"
+
+msgctxt "@info holiday"
+msgid "Summer bank holiday"
+msgstr "Festivo bancario de verano"
+
+msgctxt "@item holidays of"
+msgid "Canada (Quebec)"
+msgstr "Canadá (Quebec)"
+
+msgctxt "@item holidays of"
+msgid "Canada"
+msgstr "Canadá"
+
+msgctxt "@item holidays of"
+msgid "France"
+msgstr "Francia"
+
+msgctxt "@item holidays of"
+msgid "Belgium"
+msgstr "Bélgica"
+
+msgctxt "@item holidays of"
+msgid "Switzerland"
+msgstr "Suiza"
+
+msgctxt "@item holidays of"
+msgid "United States"
+msgstr "Estados Unidos"
+
+msgctxt "@item holidays of"
+msgid "United Kingdom"
+msgstr "Reino Unido"
+
+msgctxt "@info"
+msgid "Today"
+msgstr "Hoy"
+
+msgctxt "@info"
+msgid "Tomorrow"
+msgstr "Mañana"
+
+msgctxt "@info"
+msgid "In %1 minute"
+msgid_plural "In %1 minutes"
+msgstr[0] "En %1 minuto"
+msgstr[1] "En %1 minutos"
+
+msgctxt "@info the event has begun"
+msgid "Now"
+msgstr "Ahora"
+
+msgctxt "@info day, start - end"
+msgid "%1, %2 – %3"
+msgstr "%1, %2 – %3"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@action:button remind again in a few minutes"
+msgid "Later"
+msgstr "Más tarde"
+
+msgctxt "@action:button"
+msgid "Dismiss"
+msgstr "Descartar"
+
+msgctxt "@info"
+msgid "Event"
+msgstr "Evento"
+
+msgctxt "@title"
+msgid "Calendar"
+msgstr "Calendario"
+
+msgctxt "@info date format, QDate pattern"
+msgid "ddd, MMM d, yyyy"
+msgstr "ddd, d MMM yyyy"
+
+msgctxt "@info date format, QDate pattern"
+msgid "dddd, MMMM d, yyyy"
+msgstr "dddd, d 'de' MMMM 'de' yyyy"
+
+msgctxt "@info date format, QDate pattern"
+msgid "MMMM d"
+msgstr "d 'de' MMMM"
+
+msgctxt "@info date format, QDate pattern"
+msgid "MMM d"
+msgstr "d MMM"
+
+msgctxt "@info date format, QDate pattern"
+msgid "dddd, MMMM d"
+msgstr "dddd, d 'de' MMMM"
+
+msgctxt "@info"
+msgid "One change to a single date of a repeating event was left out."
+msgid_plural "%1 changes to single dates of repeating events were left out."
+msgstr[0] "Se omitió un cambio en una sola fecha de un evento periódico."
+msgstr[1] "Se omitieron %1 cambios en fechas sueltas de eventos periódicos."
+
+msgctxt "@info"
+msgid "This event repeats in a way Calendar can't show yet, so only its first date appears. Pick another repeat to replace it."
+msgstr "Este evento se repite de una forma que Calendario aún no puede mostrar, así que solo aparece su primera fecha. Elige otra repetición para reemplazarla."
+

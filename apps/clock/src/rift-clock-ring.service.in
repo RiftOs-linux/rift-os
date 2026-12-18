@@ -1,0 +1,9 @@
+# Started by rift-clock-ring.timer, which Rift Clock writes in
+# ~/.config/systemd/user for the next alarm or timer. It rings what is
+# due and ends when the last ring on screen is answered.
+[Unit]
+Description=Rift Clock alarms and timers
+
+[Service]
+Type=simple
+ExecStart=@RIFT_CLOCK_TOOL_PATH@ ring

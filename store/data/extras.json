@@ -1,0 +1,298 @@
+{
+    "apps": [
+        {
+            "id": "com.rift.Community",
+            "name": "Rift Community",
+            "featured": true,
+            "apt": "rift-community",
+            "summary": {
+                "en": "Chat with other Rift users, with your Rift account",
+                "fr": "Discuter avec les autres utilisateurs de Rift, avec votre compte Rift"
+            },
+            "description": {
+                "en": "<p>Rift Community is where Rift users talk: help, ideas, news from the team and the bugs you find. You sign in with your Rift account, nothing else to create.</p><p>It opens in its own window and notifies you when someone mentions you.</p>",
+                "fr": "<p>Rift Community, c'est là où les utilisateurs de Rift se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Rift, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/rift-community.png",
+            "developer": "Rift OS",
+            "license": "GPL-3.0-or-later",
+            "homepage": "https://community.rift.example",
+            "desktop": "rift-community.desktop",
+            "keywords": [
+                "chat",
+                "community",
+                "friends",
+                "help",
+                "forum",
+                "discussion",
+                "communauté"
+            ],
+            "categories": [
+                "Network",
+                "Chat"
+            ]
+        },
+        {
+            "id": "ai.storyteller.artcraft-launcher",
+            "name": "ArtCraft",
+            "summary": "Open-source creative suite: photos, vector art, video, PDF, layout and more",
+            "description": "<p>ArtCraft is a family of free, open-source creative apps written in Rust: PhotoCraft for photo editing, VectorCraft for illustration, FilmCraft for video, LightCraft for raw photos, PdfCraft for PDF files, DesignCraft for page layout, and more.</p><p>This installs the ArtCraft Launcher, which installs and updates each app. Most apps are early versions.</p>",
+            "icon": "/usr/share/rift-store/icons/artcraft-launcher.png",
+            "developer": "Storytold",
+            "license": "Apache-2.0",
+            "package": "artcraft-launcher",
+            "version": "0.9.0",
+            "url": "https://github.com/storytold/craft-launcher/releases/download/v0.9.0/artcraft-launcher-0.9.0-linux-x86_64.deb",
+            "sha256": "94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0",
+            "categories": [
+                "Graphics",
+                "AudioVideo",
+                "Office"
+            ],
+            "preview": true,
+            "updates": {
+                "github": "storytold/craft-launcher",
+                "asset": "artcraft-launcher-{version}-linux-x86_64.deb"
+            }
+        },
+        {
+            "id": "com.teamviewer.TeamViewer",
+            "name": "TeamViewer",
+            "summary": {
+                "en": "Help someone at their PC, or get help at yours",
+                "fr": "Aidez quelqu'un sur son PC, ou faites-vous aider sur le vôtre"
+            },
+            "description": {
+                "en": "<p>TeamViewer shows another computer's screen and lets you work on it, or lets someone you trust work on yours. It talks to TeamViewer on Windows, Mac and phones, so family and support desks can reach you the way they always did.</p><p>Free for personal use. Companies need a license. Its setup adds TeamViewer's own source of updates.</p>",
+                "fr": "<p>TeamViewer affiche l'écran d'un autre ordinateur et vous permet d'y travailler, ou permet à une personne de confiance de travailler sur le vôtre. Il communique avec TeamViewer sur Windows, Mac et téléphone : votre famille ou un service d'assistance peut vous joindre comme avant.</p><p>Gratuit pour un usage personnel. Les entreprises ont besoin d'une licence. Son installation ajoute la source de mises à jour de TeamViewer.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/teamviewer.png",
+            "developer": "TeamViewer",
+            "license": "LicenseRef-proprietary",
+            "homepage": "https://www.teamviewer.com/",
+            "keywords": [
+                "remote",
+                "support",
+                "assistance",
+                "help",
+                "distance"
+            ],
+            "desktop": "com.teamviewer.TeamViewer.desktop",
+            "package": "teamviewer",
+            "version": "15.83.3",
+            "url": "https://dl.teamviewer.com/download/linux/version_15x/teamviewer_15.83.3_amd64.deb",
+            "sha256": "f3130d24edbe259ef5ba46a543c6d5a823aea2a14f533834f2e484bfdca68909",
+            "categories": [
+                "Network",
+                "RemoteAccess"
+            ]
+        },
+        {
+            "id": "io.balena.Etcher",
+            "name": "balenaEtcher",
+            "summary": {
+                "en": "Write a system image to a USB stick or SD card",
+                "fr": "Écrivez une image système sur une clé USB ou une carte SD"
+            },
+            "description": {
+                "en": "<p>balenaEtcher writes an .iso or .img file to a USB stick or an SD card, then checks the copy. It only lists removable drives, so your own disk stays out of reach.</p><p>Use it the way you used Rufus on Windows, to make a stick that starts another system.</p>",
+                "fr": "<p>balenaEtcher écrit un fichier .iso ou .img sur une clé USB ou une carte SD, puis vérifie la copie. Il ne montre que les supports amovibles : votre propre disque reste hors d'atteinte.</p><p>Servez-vous-en comme de Rufus sur Windows, pour faire une clé qui démarre un autre système.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/balena-etcher.png",
+            "developer": "Balena",
+            "license": "Apache-2.0",
+            "homepage": "https://etcher.balena.io/",
+            "keywords": [
+                "usb",
+                "iso",
+                "flash",
+                "rufus",
+                "sd card",
+                "bootable"
+            ],
+            "desktop": "balena-etcher.desktop",
+            "package": "balena-etcher",
+            "version": "2.1.9",
+            "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balena-etcher_2.1.9_amd64.deb",
+            "sha256": "7e0d0e0986e5d0f3d9c03a4c0004f9891235150e0da99fa0bc332d8c03f1a4c0",
+            "categories": [
+                "Utility",
+                "System"
+            ]
+        },
+        {
+            "id": "net.mullvad.MullvadVPN",
+            "name": "Mullvad VPN",
+            "summary": {
+                "en": "A VPN that asks for no email and keeps no logs",
+                "fr": "Un VPN qui ne demande pas d'adresse e-mail et ne garde aucun journal"
+            },
+            "description": {
+                "en": "<p>Mullvad VPN sends your connection through Mullvad's servers, over WireGuard, so the network you're on and the sites you visit see less of you. You get an account number instead of signing up with an email.</p><p>Mullvad is paid by the month.</p>",
+                "fr": "<p>Mullvad VPN fait passer votre connexion par les serveurs de Mullvad, avec WireGuard : le réseau où vous êtes et les sites que vous visitez en voient moins sur vous. On vous donne un numéro de compte, sans inscription par e-mail.</p><p>Mullvad se paie au mois.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/mullvad-vpn.png",
+            "developer": "Mullvad VPN AB",
+            "license": "GPL-3.0-only",
+            "homepage": "https://mullvad.net/",
+            "keywords": [
+                "vpn",
+                "privacy",
+                "wireguard",
+                "vie privée"
+            ],
+            "desktop": "mullvad-vpn.desktop",
+            "package": "mullvad-vpn",
+            "version": "2026.5",
+            "url": "https://github.com/mullvad/mullvadvpn-app/releases/download/2026.5/MullvadVPN-2026.5_amd64.deb",
+            "sha256": "aa6bd00452588597f50e8ca2f02bb91e9c295c4f01b0ae907354552e7428e7ab",
+            "categories": [
+                "Network",
+                "Security"
+            ]
+        },
+        {
+            "id": "com.heroicgameslauncher.hgl",
+            "name": "Heroic Games Launcher",
+            "summary": {
+                "en": "Play your Epic Games, GOG and Amazon games",
+                "fr": "Jouez à vos jeux Epic Games, GOG et Amazon"
+            },
+            "description": {
+                "en": "<p>Heroic signs in to your Epic Games, GOG and Amazon Prime Gaming accounts, then downloads, installs and starts your games, Windows games included.</p><p>It keeps your saves in the cloud where the store does, and can add your games to Steam.</p>",
+                "fr": "<p>Heroic se connecte à vos comptes Epic Games, GOG et Amazon Prime Gaming, puis télécharge, installe et lance vos jeux, y compris ceux faits pour Windows.</p><p>Il garde vos sauvegardes dans le nuage quand la boutique le fait, et peut ajouter vos jeux à Steam.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/heroic.png",
+            "developer": "Heroic Games Launcher",
+            "license": "GPL-3.0-only",
+            "homepage": "https://heroicgameslauncher.com/",
+            "keywords": [
+                "epic",
+                "gog",
+                "amazon",
+                "games",
+                "launcher"
+            ],
+            "desktop": "heroic.desktop",
+            "package": "heroic",
+            "version": "2.22.4",
+            "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-amd64.deb",
+            "sha256": "46aa36778f16d98a86823fc42fcb7ef47efab346ff19380165201aa373ebf70a",
+            "appimage": {
+                "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x86_64.AppImage",
+                "sha256": "1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99",
+                "updates": {
+                    "github": "Heroic-Games-Launcher/HeroicGamesLauncher",
+                    "asset": "Heroic-{version}-linux-x86_64.AppImage"
+                }
+            },
+            "categories": [
+                "Game"
+            ],
+            "updates": {
+                "github": "Heroic-Games-Launcher/HeroicGamesLauncher",
+                "asset": "Heroic-{version}-linux-amd64.deb"
+            }
+        },
+        {
+            "id": "org.quadrahq.Quadra",
+            "name": "Quadra",
+            "summary": {
+                "en": "Play Roblox on Rift",
+                "fr": "Jouez à Roblox sur Rift"
+            },
+            "description": {
+                "en": "<p>Quadra installs Roblox's own player and runs it through Rosemary, then keeps both up to date. Sign in with your Roblox account and join your games; Rift turns on Game Mode while Roblox runs.</p><p>Quadra is made by its own small team, not by Roblox. Roblox can change its player at any time, so a game may stop starting until Quadra catches up.</p>",
+                "fr": "<p>Quadra installe le lecteur officiel de Roblox et le fait tourner grâce à Rosemary, puis garde les deux à jour. Connectez-vous avec votre compte Roblox et rejoignez vos jeux ; Rift active le mode jeu pendant que Roblox tourne.</p><p>Quadra est fait par sa propre petite équipe, pas par Roblox. Roblox peut changer son lecteur à tout moment : un jeu peut alors ne plus démarrer jusqu'à ce que Quadra suive.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/quadra.png",
+            "developer": "QuadraHQ",
+            "license": "GPL-3.0-only",
+            "homepage": "https://github.com/QuadraHQ/Quadra",
+            "keywords": [
+                "roblox",
+                "rosemary",
+                "games",
+                "launcher"
+            ],
+            "version": "0.51.0",
+            "appimage": {
+                "url": "https://github.com/QuadraHQ/Quadra/releases/download/v0.51.0/Quadra-v0.51.0-x86_64.AppImage",
+                "sha256": "e0c0e6a6cff7cb2f737f17a35763e9c819637f94104ee2bb7be2142316a41cc8",
+                "windows": [
+                    {
+                        "id": "com.roblox.RobloxPlayer",
+                        "name": "Roblox"
+                    }
+                ],
+                "updates": {
+                    "github": "QuadraHQ/Quadra",
+                    "asset": "Quadra-v{version}-x86_64.AppImage"
+                }
+            },
+            "categories": [
+                "Game"
+            ]
+        },
+        {
+            "id": "ai.opencode.opencode",
+            "name": "OpenCode",
+            "summary": {
+                "en": "An AI that writes and fixes code with you",
+                "fr": "Une IA qui écrit et corrige du code avec vous"
+            },
+            "description": {
+                "en": "<p>OpenCode is an AI coding agent. Open a project folder, say what you want in plain words, and it reads your code, makes the changes and runs your tests, showing each step so you can keep or undo it.</p><p>It works with the AI service you pick, from paid ones to free models, and with your own account where it has one.</p>",
+                "fr": "<p>OpenCode est un agent de programmation par IA. Ouvrez le dossier d'un projet, dites ce que vous voulez avec vos mots, et il lit votre code, fait les changements et lance vos tests, en montrant chaque étape pour que vous la gardiez ou l'annuliez.</p><p>Il fonctionne avec le service d'IA de votre choix, des services payants aux modèles gratuits, et avec votre propre compte quand vous en avez un.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/opencode.png",
+            "developer": "Anomaly Innovations",
+            "license": "MIT",
+            "homepage": "https://opencode.ai/",
+            "keywords": [
+                "ai",
+                "coding",
+                "agent",
+                "code",
+                "programming",
+                "programmation"
+            ],
+            "desktop": "ai.opencode.desktop.desktop",
+            "package": "opencode",
+            "version": "2.4.3",
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-desktop-linux-amd64.deb",
+            "sha256": "2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979",
+            "updates": {
+                "github": "anomalyco/opencode",
+                "asset": "opencode-desktop-linux-amd64.deb"
+            },
+            "categories": [
+                "Development"
+            ]
+        },
+        {
+            "id": "dev.playhorizon.Horizon",
+            "name": "Horizon",
+            "summary": {
+                "en": "Play Minecraft: Java Edition with a client rewritten in Rust",
+                "fr": "Jouez à Minecraft: Java Edition avec un client réécrit en Rust"
+            },
+            "description": {
+                "en": "<p>Horizon is a Rust rewrite of the Minecraft: Java Edition 26.3 client. You need a Microsoft account that owns Minecraft: Java Edition. Install the game with the official launcher and play version 26.3 once before using Horizon. Rift turns on Game Mode while you play.</p><p>Horizon is made independently of Mojang and Microsoft and contains no Minecraft code or assets. Fabric and NeoForge mods do not work. You need Vulkan-capable graphics.</p>",
+                "fr": "<p>Horizon est une réécriture en Rust du client Minecraft: Java Edition 26.3. Vous devez posséder Minecraft: Java Edition sur votre compte Microsoft. Installez le jeu avec le lanceur officiel et jouez une fois à la version 26.3 avant d’utiliser Horizon. Rift active le mode jeu pendant que vous jouez.</p><p>Horizon est développé indépendamment de Mojang et de Microsoft et ne contient ni code ni ressources de Minecraft. Les mods Fabric et NeoForge ne fonctionnent pas. Une carte graphique compatible avec Vulkan est nécessaire.</p>"
+            },
+            "icon": "/usr/share/rift-store/icons/horizon.png",
+            "developer": "Horizon",
+            "license": "LGPL-3.0-or-later",
+            "homepage": "https://playhorizon.dev/",
+            "version": "0.2.108",
+            "appimage": {
+                "url": "https://dl.playhorizon.dev/launcher%400.2.108/horizon-launcher-linux-x86_64.AppImage",
+                "sha256": "b6dc64739a1e98b6553f157d504201b042fb35caac5a8f6aab25665a709a3487"
+            },
+            "categories": [
+                "Game"
+            ]
+        }
+    ]
+}

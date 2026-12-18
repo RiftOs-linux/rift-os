@@ -1,0 +1,10 @@
+[Unit]
+Description=Rift: mirror GitHub to Codeberg, GitLab, Forgejo and dl.rift.example
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/rift-mirror/env
+ExecStart=/opt/rift-bot/publishing/mirror-all
+TimeoutStartSec=1800

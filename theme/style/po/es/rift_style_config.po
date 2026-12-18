@@ -1,0 +1,97 @@
+# Spanish for Rift (rift_style_config).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_style_config\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Rift Style Settings"
+msgstr "Configuración del estilo Rift"
+
+msgid "General"
+msgstr "General"
+
+msgid "W&indows' drag mode:"
+msgstr "Modo de arrastre de &ventanas:"
+
+msgid "Draw focus indicator in lists"
+msgstr "Dibujar indicador de foco en las listas"
+
+msgid "&Keyboard accelerators visibility:"
+msgstr "Visibilidad de los aceleradores de &teclado:"
+
+msgid "Always hide"
+msgstr "Ocultar siempre"
+
+msgid "Show when Alt key is pressed"
+msgstr "Mostrar al pulsar la tecla Alt"
+
+msgid "Always show"
+msgstr "Mostrar siempre"
+
+msgid "Drag windows from titlebar only"
+msgstr "Arrastrar ventanas solo desde la barra de título"
+
+msgid "Drag windows from titlebar, menubar and toolbars"
+msgstr "Arrastrar ventanas desde la barra de título, de menús y de herramientas"
+
+msgid "Drag windows from all empty areas"
+msgstr "Arrastrar ventanas desde cualquier zona vacía"
+
+msgid "Center tabbar tabs"
+msgstr "Centrar las pestañas"
+
+msgid "Draw toolbar item separators"
+msgstr "Dibujar separadores en las barras de herramientas"
+
+msgid "Draw slider tick marks"
+msgstr "Dibujar marcas en los controles deslizantes"
+
+msgid "Enable extended resize handles"
+msgstr "Activar controles de cambio de tamaño ampliados"
+
+msgid "Frames"
+msgstr "Marcos"
+
+msgid "Draw frame around dockable panels"
+msgstr "Dibujar un marco alrededor de los paneles acoplables"
+
+msgid "Draw frame around side panels"
+msgstr "Dibujar un marco alrededor de los paneles laterales"
+
+msgid "Draw a thin line to indicate focus in menus and menubars"
+msgstr "Dibujar una línea fina para indicar el foco en los menús y las barras de menús"
+
+msgid "Scrollbars"
+msgstr "Barras de desplazamiento"
+
+msgid "Bottom arrow button t&ype:"
+msgstr "&Tipo de botón de flecha inferior:"
+
+msgid "&Top arrow button type:"
+msgstr "Tipo de botón de flecha &superior:"
+
+msgid "No buttons"
+msgstr "Sin botones"
+
+msgid "One button"
+msgstr "Un botón"
+
+msgid "Two buttons"
+msgstr "Dos botones"
+
+msgid "Transparency"
+msgstr "Transparencia"
+
+msgid "Transparent"
+msgstr "Transparente"
+
+msgid "Opaque"
+msgstr "Opaco"
+
+msgid "Menu:"
+msgstr "Menú:"
+

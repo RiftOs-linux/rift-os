@@ -1,0 +1,8 @@
+Translations of Rift Settings.
+
+One folder per language, holding rift-settings.po:
+
+    po/fr/rift-settings.po
+
+The build installs every catalogue it finds here; nothing in
+CMakeLists.txt has to change when a language is added.

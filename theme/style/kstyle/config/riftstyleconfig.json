@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Description": "Modify the appearance of widgets",
+        "Description[fr]": "Modifier l'apparence des composants graphiques",
+        "Icon": "preferences-desktop-theme",
+        "Name": "Rift Widget Style",
+        "Name[fr]": "Style des composants graphiques de Rift",
+        "ServiceTypes": [
+            "KCModule"
+        ]
+    },
+    "X-KDE-Keywords": "rift,widget,style",
+    "X-KDE-Keywords[fr]": "rift, composant graphique, style",
+    "X-KDE-ParentApp": "kcontrol",
+    "X-KDE-Weight": 50
+}

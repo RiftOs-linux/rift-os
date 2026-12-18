@@ -1,0 +1,388 @@
+# Ukrainian for Rift (graphics).
+msgid ""
+msgstr ""
+"Project-Id-Version: graphics\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgctxt "@action:button while it works"
+msgid "Applying…"
+msgstr "Застосування…"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Застосувати"
+
+msgctxt "@action:button"
+msgid "Discard changes"
+msgstr "Відхилити зміни"
+
+msgctxt "@action:button"
+msgid "Restore defaults"
+msgstr "Відновити типові значення"
+
+msgctxt "@info:tooltip a point of the fan curve"
+msgid "%1 °C, fan at %2%"
+msgstr "%1 °C, вентилятор на %2%"
+
+msgctxt "@title"
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgctxt "@info"
+msgid "This card drives its fan itself and doesn't let it be changed."
+msgstr "Ця карта сама керує своїм вентилятором і не дозволяє змінювати його налаштування."
+
+msgctxt "@info"
+msgid "This graphics card has no fan of its own: it is cooled with the rest of the PC."
+msgstr "Ця відеокарта не має власного вентилятора: вона охолоджується разом із рештою ПК."
+
+msgctxt "@label"
+msgid "Fan control"
+msgstr "Керування вентилятором"
+
+msgctxt "@info"
+msgid "The fan follows the curve below."
+msgstr "Вентилятор працює за наведеною нижче кривою."
+
+msgctxt "@info"
+msgid "The card speeds its fan up and down by itself."
+msgstr "Карта сама прискорює та сповільнює вентилятор."
+
+msgctxt "@item fan control"
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgctxt "@item fan control"
+msgid "Custom curve"
+msgstr "Власна крива"
+
+msgctxt "@label"
+msgid "Fan speed by hotspot temperature"
+msgstr "Швидкість вентилятора за температурою найгарячішої точки"
+
+msgctxt "@label"
+msgid "Fan speed by temperature"
+msgstr "Швидкість вентилятора за температурою"
+
+msgctxt "@info temperature and fan speed now"
+msgid "Now %1, fan at %2"
+msgstr "Зараз %1, вентилятор на %2"
+
+msgctxt "@info temperature now"
+msgid "Now %1"
+msgstr "Зараз %1"
+
+msgctxt "@info"
+msgid "The card follows this curve itself. Drag a point, or click it and use the arrow keys."
+msgstr "Карта сама дотримується цієї кривої. Перетягніть точку або натисніть на неї та скористайтеся клавішами зі стрілками."
+
+msgctxt "@info"
+msgid "Above %1 the fan always runs at full speed. Drag a point, or click it and use the arrow keys."
+msgstr "Вище %1 вентилятор завжди працює на повній швидкості. Перетягніть точку або натисніть на неї та скористайтеся клавішами зі стрілками."
+
+msgctxt "@action:button"
+msgid "Reset curve"
+msgstr "Скинути криву"
+
+msgctxt "@info memory size in gibibytes"
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+msgctxt "@info memory size in mebibytes"
+msgid "%1 MB"
+msgstr "%1 МБ"
+
+msgctxt "@info a share, as a percentage"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info a clock speed"
+msgid "%1 MHz"
+msgstr "%1 МГц"
+
+msgctxt "@info a temperature"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgctxt "@info a power"
+msgid "%1 W"
+msgstr "%1 Вт"
+
+msgctxt "@info a fan speed in turns a minute"
+msgid "%1 RPM"
+msgstr "%1 об/хв"
+
+msgctxt "@item workload profile"
+msgid "Default"
+msgstr "Типовий"
+
+msgctxt "@item workload profile"
+msgid "Games in full screen"
+msgstr "Ігри на весь екран"
+
+msgctxt "@item workload profile"
+msgid "Games in a window"
+msgstr "Ігри у вікні"
+
+msgctxt "@item workload profile"
+msgid "Power saving"
+msgstr "Енергозбереження"
+
+msgctxt "@item workload profile"
+msgid "Video"
+msgstr "Відео"
+
+msgctxt "@item workload profile"
+msgid "Virtual reality"
+msgstr "Віртуальна реальність"
+
+msgctxt "@item workload profile"
+msgid "Compute"
+msgstr "Обчислення"
+
+msgctxt "@item workload profile"
+msgid "Capped"
+msgstr "З обмеженням"
+
+msgctxt "@item workload profile"
+msgid "Uncapped"
+msgstr "Без обмеження"
+
+msgid "Graphics Card"
+msgstr "Відеокарта"
+
+msgctxt "@title:tab"
+msgid "Overview"
+msgstr "Огляд"
+
+msgctxt "@title:tab"
+msgid "Performance"
+msgstr "Швидкодія"
+
+msgctxt "@title:tab"
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgctxt "@info:tooltip"
+msgid "Close navigation"
+msgstr "Закрити навігацію"
+
+msgctxt "@info:tooltip"
+msgid "Open navigation"
+msgstr "Відкрити навігацію"
+
+msgctxt "@label"
+msgid "Graphics card"
+msgstr "Відеокарта"
+
+msgctxt "@title"
+msgid "Graphics card"
+msgstr "Відеокарта"
+
+msgctxt "@info"
+msgid "NVIDIA graphics"
+msgstr "Графіка NVIDIA"
+
+msgctxt "@info"
+msgid "AMD Radeon graphics"
+msgstr "Графіка AMD Radeon"
+
+msgctxt "@label"
+msgid "NVIDIA Control Panel"
+msgstr "Панель керування NVIDIA"
+
+msgctxt "@info"
+msgid "Change this card's settings: performance, displays, color and more."
+msgstr "Змінюйте параметри цієї карти: швидкодію, дисплеї, кольори тощо."
+
+msgctxt "@info"
+msgid "It comes with the NVIDIA driver, which Rift installs when the PC is online. Check Settings > Rift Update > Optional updates."
+msgstr "Вона постачається з драйвером NVIDIA, який Rift встановлює, коли ПК у мережі. Перевірте Параметри > Оновлення Rift > Додаткові оновлення."
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Відкрити"
+
+msgctxt "@info"
+msgid "The readings of this card show up here once the NVIDIA driver is installed."
+msgstr "Показники цієї карти з’являться тут після встановлення драйвера NVIDIA."
+
+msgctxt "@info"
+msgid "No graphics card was found."
+msgstr "Відеокарту не знайдено."
+
+msgctxt "@info"
+msgid "This PC has Intel graphics."
+msgstr "Цей ПК має графіку Intel."
+
+msgctxt "@info"
+msgid "This graphics card isn't one this panel knows."
+msgstr "Ця панель не знає цієї відеокарти."
+
+msgctxt "@info"
+msgid "This panel shows and changes the settings of AMD Radeon cards, and shows NVIDIA cards. Your card sets itself up: there is nothing to change here. Display settings are in Settings > Display."
+msgstr "Ця панель показує та змінює параметри карт AMD Radeon і показує карти NVIDIA. Ваша карта налаштовується сама: тут немає чого змінювати. Параметри дисплея містяться в розділі Параметри > Дисплей."
+
+msgctxt "@info"
+msgid "This card runs on an older driver, so its settings can't be changed here."
+msgstr "Ця карта працює зі старішим драйвером, тому її параметри не можна змінити тут."
+
+msgctxt "@label graphics card use"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "@info"
+msgid "Memory controller %1"
+msgstr "Контролер пам’яті %1"
+
+msgctxt "@label"
+msgid "Clock speed"
+msgstr "Тактова частота"
+
+msgctxt "@info"
+msgid "Memory %1"
+msgstr "Пам’ять %1"
+
+msgctxt "@label"
+msgid "Video memory"
+msgstr "Відеопам’ять"
+
+msgctxt "@label"
+msgid "Reserved video memory"
+msgstr "Зарезервована відеопам’ять"
+
+msgctxt "@info used of total"
+msgid "of %1"
+msgstr "з %1"
+
+msgctxt "@label"
+msgid "Shared memory"
+msgstr "Спільна пам’ять"
+
+msgctxt "@label"
+msgid "Temperature"
+msgstr "Температура"
+
+msgctxt "@info hottest point of the chip"
+msgid "Hotspot %1"
+msgstr "Найгарячіша точка %1"
+
+msgctxt "@label"
+msgid "Power"
+msgstr "Потужність"
+
+msgctxt "@info"
+msgid "Limit %1"
+msgstr "Обмеження %1"
+
+msgctxt "@label"
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgctxt "@info"
+msgid "Stopped while cool"
+msgstr "Зупинено, поки прохолодна"
+
+msgctxt "@label"
+msgid "Driver"
+msgstr "Драйвер"
+
+msgctxt "@label"
+msgid "Location"
+msgstr "Розташування"
+
+msgctxt "@info PCI address"
+msgid "PCI %1"
+msgstr "PCI %1"
+
+msgctxt "@label card firmware"
+msgid "Firmware"
+msgstr "Прошивка"
+
+msgctxt "@item performance mode"
+msgid "Automatic (recommended)"
+msgstr "Автоматично (рекомендовано)"
+
+msgctxt "@item performance mode"
+msgid "Power saving"
+msgstr "Енергозбереження"
+
+msgctxt "@item performance mode"
+msgid "Maximum performance"
+msgstr "Максимальна швидкодія"
+
+msgctxt "@title"
+msgid "Performance"
+msgstr "Швидкодія"
+
+msgctxt "@label"
+msgid "Performance mode"
+msgstr "Режим швидкодії"
+
+msgctxt "@info"
+msgid "The workload profile below sets the card's speed. Set it back to Default to choose a mode here."
+msgstr "Профіль навантаження нижче задає швидкість карти. Поверніть його до типового значення, щоб вибрати режим тут."
+
+msgctxt "@info"
+msgid "Automatic speeds the card up when there is work and lets it rest when there is none."
+msgstr "Автоматичний режим прискорює карту, коли є робота, і дає їй відпочити, коли її немає."
+
+msgctxt "@label"
+msgid "Workload profile"
+msgstr "Профіль навантаження"
+
+msgctxt "@info"
+msgid "Tunes how fast the card reacts for one kind of work. Default suits most people."
+msgstr "Налаштовує швидкість реакції карти для певного типу роботи. Типовий підходить більшості користувачів."
+
+msgctxt "@label"
+msgid "Power limit"
+msgstr "Обмеження потужності"
+
+msgctxt "@info"
+msgid "The most power the card may draw. Lower runs cooler and quieter, higher can be a little faster."
+msgstr "Максимальна потужність, яку може споживати карта. Нижче значення працює прохолодніше та тихіше, вище може бути трохи швидшим."
+
+msgctxt "@action:button the card's own power limit"
+msgid "Default"
+msgstr "Типово"
+
+msgctxt "@info"
+msgid "The card's own limit is %1."
+msgstr "Власне обмеження карти становить %1."
+
+msgctxt "@info"
+msgid "This card doesn't let its performance settings be changed."
+msgstr "Ця карта не дозволяє змінювати параметри швидкодії."
+
+msgctxt "@info"
+msgid "The change was stopped before the end. Check the settings and try again."
+msgstr "Зміну зупинено до завершення. Перевірте параметри та спробуйте ще раз."
+
+msgctxt "@info"
+msgid "The card is back on its own settings."
+msgstr "Карта повернулася до власних параметрів."
+
+msgctxt "@info"
+msgid "Your settings are on. They come back each time the PC starts."
+msgstr "Ваші параметри ввімкнено. Вони застосовуватимуться щоразу під час запуску ПК."
+
+msgctxt "@info"
+msgid "This card can't be found anymore. Close the panel and open it again."
+msgstr "Цю карту більше не вдається знайти. Закрийте панель і відкрийте її знову."
+
+msgctxt "@info"
+msgid "The card doesn't accept these settings. Nothing was changed."
+msgstr "Карта не приймає ці параметри. Нічого не змінено."
+
+msgctxt "@info"
+msgid "The card refused part of the change. Use Restore defaults if it misbehaves."
+msgstr "Карта відхилила частину змін. Скористайтеся кнопкою «Відновити типові значення», якщо вона працює некоректно."
+
+msgctxt "@info"
+msgid "Root access is needed to change the card, and it can't be asked for here."
+msgstr "Для зміни параметрів карти потрібні права root, але тут їх не можна запитати."

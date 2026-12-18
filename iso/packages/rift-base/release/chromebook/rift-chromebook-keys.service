@@ -1,0 +1,12 @@
+[Unit]
+Description=Map the top row of a Chromebook keyboard
+Documentation=https://github.com/RiftOs-linux/handbook/blob/main/en/11-chromebooks.md#keyboard
+Before=keyd.service
+ConditionPathIsReadWrite=/etc
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-chromebook keys
+
+[Install]
+WantedBy=multi-user.target

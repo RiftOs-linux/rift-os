@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les jeux : Steam, Proton et les anti-triche · Rift OS</title>
+<meta name="description" content="Jouer sur Rift OS : Steam, la couche Windows pour les jeux, Easy Anti-Cheat v2 et les jeux qui ne marchent pas, dits franchement.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141318">
+<link rel="canonical" href="https://www.rift.example/jeux/">
+<link rel="alternate" hreflang="fr" href="https://www.rift.example/jeux/">
+<link rel="alternate" hreflang="en" href="https://www.rift.example/en/games/">
+<link rel="alternate" hreflang="x-default" href="https://www.rift.example/jeux/">
+<link rel="icon" href="/assets/favicon.svg?v=de3ed8fdee" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=99bbfa47c8">
+<link rel="stylesheet" href="/assets/v1.css?v=5d23802821">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rift OS">
+<meta property="og:title" content="Les jeux : Steam, Proton et les anti-triche · Rift OS">
+<meta property="og:description" content="Jouer sur Rift OS : Steam, la couche Windows pour les jeux, Easy Anti-Cheat v2 et les jeux qui ne marchent pas, dits franchement.">
+<meta property="og:url" content="https://www.rift.example/jeux/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:image" content="https://www.rift.example/assets/shots/desktop-fr-1600.jpg?v=3b80df1d12">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/lang.js?v=02fd27ec47"></script>
+<script src="/assets/app.js?v=022bbeeae9" defer></script>
+<script src="/assets/support.js?v=4cc97a9ac9" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Accueil",
+   "item": "https://www.rift.example/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Jeux",
+   "item": "https://www.rift.example/jeux/"
+  }
+ ]
+}
+</script>
+</head>
+<body class="v1 page-games">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="/" aria-label="Rift OS, accueil">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28"><span>Rift OS</span></a>
+<nav class="nav" aria-label="Pages">
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/" aria-current="page">Jeux</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/communaute/">Communauté</a></li>
+</ul>
+</nav>
+<div class="topbar-end">
+<a class="lang-switch" href="/en/games/" hreflang="en" lang="en"
+   data-set-lang="en" aria-label="Read this page in English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.6 2.6-2.6 15.4 0 18M12 3c2.6 2.6 2.6 15.4 0 18"/></svg><span>English</span></a>
+<a class="btn btn-accent btn-small" href="/telecharger/">Télécharger</a>
+</div>
+</div>
+</header>
+<main id="main">
+<header class="page-head">
+<p class="eyebrow">Découvrir</p>
+<h1>Les jeux : Steam, Proton et les anti-triche</h1>
+<p class="lede">Beaucoup de jeux Windows marchent sur Rift, certains non, et la raison est souvent un programme anti-triche. Cette page dit ce que je sais, et ce que je n'ai pas encore pu essayer : je n'ai mesuré aucun jeu sur un vrai PC.</p>
+</header>
+<div class="article">
+<h2 id="steam">Steam</h2>
+<p>Steam est dans le Rift Store. Rift l'installe comme un paquet de Rift (APT) plutôt qu'en Flatpak ; si vous l'aviez déjà en Flatpak, Rift le déplace une fois, avec vos jeux et vos réglages, et vous prévient à la connexion. Steam voit vos autres disques : ce qui est monté sous <code>/media</code>, <code>/run/media</code> et <code>/mnt</code> est proposé quand vous ajoutez un dossier de bibliothèque.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="steam-store">
+<p class="todo-label">Capture à prendre · <code>steam-store</code></p>
+<p class="todo-what">La page de Steam dans le Rift Store, avec la rangée du format du paquet et le bouton Installer.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<p>Le mode jeu s'allume tout seul pendant une partie. Heroic, pour les boutiques d'autres éditeurs, est aussi dans le Store.</p>
+<aside class="limits" aria-labelledby="limits-steam steam">
+<p class="limits-title" id="limits-steam">Ce qui manque encore</p>
+<ul>
+<li>Sur une carte NVIDIA, Steam qui s'ouvre puis n'affiche rien a été signalé. J'ai corrigé ce que j'ai trouvé, sans pouvoir l'essayer sans carte NVIDIA : si ça vous arrive, dites-le moi.</li>
+</ul>
+</aside>
+<h2 id="proton">Proton, la couche Windows des jeux</h2>
+<p>Steam lance les jeux Windows avec Proton, sa couche de compatibilité : c'est elle qui fait tourner la plupart d'entre eux. Rift prévoit sa propre couche, Rift Proton, que vous choisirez pour un jeu dans Steam. Elle est prévue pour la 1.1, pas pour la V1.</p>
+<h2 id="anticheat">Les anti-triche</h2>
+<p>Un anti-triche est un programme qui surveille le jeu et, parfois, le système. Ce qu'il faut savoir sur Rift tient en trois lignes :</p>
+<ul class="text-list">
+<li><strong>Ceux qui vivent dans le noyau de Windows</strong>, comme Vanguard de Valorant : ils ne marchent pas sur Rift, et je ne vois pas comment cela changerait.</li>
+<li><strong>Easy Anti-Cheat v2</strong> : il existe pour Linux, mais il vérifie le noyau et l'état de Secure Boot, et son éditeur, Epic, tient une liste des clés qu'il accepte. Voir plus bas.</li>
+<li><strong>Tous les autres</strong> : cela dépend du jeu et de son studio. ProtonDB dit, jeu par jeu, ce que les joueurs ont constaté.</li>
+</ul>
+<h2 id="eac">Easy Anti-Cheat v2 et le noyau de Rift</h2>
+<p>Le noyau de Rift est signé avec une clé de Rift, que vous inscrivez une fois dans votre PC. Avec Secure Boot actif, Rift met en route ce qu'Easy Anti-Cheat v2 contrôle : le verrouillage du noyau, <code>kexec</code> coupé et l'IOMMU sans passthrough. Je les ai vérifiés dans la machine de test, avec Secure Boot et une puce TPM virtuelle, pas encore sur un vrai portable.</p>
+<p>Reste la liste d'Epic. J'ai demandé qu'on y ajoute les clés de Rift ; la réponse n'est pas arrivée. Tant qu'Epic ne les connaît pas, Easy Anti-Cheat v2 refuse le noyau de Rift. Le jour où elles y sont, ce sera écrit ici, pas avant.</p>
+<aside class="limits" aria-labelledby="limits-eac eac">
+<p class="limits-title" id="limits-eac">Ce qui manque encore</p>
+<ul>
+<li>Même avec la clé acceptée, un jeu n'est jouable que si son studio a activé Easy Anti-Cheat pour Linux. Fortnite est le but que je me suis donné ; je ne peux pas vous le promettre.</li>
+<li>Les PC qui ont déjà inscrit l'ancienne clé de Rift doivent la retirer : Easy Anti-Cheat veut que toutes les clés inscrites soient connues.</li>
+</ul>
+</aside>
+<h2 id="graphics">Les cartes graphiques</h2>
+<p>Rift sait revenir à un affichage plus simple quand le bureau ne démarre pas deux fois de suite, et choisir « Safe graphics » sur la clé aide quand l'écran reste noir. Deux problèmes signalés par des joueurs sont corrigés dans la V1 : les anciennes cartes AMD (RX 400 et 500) qui restaient en basse résolution, et le clignotement noir de cartes NVIDIA sur un écran à 144 Hz. Je n'ai ni l'une ni l'autre de ces cartes : dites-moi si ça marche chez vous.</p>
+<aside class="limits" aria-labelledby="limits-graphics graphics">
+<p class="limits-title" id="limits-graphics">Ce qui manque encore</p>
+<ul>
+<li>Des images par seconde faibles dans Counter-Strike 2 ont été signalées sur une GTX 1650 ; je ne l'ai pas mesuré.</li>
+</ul>
+</aside>
+</div>
+<nav class="next wrap" aria-label="La suite">
+<a href="/installer/"><span>La suite</span><strong>Installer</strong></a>
+</nav>
+</main>
+<footer class="footer v1-footer">
+<div class="wrap">
+<div class="footer-cols">
+<div class="footer-brand">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28">
+<p>© 2026 Rift OS<br><a href="mailto:bonjour@rift.example">bonjour@rift.example</a></p>
+<p><a class="btn btn-quiet btn-small" href="https://discord.gg/TrxhUkabyB" rel="noopener">Discord</a></p>
+</div>
+<div>
+<h2>Découvrir</h2>
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/deux-bureaux/">Deux bureaux</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/mises-a-jour/">Mises à jour</a></li>
+<li><a href="/securite/">Sécurité et vie privée</a></li>
+</ul>
+</div>
+<div>
+<h2>Avant d'installer</h2>
+<ul>
+<li><a href="/materiel/">Matériel</a></li>
+<li><a href="/vieux-pc/">Vieux PC</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/telecharger/">Télécharger</a></li>
+</ul>
+</div>
+<div>
+<h2>Le projet</h2>
+<ul>
+<li><a href="/nouveautes/">Dans la V1</a></li>
+<li><a href="/ensuite/">Ensuite</a></li>
+<li><a href="/feuille-de-route/">Feuille de route</a></li>
+<li><a href="/versions/">Versions</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/a-propos/">À propos</a></li>
+<li><a href="/code-source/">Code source</a></li>
+</ul>
+</div>
+<div>
+<h2>Communauté</h2>
+<ul>
+<li><a href="/communaute/">Communauté</a></li>
+<li><a href="/insider/">Rift Insider</a></li>
+<li><a href="/rejoindre/">Rejoindre l'équipe</a></li>
+<li><a href="/regles/">Règles de la communauté</a></li>
+</ul>
+</div>
+<div>
+<h2>Légal</h2>
+<ul>
+<li><a href="/confidentialite/">Confidentialité</a></li>
+<li><a href="/conditions/">Conditions d'utilisation</a></li>
+<li><a href="/temoins/">Témoins (cookies)</a></li>
+<li><a href="/conditions-beta/">Conditions du programme bêta</a></li>
+<li><a href="/mentions-legales/">Mentions légales</a></li>
+<li><a href="/licences/">Licences</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

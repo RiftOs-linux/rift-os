@@ -1,0 +1,7 @@
+#!/bin/sh
+# Drawn by art/icons/*.py into icons/Rift and icons/Rift-Dark; optional
+# until they land. See debian/install-built.
+exec debian/install-built <<'LIST'
+? icons/Rift usr/share/icons
+? icons/Rift-Dark usr/share/icons
+LIST

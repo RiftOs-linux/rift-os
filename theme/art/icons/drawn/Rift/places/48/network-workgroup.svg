@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <radialGradient id="radialGradient386" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2409" x="-0.045930672" y="-0.032940733" width="1.0918613" height="1.0750317">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2407" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2407" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2407" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2408" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2409" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2411" x="-0.037735653" y="-0.033567657" width="1.0754713" height="1.0764597">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2409" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2409" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2409" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2410" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2411" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2413" x="-0.037696929" y="-0.033561545" width="1.0753939" height="1.0764457">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2411" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2411" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2411" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2412" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2413" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2415" x="-0.045953538" y="-0.032940755" width="1.0919071" height="1.0750317">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2413" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2413" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2413" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2414" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2415" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2417" x="-0.037704825" y="-0.033564601" width="1.0754097" height="1.0764527">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2415" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2415" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2415" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2416" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2417" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter2419" x="-0.037731698" y="-0.033567657" width="1.0754634" height="1.0764597">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2417" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2417" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2417" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2418" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2419" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4236" x="-0.040949692" y="-0.04085105" width="1.0818994" height="1.1051064">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4234" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4234" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4234" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4235" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4236" />
+  </filter>
+  <radialGradient id="radialGradient1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+  <radialGradient id="radialGradient2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+  <radialGradient id="radialGradient3" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+  <radialGradient id="radialGradient4" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+  <radialGradient id="radialGradient5" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+  <radialGradient id="radialGradient6" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,1.0024147,0,-0.0784777)" cx="1426" cy="20.030111" fx="1426" fy="20.030111" r="23.443399">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </radialGradient>
+ </defs>
+ <g id="g384" style="fill:url(#radialGradient386);filter:url(#filter4236)" transform="translate(-1406)">
+  <path d="m 1461.4434,34.142578 h -12.4356 c -0.283,7.421512 -2.4993,14.789889 -6.6465,21.449219 a 23.5,23.5 0 0 0 19.0821,-21.449219 z" style="fill:url(#radialGradient1);filter:url(#filter2419)" id="path91" />
+  <path d="m 1442.3477,9.40625 c 4.1535,6.658972 6.3762,14.027956 6.664,21.451172 h 12.4317 A 23.5,23.5 0 0 0 1442.3477,9.40625 Z" style="fill:url(#radialGradient2);filter:url(#filter2417)" id="path90" />
+  <path d="m 1437.9922,9 c -4.8934,6.737555 -7.4953,14.271908 -7.8262,21.857422 h 15.668 C 1445.5031,23.271907 1442.9012,15.737556 1438.0078,9 a 23.5,23.5 0 0 0 -0.016,0 z" style="fill:url(#radialGradient3);filter:url(#filter2415)" id="path89" />
+  <path d="m 1414.5566,30.857422 h 12.4336 c 0.2879,-7.423362 2.5123,-14.79404 6.6661,-21.4531251 a 23.5,23.5 0 0 0 -19.0997,21.4531251 z" style="fill:url(#radialGradient4);filter:url(#filter2413)" id="path88" />
+  <path d="m 1433.6367,55.591797 c -4.1467,-6.659138 -6.3654,-14.027953 -6.6484,-21.449219 h -12.4317 a 23.5,23.5 0 0 0 19.0801,21.449219 z" style="fill:url(#radialGradient5);filter:url(#filter2411)" id="path87" />
+  <path d="m 1437.9727,56 a 23.5,23.5 0 0 0 0.055,0 c 4.8866,-6.738725 7.4851,-14.272967 7.8106,-21.857422 h -15.6758 c 0.3255,7.584453 2.924,15.118698 7.8106,21.857422 z" style="fill:url(#radialGradient6);filter:url(#filter2409)" id="path86" />
+ </g>
+</svg>

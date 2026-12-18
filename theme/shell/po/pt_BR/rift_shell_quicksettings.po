@@ -1,0 +1,190 @@
+# Brazilian Portuguese for Rift (rift_shell_quicksettings).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_quicksettings\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Open quick settings"
+msgstr "Abrir configurações rápidas"
+
+msgid "Quick settings"
+msgstr "Configurações rápidas"
+
+msgid "Sound off"
+msgstr "Som desativado"
+
+msgid "Volume: %1%"
+msgstr "Volume: %1%"
+
+msgid "Battery: %1%"
+msgstr "Bateria: %1%"
+
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Modo avião"
+
+msgid "Energy saver"
+msgstr "Economia de energia"
+
+msgid "Night light"
+msgstr "Luz noturna"
+
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+msgid "Do not disturb"
+msgstr "Não incomodar"
+
+msgid "Mic off"
+msgstr "Microfone desativado"
+
+msgid "Project"
+msgstr "Projetar"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile hotspot"
+msgstr "Hotspot Móvel"
+
+msgid "Brightness"
+msgstr "Brilho"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Mute"
+msgstr "Mudo"
+
+msgid "Unmute"
+msgstr "Ativar som"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Próximo"
+
+msgid "Play"
+msgstr "Reproduzir"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Not connected"
+msgstr "Não conectado"
+
+msgid "No VPN connections yet"
+msgstr "Nenhuma conexão VPN ainda"
+
+msgid "Power and battery settings"
+msgstr "Configurações de energia e bateria"
+
+msgid "Edit quick settings"
+msgstr "Editar configurações rápidas"
+
+msgid "All settings"
+msgstr "Todas as configurações"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "Add %1"
+msgstr "Adicionar %1"
+
+msgid "Remove %1"
+msgstr "Remover %1"
+
+msgid "Network and internet settings"
+msgstr "Configurações de rede e internet"
+
+msgid "Sound settings"
+msgstr "Configurações de som"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Connected · %1"
+msgstr "Conectado · %1"
+
+msgid "Secured"
+msgstr "Segura"
+
+msgid "Open"
+msgstr "Aberta"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Enter the network security key"
+msgstr "Insira a chave de segurança da rede"
+
+msgid "Wi-Fi is turned off"
+msgstr "O Wi-Fi está desativado"
+
+msgid "No networks found"
+msgstr "Nenhuma rede encontrada"
+
+msgid "More Bluetooth settings"
+msgstr "Mais configurações de Bluetooth"
+
+msgid "Paired"
+msgstr "Emparelhado"
+
+msgid "Bluetooth is turned off"
+msgstr "O Bluetooth está desativado"
+
+msgid "No paired devices"
+msgstr "Nenhum dispositivo emparelhado"
+
+msgid "Sound output"
+msgstr "Saída de som"
+
+msgid "More volume settings"
+msgstr "Mais configurações de volume"
+
+msgid "No sound outputs found"
+msgstr "Nenhuma saída de som encontrada"
+
+msgid "Go to settings"
+msgstr "Ir para Configurações"
+
+msgid "No cable plugged in"
+msgstr "Nenhum cabo conectado"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "Hide the key"
+msgstr "Ocultar a chave"
+
+msgid "Show the key"
+msgstr "Mostrar a chave"
+

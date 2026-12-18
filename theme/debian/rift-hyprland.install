@@ -1,0 +1,15 @@
+#!/bin/sh
+# Rift on Hyprland (hyprland/): the session, its settings and the shell host.
+exec debian/install-built <<'LIST'
+usr/bin/rift-hypr-shell
+usr/bin/rift-hyprland-session
+usr/bin/rift-hypr-screenshot
+usr/bin/rift-hypr-keyboard
+usr/bin/rift-hyprland-config
+usr/lib/*/qt6/plugins/wayland-decoration-client/rifttitlebar.so
+usr/libexec/rift-hyprland-start
+usr/lib/systemd/user/rift-hyprland-session.target
+usr/lib/systemd/user/hypridle.service.d/rift.conf
+usr/share/rift/hyprland/*
+usr/share/wayland-sessions/rift-hyprland.desktop
+LIST

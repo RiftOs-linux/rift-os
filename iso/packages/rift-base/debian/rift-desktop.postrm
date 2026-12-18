@@ -1,0 +1,34 @@
+#!/bin/sh
+# Give the base system back every file rift-desktop took the place of,
+# and the Flatpak default it set.
+set -e
+
+#DEBHELPER#
+
+case "$1" in
+    remove|purge|disappear|abort-install)
+        # --list does not filter by package: keep the lines that end in ours
+        dpkg-divert --list | while read -r kind _ file _ to _ owner; do
+            [ "$kind" = diversion ] && [ "$owner" = rift-desktop ] || continue
+            dpkg-divert --package rift-desktop --remove --rename --divert "$to" "$file"
+        done
+        if command -v flatpak >/dev/null 2>&1; then
+            flatpak override --system --unset-env=ELECTRON_OZONE_PLATFORM_HINT || true
+        fi
+        # the drives Steam was given; whatever else is in its override stays
+        steam=$DPKG_ROOT/var/lib/flatpak/overrides/com.valvesoftware.Steam
+        if [ -f "$steam" ]; then
+            sed -i -e '/^filesystems=/{s#\([=;]\)/media;#\1#;s#\([=;]\)/run/media;#\1#;s#\([=;]\)/mnt;#\1#;/^filesystems=$/d}' "$steam"
+            if ! grep -qv -e '^\[Context\]$' -e '^$' "$steam"; then
+                rm -f "$steam"
+            fi
+        fi
+        ;;
+esac
+
+# printing stays on demand; a new install looks at it again
+if [ "$1" = purge ]; then
+    rm -rf "$DPKG_ROOT/var/lib/rift-desktop"
+fi
+
+exit 0

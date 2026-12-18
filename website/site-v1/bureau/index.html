@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le bureau et les applis de Rift · Rift OS</title>
+<meta name="description" content="La barre des tâches, Démarrer, les raccourcis, l&#x27;Explorateur et les autres applis de Rift : ce qu&#x27;elles font, et ce qui leur manque.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141318">
+<link rel="canonical" href="https://www.rift.example/bureau/">
+<link rel="alternate" hreflang="fr" href="https://www.rift.example/bureau/">
+<link rel="alternate" hreflang="en" href="https://www.rift.example/en/desktop/">
+<link rel="alternate" hreflang="x-default" href="https://www.rift.example/bureau/">
+<link rel="icon" href="/assets/favicon.svg?v=de3ed8fdee" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=99bbfa47c8">
+<link rel="stylesheet" href="/assets/v1.css?v=5d23802821">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rift OS">
+<meta property="og:title" content="Le bureau et les applis de Rift · Rift OS">
+<meta property="og:description" content="La barre des tâches, Démarrer, les raccourcis, l&#x27;Explorateur et les autres applis de Rift : ce qu&#x27;elles font, et ce qui leur manque.">
+<meta property="og:url" content="https://www.rift.example/bureau/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:image" content="https://www.rift.example/assets/shots/desktop-fr-1600.jpg?v=3b80df1d12">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/lang.js?v=02fd27ec47"></script>
+<script src="/assets/app.js?v=022bbeeae9" defer></script>
+<script src="/assets/support.js?v=4cc97a9ac9" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Accueil",
+   "item": "https://www.rift.example/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Le bureau",
+   "item": "https://www.rift.example/bureau/"
+  }
+ ]
+}
+</script>
+</head>
+<body class="v1 page-desktop">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="/" aria-label="Rift OS, accueil">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28"><span>Rift OS</span></a>
+<nav class="nav" aria-label="Pages">
+<ul>
+<li><a href="/bureau/" aria-current="page">Le bureau</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/communaute/">Communauté</a></li>
+</ul>
+</nav>
+<div class="topbar-end">
+<a class="lang-switch" href="/en/desktop/" hreflang="en" lang="en"
+   data-set-lang="en" aria-label="Read this page in English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.6 2.6-2.6 15.4 0 18M12 3c2.6 2.6 2.6 15.4 0 18"/></svg><span>English</span></a>
+<a class="btn btn-accent btn-small" href="/telecharger/">Télécharger</a>
+</div>
+</div>
+</header>
+<main id="main">
+<header class="page-head">
+<p class="eyebrow">Découvrir</p>
+<h1>Le bureau et les applis de Rift</h1>
+<p class="lede">J'ai essayé chaque chose décrite ici dans une session de Rift, pas seulement lu le code. Quand je connais un défaut, ou que je n'ai pas fini d'essayer, c'est écrit juste en dessous.</p>
+</header>
+<div class="article">
+<h2 id="taskbar">La barre des tâches et Démarrer</h2>
+<p>La barre est centrée : Démarrer, la recherche, vos applis épinglées, puis l'horloge à droite. Avec deux écrans, chacun a sa barre et son horloge ; les icônes de notification restent sur l'écran principal, comme sous Windows 11. Une fenêtre réduite garde son bouton.</p>
+<p>Démarrer montre vos applis épinglées, puis « Toutes les applications » en catégories, en grille ou en liste. Les applis portent les noms de Windows : Calculatrice, Paint, Photos, Lecteur multimédia, Gestionnaire des tâches.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="start-all">
+<p class="todo-label">Capture à prendre · <code>start-all</code></p>
+<p class="todo-what">Le menu Démarrer sur Toutes les applications, rangées en catégories.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-taskbar taskbar">
+<p class="limits-title" id="limits-taskbar">Ce qui manque encore</p>
+<ul>
+<li>Le champ de recherche et la section Recommandé ne sont pas encore ceux de Windows 11.</li>
+<li>Démarrer et certains menus s'ouvrent avec un temps de retard, et leurs animations ne sont pas encore celles de Windows 11.</li>
+</ul>
+</aside>
+<h2 id="keys">Les raccourcis</h2>
+<p>Ceux-ci ont été essayés un par un. Le menu de <kbd>Win</kbd>+<kbd>X</kbd> s'ouvre aussi d'un clic droit sur Démarrer, sur l'écran où est la souris.</p>
+<dl class="keys">
+<div>
+<dt><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd></dt>
+<dd>Gestionnaire des tâches</dd>
+</div>
+<div>
+<dt><kbd>Win</kbd>+<kbd>E</kbd></dt>
+<dd>Explorateur de fichiers</dd>
+</div>
+<div>
+<dt><kbd>Win</kbd>+<kbd>R</kbd></dt>
+<dd>Exécuter : <code>control</code>, <code>regedit</code>, et <code>notepad</code>, qui ouvre l'éditeur de texte</dd>
+</div>
+<div>
+<dt><kbd>Win</kbd>+<kbd>X</kbd></dt>
+<dd>Liens rapides : applications installées, gestion des disques, terminal, arrêter…</dd>
+</div>
+</dl>
+<figure class="shot">
+<div class="shot-todo" data-shot="win-x">
+<p class="todo-label">Capture à prendre · <code>win-x</code></p>
+<p class="todo-what">Le menu des liens rapides ouvert par Win+X, au-dessus du bouton Démarrer.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="windows">Ranger les fenêtres</h2>
+<p>Glissez une fenêtre vers le haut de l'écran : la barre des dispositions apparaît, et une zone pâle montre où la fenêtre va se poser. Lâchez, elle s'y place. Sur un écran de 1920×1080, il y a six dispositions. Sur le bureau, <kbd>Ctrl</kbd> et la molette changent la taille des icônes.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="snap">
+<p class="todo-label">Capture à prendre · <code>snap</code></p>
+<p class="todo-what">Une fenêtre glissée vers le haut de l'écran : la barre des dispositions et la zone où elle va se placer.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="quick">Les paramètres rapides</h2>
+<p>Un clic à droite de la barre ouvre le réseau, le son et, sur un portable, la luminosité. Un clic au milieu d'une tuile l'allume ou l'éteint ; sa flèche ouvre une petite page dans le volet ; un clic droit mène aux Paramètres. Avec un câble branché, la tuile s'appelle Ethernet.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="quick">
+<p class="todo-label">Capture à prendre · <code>quick</code></p>
+<p class="todo-what">Les paramètres rapides ouverts depuis la barre : le réseau et le son, avec la tuile Ethernet du réseau filaire.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="explorer">L'Explorateur de fichiers</h2>
+<p>Les dossiers s'ouvrent en onglets, dans la barre de titre, et la barre d'adresse sert aussi à chercher. Les Propriétés d'un lecteur donnent l'espace utilisé et libre à l'octet près, avec un bouton Nettoyer pour faire de la place.</p>
+<p>Il n'y a pas de lettres de lecteur. Dans Ce PC, le disque du système s'appelle Rift, et une partition Windows s'appelle Windows. C'est un choix : une lettre ne dit rien de ce qu'il y a dessus.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="thispc">
+<p class="todo-label">Capture à prendre · <code>thispc</code></p>
+<p class="todo-what">Ce PC dans l'Explorateur, et la fenêtre Propriétés du lecteur Rift avec l'espace utilisé et libre.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="taskmgr">Le Gestionnaire des tâches</h2>
+<p><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd> l'ouvre sur Processus. Il a aussi Performances, Applications de démarrage, Utilisateurs, Détails et Services, avec les services qui tournent sur votre PC.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="taskmgr">
+<p class="todo-label">Capture à prendre · <code>taskmgr</code></p>
+<p class="todo-what">Le Gestionnaire des tâches sur la page Processus, ouvert avec Ctrl+Maj+Échap.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-taskmgr taskmgr">
+<p class="limits-title" id="limits-taskmgr">Ce qui manque encore</p>
+<ul>
+<li>Le premier lancement prend plusieurs secondes.</li>
+<li>Je n'ai vu les pages autres que Processus que sur un écran virtuel, pas encore dans une session ouverte.</li>
+<li>« Exécuter en tant qu'administrateur » ne lance pas un programme qui a une fenêtre, et ne dit rien.</li>
+<li>Quatre messages de confirmation restent en anglais dans une session en français.</li>
+<li>La page Utilisateurs n'a pas de bouton « Se déconnecter ».</li>
+<li>Démarrer ou arrêter un service depuis la page Services n'a pas encore été essayé jusqu'au bout.</li>
+</ul>
+</aside>
+<h2 id="settings">Les Paramètres</h2>
+<p>Une seule fenêtre, la liste des catégories à gauche. On y choisit l'écran principal, les mises à jour, les pilotes. Quand une page de Windows n'a pas d'équivalent dans Rift, elle le dit et renvoie au manuel plutôt que de rester vide.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="settings">
+<p class="todo-label">Capture à prendre · <code>settings</code></p>
+<p class="todo-what">La fenêtre Paramètres sur la page Système, avec la liste des catégories à gauche.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-settings settings">
+<p class="limits-title" id="limits-settings">Ce qui manque encore</p>
+<ul>
+<li>Dans Applications installées, le menu « … » s'affiche transparent.</li>
+<li>Plusieurs pages ne sont pas finies.</li>
+</ul>
+</aside>
+<h2 id="control">Le Panneau de configuration et l'Éditeur du Registre</h2>
+<p><kbd>Win</kbd>+<kbd>R</kbd>, <code>control</code> : le Panneau de configuration, par catégories. « Changer l'arrière-plan » ouvre la bonne page des Paramètres.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="control">
+<p class="todo-label">Capture à prendre · <code>control</code></p>
+<p class="todo-what">Le Panneau de configuration ouvert par Win+R puis control, en vue par catégories.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<p><kbd>Win</kbd>+<kbd>R</kbd>, <code>regedit</code> : l'Éditeur du Registre de Rift. Rift n'a pas de registre ; l'éditeur montre ses vrais fichiers de réglages sous la forme d'un arbre, HKEY_CURRENT_USER pour les vôtres, HKEY_LOCAL_MACHINE pour ceux du système. Écrire dans le système demande votre mot de passe, une copie est faite avant chaque écriture, et Édition, Annuler remet le fichier exactement comme il était.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="regedit">
+<p class="todo-label">Capture à prendre · <code>regedit</code></p>
+<p class="todo-what">L'Éditeur du Registre de Rift sur une clé, avec l'invite de mot de passe par-dessus avant une écriture système.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-control control">
+<p class="limits-title" id="limits-control">Ce qui manque encore</p>
+<ul>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> au clavier ne fait rien encore : passez par le menu Édition.</li>
+<li>Une fois votre mot de passe tapé, l'éditeur peut écrire dans le système pendant cinq minutes sans le redemander.</li>
+<li>Un fichier de réglages d'une appli de Rift modifié ici n'est plus remplacé par les mises à jour suivantes de cette appli.</li>
+</ul>
+</aside>
+<h2 id="calendar">Le Calendrier</h2>
+<p>Créez un événement, fermez la fenêtre : entre deux rappels, aucun programme du Calendrier ne tourne. Le rappel arrive quand même à l'heure, avec « Plus tard » et « Ignorer ». L'horloge de la barre montre les événements du jour. Tout tient dans un seul fichier .ics sur votre PC, qu'on peut importer et exporter.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="calendar">
+<p class="todo-label">Capture à prendre · <code>calendar</code></p>
+<p class="todo-what">L'horloge de la barre ouverte sur le mois, et un rappel du Calendrier affiché en notification.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-calendar calendar">
+<p class="limits-title" id="limits-calendar">Ce qui manque encore</p>
+<ul>
+<li>On ne peut pas encore glisser un événement, modifier une seule occurrence d'une série, ni afficher les numéros de semaine.</li>
+<li>En anglais, les dates sont encore dans l'ordre français, et les heures des rappels sur 24 heures.</li>
+</ul>
+</aside>
+<h2 id="store">Le Rift Store</h2>
+<p>Les applis de Flathub et celles de Rift, au même endroit. Pendant une installation, vous voyez la progression et pouvez annuler ; ensuite, Ouvrir et Désinstaller. Une appli proposée par deux sources n'apparaît qu'une fois.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="store">
+<p class="todo-label">Capture à prendre · <code>store</code></p>
+<p class="todo-what">Le Rift Store pendant l'installation d'une appli, avec la progression et le bouton Annuler.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<h2 id="lock">Le verrouillage et la connexion</h2>
+<p>Le champ du mot de passe s'affiche sur l'écran où est la souris. Arrêter et Redémarrer marchent depuis l'écran de connexion.</p>
+<figure class="shot">
+<div class="shot-todo" data-shot="lock">
+<p class="todo-label">Capture à prendre · <code>lock</code></p>
+<p class="todo-what">L'écran de verrouillage de Rift, avec l'heure, la date et le champ du mot de passe.</p>
+<p class="todo-note">Emplacement réservé : la capture sera prise sur la version 1.0.</p>
+</div>
+</figure>
+<aside class="limits" aria-labelledby="limits-lock lock">
+<p class="limits-title" id="limits-lock">Ce qui manque encore</p>
+<ul>
+<li>L'image de compte n'est pas la même à la connexion et au verrouillage.</li>
+</ul>
+</aside>
+<h2 id="unfinished">Ce qui n'a pas encore la forme de Rift</h2>
+<p>Le terminal, l'outil de capture d'écran et quelques boîtes de dialogue ont les couleurs de Rift, mais pas encore sa forme. Il n'y a pas d'appli Bloc-notes : <code>notepad</code> ouvre l'éditeur de texte.</p>
+</div>
+<nav class="next wrap" aria-label="La suite">
+<a href="/programmes-windows/"><span>La suite</span><strong>Programmes Windows</strong></a>
+</nav>
+</main>
+<footer class="footer v1-footer">
+<div class="wrap">
+<div class="footer-cols">
+<div class="footer-brand">
+<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28">
+<p>© 2026 Rift OS<br><a href="mailto:bonjour@rift.example">bonjour@rift.example</a></p>
+<p><a class="btn btn-quiet btn-small" href="https://discord.gg/TrxhUkabyB" rel="noopener">Discord</a></p>
+</div>
+<div>
+<h2>Découvrir</h2>
+<ul>
+<li><a href="/bureau/">Le bureau</a></li>
+<li><a href="/deux-bureaux/">Deux bureaux</a></li>
+<li><a href="/programmes-windows/">Programmes Windows</a></li>
+<li><a href="/jeux/">Jeux</a></li>
+<li><a href="/mises-a-jour/">Mises à jour</a></li>
+<li><a href="/securite/">Sécurité et vie privée</a></li>
+</ul>
+</div>
+<div>
+<h2>Avant d'installer</h2>
+<ul>
+<li><a href="/materiel/">Matériel</a></li>
+<li><a href="/vieux-pc/">Vieux PC</a></li>
+<li><a href="/installer/">Installer</a></li>
+<li><a href="/telecharger/">Télécharger</a></li>
+</ul>
+</div>
+<div>
+<h2>Le projet</h2>
+<ul>
+<li><a href="/nouveautes/">Dans la V1</a></li>
+<li><a href="/ensuite/">Ensuite</a></li>
+<li><a href="/feuille-de-route/">Feuille de route</a></li>
+<li><a href="/versions/">Versions</a></li>
+<li><a href="/questions/">Questions</a></li>
+<li><a href="/a-propos/">À propos</a></li>
+<li><a href="/code-source/">Code source</a></li>
+</ul>
+</div>
+<div>
+<h2>Communauté</h2>
+<ul>
+<li><a href="/communaute/">Communauté</a></li>
+<li><a href="/insider/">Rift Insider</a></li>
+<li><a href="/rejoindre/">Rejoindre l'équipe</a></li>
+<li><a href="/regles/">Règles de la communauté</a></li>
+</ul>
+</div>
+<div>
+<h2>Légal</h2>
+<ul>
+<li><a href="/confidentialite/">Confidentialité</a></li>
+<li><a href="/conditions/">Conditions d'utilisation</a></li>
+<li><a href="/temoins/">Témoins (cookies)</a></li>
+<li><a href="/conditions-beta/">Conditions du programme bêta</a></li>
+<li><a href="/mentions-legales/">Mentions légales</a></li>
+<li><a href="/licences/">Licences</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

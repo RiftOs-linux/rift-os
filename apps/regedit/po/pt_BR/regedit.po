@@ -1,0 +1,428 @@
+# Brazilian Portuguese for Rift (regedit).
+msgid ""
+msgstr ""
+"Project-Id-Version: regedit\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Registry Editor"
+msgstr "Editor do Registro"
+
+msgctxt "@item the name a new value starts with"
+msgid "New value"
+msgstr "Novo valor"
+
+msgctxt "@action:inmenu"
+msgid "Import…"
+msgstr "Importar…"
+
+msgctxt "@action:inmenu"
+msgid "Export…"
+msgstr "Exportar…"
+
+msgctxt "@action:inmenu"
+msgid "Exit"
+msgstr "Sair"
+
+msgctxt "@action:inmenu"
+msgid "Text value"
+msgstr "Valor de texto"
+
+msgctxt "@action:inmenu"
+msgid "Number value"
+msgstr "Valor numérico"
+
+msgctxt "@action:inmenu"
+msgid "Yes/No value"
+msgstr "Valor Sim/Não"
+
+msgctxt "@action:inmenu"
+msgid "List value"
+msgstr "Valor de lista"
+
+msgctxt "@action:inmenu"
+msgid "Modify…"
+msgstr "Modificar…"
+
+msgctxt "@item shortcut"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Excluir"
+
+msgctxt "@item shortcut"
+msgid "Del"
+msgstr "Del"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Desfazer"
+
+msgctxt "@item shortcut"
+msgid "Ctrl+Z"
+msgstr "Ctrl+Z"
+
+msgctxt "@action:inmenu"
+msgid "Copy key name"
+msgstr "Copiar nome da chave"
+
+msgctxt "@action:inmenu"
+msgid "Find…"
+msgstr "Localizar…"
+
+msgctxt "@item shortcut"
+msgid "Ctrl+F"
+msgstr "Ctrl+F"
+
+msgctxt "@action:inmenu"
+msgid "Find next"
+msgstr "Localizar próxima"
+
+msgctxt "@item shortcut"
+msgid "F3"
+msgstr "F3"
+
+msgctxt "@action:inmenu"
+msgid "Address bar"
+msgstr "Barra de endereços"
+
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgctxt "@item shortcut"
+msgid "F5"
+msgstr "F5"
+
+msgctxt "@action:inmenu"
+msgid "Add to Favorites…"
+msgstr "Adicionar aos Favoritos…"
+
+msgctxt "@action:inmenu"
+msgid "Remove Favorite…"
+msgstr "Remover Favorito…"
+
+msgctxt "@action:inmenu"
+msgid "About Registry Editor"
+msgstr "Sobre o Editor do Registro"
+
+msgid "Finished searching through the registry."
+msgstr "A pesquisa no Registro foi concluída."
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Arquivo"
+
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Editar"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Exibir"
+
+msgctxt "@title:menu"
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Ajuda"
+
+msgctxt "@label"
+msgid "Address"
+msgstr "Endereço"
+
+msgid "There is no key named %1."
+msgstr "Não há nenhuma chave chamada %1."
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "@title:column"
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "@title:column"
+msgid "Data"
+msgstr "Dados"
+
+msgid "This key has no values. Right-click to add one."
+msgstr "Esta chave não tem valores. Clique com o botão direito para adicionar um."
+
+msgid "This key has no values of its own. Open it to see what is inside."
+msgstr "Esta chave não tem valores próprios. Abra-a para ver o que há dentro."
+
+msgid "Waiting for the password…"
+msgstr "Aguardando a senha…"
+
+msgid "Changes here apply to everyone on this PC and need root access."
+msgstr "As alterações aqui se aplicam a todos neste PC e exigem acesso root."
+
+msgid "These values are read only."
+msgstr "Estes valores são somente leitura."
+
+msgid "A copy of each file is kept before it is changed. Ctrl+Z takes a change back."
+msgstr "Uma cópia de cada arquivo é mantida antes de ser alterado. Ctrl+Z desfaz uma alteração."
+
+msgctxt "@action:inmenu"
+msgid "Copy data"
+msgstr "Copiar dados"
+
+msgctxt "@title:window"
+msgid "Value"
+msgstr "Valor"
+
+msgctxt "@title:window"
+msgid "Edit value"
+msgstr "Editar valor"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Fechar"
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "@label"
+msgid "Value name"
+msgstr "Nome do valor"
+
+msgctxt "@label"
+msgid "Value data"
+msgstr "Dados do valor"
+
+msgid "This value is locked for everyone on this PC, or the file cannot be changed here."
+msgstr "Este valor está bloqueado para todos neste PC ou o arquivo não pode ser alterado aqui."
+
+msgctxt "@title:window"
+msgid "New number value"
+msgstr "Novo valor numérico"
+
+msgctxt "@title:window"
+msgid "New Yes/No value"
+msgstr "Novo valor Sim/Não"
+
+msgctxt "@title:window"
+msgid "New list value"
+msgstr "Novo valor de lista"
+
+msgctxt "@title:window"
+msgid "New text value"
+msgstr "Novo valor de texto"
+
+msgid "Type true or false."
+msgstr "Digite true ou false."
+
+msgid "Write the list as ['one', 'two']."
+msgstr "Escreva a lista como ['um', 'dois']."
+
+msgctxt "@title:window"
+msgid "Delete this value?"
+msgstr "Excluir este valor?"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "%1 goes back to its default value in the apps that read it. Ctrl+Z puts it back."
+msgstr "%1 volta ao valor padrão nos aplicativos que o leem. Ctrl+Z o restaura."
+
+msgctxt "@title:window"
+msgid "Find"
+msgstr "Localizar"
+
+msgctxt "@action:button"
+msgid "Find next"
+msgstr "Localizar próxima"
+
+msgctxt "@label"
+msgid "Find what"
+msgstr "Localizar"
+
+msgctxt "@label"
+msgid "Look at"
+msgstr "Examinar"
+
+msgctxt "@option:check"
+msgid "Keys"
+msgstr "Chaves"
+
+msgctxt "@option:check"
+msgid "Values"
+msgstr "Valores"
+
+msgctxt "@option:check"
+msgid "Data"
+msgstr "Dados"
+
+msgctxt "@option:check"
+msgid "Match whole string only"
+msgstr "Coincidir somente a cadeia inteira"
+
+msgctxt "@title:window"
+msgid "Add to Favorites"
+msgstr "Adicionar aos Favoritos"
+
+msgctxt "@label"
+msgid "Favorite name"
+msgstr "Nome do favorito"
+
+msgctxt "@title:window"
+msgid "Remove Favorite"
+msgstr "Remover Favorito"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Remover"
+
+msgctxt "@title:window"
+msgid "Import into the registry?"
+msgstr "Importar para o Registro?"
+
+msgctxt "@action:button"
+msgid "Import"
+msgstr "Importar"
+
+msgid "Nothing in this file can be imported here."
+msgstr "Nada neste arquivo pode ser importado aqui."
+
+msgid "One value will be changed. A copy of each file is kept first."
+msgid_plural "%1 values will be changed. A copy of each file is kept first."
+msgstr[0] "Um valor será alterado. Uma cópia de cada arquivo é mantida antes."
+msgstr[1] "%1 valores serão alterados. Uma cópia de cada arquivo é mantida antes."
+
+msgid "One value is skipped: its key is not here, or cannot be changed."
+msgid_plural "%1 values are skipped: their key is not here, or cannot be changed."
+msgstr[0] "Um valor será ignorado: a chave dele não está aqui ou não pode ser alterada."
+msgstr[1] "%1 valores serão ignorados: a chave deles não está aqui ou não pode ser alterada."
+
+msgctxt "@title:window"
+msgid "Registry Editor"
+msgstr "Editor do Registro"
+
+msgid "Version %1"
+msgstr "Versão %1"
+
+msgid "Shows the settings of your apps and of the system as one tree, and changes them the careful way: only the value's line changes, a copy of the file is kept first, and Ctrl+Z takes a change back."
+msgstr "Mostra as configurações dos seus aplicativos e do sistema como uma única árvore e as altera com cuidado: só a linha do valor muda, uma cópia do arquivo é mantida antes e Ctrl+Z desfaz uma alteração."
+
+msgctxt "@title:window"
+msgid "Export registry file"
+msgstr "Exportar arquivo do Registro"
+
+msgctxt "@item file type"
+msgid "Registry files (*.riftreg)"
+msgstr "Arquivos do Registro (*.riftreg)"
+
+msgctxt "@title:window"
+msgid "Import registry file"
+msgstr "Importar arquivo do Registro"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "@item value type"
+msgid "Number"
+msgstr "Número"
+
+msgctxt "@item value type"
+msgid "Yes/No"
+msgstr "Sim/Não"
+
+msgctxt "@item value type"
+msgid "List"
+msgstr "Lista"
+
+msgctxt "@item value type"
+msgid "Text"
+msgstr "Texto"
+
+msgctxt "@item value type"
+msgid "Decimal number"
+msgstr "Número decimal"
+
+msgctxt "@item value type"
+msgid "List of text"
+msgstr "Lista de texto"
+
+msgctxt "@item value type, %1 is a GVariant type such as (ii)"
+msgid "Value (%1)"
+msgstr "Valor (%1)"
+
+msgid "This value must be of the type %1."
+msgstr "Este valor deve ser do tipo %1."
+
+msgid "Type a whole number."
+msgstr "Digite um número inteiro."
+
+msgid "Type yes or no."
+msgstr "Digite sim ou não."
+
+msgid "This value must stay on one line."
+msgstr "Este valor deve ficar em uma única linha."
+
+msgid "There is already a value named %1."
+msgstr "Já existe um valor chamado %1."
+
+msgid "Open a folder first, then add the value there."
+msgstr "Abra uma pasta primeiro e adicione o valor nela."
+
+msgid "This is not a valid value: %1"
+msgstr "Este não é um valor válido: %1"
+
+msgid "The key %1 is no longer there."
+msgstr "A chave %1 não existe mais."
+
+msgid "The change was not allowed."
+msgstr "A alteração não foi permitida."
+
+msgid "The value could not be changed."
+msgstr "Não foi possível alterar o valor."
+
+msgid "The file could not be saved: %1"
+msgstr "Não foi possível salvar o arquivo: %1"
+
+msgid "Exported one key."
+msgid_plural "Exported %1 keys."
+msgstr[0] "Uma chave exportada."
+msgstr[1] "%1 chaves exportadas."
+
+msgid "The file could not be opened."
+msgstr "Não foi possível abrir o arquivo."
+
+msgid "This is not a file the Registry Editor made (line %1)."
+msgstr "Este arquivo não foi criado pelo Editor do Registro (linha %1)."
+
+msgid "Imported one value."
+msgid_plural "Imported %1 values."
+msgstr[0] "Um valor importado."
+msgstr[1] "%1 valores importados."
+
+msgctxt "@item the top of the registry tree"
+msgid "Computer"
+msgstr "Computador"
+
+msgid "Read only: this file comes with the %1 package, and an edit here would stop updates from changing it."
+msgstr "Somente leitura: este arquivo vem com o pacote %1, e editá-lo aqui impediria que as atualizações o alterassem."
+
+msgid "%1 can't be changed in Registry Editor: a program running as root would load what it names."
+msgstr "%1 não pode ser alterado no Editor do Registro: um programa executado como root carregaria o que ele indica."
+
+msgid "This file comes with a package and is read only here."
+msgstr "Este arquivo vem com um pacote e é somente leitura aqui."
+
+msgid "This file can't be changed in Registry Editor."
+msgstr "Este arquivo não pode ser alterado no Editor do Registro."
+
+msgid "%1 could not be changed."
+msgstr "Não foi possível alterar %1."
+

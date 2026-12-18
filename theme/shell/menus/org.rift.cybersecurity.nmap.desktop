@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nmap
+Name[fr]=Nmap
+Comment=Network and service discovery for authorized assets.
+Comment[fr]=Découverte réseau et de services sur des actifs autorisés.
+Exec=nmap
+Icon=system-search
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

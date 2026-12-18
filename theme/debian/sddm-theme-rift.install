@@ -1,0 +1,7 @@
+#!/bin/sh
+# The Rift login screen (sddm/rift). Optional until it lands; see
+# debian/install-built.
+exec debian/install-built <<'LIST'
+? sddm/rift usr/share/sddm/themes
+? sddm/sddm-theme-rift.conf etc/sddm.conf.d
+LIST

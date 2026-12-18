@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rift Store: what moved to packages
+Name[fr]=Rift Store : ce qui est passé aux paquets
+Comment=Says once which apps now come from Rift OS's packages
+Comment[fr]=Dit une fois quelles applis viennent maintenant des paquets de Rift OS
+Exec=/usr/libexec/rift-store-migrate note
+Icon=org.rift.store
+NoDisplay=true
+X-KDE-autostart-phase=2

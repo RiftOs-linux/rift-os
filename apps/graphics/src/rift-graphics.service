@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply the graphics card settings chosen in Rift
+ConditionDirectoryNotEmpty=/etc/rift/graphics
+After=systemd-udevd.service systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rift-graphics-helper boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

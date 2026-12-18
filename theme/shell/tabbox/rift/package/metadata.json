@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "maintainers@rift.example",
+                "Name": "Rift OS Maintainers"
+            }
+        ],
+        "Description": "Window thumbnails in rows on Rift acrylic, with their name and a close button",
+        "Description[fr]": "Les aperçus des fenêtres en rangées sur l’acrylique Rift, avec leur nom et un bouton pour les fermer",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "rift",
+        "License": "GPL",
+        "Name": "Rift",
+        "Name[fr]": "Rift",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

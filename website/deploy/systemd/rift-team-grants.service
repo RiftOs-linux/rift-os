@@ -1,0 +1,17 @@
+[Unit]
+Description=Rift Team access: queued Discord roles
+After=network-online.target rift-site.service
+
+[Service]
+Type=oneshot
+# root: it reads the bot token, which the site never sees
+WorkingDirectory=/opt/rift/site/backend
+ExecStart=/usr/bin/python3 -E -s -B /opt/rift/site/backend/rift-team-grants
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/private/rift-site
+# the Trust Score board, read by RivenBot for its buttons
+StateDirectory=rift-team-board
+StateDirectoryMode=0755
+ProtectHome=read-only
+PrivateTmp=yes

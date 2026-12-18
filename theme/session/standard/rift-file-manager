@@ -1,0 +1,9 @@
+#!/bin/sh
+# The file manager the session's "show in folder" starts (Rift Files' unit
+# plasma-dolphin.service, through rift-kde-dolphin.conf): KDE's Dolphin in
+# KDE Plasma (standard), Rift Files everywhere else.
+kde=${RIFT_KDE_DOLPHIN:-/usr/lib/rift/kde-dolphin/bin/dolphin}
+if [ "${RIFT_PROFILE:-}" = standard ] && [ -x "$kde" ]; then
+    exec "$kde" "$@"
+fi
+exec "${RIFT_FILES:-/usr/bin/dolphin}" "$@"

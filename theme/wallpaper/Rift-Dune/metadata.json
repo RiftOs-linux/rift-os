@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "riftos"
+            }
+        ],
+        "Id": "Rift-Dune",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Dune",
+        "Name[fr]": "Dune"
+    }
+}

@@ -1,0 +1,692 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Installs or removes a Windows program Rift Store offers.
+
+    rift-store-windows install windows:<space>
+    rift-store-windows remove windows:<space>
+
+Runs as the user: a program goes in the user's own space. Only programs
+listed in windows-programs.json can be installed. Their maker's installer
+is downloaded over https, must match the SHA-256 written in the list, and
+runs under its own file name, so the runner finds its profile and its
+space. Then the space has to hold the program, or the install failed.
+
+A setup the list gives quiet switches ("silent") runs with them, out of
+sight; the others open their own window ("phase setup"). While a setup
+runs, how far it is comes from the bytes written in the program's
+folders ("folder", one or a list, under drive_c) against what the list
+says they take once installed ("installed_size").
+
+Once the program is in its space, what it needs on top of it (a Visual
+Basic or .NET runtime, OpenAL...) is fetched before the Store says it is
+done ("phase dependencies"), so its first start has nothing left to get.
+
+For the Store's progress bar it prints, one a line:
+    phase downloading|verifying|installing|setup|dependencies|removing
+    progress <0-100>
+    bytes <done> <total>
+    error network|space|damaged|unavailable|setup-stopped|setup-closed
+"progress" is how far the whole install is: one bar from the first byte
+downloaded to the last piece fetched, never going back. "bytes" is the
+download alone. "error" says what kind of failure it was, for the Store
+to say it in the user's words; the detail goes to stderr.
+While it downloads, a line "cancel" on stdin stops it (exit code 3).
+"""
+
+import fcntl
+import hashlib
+import json
+import os
+import re
+import errno
+import select
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.request
+import zipfile
+
+CATALOG = os.environ.get("RIFT_STORE_WINDOWS_DATA") or "/usr/share/rift-store/windows-programs.json"
+RUNNER = os.environ.get("RIFT_RUN_WINDOWS") or "rift-run-windows"
+TOOL = os.environ.get("RIFT_WINDOWS_TOOL") or "rift-windows"
+# reads a setup's headers (never runs it): which installer made it and the
+# switches that install it without questions
+INSPECT = os.environ.get("RIFT_WINDOWS_INSPECT") or "/usr/bin/rift-windows-inspect"
+REF = re.compile(r"^windows:([a-z0-9][a-z0-9-]*)$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*\.(exe|msi)$")
+# a maker that ships its setup in a zip: the setup inside is pinned too
+ZIP = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*\.zip$")
+# a switch the way setups take them: /S, /VERYSILENT, -silent, /qn
+SWITCH = re.compile(r"^[/-][A-Za-z][A-Za-z0-9_-]*(=[A-Za-z0-9._-]+)?$")
+# a folder under drive_c, {user} standing for the user's own
+FOLDER = re.compile(r"^(?!.*\.\.)[A-Za-z0-9{}][A-Za-z0-9 ._(){}+-]*(/[A-Za-z0-9 ._(){}+-]+)*$")
+MAX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._+-]*\.exe$")
+ICONS = os.path.dirname(CATALOG) + "/icons"
+MAX_SIZE = 4 << 30
+# a setup that runs out of sight: its leftovers (a web view's updater) are
+# stopped soon after it ends, which also writes the registry. A setup in
+# its own window may start its program at the end: that one is left alone
+QUIET_SETTLE = "4"
+WINDOW_SETTLE = "35"
+
+
+def say(line):
+    print(line, flush=True)
+
+
+# where each step sits on the one bar: the download first, the check of
+# its SHA-256, the setup, then what the program needs
+STEPS = {
+    "downloading": (0, 40),
+    "verifying": (40, 45),
+    "installing": (45, 95),
+    "setup": (45, 95),
+    "dependencies": (95, 100),
+}
+
+
+class Bar:
+    """Turns each step's own 0-100 into the whole install's 0-100.
+    Lines that are not progress or a step go through as they are."""
+
+    def __init__(self, report=None):
+        self.report = report or say
+        self.span = (0, 100)
+        self.shown = 0
+
+    def phase(self, name):
+        self.report("phase " + name)
+        self.span = STEPS.get(name, self.span)
+        # the bar does not empty at each step: it starts where it is
+        self.shown = max(self.shown, self.span[0])
+        self.report("progress %d" % self.shown)
+
+    def at(self, percent):
+        low, high = self.span
+        value = low + (high - low) * max(0, min(100, percent)) // 100
+        if value > self.shown:
+            self.shown = value
+            self.report("progress %d" % value)
+
+    def line(self, text):
+        words = text.split()
+        if len(words) == 2 and words[0] == "progress" and words[1].isdigit():
+            self.at(int(words[1]))
+        elif len(words) == 2 and words[0] == "phase":
+            self.phase(words[1])
+        else:
+            self.report(text)
+
+    def done(self):
+        self.shown = 100
+        self.report("progress 100")
+
+
+class Damaged(ValueError):
+    """the file downloaded is not the one the list names"""
+
+
+def error_kind(exc):
+    """what kind of failure, in a word the Store turns into a sentence"""
+    if isinstance(exc, Damaged):
+        return "damaged"
+    if isinstance(exc, urllib.error.HTTPError):
+        return "unavailable" if exc.code in (404, 410) else "network"
+    if isinstance(exc, (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, socket.gaierror)):
+        return "network"
+    if isinstance(exc, OSError) and exc.errno in (errno.ENOSPC, errno.EDQUOT):
+        return "space"
+    if isinstance(exc, (LookupError, ValueError)):
+        # the list itself cannot be used for this program
+        return "unavailable"
+    return ""
+
+
+def entry_for(space, path=CATALOG):
+    with open(path, encoding="utf-8") as f:
+        programs = json.load(f).get("programs", [])
+    for p in programs:
+        if p.get("profile") != space:
+            continue
+        inst = p.get("installer") or {}
+        if not inst and p.get("download"):
+            raise ValueError("%s is downloaded from its maker's own page, not by the Store" % space)
+        if not str(inst.get("url", "")).startswith("https://"):
+            raise ValueError("%s has no installer to download" % space)
+        if not SHA256.match(str(inst.get("sha256", ""))):
+            raise ValueError("the list has no SHA-256 for %s" % space)
+        unpack = inst.get("unpack")
+        if ZIP.match(str(inst.get("file", ""))) and isinstance(unpack, dict):
+            if not FILE.match(str(unpack.get("file", ""))) or not SHA256.match(str(unpack.get("sha256", ""))):
+                raise ValueError("the list has no setup to take out of the zip for %s" % space)
+        elif unpack is not None or not FILE.match(str(inst.get("file", ""))):
+            raise ValueError("the list has no file name for %s" % space)
+        silent = inst.get("silent", [])
+        if not isinstance(silent, list) or not all(isinstance(w, str) and SWITCH.match(w) for w in silent):
+            raise ValueError("the list has odd setup switches for %s" % space)
+        main = p.get("main", "")
+        if main and not (isinstance(main, str) and MAX.match(main)):
+            raise ValueError("the list has an odd main program for %s" % space)
+        folders = inst.get("folder", [])
+        folders = [folders] if isinstance(folders, str) else folders
+        if not isinstance(folders, list) or not all(isinstance(f, str) and FOLDER.match(f) for f in folders):
+            raise ValueError("the list has an odd folder for %s" % space)
+        return p
+    raise LookupError("%s is not offered by the Store" % space)
+
+
+class Cancelled(Exception):
+    pass
+
+
+class CancelWatch:
+    def __init__(self, fd):
+        self.fd = fd
+        self.buffer = b""
+
+    def requested(self):
+        if self.fd is None:
+            return False
+        try:
+            ready, _, _ = select.select([self.fd], [], [], 0)
+            if not ready:
+                return False
+            chunk = os.read(self.fd, 256)
+        except (OSError, ValueError):
+            self.fd = None
+            return False
+        if not chunk:
+            self.fd = None
+            return False
+        self.buffer = (self.buffer + chunk)[-1024:]
+        return b"cancel\n" in self.buffer
+
+
+# some makers' download hosts (FL Studio's, Roblox's) answer 403 to
+# urllib's own "Python-urllib" agent
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0",
+    "Accept": "*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+
+class HttpsOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise urllib.error.URLError("redirect away from https refused")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def download(installer, dest, opener=None, report=say, watch=None):
+    """Writes the installer to dest, or raises; dest never holds a file
+    that does not match the list."""
+    opener = opener or urllib.request.build_opener(HttpsOnly)
+    expected = installer["sha256"]
+    declared = int(installer.get("size") or 0)
+    limit = declared if declared > 0 else MAX_SIZE
+    digest = hashlib.sha256()
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), suffix=".part")
+    try:
+        size, shown = 0, -1
+        with os.fdopen(fd, "wb") as out, opener.open(urllib.request.Request(installer["url"], headers=HEADERS), timeout=60) as resp:
+            try:
+                total = int(resp.headers.get("Content-Length", 0))
+            except (TypeError, ValueError, AttributeError):
+                total = 0
+            total = total if total > 0 else declared
+            if total > limit:
+                raise Damaged("the download is bigger than the list says")
+            while chunk := resp.read(1 << 16):
+                if watch is not None and watch.requested():
+                    raise Cancelled()
+                size += len(chunk)
+                if size > limit:
+                    raise Damaged("the download is bigger than the list says")
+                digest.update(chunk)
+                out.write(chunk)
+                percent = size * 100 // total if total else size >> 20
+                if percent != shown:
+                    shown = percent
+                    report("bytes %d %d" % (size, total if total >= size else 0))
+                    if total:
+                        report("progress %d" % percent)
+        report("phase verifying")
+        if digest.hexdigest() != expected:
+            raise Damaged("the download does not match the SHA-256 in the list")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, dest)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def unpack(archive, wanted, dest):
+    """Takes the setup the list names out of the maker's zip into dest, or
+    raises; only that one file, under that exact name, with its SHA-256."""
+    declared = int(wanted.get("size") or 0)
+    limit = declared if declared > 0 else MAX_SIZE
+    digest = hashlib.sha256()
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), suffix=".part")
+    try:
+        with zipfile.ZipFile(archive) as z, os.fdopen(fd, "wb") as out:
+            try:
+                info = z.getinfo(wanted["file"])
+            except KeyError:
+                raise Damaged("the zip does not hold %s" % wanted["file"]) from None
+            if info.file_size > limit:
+                raise Damaged("the setup in the zip is bigger than the list says")
+            size = 0
+            with z.open(info) as src:
+                while chunk := src.read(1 << 16):
+                    size += len(chunk)
+                    if size > limit:
+                        raise Damaged("the setup in the zip is bigger than the list says")
+                    digest.update(chunk)
+                    out.write(chunk)
+        if digest.hexdigest() != wanted["sha256"]:
+            raise Damaged("the setup in the zip does not match the SHA-256 in the list")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, dest)
+    except (zipfile.BadZipFile, zipfile.LargeZipFile) as e:
+        raise Damaged("the zip cannot be read: %s" % e) from None
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def programs_in(space, run=subprocess.run):
+    out = run([TOOL, "list", space, "--json"], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if out.returncode != 0:
+        return None
+    try:
+        found = json.loads(out.stdout or "[]")
+    except ValueError:
+        return None
+    return found if isinstance(found, list) else None
+
+
+def cache_dir():
+    base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
+    path = os.path.join(base, "rift-store", "windows")
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    return path
+
+
+def claim(work):
+    """Hold a lock on a work folder for as long as this process lives: the
+    system frees it when the process dies (power off, crash, kill)."""
+    fd = os.open(os.path.join(work, ".lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o600)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    return fd
+
+
+def sweep(cache):
+    """Remove the work folders of installs that were cut short (the PC went
+    to sleep or off, the Store was killed): a downloaded installer can weigh
+    gigabytes. A folder another install still holds is left alone."""
+    try:
+        names = os.listdir(cache)
+    except OSError:
+        return
+    for name in names:
+        path = os.path.join(cache, name)
+        if not name.startswith("tmp") or os.path.islink(path) or not os.path.isdir(path):
+            continue
+        try:
+            fd = os.open(os.path.join(path, ".lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o600)
+        except OSError:
+            continue
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            os.close(fd)
+            continue
+        shutil.rmtree(path, ignore_errors=True)
+        os.close(fd)
+
+
+def space_dir(space):
+    base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
+    return os.path.join(base, "rift", "windows", space)
+
+
+def folder_bytes(path):
+    """bytes of the files under path, 0 while it is not there"""
+    total = 0
+    stack = [path]
+    while stack:
+        try:
+            with os.scandir(stack.pop()) as it:
+                for e in it:
+                    try:
+                        if e.is_dir(follow_symlinks=False):
+                            stack.append(e.path)
+                        elif e.is_file(follow_symlinks=False):
+                            total += e.stat(follow_symlinks=False).st_size
+                    except OSError:
+                        pass
+        except OSError:
+            pass
+    return total
+
+
+class SetupProgress:
+    """How far a setup is, from what it wrote against what the program
+    takes once installed. It never goes back, and while the setup does
+    something it cannot be seen doing (a download of its own, the
+    registry) it still creeps on a little, never past 99."""
+
+    CREEP_EVERY = 3.0   # seconds without news before a step
+    CREEP_AHEAD = 8     # how far past the measure a creep may go
+
+    def __init__(self, expected):
+        self.expected = max(1, int(expected))
+        self.shown = 0
+        self.last = None
+
+    def update(self, written, now):
+        measured = min(99, written * 100 // self.expected)
+        if measured > self.shown:
+            self.shown, self.last = measured, now
+        elif self.last is None:
+            self.last = now
+        elif now - self.last >= self.CREEP_EVERY and self.shown < min(99, measured + self.CREEP_AHEAD):
+            self.shown, self.last = self.shown + 1, now
+        return self.shown
+
+
+def watch_setup(proc, folders, expected, report=say, tick=1.0, clock=time.monotonic, measure=folder_bytes):
+    """reports progress while proc runs; returns its exit code"""
+    folders = [folders] if isinstance(folders, str) else list(folders or [])
+    progress = SetupProgress(expected) if folders and expected else None
+    shown = -1
+    while True:
+        try:
+            return proc.wait(timeout=tick)
+        except subprocess.TimeoutExpired:
+            pass
+        if progress is None:
+            continue
+        percent = progress.update(sum(measure(f) for f in folders), clock())
+        if percent != shown:
+            shown = percent
+            report("progress %d" % percent)
+
+
+# a setup that left less than this share of the program's installed size
+# was cut short: stopped too early, or the PC went to sleep or off
+COMPLETE = 0.97
+
+
+def short_of(folders, expected, measure=folder_bytes):
+    """True when the program's folders hold clearly less than the catalog
+    says: files are missing (FL Studio then fails on QuickFontCache.dll)."""
+    if not folders or not expected:
+        return False
+    # nothing at all is a setup closed without installing, not a cut one
+    have = sum(measure(f) for f in folders)
+    return 0 < have < expected * COMPLETE
+
+
+def main_program(space, program, folders):
+    """the C:\\ path of the program's main exe in its space, or "" """
+    main = (program.get("main") or "").lower()
+    if not main:
+        return ""
+    drive = os.path.join(space_dir(space), "drive_c")
+    found = []
+    for top in folders:
+        for root, dirs, files in os.walk(top):
+            # a program's own tree, not a whole drive
+            if root[len(top):].count(os.sep) >= 6:
+                dirs[:] = []
+            dirs.sort()
+            found += [os.path.join(root, f) for f in files if f.lower() == main]
+    if not found:
+        return ""
+    best = min(found, key=lambda f: (f.count(os.sep), f))
+    return "C:\\" + os.path.relpath(best, drive).replace(os.sep, "\\")
+
+
+def prepare(space, target, bar, popen=subprocess.Popen, tick=1.0, clock=time.monotonic):
+    """fetches what the program needs, as its first start would; how far
+    it is cannot be known, so the bar creeps on, never to the end"""
+    bar.phase("dependencies")
+    try:
+        proc = popen([RUNNER, "--space", space, "--run", target, "--prepare"],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError as e:
+        # the program is installed all the same: its first start gets it ready
+        print("rift-store-windows: %s" % e, file=sys.stderr)
+        return 1
+    shown, last = 0, clock()
+    while True:
+        try:
+            rc = proc.wait(timeout=tick)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        if clock() - last >= 3 and shown < 80:
+            shown, last = shown + 10, clock()
+            bar.at(shown)
+    if rc != 0:
+        # the program is installed: its first start tries again
+        print("rift-store-windows: what %s needs is fetched at its first start" % space, file=sys.stderr)
+    return rc
+
+
+def inspected_switches(setup):
+    """The quiet switches rift-windows-inspect reads in a .exe setup, when
+    it knows the installer; [] otherwise (the setup opens its window)."""
+    if not setup.lower().endswith(".exe") or not os.access(INSPECT, os.X_OK):
+        return []
+    try:
+        r = subprocess.run([INSPECT, setup], stdin=subprocess.DEVNULL, capture_output=True,
+                           text=True, timeout=60)
+        info = json.loads(r.stdout) if r.returncode == 0 else {}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return []
+    if not isinstance(info, dict):
+        return []
+    quiet = info.get("quiet")
+    if not info.get("installer") or info.get("installer") == "unknown" or not isinstance(quiet, list) \
+            or not quiet or not all(isinstance(w, str) and SWITCH.match(w) for w in quiet):
+        return []
+    return quiet
+
+
+def install(space, program, run=subprocess.run, opener=None, watch=None, popen=subprocess.Popen, tick=1.0):
+    inst = program["installer"]
+    bar = Bar(say)
+    bar.phase("downloading")
+    cache = cache_dir()
+    sweep(cache)
+    work = tempfile.mkdtemp(dir=cache)
+    lock = claim(work)
+    try:
+        # the file keeps the maker's name: the runner picks the profile,
+        # and with it the space, from that name
+        setup = os.path.join(work, inst["file"])
+        download(inst, setup, opener=opener, report=bar.line, watch=watch)
+        if inst.get("unpack"):
+            archive, setup = setup, os.path.join(work, inst["unpack"]["file"])
+            unpack(archive, inst["unpack"], setup)
+            os.unlink(archive)
+            bar.at(100)
+        # the list's switches, else the ones the setup's headers name
+        silent = inst.get("silent") or inspected_switches(setup)
+        argv = [RUNNER, setup]
+        env = dict(os.environ)
+        if silent:
+            argv += ["--args", " ".join(silent)]
+            env.update(RIFT_WINDOWS_SETTLE=QUIET_SETTLE, RIFT_WINDOWS_SETTLE_END="stop")
+            bar.phase("installing")
+        else:
+            env.update(RIFT_WINDOWS_SETTLE=WINDOW_SETTLE)
+            bar.phase("setup")
+        folders = inst.get("folder") or []
+        folders = [folders] if isinstance(folders, str) else folders
+        user = os.environ.get("USER") or os.path.basename(os.path.expanduser("~"))
+        folders = [os.path.join(space_dir(space), "drive_c", f.replace("{user}", user)) for f in folders]
+        expected = int(inst.get("installed_size") or 0)
+
+        def setup():
+            # the setup holds the lock too: if the Store closes while it
+            # runs, its folder stays until it ends
+            proc = popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, env=env, pass_fds=(lock,))
+            return watch_setup(proc, folders, expected, report=bar.line, tick=tick)
+
+        rc = setup()
+        if short_of(folders, expected):
+            # files are missing: the same setup again repairs the install,
+            # as a Windows setup does when run over itself
+            print("rift-store-windows: the setup of %s left files out, running it again"
+                  % (program.get("name") or space), file=sys.stderr)
+            before = sum(folder_bytes(f) for f in folders)
+            rc = setup()
+            # a second run that adds nothing means the setup holds itself
+            # complete: the catalog's size is off (a newer WebView2), not the
+            # program
+            if short_of(folders, expected) and sum(folder_bytes(f) for f in folders) > before:
+                say("error setup-stopped")
+                print("rift-store-windows: the setup of %s still left files out" % (program.get("name") or space),
+                      file=sys.stderr)
+                return 1
+        found = programs_in(space, run)
+        if found:
+            try:
+                sharpen_icons(program, found)
+            except OSError:
+                pass
+            target = main_program(space, program, folders)
+            if target:
+                prepare(space, target, bar, popen=popen, tick=tick)
+            bar.done()
+            return 0
+        name = program.get("name") or space
+        if rc != 0:
+            say("error setup-stopped")
+            print("rift-store-windows: the setup of %s stopped before the end" % name, file=sys.stderr)
+        else:
+            say("error setup-closed")
+            print("rift-store-windows: the setup of %s closed without installing it" % name, file=sys.stderr)
+        return 1
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        os.close(lock)
+
+
+def png_size(path):
+    """width of a PNG, 0 when it is none"""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return 0
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return 0
+    return int.from_bytes(head[16:20], "big")
+
+
+def icons_dir():
+    base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
+    return os.path.join(base, "icons", "hicolor")
+
+
+def desktop_icon(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read(64 * 1024)
+    except OSError:
+        return "", ""
+    icon = re.search(r"^Icon=([A-Za-z0-9._-]+)$", text, re.M)
+    return (icon.group(1) if icon else ""), text
+
+
+def sharpen_icons(program, found, icons=None):
+    """Some programs carry only small icons (7-Zip's largest is 48 px):
+    the Start menu and the taskbar would blow them up. The entry of the
+    program's main exe then gets the list's own bigger picture too."""
+    main = (program.get("main") or "").lower()
+    picture = program.get("icon") or ""
+    if not main or not picture.endswith(".png") or ".." in picture:
+        return []
+    picture = picture if picture.startswith("/") else os.path.join(ICONS, picture)
+    wide = png_size(picture)
+    icons = icons or icons_dir()
+    placed = []
+    for p in found:
+        for desktop in p.get("desktopFiles") or []:
+            name, text = desktop_icon(desktop)
+            if not name or not name.startswith("rift-win-") or "\\" + main not in text.lower():
+                continue
+            have = max([s for s in (256, 128, 64, 48, 32)
+                        if os.path.exists(os.path.join(icons, "%dx%d" % (s, s), "apps", name + ".png"))] or [0])
+            if wide <= have:
+                continue
+            dest = os.path.join(icons, "%dx%d" % (wide, wide), "apps", name + ".png")
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copyfile(picture, dest + ".new")
+            os.replace(dest + ".new", dest)
+            placed.append(dest)
+    return placed
+
+
+def remove(space, run=subprocess.run):
+    say("phase removing")
+    found = programs_in(space, run)
+    if found is None:
+        print("rift-store-windows: could not read what is installed in %s" % space, file=sys.stderr)
+        return 1
+    rc = 0
+    for p in found:
+        if not p.get("removable", True) or not p.get("key"):
+            continue
+        r = run([TOOL, "uninstall", space, p["key"], "--json"], capture_output=True, text=True,
+                stdin=subprocess.DEVNULL)
+        if r.returncode != 0:
+            print("rift-store-windows: %s was not uninstalled" % (p.get("name") or p["key"]), file=sys.stderr)
+            rc = 1
+    return rc
+
+
+def stdin_fd():
+    try:
+        return sys.stdin.fileno()
+    except (AttributeError, OSError, ValueError):
+        return None
+
+
+def main(argv):
+    m = REF.match(argv[2]) if len(argv) == 3 else None
+    if not m or argv[1] not in ("install", "remove"):
+        print("usage: rift-store-windows install|remove windows:<space>", file=sys.stderr)
+        return 2
+    space = m.group(1)
+    if argv[1] == "remove":
+        return remove(space)
+    try:
+        program = entry_for(space)
+        return install(space, program, watch=CancelWatch(stdin_fd()))
+    except Cancelled:
+        print("rift-store-windows: cancelled", file=sys.stderr)
+        return 3
+    except (OSError, ValueError, LookupError) as e:
+        kind = error_kind(e)
+        if kind:
+            say("error " + kind)
+        print("rift-store-windows: %s" % e, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

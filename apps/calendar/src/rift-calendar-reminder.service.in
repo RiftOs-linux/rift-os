@@ -1,0 +1,10 @@
+# Started by rift-calendar-reminder.timer, which Rift Calendar writes in
+# ~/.config/systemd/user for the next reminder. It shows what is due and
+# ends when the last reminder on screen is answered.
+[Unit]
+Description=Rift Calendar reminders
+
+[Service]
+Type=simple
+ExecStart=@RIFT_CALENDAR_TOOL_PATH@ fire
+Slice=background.slice

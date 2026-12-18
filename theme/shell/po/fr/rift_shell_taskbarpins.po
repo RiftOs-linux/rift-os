@@ -1,0 +1,49 @@
+# French strings of the menu of an app button on the taskbar.
+msgid ""
+msgstr ""
+"Project-Id-Version: rift-shell\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@action:inmenu"
+msgid "&Pin to taskbar"
+msgstr "É&pingler à la barre des tâches"
+
+msgctxt "@action:inmenu"
+msgid "&Unpin from taskbar"
+msgstr "&Détacher de la barre des tâches"
+
+msgctxt "@action:inmenu"
+msgid "Network and Internet settings"
+msgstr "Paramètres réseau et Internet"
+
+msgctxt "@action:inmenu"
+msgid "Sound settings"
+msgstr "Paramètres du son"
+
+msgctxt "@action:inmenu"
+msgid "Power settings"
+msgstr "Paramètres d’alimentation"
+
+msgctxt "@action:inmenu"
+msgid "Night light settings"
+msgstr "Paramètres de l’éclairage nocturne"
+
+msgctxt "@action:inmenu"
+msgid "Bluetooth settings"
+msgstr "Paramètres Bluetooth"
+
+msgctxt "@action:inmenu"
+msgid "Clipboard settings"
+msgstr "Paramètres du presse-papiers"
+
+msgctxt "@action:inmenu"
+msgid "AutoPlay settings"
+msgstr "Paramètres d’exécution automatique"
+
+msgctxt "@action:inmenu"
+msgid "Notification settings"
+msgstr "Paramètres de notification"

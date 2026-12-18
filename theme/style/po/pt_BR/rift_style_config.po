@@ -1,0 +1,97 @@
+# Brazilian Portuguese for Rift (rift_style_config).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_style_config\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Rift Style Settings"
+msgstr "Configurações do estilo Rift"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "W&indows' drag mode:"
+msgstr "Modo de arrastar &janelas:"
+
+msgid "Draw focus indicator in lists"
+msgstr "Desenhar indicador de foco nas listas"
+
+msgid "&Keyboard accelerators visibility:"
+msgstr "Visibilidade dos aceleradores de &teclado:"
+
+msgid "Always hide"
+msgstr "Sempre ocultar"
+
+msgid "Show when Alt key is pressed"
+msgstr "Mostrar ao pressionar a tecla Alt"
+
+msgid "Always show"
+msgstr "Sempre mostrar"
+
+msgid "Drag windows from titlebar only"
+msgstr "Arrastar janelas somente pela barra de título"
+
+msgid "Drag windows from titlebar, menubar and toolbars"
+msgstr "Arrastar janelas pela barra de título, de menus e de ferramentas"
+
+msgid "Drag windows from all empty areas"
+msgstr "Arrastar janelas de qualquer área vazia"
+
+msgid "Center tabbar tabs"
+msgstr "Centralizar as abas"
+
+msgid "Draw toolbar item separators"
+msgstr "Desenhar separadores nas barras de ferramentas"
+
+msgid "Draw slider tick marks"
+msgstr "Desenhar marcas nos controles deslizantes"
+
+msgid "Enable extended resize handles"
+msgstr "Ativar alças de redimensionamento ampliadas"
+
+msgid "Frames"
+msgstr "Molduras"
+
+msgid "Draw frame around dockable panels"
+msgstr "Desenhar moldura ao redor dos painéis encaixáveis"
+
+msgid "Draw frame around side panels"
+msgstr "Desenhar moldura ao redor dos painéis laterais"
+
+msgid "Draw a thin line to indicate focus in menus and menubars"
+msgstr "Desenhar uma linha fina para indicar o foco em menus e barras de menus"
+
+msgid "Scrollbars"
+msgstr "Barras de rolagem"
+
+msgid "Bottom arrow button t&ype:"
+msgstr "&Tipo de botão da seta inferior:"
+
+msgid "&Top arrow button type:"
+msgstr "Tipo de botão da seta &superior:"
+
+msgid "No buttons"
+msgstr "Sem botões"
+
+msgid "One button"
+msgstr "Um botão"
+
+msgid "Two buttons"
+msgstr "Dois botões"
+
+msgid "Transparency"
+msgstr "Transparência"
+
+msgid "Transparent"
+msgstr "Transparente"
+
+msgid "Opaque"
+msgstr "Opaco"
+
+msgid "Menu:"
+msgstr "Menu:"
+

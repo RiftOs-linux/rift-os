@@ -1,0 +1,28 @@
+[Unit]
+Description=Rift Community Matrix Staff & Tickets bot (@rift-staff)
+After=network-online.target tuwunel.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=rift-matrix-staff
+StateDirectoryMode=0700
+WorkingDirectory=/opt/rift/community
+Environment=RIFT_MATRIX_HOMESERVER=http://127.0.0.1:8008
+Environment=RIFT_MATRIX_DOMAIN=rift.example
+Environment=RIFT_MATRIX_ROOMS_SCRIPT=/opt/rift/community/tools/matrix-rooms.py
+EnvironmentFile=-/etc/rift-community/staff-bot.env
+LoadCredential=matrix-jwt-seed:/etc/rift-community/matrix-jwt-seed
+LoadCredential=matrix-admin-token:/etc/rift-community/matrix-admin-token
+ExecStart=/usr/bin/python3 -E -s -B -m bots.staff
+Restart=on-failure
+RestartSec=10s
+MemoryMax=256M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

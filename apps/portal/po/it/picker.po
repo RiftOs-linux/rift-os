@@ -1,0 +1,110 @@
+# Italian for Rift (picker).
+msgid ""
+msgstr ""
+"Project-Id-Version: picker\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:window"
+msgid "Share your screen"
+msgstr "Condividi lo schermo"
+
+msgctxt "@title %1 is the name of an app"
+msgid "%1 wants to share your screen"
+msgstr "%1 vuole condividere lo schermo"
+
+msgctxt "@title %1 is the name of an app"
+msgid "%1 wants to share a window"
+msgstr "%1 vuole condividere una finestra"
+
+msgctxt "@title %1 is the name of an app"
+msgid "%1 wants to share a new virtual screen"
+msgstr "%1 vuole condividere un nuovo schermo virtuale"
+
+msgctxt "@info"
+msgid "Choose what you want to share."
+msgstr "Scegli cosa vuoi condividere."
+
+msgctxt "@info"
+msgid "You can choose more than one."
+msgstr "Puoi sceglierne più di uno."
+
+msgctxt "@title:tab share a whole screen"
+msgid "Entire screen"
+msgstr "Intero schermo"
+
+msgctxt "@title:tab share one window"
+msgid "Window"
+msgstr "Finestra"
+
+msgctxt "@title:tab share a part of the screen"
+msgid "Area"
+msgstr "Area"
+
+msgctxt "@label %1 is the screen number, %2 × %3 its size in pixels"
+msgid "Screen %1 · %2 × %3"
+msgstr "Schermo %1 · %2 × %3"
+
+msgctxt "@label %1 is the screen number"
+msgid "Screen %1"
+msgstr "Schermo %1"
+
+msgctxt "@label a window without a title"
+msgid "Untitled window"
+msgstr "Finestra senza titolo"
+
+msgctxt "@label share every screen at once"
+msgid "All screens"
+msgstr "Tutti gli schermi"
+
+msgctxt "@label"
+msgid "New virtual screen"
+msgstr "Nuovo schermo virtuale"
+
+msgctxt "@label share a part of the screen"
+msgid "Select an area"
+msgstr "Seleziona un'area"
+
+msgctxt "@info"
+msgid "Everything on all your screens"
+msgstr "Tutto su tutti i tuoi schermi"
+
+msgctxt "@info"
+msgid "An extra screen, just for sharing"
+msgstr "Uno schermo aggiuntivo, solo per condividere"
+
+msgctxt "@info"
+msgid "After Share, drag over the part of your screens to share."
+msgstr "Dopo Condividi, trascina sulla parte degli schermi da condividere."
+
+msgctxt "@info"
+msgid "No windows to share"
+msgstr "Nessuna finestra da condividere"
+
+msgctxt "@info"
+msgid "Nothing to share here"
+msgstr "Niente da condividere qui"
+
+msgctxt "@info"
+msgid "Open the window you want to share and it shows up here."
+msgstr "Apri la finestra che vuoi condividere e comparirà qui."
+
+msgctxt "@option:check"
+msgid "Share the pointer"
+msgstr "Condividi il puntatore"
+
+msgctxt "@option:check %1 is the name of an app"
+msgid "Remember this choice for %1"
+msgstr "Ricorda questa scelta per %1"
+
+msgctxt "@action:button"
+msgid "Share"
+msgstr "Condividi"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+

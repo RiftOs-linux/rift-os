@@ -1,0 +1,17 @@
+[Unit]
+Description=Say when Rift restarted after a problem
+Documentation=https://github.com/RiftOs-linux/handbook
+# empty unless the kernel left a crash record
+ConditionDirectoryNotEmpty=/var/lib/systemd/pstore
+PartOf=graphical-session.target
+After=graphical-session.target plasma-plasmashell.service
+
+[Service]
+Type=exec
+# the report opened from Details may run in this unit: let it live
+ExitType=cgroup
+ExecStart=/usr/libexec/rift-crash-notice
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

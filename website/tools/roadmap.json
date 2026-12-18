@@ -1,0 +1,211 @@
+{
+ "intro": "What's coming to Rift OS, in order. Community ideas always come first: share yours in #ideas. ✅ done · 🔨 in progress · 🕒 planned",
+ "sections": [
+  {
+   "title": "✅ V1 · end of November",
+   "color": "9b6bff",
+   "items": [
+    [
+     "done",
+     "Rift OS 1.0 is out, with the 1.0.1 and 1.0.2 updates: everything it brought is in #release-notes and on rift.example/en/whats-new"
+    ]
+   ]
+  },
+  {
+   "title": "🕒 V1.1 · early December",
+   "color": "8a8f98",
+   "items": [
+    [
+     "done",
+     "Already out on the Dev and Beta channels: 35 fixes and community ideas (File Explorer, sign-in screen, Secure Boot, NVIDIA drivers, Bluetooth, Windows apps, Welcome app...), each one listed in #release-notes"
+    ],
+    [
+     "doing",
+     "Stable channel: a full review of everything now on Beta, security first, before it reaches every Rift PC (two problems found so far, fixes on the way)"
+    ],
+    [
+     "doing",
+     "Donations through Open Collective: the money goes to the project (servers, domains, development tools, test hardware), never to one person, with a public ledger"
+    ],
+    [
+     "doing",
+     "Community idea: more blur, like Windows' acrylic, on the taskbar, Start, menus and panels"
+    ],
+    [
+     "doing",
+     "Community idea: app icons closer to the Windows 11 look, drawn by Rift"
+    ],
+    [
+     "planned",
+     "Rift Setup: the slides shown during the install use the new screenshots of the real system, the same as the website"
+    ],
+    [
+     "doing",
+     "Rift Community complete, built on Matrix: encryption, images, private messages, the Discord server's channels and support tickets, statuses, your Rift profile picture, bots with Rift Assistant and staff tools, then it replaces the Discord server"
+    ],
+    [
+     "planned",
+     "Every language: all of Rift translated"
+    ],
+    [
+     "planned",
+     "Rift WinLayer: Rift's Windows layer, faster with ntsync, a ready recipe for each tested app (components installed by themselves), and a diagnosis that suggests a fix when an app crashes"
+    ],
+    [
+     "planned",
+     "An automated lab that installs and tests Windows apps on its own, compares them with Windows and fixes what breaks"
+    ],
+    [
+     "planned",
+     "Rift WinLayer engine: new parts built by Rift on the ReactOS foundation take over step by step, first for console tools and small apps"
+    ],
+    [
+     "planned",
+     "Rift WinLayer tuned for Rift: the Rift kernel's speedups, lab-tested recipes sent to every Rift PC, and graphics drivers already in place"
+    ],
+    [
+     "planned",
+     "Rift WinLayer: programs that need the original .NET Framework or Edge's WebView2 start too"
+    ],
+    [
+     "planned",
+     "Rift WinLayer: the first program opens fast after install, and installers no longer show an old-style gray window"
+    ],
+    [
+     "doing",
+     "40+ popular Windows apps in the Store, each one tested, and \"Optimized for Rift\" badges"
+    ],
+    [
+     "doing",
+     "Taskbar: a transparency slider and an apps-only taskbar"
+    ],
+    [
+     "done",
+     "Join the team: links to your past work in the form, a starting trust score that grows with your work, emails at each step, and accepting someone gives their Discord role"
+    ],
+    [
+     "planned",
+     "Join the team: access step by step as the trust score grows (a safe test mirror, GitHub, the server mirror), and new developers' changes go to the Dev channel for testers"
+    ],
+    [
+     "doing",
+     "Rift Team panel: new moderators and team members start on probation, then get full access and sign in with their Rift account; people already in the team are added and told by private message"
+    ],
+    [
+     "done",
+     "Rift Team panel: the team adds someone by hand (no application needed), gives or removes roles, including an admin role, and links a member's Rift account later"
+    ],
+    [
+     "doing",
+     "A Team page on the website: everyone accepted into the Rift team shows up on their own, grouped by role (team, developers, translators, contributors, testers), with their Discord name and picture, or their Rift account's picture"
+    ],
+    [
+     "doing",
+     "Rift Team: roadmap tasks offered to each member by skill, with Accept and Decline buttons"
+    ],
+    [
+     "planned",
+     "Rift's own code forge (Forgejo) for all the source code, with issues and pull requests; GitHub, Codeberg and GitLab stay as mirrors"
+    ],
+    [
+     "done",
+     "Fix: Device Portal turned on but unreachable (port 50443 never answered); Settings now shows when it is not running"
+    ],
+    [
+     "done",
+     "Fix: Bluetooth headsets and earbuds show a headset icon in the Bluetooth panel, not a blank page"
+    ],
+    [
+     "doing",
+     "Fix: the brightness and volume pop-ups are cut off (\"10\" instead of \"100\")"
+    ]
+   ]
+  },
+  {
+   "title": "🕒 V1.2 · December",
+   "items": [
+    [
+     "planned",
+     "Arch edition, kept in sync with the Ubuntu edition"
+    ],
+    [
+     "planned",
+     "Rift WinLayer engine: real console tools, the registry and small apps without the heavy Windows parts run on Rift's own engine (experimental)"
+    ],
+    [
+     "planned",
+     "Rift ASIO: low-latency audio for music apps like FL Studio, through PipeWire"
+    ],
+    [
+     "planned",
+     "Community idea: DankMaterialShell (DMS) as a one-click setup for Hyprland, and for niri and MangoWC once Rift offers them"
+    ],
+    [
+     "planned",
+     "FL Studio runs great on Rift: tested in the lab, its own recipe, low latency, and Open in the Store launches FL Studio itself, not one of its plugins"
+    ],
+    [
+     "planned",
+     "Windows programs: a Rift window with a progress bar when one gets ready, showing each step live (preparing, installing, setting up) instead of a single notification"
+    ],
+    [
+     "planned",
+     "Forgot your password? Reset it from the sign-in screen, with a recovery key made in Setup or with your Rift account"
+    ],
+    [
+     "planned",
+     "A new website: a simpler, hand-made look with one real screenshot on the home page, an honest \"Is Rift for you?\" part, and full documentation with a sidebar and search (install, updates, games, Windows programs, help)"
+    ],
+    [
+     "planned",
+     "Verified boot: the kernel, its startup files and its boot options in one image signed with Rift's key (UKI), so the PC refuses to start anything that was changed"
+    ],
+    [
+     "planned",
+     "An immutable edition: the whole system checked at every start (dm-verity), with updates that switch in one go"
+    ]
+   ],
+   "color": "8a8f98"
+  },
+  {
+   "title": "🕒 V1.3 · December",
+   "color": "8a8f98",
+   "items": [
+    [
+     "planned",
+     "Rift WinLayer: Direct3D 9, 10 and 11 games on Rift's own engine, and a published list of real apps tested and compared"
+    ],
+    [
+     "planned",
+     "Rift WinLayer: the common Windows parts (COM, controls, Explorer pieces) rewritten by Rift, app by app from the lab's list"
+    ]
+   ]
+  },
+  {
+   "title": "🕒 Later",
+   "color": "8a8f98",
+   "items": [
+    [
+     "planned",
+     "Budgie desktop as another choice"
+    ],
+    [
+     "planned",
+     "More desktops to choose from: GNOME and niri, with a Windows look"
+    ],
+    [
+     "planned",
+     "Fix for the flicker on NVIDIA cards at 144 Hz"
+    ],
+    [
+     "planned",
+     "Fix for older AMD cards (RX 400/500) stuck on a black screen or low resolution"
+    ],
+    [
+     "planned",
+     "Fix: TikTok LIVE Studio (Windows app) shows a black window, and screen capture sees every screen"
+    ]
+   ]
+  }
+ ]
+}

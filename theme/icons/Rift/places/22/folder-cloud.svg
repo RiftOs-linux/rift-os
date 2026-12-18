@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#161616}.ColorScheme-NegativeText{color:#C4264B}.ColorScheme-NeutralText{color:#945E00}.ColorScheme-PositiveText{color:#0E7A47}.ColorScheme-Highlight{color:#5c5c5c}</style>
+  <filter style="color-interpolation-filters:sRGB" id="filter2449" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2447" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2447" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2447" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2448" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2449" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4212" x="-0.050605416" y="-0.074299656" width="1.1012108" height="1.204324">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4210" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4210" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4210" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4211" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4212" />
+  </filter>
+ </defs>
+ <path d="M 30.729115,14.784277 C 24.965273,15.180625 19.666733,18.997046 16.99481,25.043651 a 0.76326393,0.76103913 0 0 1 -0.563551,0.444089 c -3.137173,0.587062 -5.762762,1.987784 -7.3534446,4.051185 -1.8937229,2.4565 -2.6567818,5.509813 -2.445088,8.464891 0.2116889,2.954972 1.401821,5.866442 3.6267286,8.029863 2.210129,2.14905 5.517729,3.453645 9.344054,3.181134 a 0.76326393,0.76103913 0 0 1 0.05455,0 h 23.778253 a 0.76326393,0.76103913 0 0 1 0.04545,0 c 4.138493,0.269116 7.680912,-1.153927 10.043912,-3.480214 2.376878,-2.339943 3.63641,-5.476887 3.844888,-8.664278 0.208484,-3.187212 -0.629592,-6.471519 -2.681401,-9.099304 -1.793124,-2.296481 -4.737636,-3.863608 -8.280577,-4.413707 A 0.76326393,0.76103913 0 0 1 45.8723,23.194789 C 42.414134,17.460655 36.552389,14.383842 30.729115,14.784277 Z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;fill:none;fill-opacity:1;stroke:currentColor;stroke-width:5.33333;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;enable-background:accumulate;stop-color:currentColor;stop-opacity:1" id="path7" class="ColorScheme-Text" />
+</svg>

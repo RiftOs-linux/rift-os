@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=radare2
+Name[fr]=radare2
+Comment=Binary analysis framework.
+Comment[fr]=Cadriciel d'analyse binaire.
+Exec=r2
+Icon=applications-engineering
+Terminal=true
+Categories=Development;Utility;
+StartupNotify=true

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Aircrack-ng
+Name[fr]=Aircrack-ng
+Comment=Wireless security auditing for networks you own or are authorized to test.
+Comment[fr]=Audit de sécurité sans fil sur les réseaux dont vous êtes propriétaire ou autorisé à tester.
+Exec=aircrack-ng
+Icon=preferences-system-network
+Terminal=true
+Categories=Network;Security;Utility;
+StartupNotify=true

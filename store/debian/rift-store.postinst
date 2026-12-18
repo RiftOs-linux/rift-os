@@ -1,0 +1,41 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Flathub, from the file we ship: works without a network
+    flatpak remote-add --system --if-not-exists flathub \
+        /usr/share/rift-store/flathub.flatpakrepo || true
+
+    # Rift's look inside Flatpak apps: one "flatpak override" option a
+    # line (--filesystem= or --env=), applied to every app
+    overrides=/usr/share/rift-store/flatpak/overrides
+    if [ -r "$overrides" ]; then
+        while IFS= read -r option || [ -n "$option" ]; do
+            case "$option" in
+                ''|'#'*) continue ;;
+                --filesystem=*|--env=*) ;;
+                *) echo "rift-store: skipping \"$option\" in $overrides" >&2; continue ;;
+            esac
+            case "$option" in
+                *[!A-Za-z0-9_./:=+~-]*)
+                    echo "rift-store: skipping \"$option\" in $overrides" >&2
+                    continue ;;
+            esac
+            flatpak override --system "$option" || true
+        done < "$overrides"
+    fi
+
+    # Once, with the update that brings it: the Store's Flatpaks move to
+    # their packages (rift-store-migrate.service, at the next start). A new
+    # install, or an update from a version that already had it, has
+    # nothing to move, ever.
+    state=/var/lib/rift-store
+    if [ ! -e "$state/flatpak-to-apt.json" ] && [ ! -e "$state/flatpak-to-apt.pending" ]; then
+        mkdir -p "$state"
+        if [ -n "$2" ]; then
+            : > "$state/flatpak-to-apt.pending"
+        else
+            printf '{"done": true, "apps": {}}\n' > "$state/flatpak-to-apt.json"
+        fi
+    fi
+fi
+#DEBHELPER#

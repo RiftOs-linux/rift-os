@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#161616}.ColorScheme-NegativeText{color:#C4264B}.ColorScheme-NeutralText{color:#945E00}.ColorScheme-PositiveText{color:#0E7A47}.ColorScheme-Highlight{color:#5c5c5c}</style>
+ </defs>
+ <g transform="matrix(3.5987892,0,0,3.6265616,10.253267,12.936527)" opacity="0.8" id="g13-6" style="opacity:1;fill:none;stroke:currentColor;stroke-width:1.4763;stroke-dasharray:none;stroke-opacity:1" class="ColorScheme-Text">
+  <rect style="opacity:1;fill:none;stroke:currentColor;stroke-width:5.40775;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" id="rect4" width="48.669785" height="39.029942" x="7.6779714" y="9" ry="1.8666667" transform="matrix(0.27404723,0,0,0.27194857,-2.7302452,-2.499377)" class="ColorScheme-Text" />
+  <path d="M 0.76338007,9.8139573 4.0950272,6.0552588 A 0.4756421,0.4756421 177.98339 0 1 4.7838388,6.0310051 L 7.835538,9.020863 9.3139206,7.5724391 A 0.41440401,0.41440401 5.9342449 0 1 9.9486268,7.638413 L 11.344835,9.7305169 A 0.5348706,0.5348706 118.14102 0 1 10.89994,10.562297 H 1.1000644 A 0.44990838,0.44990838 65.77662 0 1 0.76338007,9.8139573 Z" fill="none" stroke="#ffffff" stroke-width="1.03921" stroke-linecap="round" stroke-linejoin="round" id="path12-9" style="fill:none;fill-opacity:1;stroke:currentColor;stroke-width:1.19166;stroke-dasharray:none;stroke-opacity:1" transform="matrix(1.2388547,0,0,1.2388547,-1.4382023,-2.5228546)" class="ColorScheme-Text" />
+  <path d="m 8.9103994,3.3263082 a 0.73079262,0.73079262 0 1 0 1.4615846,0 0.73079262,0.73079262 0 1 0 -1.4615846,0 z" fill="#ffffff" id="path13-2" style="fill:currentColor;stroke:none;stroke-width:1.4763;stroke-dasharray:none;stroke-opacity:1" class="ColorScheme-Text" />
+ </g>
+</svg>

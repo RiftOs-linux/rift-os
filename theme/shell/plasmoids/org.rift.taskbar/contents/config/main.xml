@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <!-- The taskbar's options live in riftshellrc (ShellSettings). This file
+       only keeps what the applet tells its neighbours. -->
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- width of the row of buttons, read by the Start applet to centre
+         Start, Search, Task view and the apps on the screen -->
+    <entry name="rowWidth" type="Int">
+      <default>0</default>
+    </entry>
+  </group>
+</kcfg>

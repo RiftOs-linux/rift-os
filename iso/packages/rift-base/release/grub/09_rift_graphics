@@ -1,0 +1,97 @@
+#!/bin/sh
+# The graphics ladder: what the kernel is told about the graphics card,
+# chosen again at every start from what happened at the last ones.
+#
+#   level 0 (default)  nothing: the graphics driver as it comes
+#   level 1            plymouth.enable=0: no boot screen, so nothing sits
+#                      between the firmware picture and the sign-in screen;
+#                      on an AMD card with the older display engine (DCE,
+#                      up to RX 500 and Vega: rift_gfx_amd_dce=1, written
+#                      by rift-amd-dce --sync) also amdgpu.dc=0, the older
+#                      display path, for cards (an RX 550 was the first
+#                      report) that leave the screen black with the newer
+#                      one. Never on a newer AMD card (RX 5000 and later,
+#                      Ryzen graphics since Raven): it has no display
+#                      without DC, so amdgpu.dc=0 left an RX 5700 XT black
+#                      for good, update screen included (2026-11-20)
+#   level 2            nomodeset: the picture the firmware set up, like the
+#                      "Safe graphics" entry of the install USB
+#
+# Each start of Rift counts one try in the boot menu's state (grubenv); reaching the
+# desktop (rift-graphics-ok) clears it. A try left from the last start also
+# shows the boot menu, hidden otherwise (50-rift.cfg). After two starts in a row where
+# nobody reached the desktop, the next start goes one level down, so a black
+# screen costs two restarts, never a reinstall. A level that reached the
+# desktop is kept. The words land on the normal entries through $rift_gfx,
+# written into the kernel command line by 50-rift.cfg.
+#
+# A level kept that way is tried again once per new kernel: the shutdown
+# after a start on a fallback level arms rift_gfx_try=<better level>
+# (rift-graphics-ok --arm), the next Rift start uses it with
+# rift.gfx_try=<level> on the kernel line, and rift-graphics-ok keeps it
+# when a graphical session comes up, or restarts on the old level when none
+# does. A trial start that ends any other way (a forced restart) is dropped
+# here: rift_gfx_trying=1 is still set when the menu is read again.
+#
+# GRUB can only write its state on a plain /boot (ext4, FAT): elsewhere
+# (btrfs, LVM, a RAID) nothing is printed here and every start is level 0,
+# as before.
+set -e
+fs=$(${grub_probe:-grub-probe} --target=fs "${RIFT_BOOT_DIR:-/boot}" 2>/dev/null || true)
+case $fs in
+ext2|ext3|ext4|fat) ;;
+*) exit 0 ;;
+esac
+cat <<'GRUB'
+# the graphics ladder (09_rift_graphics)
+# the last start never reached the desktop: the hidden menu shows this time
+if [ "${rift_gfx_fails}" = 1 ]; then
+  set timeout_style=menu
+  if [ "${timeout}" = 0 ]; then set timeout=3; fi
+fi
+if [ "${rift_gfx_fails}" = 2 ]; then
+  set timeout_style=menu
+  if [ "${timeout}" = 0 ]; then set timeout=3; fi
+fi
+# a trial of a better level that never reached the desktop: dropped, the
+# level that works stays, and the failed start counts no try
+if [ "${rift_gfx_trying}" = 1 ]; then
+  set rift_gfx_trying=failed
+  set rift_gfx_try=
+  set rift_gfx_fails=0
+  if [ "${have_grubenv}" = true ]; then save_env rift_gfx_trying rift_gfx_try rift_gfx_fails; fi
+fi
+if [ "${rift_gfx_fails}" = 2 ]; then
+  if [ "${rift_gfx_level}" = 1 ]; then set rift_gfx_level=2
+  elif [ "${rift_gfx_level}" != 2 ]; then set rift_gfx_level=1
+  fi
+  set rift_gfx_fails=0
+  if [ "${have_grubenv}" = true ]; then save_env rift_gfx_level rift_gfx_fails; fi
+fi
+if [ "${rift_gfx_try}" = 0 ]; then set rift_gfx=rift.gfx_try=0
+elif [ "${rift_gfx_try}" = 1 ]; then
+  if [ "${rift_gfx_amd_dce}" = 1 ]; then set rift_gfx="amdgpu.dc=0 plymouth.enable=0 rift.gfx_try=1"
+  else set rift_gfx="plymouth.enable=0 rift.gfx_try=1"
+  fi
+elif [ "${rift_gfx_level}" = 2 ]; then set rift_gfx=nomodeset
+elif [ "${rift_gfx_level}" = 1 ]; then
+  if [ "${rift_gfx_amd_dce}" = 1 ]; then set rift_gfx="amdgpu.dc=0 plymouth.enable=0"
+  else set rift_gfx=plymouth.enable=0
+  fi
+else set rift_gfx=
+fi
+# The try is counted when a Rift entry starts, not when the menu is read:
+# starting Windows or the firmware settings twice took the boot screen
+# away from Rift. Every entry of 10_linux begins with recordfail; this is
+# the one of 00_header with the count added.
+function recordfail {
+  set recordfail=1
+  if [ -n "${have_grubenv}" ]; then if [ -z "${boot_once}" ]; then save_env recordfail; fi; fi
+  if [ "${rift_gfx_fails}" = 1 ]; then set rift_gfx_fails=2; else set rift_gfx_fails=1; fi
+  if [ "${have_grubenv}" = true ]; then save_env rift_gfx_fails; fi
+  if [ -n "${rift_gfx_try}" ]; then
+    set rift_gfx_trying=1
+    if [ "${have_grubenv}" = true ]; then save_env rift_gfx_trying; fi
+  fi
+}
+GRUB

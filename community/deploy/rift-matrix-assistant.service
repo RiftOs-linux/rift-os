@@ -1,0 +1,30 @@
+[Unit]
+Description=Rift Community Matrix Assistant bot (@rift-assistant)
+After=network-online.target tuwunel.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=rift-matrix-assistant
+StateDirectoryMode=0700
+WorkingDirectory=/opt/rift/community
+Environment=RIFT_MATRIX_HOMESERVER=http://127.0.0.1:8008
+Environment=RIFT_MATRIX_DOMAIN=rift.example
+Environment=RIFT_SUPPORT_DIR=/opt/rift/site/backend/rift_site
+Environment=RIFT_AI_OLLAMA_URL=http://192.168.8.226:11434
+Environment=RIFT_AI_MODEL=RiftAI:latest
+EnvironmentFile=-/etc/rift-community/assistant.env
+LoadCredential=matrix-jwt-seed:/etc/rift-community/matrix-jwt-seed
+LoadCredential=anthropic-api-key:/etc/rift-site/anthropic-api-key
+ExecStart=/usr/bin/python3 -E -s -B -m bots.assistant
+Restart=on-failure
+RestartSec=10s
+MemoryMax=256M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

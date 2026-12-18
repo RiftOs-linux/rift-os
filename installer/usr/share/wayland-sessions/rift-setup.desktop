@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Rift Setup
+Name[fr]=Installation de Rift
+Name[es]=Instalación de Rift
+Name[de]=Rift-Setup
+Name[pt_BR]=Instalação do Rift
+Name[it]=Installazione di Rift
+Name[uk]=Встановлення Rift
+Comment=Install Rift OS on this PC
+Comment[fr]=Installer Rift OS sur ce PC
+Comment[es]=Instala Rift OS en este PC
+Comment[de]=Rift OS auf diesem PC installieren
+Comment[pt_BR]=Instalar o Rift OS neste PC
+Comment[it]=Installa Rift OS su questo PC
+Comment[uk]=Встановити Rift OS на цей ПК
+Exec=/usr/libexec/rift-setup-session
+DesktopNames=KDE

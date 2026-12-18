@@ -1,0 +1,77 @@
+#!/usr/bin/python3
+"""Gives and removes Rift account badges queued by rift.example when people
+join or leave the Rift Team, and links team members to their Rift account
+(found by their email address). Runs on the account server's machine (data-01)
+from rift-team-badges.timer, as rift-account with the server's environment.
+An address with no account yet is tried again on the next run."""
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+SITE = "http://192.168.8.201:8080/api/team/internal/badges"
+TOKEN_FILE = "/etc/rift-team-badges/token"
+CLI = "/opt/rift/account/rift-account-server"
+
+
+def call(method, url, token, body=None):
+    req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body else None,
+                                 headers={"Authorization": "Bearer " + token,
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def main():
+    with open(TOKEN_FILE, encoding="utf-8") as f:
+        token = f.read().strip()
+    todo = call("GET", SITE, token).get("badges", [])
+    for b in todo:
+        if b.get("kind") == "invite":
+            # an invitation to create a Rift account; "exists": already has one
+            p = subprocess.run([CLI, "invite", b["email"], b["badge"]],
+                               capture_output=True, text=True, timeout=60)
+            ok = p.returncode == 0
+            print("grant #%s invite: %s" % (b["id"], p.stdout.strip() if ok else "retry"))
+            call("POST", "%s/%s" % (SITE, b["id"]), token,
+                 {"ok": ok, "error": "" if ok else "account server error"})
+            continue
+        verb = "grant" if b["op"] == "add" else "revoke"
+        p = subprocess.run([CLI, "badge", verb, b["email"], b["badge"]],
+                           capture_output=True, text=True, timeout=60)
+        ok = p.returncode == 0
+        # never log the address: only the id, the badge and the result
+        print("grant #%s %s %s: %s" % (b["id"], verb, b["badge"], "done" if ok else "retry"))
+        error = "" if ok else ("no account yet" if "no account" in p.stderr + p.stdout
+                               else "account server error")
+        call("POST", "%s/%s" % (SITE, b["id"]), token, {"ok": ok, "error": error})
+    link(token)
+    return 0
+
+
+def account_of(email):
+    """The account id for an address, read from the account database (as
+    rift-account, with the server's own connection string), or None."""
+    p = subprocess.run(["psql", os.environ["RIFT_ACCOUNT_DATABASE_URL"], "-At", "-v", "email=" + email],
+                       input="SELECT id FROM accounts WHERE email = lower(:'email');\n",
+                       capture_output=True, text=True, timeout=30)
+    value = p.stdout.strip()
+    return value if p.returncode == 0 and value else None
+
+
+def link(token):
+    base = SITE.rsplit("/", 1)[0]
+    for m in call("GET", base + "/unlinked", token).get("members", []):
+        account = account_of(m["email"])
+        if account:
+            try:
+                call("POST", base + "/link", token, {"discord": m["discord"], "account_id": account})
+                print("linked a member to their Rift account")
+            except urllib.error.HTTPError:
+                print("a member was linked meanwhile")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

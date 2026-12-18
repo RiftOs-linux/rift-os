@@ -1,0 +1,31 @@
+# Brazilian Portuguese for Rift (rift_shell_project).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_project\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Project"
+msgstr "Projetar"
+
+msgid "PC screen only"
+msgstr "Somente tela do PC"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Extend"
+msgstr "Estender"
+
+msgid "Second screen only"
+msgstr "Somente segunda tela"
+
+msgid "Connect another screen to use these."
+msgstr "Conecte outra tela para usar estas opções."
+
+msgid "Display settings"
+msgstr "Configurações de tela"
+

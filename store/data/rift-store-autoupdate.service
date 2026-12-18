@@ -1,0 +1,20 @@
+[Unit]
+Description=Update apps from Rift Store
+Documentation=https://github.com/RiftOs-linux/store
+# like Windows: never on battery
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+# "Update apps automatically" in Store settings (rift-storerc), on unless turned off
+ExecCondition=/bin/sh -c 'case "$$(kreadconfig6 --file rift-storerc --group Updates --key Automatic --default true)" in false|0|off|no) exit 1 ;; esac'
+# not on a metered connection (NetworkManager says 1 for yes, 3 for guessed yes)
+ExecCondition=/bin/sh -c 'case "$$(busctl --system get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Metered 2>/dev/null)" in "u 1"|"u 3") exit 1 ;; esac'
+# Flatpak apps (system and the person's own), the Store's AppImages and the
+# makers' .deb files, one run: not in a game, failures kept in
+# ~/.local/state/rift-store/autoupdate.json and the journal
+ExecStart=/usr/libexec/rift-store-autoupdate
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+TimeoutStartSec=2h

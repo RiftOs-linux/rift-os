@@ -1,0 +1,12 @@
+[Unit]
+Description=Rift Community Matrix Media 100 GiB Storage Cap GC
+
+[Service]
+Type=oneshot
+User=tuwunel
+Group=tuwunel
+ExecStart=/usr/bin/python3 /opt/rift/community/deploy/media_gc.py
+Environment=RIFT_TUWUNEL_MEDIA_DIR=/var/lib/tuwunel/media
+Environment=RIFT_MEDIA_MAX_BYTES=107374182400
+NoNewPrivileges=true
+PrivateTmp=true

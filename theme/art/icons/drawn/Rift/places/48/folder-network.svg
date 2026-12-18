@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56">
+   <stop offset="0" stop-color="#515151" id="stop1" />
+   <stop offset="1" stop-color="#5d5d5d" id="stop2" />
+  </linearGradient>
+  <linearGradient id="linearGradient27" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56" gradientTransform="translate(740)">
+   <stop offset="0" stop-color="#515151" />
+   <stop offset="1" stop-color="#5d5d5d" />
+  </linearGradient>
+  <linearGradient id="linearGradient376" x1="744" y1="35" x2="800" y2="35" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2435" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2433" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2433" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2433" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2434" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2435" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4242" x="-0.034285714" y="-0.025531915" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4240" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4240" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4240" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4241" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4242" />
+  </filter>
+ </defs>
+ <g id="g3728" style="filter:url(#filter4242)" transform="translate(-740)">
+  <path d="m 744,13 a 4,4 0 0 1 4,-4 h 16 l 8,4 h 24 a 4,4 0 0 1 4,4 v 35 a 4,4 0 0 1 -4,4 h -48 a 4,4 0 0 1 -4,-4 z" fill="url(#g2)" id="path8-21" style="fill:url(#linearGradient27)" />
+  <path id="path63" style="fill:url(#linearGradient376);filter:url(#filter2435)" d="m 772,14 -8,4 h -20 v 7 21 6 a 4,4 0 0 0 4,4 h 48 a 4,4 0 0 0 4,-4 V 46 25 18 a 4,4 0 0 0 -4,-4 h -8 z" />
+  <g id="g212" style="opacity:0.8;stroke-width:0.873168" transform="matrix(1.0172334,0,0,1.0172334,-13.280985,-0.59455026)">
+   <path d="m 781.12981,35.233854 h -5.55629 c -0.12646,3.315976 -1.11672,6.608211 -2.9697,9.58364 a 10.49994,10.49994 0 0 0 8.52599,-9.58364 z" style="fill:#ffffff;fill-opacity:1;stroke-width:0.983054" id="path207" />
+   <path d="m 772.59773,24.181516 c 1.85582,2.975268 2.84893,6.267774 2.97752,9.584511 h 5.55456 a 10.49994,10.49994 0 0 0 -8.53208,-9.584511 z" style="fill:#ffffff;fill-opacity:1;stroke-width:0.983054" id="path208" />
+   <path d="m 770.65167,24 c -2.1864,3.010381 -3.34894,6.376775 -3.49679,9.766027 h 7.00056 C 774.00759,30.376774 772.84504,27.010381 770.65865,24 a 10.49994,10.49994 0 0 0 -0.007,0 z" style="fill:#ffffff;fill-opacity:1;stroke-width:0.983054" id="path209" />
+   <path d="m 760.18051,33.766027 h 5.55541 c 0.12863,-3.316802 1.12251,-6.610065 2.97845,-9.585384 a 10.49994,10.49994 0 0 0 -8.53386,9.585384 z" style="fill:#ffffff;fill-opacity:1;stroke-width:0.983054" id="path210" />
+   <path d="m 768.70561,44.817494 c -1.85277,-2.975343 -2.8441,-6.267774 -2.97054,-9.58364 h -5.55456 a 10.49994,10.49994 0 0 0 8.5251,9.58364 z" style="fill:#ffffff;fill-opacity:1;stroke-width:0.983054" id="path211" />
+   <path d="m 770.64296,44.999881 a 10.49994,10.49994 0 0 0 0.0246,0 c 2.18336,-3.010902 3.34438,-6.377247 3.48982,-9.766027 h -7.00404 c 0.14544,3.38878 1.30646,6.755125 3.48982,9.766027 z" style="fill:#ffffff;fill-opacity:1;stroke-width:0.983054" id="path212" />
+  </g>
+ </g>
+</svg>

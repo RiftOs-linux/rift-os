@@ -1,0 +1,184 @@
+# Italian for Rift (scan).
+msgid ""
+msgstr ""
+"Project-Id-Version: scan\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The scanner is busy. Try again in a moment."
+msgstr "Lo scanner è occupato. Riprova tra un momento."
+
+msgctxt "@info"
+msgid "Put a page in the scanner, then try again."
+msgstr "Inserisci una pagina nello scanner e riprova."
+
+msgctxt "@info"
+msgid "The scan was canceled."
+msgstr "L'analisi è stata annullata."
+
+msgctxt "@info"
+msgid "The scanner didn't accept those settings. Try another resolution."
+msgstr "Lo scanner non ha accettato queste impostazioni. Prova un'altra risoluzione."
+
+msgctxt "@info"
+msgid "The scanner stopped answering. Check that it is on and connected."
+msgstr "Lo scanner non risponde più. Controlla che sia acceso e collegato."
+
+msgctxt "@info"
+msgid "No scanner found."
+msgstr "Nessuno scanner trovato."
+
+msgctxt "@info"
+msgid "The scan didn't work."
+msgstr "L'analisi non è riuscita."
+
+msgctxt "@info"
+msgid "A scanned page could not be read back."
+msgstr "Impossibile rileggere una pagina analizzata."
+
+msgctxt "@info"
+msgid "The PDF could not be written."
+msgstr "Impossibile scrivere il PDF."
+
+msgctxt "@info"
+msgid "The file could not be saved there."
+msgstr "Impossibile salvare il file in quella posizione."
+
+msgctxt "@info"
+msgid "There is nothing to save yet. Scan a page first."
+msgstr "Non c'è ancora niente da salvare. Analizza prima una pagina."
+
+msgctxt "@info"
+msgid "No scanner found. Turn it on, then look again."
+msgstr "Nessuno scanner trovato. Accendilo e cerca di nuovo."
+
+msgctxt "@info"
+msgid "Previewing…"
+msgstr "Anteprima in corso…"
+
+msgctxt "@info"
+msgid "Scanning…"
+msgstr "Analisi in corso…"
+
+msgctxt "@info"
+msgid "The scanner sent nothing readable. Try again."
+msgstr "Lo scanner non ha inviato niente di leggibile. Riprova."
+
+msgctxt "@info"
+msgid "The page could not be kept. Is the disk full?"
+msgstr "Impossibile conservare la pagina. Il disco è pieno?"
+
+msgctxt "@info"
+msgid "Pick a folder on this computer."
+msgstr "Scegli una cartella su questo computer."
+
+msgctxt "@info %1 is a file name"
+msgid "Saved as %1."
+msgstr "Salvato come %1."
+
+msgid "Scan"
+msgstr "Scanner"
+
+msgid "Scan with this scanner"
+msgstr "Analizza con questo scanner"
+
+msgid "Save the scan"
+msgstr "Salva l'analisi"
+
+msgid "PDF document (*.pdf)"
+msgstr "Documento PDF (*.pdf)"
+
+msgid "JPEG picture (*.jpg)"
+msgstr "Immagine JPEG (*.jpg)"
+
+msgid "PNG picture (*.png)"
+msgstr "Immagine PNG (*.png)"
+
+msgctxt "@label"
+msgid "Scanner"
+msgstr "Scanner"
+
+msgid "Looking for scanners…"
+msgstr "Ricerca degli scanner…"
+
+msgid "No scanner found"
+msgstr "Nessuno scanner trovato"
+
+msgctxt "@action:button"
+msgid "Look for scanners"
+msgstr "Cerca scanner"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Colore"
+
+msgid "Color"
+msgstr "A colori"
+
+msgid "Grayscale"
+msgstr "Scala di grigi"
+
+msgctxt "@label"
+msgid "Resolution"
+msgstr "Risoluzione"
+
+msgid "%1 dpi"
+msgstr "%1 dpi"
+
+msgctxt "@label"
+msgid "Save as"
+msgstr "Salva come"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "JPEG"
+msgstr "JPEG"
+
+msgid "PNG"
+msgstr "PNG"
+
+msgctxt "@action:button"
+msgid "Preview"
+msgstr "Anteprima"
+
+msgctxt "@action:button"
+msgid "Scan another page"
+msgstr "Analizza un'altra pagina"
+
+msgctxt "@action:button"
+msgid "Scan"
+msgstr "Analizza"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "The scanned picture"
+msgstr "L'immagine analizzata"
+
+msgid "Ready to scan"
+msgstr "Pronto per l'analisi"
+
+msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
+msgstr "Accendi lo scanner e collegalo alla rete o a una porta USB, poi cerca di nuovo."
+
+msgid "Put your page in the scanner, then press Preview or Scan."
+msgstr "Inserisci la pagina nello scanner, poi premi Anteprima o Analizza."
+
+msgctxt "@action:button"
+msgid "Remove this page"
+msgstr "Rimuovi questa pagina"
+
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Salva…"
+
+msgctxt "@action:button"
+msgid "Start over"
+msgstr "Ricomincia"
+

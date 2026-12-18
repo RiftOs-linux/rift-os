@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#161616}.ColorScheme-NegativeText{color:#C4264B}.ColorScheme-NeutralText{color:#945E00}.ColorScheme-PositiveText{color:#0E7A47}.ColorScheme-Highlight{color:#5c5c5c}</style>
+  <filter style="color-interpolation-filters:sRGB" id="filter2447" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2445" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2445" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2445" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2446" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2447" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4240" x="-0.17906964" width="1.3581393">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4238" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="2.8759751e-05" id="feGaussianBlur4238" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4238" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4239" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4240" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter10" x="-0.12690851" width="1.253817">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood9" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="2.8759751e-05" id="feGaussianBlur9" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset9" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite9" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite10" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter12" x="-0.17906964" width="1.3581393">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood10" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="2.8759751e-05" id="feGaussianBlur10" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset10" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite11" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite12" />
+  </filter>
+ </defs>
+ <g id="g12" transform="matrix(1.1349761,0,0,1.1349761,-4.319235,-4.319235)" style="stroke-width:0.881076">
+  <path id="rect3" d="m 16.197266,15.735256 v 32.529488 a 4,4 45 0 0 4,4 h 23.605468 a 4,4 135 0 0 4,-4 V 15.735256 a 4,4 45 0 0 -4,-4 H 20.197266 a 4,4 135 0 0 -4,4 z" style="fill:none;stroke:currentColor;stroke-width:4.69907;stroke-dasharray:none;stroke-opacity:1" class="ColorScheme-Text" />
+  <g id="g9" style="fill:none;fill-opacity:1;stroke:currentColor;stroke-width:4.69907;stroke-dasharray:none;stroke-opacity:1" transform="translate(0,2.2296495)" class="ColorScheme-Text">
+   <path style="opacity:1;fill:none;fill-opacity:1;stroke:currentColor;stroke-width:4.69907;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1" d="M 25.192451,19.98113 H 38.807549" id="path7" class="ColorScheme-Text" />
+   <path style="opacity:1;fill:none;fill-opacity:1;stroke:currentColor;stroke-width:4.69907;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1" d="m 24.658046,29.77035 h 7.454443" id="path8" class="ColorScheme-Text" />
+   <path style="opacity:1;fill:none;fill-opacity:1;stroke:currentColor;stroke-width:4.69907;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1" d="M 24.922335,39.55957 H 36.972163" id="path12" class="ColorScheme-Text" />
+  </g>
+ </g>
+</svg>

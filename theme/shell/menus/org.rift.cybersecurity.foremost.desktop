@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Foremost
+Name[fr]=Foremost
+Comment=File carving from forensic images.
+Comment[fr]=Récupération de fichiers à partir d'images forensiques.
+Exec=foremost
+Icon=utilities-log-viewer
+Terminal=true
+Categories=Utility;Security;
+StartupNotify=true

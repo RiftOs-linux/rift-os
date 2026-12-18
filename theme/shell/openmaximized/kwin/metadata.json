@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Rift OS"
+            }
+        ],
+        "Description": "Apps open maximized",
+        "Description[fr]": "Les applis s'ouvrent agrandies",
+        "EnabledByDefault": true,
+        "Icon": "window-maximize",
+        "Id": "org.rift.openmaximized",
+        "License": "GPL-3.0-or-later",
+        "Name": "Rift open maximized",
+        "Name[fr]": "Ouverture agrandie Rift",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

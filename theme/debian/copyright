@@ -1,0 +1,274 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: rift-theme
+Source: https://github.com/RiftOs-linux/theme
+
+Files: *
+Copyright: 2026 techoraye
+License: GPL-3+
+
+Files: style/*
+Copyright: 2007-2026 Hugo Pereira Da Costa, Martin Gräßlin, Thomas Luebking
+           and the other authors of KDE Breeze
+           2026 techoraye
+License: GPL-2+
+Comment: The Raye widget style and window decoration start from the
+ Breeze style of the KDE community (the release they start from is named
+ in style/UPSTREAM) and keep its licence. A few files inside style/ carry
+ a different one in their own header; the full texts are in
+ style/LICENSES/.
+
+Files: style/kdecoration/config/riftconfigwidget.cpp
+       style/kdecoration/config/riftconfigwidget.h
+       style/kdecoration/config/riftdetectwidget.cpp
+       style/kdecoration/config/riftdetectwidget.h
+       style/kdecoration/config/riftexceptiondialog.cpp
+       style/kdecoration/config/riftexceptiondialog.h
+       style/kdecoration/config/riftexceptionlistwidget.cpp
+       style/kdecoration/config/riftexceptionlistwidget.h
+       style/kdecoration/config/riftexceptionmodel.cpp
+       style/kdecoration/config/riftexceptionmodel.h
+       style/kdecoration/config/riftitemmodel.cpp
+       style/kdecoration/config/riftitemmodel.h
+       style/kdecoration/config/riftlistmodel.h
+       style/kdecoration/riftexceptionlist.cpp
+       style/kdecoration/riftexceptionlist.h
+       style/kstyle/animations/riftstackedwidgetdata.cpp
+       style/kstyle/animations/riftstackedwidgetdata.h
+       style/kstyle/animations/riftstackedwidgetengine.cpp
+       style/kstyle/animations/riftstackedwidgetengine.h
+       style/kstyle/animations/rifttransitiondata.cpp
+       style/kstyle/animations/rifttransitiondata.h
+       style/kstyle/animations/rifttransitionwidget.cpp
+       style/kstyle/animations/rifttransitionwidget.h
+       style/kstyle/config/main.cpp
+       style/kstyle/riftblurhelper.cpp
+       style/kstyle/riftblurhelper.h
+Copyright: 2004 Lubos Lunak <l.lunak@kde.org>
+           2007 Thomas Luebking <thomas.luebking@web.de>
+           2009-2010 Hugo Pereira Da Costa <hugo.pereira@free.fr>
+           2018 Alex Nemeth <alex.nemeth329@gmail.com>
+           2026 techoraye
+License: MIT
+
+Files: style/kdecoration/rift.h
+       style/kdecoration/riftbutton.cpp
+       style/kdecoration/riftbutton.h
+       style/kdecoration/riftdecoration.cpp
+       style/kdecoration/riftdecoration.h
+       style/kdecoration/riftsettingsprovider.cpp
+       style/kdecoration/riftsettingsprovider.h
+Copyright: 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
+           2014 Martin Gräßlin <mgraesslin@kde.org>
+           2018 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+           2021 Paul McAuley <kde@paulmcauley.com>
+           2026 techoraye
+License: GPL-2 or GPL-3 or LicenseRef-KDE-Accepted-GPL
+
+Files: style/kstyle/animations/riftheaderviewdata.cpp
+       style/kstyle/animations/rifttabbardata.cpp
+       style/kstyle/riftwindowmanager.cpp
+Copyright: 2007 Thomas Luebking <thomas.luebking@web.de>
+           2009, 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
+           2026 techoraye
+License: GPL-2+ or MIT
+
+Files: style/kstyle/riftstyle.cpp
+Copyright: 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
+           2016 The Qt Company Ltd.
+           2021 Noah Davis <noahadvs@gmail.com>
+           2023 ivan tkachenko <me@ratijas.tk>
+           2026 techoraye
+License: GPL-2+ and (LGPL-3 or GPL-2 or GPL-3)
+Comment: The file is GPL-2+. Two passages taken from Qt, marked with
+ SPDX-SnippetBegin and SPDX-SnippetEnd, are The Qt Company's and are
+ used under LGPL-3 or GPL-2 or GPL-3, as Qt offers them.
+
+Files: grub/rift/*.pf2
+Copyright: 2016-2023 The Inter Project Authors <rasmus@notion.se>
+License: OFL-1.1
+Comment: The boot menu fonts are made at build time from the Inter font
+ (fonts-inter) with grub-mkfont: GRUB draws only its own bitmap format.
+ They stay under the Inter licence.
+
+Files: kwin/effects/rift_popups/*
+Copyright: 2018 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+           2026 techoraye
+License: GPL-2+
+Comment: The Raye menu and tooltip effect starts from KWin's fading
+ popups effect and keeps its licence.
+
+Files: assets/* wallpaper/* plymouth/*/*.png
+       icons/* cursors/* sounds/*
+Copyright: 2026 techoraye
+License: CC-BY-SA-4.0
+ The Raye eye, the wordmark, the wallpapers, the icons, the pointers and
+ the sounds are licensed under the Creative Commons Attribution-ShareAlike
+ 4.0 International licence. The name "Raye Linux" and the eye logo
+ identify the project: forks that change the system should use their own
+ name and logo.
+ .
+ The full text is at https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-2
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License version 2 as
+ published by the Free Software Foundation.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License version 3 as
+ published by the Free Software Foundation.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: LGPL-3
+ This library is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License version 3
+ as published by the Free Software Foundation.
+ .
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 3 can be found in "/usr/share/common-licenses/LGPL-3".
+
+License: LicenseRef-KDE-Accepted-GPL
+ This library is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License as
+ published by the Free Software Foundation; either version 3 of
+ the license or (at your option) at any later version that is
+ accepted by the membership of KDE e.V. (or its successor
+ approved by the membership of KDE e.V.), which shall act as a
+ proxy as defined in Section 14 of version 3 of the license.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is furnished
+ to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice (including the next
+ paragraph) shall be included in all copies or substantial portions of the
+ Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: OFL-1.1
+ PREAMBLE
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to
+ provide a free and open framework in which fonts may be shared and
+ improved in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any
+ reserved names are not used by derivative works. The fonts and
+ derivatives, however, cannot be released under any other type of
+ license. The requirement for fonts to remain under this license
+ does not apply to any document created using the fonts or their
+ derivatives.
+ .
+ DEFINITIONS
+ Font Software refers to the set of files released by the
+ Copyright Holder(s) under this license and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ Reserved Font Name refers to any names specified as such after
+ the copyright statement(s).
+ .
+ Original Version refers to the collection of Font Software
+ components as distributed by the Copyright Holder(s).
+ .
+ Modified Version refers to any derivative made by adding to,
+ deleting, or substituting in part or in whole any of the components
+ of the Original Version, by changing formats or by porting the Font
+ Software to a new environment.
+ .
+ Author refers to any designer, engineer, programmer, technical
+ writer or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ Permission is hereby granted, free of charge, to any person
+ obtaining a copy of the Font Software, to use, study, copy, merge,
+ embed, modify, redistribute, and sell modified and unmodified copies
+ of the Font Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+    in Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+    redistributed and/or sold with any software, provided that each
+    copy contains the above copyright notice and this license. These
+    can be included either as stand-alone text files, human-readable
+    headers or in the appropriate machine-readable metadata fields
+    within text or binary files as long as those fields can be easily
+    viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+    Name(s) unless explicit written permission is granted by the
+    corresponding Copyright Holder. This restriction only applies to
+    the primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the
+    Font Software shall not be used to promote, endorse or advertise
+    any Modified Version, except to acknowledge the contribution(s)
+    of the Copyright Holder(s) and the Author(s) or with their
+    explicit written permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole,
+    must be distributed entirely under this license, and must not be
+    distributed under any other license. The requirement for fonts to
+    remain under this license does not apply to any document created
+    using the Font Software.
+ .
+ TERMINATION
+ This license becomes null and void if any of the above conditions
+ are not met.
+ .
+ DISCLAIMER
+ THE FONT SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL
+ THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR
+ CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+ OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT
+ SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.

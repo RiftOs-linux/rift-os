@@ -1,0 +1,21 @@
+#!/bin/sh
+# Rift: what the start that encrypts or decrypts the system disk needs,
+# only while /etc/rift-encryption/plan is there.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case $1 in
+prereqs) prereqs; exit 0 ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+[ -r /etc/rift-encryption/plan ] || exit 0
+
+copy_exec /usr/sbin/cryptsetup
+copy_exec /usr/bin/btrfs
+manual_add_modules dm_crypt
+mkdir -p "$DESTDIR/etc/rift-encryption"
+for f in plan pass.jwe; do
+    [ -r "/etc/rift-encryption/$f" ] && cp -p "/etc/rift-encryption/$f" "$DESTDIR/etc/rift-encryption/$f"
+done
+exit 0

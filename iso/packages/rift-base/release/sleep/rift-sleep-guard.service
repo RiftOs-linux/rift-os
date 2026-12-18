@@ -1,0 +1,16 @@
+[Unit]
+Description=Turn sleep off on a PC where it does not wake up
+Documentation=https://github.com/RiftOs-linux/handbook
+# before anyone signs in: Plasma reads once whether the PC can sleep
+Before=display-manager.service systemd-user-sessions.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/rift-sleep-guard boot
+# a clean shutdown proves the last wake came back to its user
+ExecStop=/usr/libexec/rift-sleep-guard shutdown
+
+[Install]
+WantedBy=multi-user.target

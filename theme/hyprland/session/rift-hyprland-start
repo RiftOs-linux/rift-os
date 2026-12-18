@@ -1,0 +1,153 @@
+#!/bin/sh
+# What the Rift session starts once Hyprland is up (exec-once in
+# hyprland.conf), and the keyboard settings it hands to Hyprland.
+#
+#   rift-hyprland-start               start the shell and the session's helpers
+#   rift-hyprland-start --keyboard F  an `input {}` block for /etc/default/keyboard
+set -eu
+
+# /etc/default/keyboard: XKBLAYOUT="fr,us" XKBVARIANT="," XKBOPTIONS="..."
+keyboard() {
+    layout=us variant= options= model=
+    if [ -r "$1" ]; then
+        layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$1" | tail -n1)
+        variant=$(sed -n 's/^XKBVARIANT="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$1" | tail -n1)
+        options=$(sed -n 's/^XKBOPTIONS="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$1" | tail -n1)
+        model=$(sed -n 's/^XKBMODEL="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$1" | tail -n1)
+    fi
+    # only what a layout list can hold: letters, digits, commas, dashes,
+    # colons and underscores
+    clean() { printf '%s' "$1" | tr -cd 'A-Za-z0-9,:_()-'; }
+    printf 'input {\n'
+    printf '    kb_layout = %s\n' "$(clean "${layout:-us}")"
+    printf '    kb_variant = %s\n' "$(clean "$variant")"
+    printf '    kb_model = %s\n' "$(clean "$model")"
+    printf '    kb_options = %s\n' "$(clean "$options")"
+    printf '}\n'
+}
+
+# KWin's ~/.config/kwinoutputconfig.json: one `monitor =` line per screen
+# with the scale picked in Rift Settings (Plasma), when Hyprland can use it
+# as it is (a scale that leaves no whole number of pixels makes Hyprland
+# pick another one and show a warning). Nothing else of the file is used.
+monitors() {
+    printf '# Made by Rift from the screen settings of Plasma. Lines in user.conf win.\n'
+    [ -r "$1" ] || return 0
+    command -v python3 >/dev/null 2>&1 || return 0
+    python3 -I - "$1" <<'PY' || true
+import json, re, sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        doc = json.load(f)
+except (OSError, ValueError):
+    sys.exit(0)
+outputs = []
+for part in doc if isinstance(doc, list) else []:
+    if isinstance(part, dict) and part.get("name") == "outputs" and isinstance(part.get("data"), list):
+        outputs = part["data"]
+
+def clean(scale, w, h):
+    for s in sorted({round(scale + d / 120, 6) for d in range(-12, 13)}, key=lambda s: abs(s - scale)):
+        if s > 0 and abs(w / s - round(w / s)) < 0.001 and abs(h / s - round(h / s)) < 0.001:
+            return s
+    return None
+
+seen = set()
+for o in outputs:
+    if not isinstance(o, dict):
+        continue
+    name = o.get("connectorName")
+    scale = o.get("scale")
+    mode = o.get("mode") if isinstance(o.get("mode"), dict) else {}
+    w, h = mode.get("width"), mode.get("height")
+    if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", name) or name in seen:
+        continue
+    if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not 0.5 <= scale <= 4:
+        continue
+    if not isinstance(w, int) or not isinstance(h, int) or isinstance(w, bool) or w <= 0 or h <= 0:
+        continue
+    s = clean(float(scale), w, h)
+    if s is None:
+        continue
+    seen.add(name)
+    print("monitor = %s, preferred, auto, %s" % (name, ("%.6f" % s).rstrip("0").rstrip(".")))
+PY
+}
+
+if [ "${1:-}" = "--monitors" ]; then
+    monitors "${2:-}"
+    exit 0
+fi
+
+if [ "${1:-}" = "--keyboard" ]; then
+    keyboard "${2:-/etc/default/keyboard}"
+    exit 0
+fi
+
+# the session starts Hyprland without core dumps (it crashes on its way
+# out); the apps get them back, for their crash reports
+ulimit -S -c "$(ulimit -H -c)" 2>/dev/null || true
+
+run() { command -v "$1" >/dev/null 2>&1 && "$@" & }
+
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+    HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME RIFT_PROFILE 2>/dev/null || true
+
+# The saved passwords (KDE wallet): a password sign-in leaves the wallet's
+# key with the wallet service (pam_kwallet), which waits for the session's
+# environment before it opens the wallet. Plasma hands it over
+# (plasma-kwallet-pam.service); its autostart file says X-systemd-skip, so
+# on Hyprland nothing did, and the first app that wanted a saved password
+# opened KDE's own "enter the password for kdewallet" window. Before the
+# apps of the session, so they find the wallet open.
+if [ -n "${PAM_KWALLET5_LOGIN:-}" ]; then
+    for init in ${RIFT_PAM_KWALLET_INIT:-/usr/share/libpam-kwallet-common/pam_kwallet_init /usr/lib/*/libexec/pam_kwallet_init}; do
+        if [ -x "$init" ]; then
+            "$init" >/dev/null 2>&1 || true
+            break
+        fi
+    done
+fi
+
+shell=$("${RIFT_HYPRLAND_CONFIG_TOOL:-/usr/bin/rift-hyprland-config}" shell 2>/dev/null) || shell=rift
+[ "$shell" = dms ] || run rift-hypr-shell
+# the screen dims, locks and sleeps with Rift's settings; an account with
+# its own hypridle file gets it from hypridle's own unit instead
+[ -e "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hypridle.conf" ] \
+    || run hypridle -c /usr/share/rift/hyprland/hypridle.conf
+# the Rift prompt that asks for the password when an app needs root
+for agent in /usr/lib/*/libexec/rift-polkit-agent /usr/libexec/rift-polkit-agent; do
+    if [ -x "$agent" ]; then
+        "$agent" &
+        break
+    fi
+done
+# apps that start with the session (~/.config/autostart, /etc/xdg/autostart).
+# xdg-desktop-autostart.target refuses a manual start: it comes in through
+# rift-hyprland-session.target, which rift-hyprland-session stops at the end.
+# Plasma reads X-KDE-autostart-condition (rcfile:Group:Key:default) and skips
+# an app whose setting says no, like KGpg; systemd's autostart generator
+# ignores it, so on Hyprland those apps started anyway. Mask them for this
+# boot (--runtime) before the autostart target comes in.
+autostart_skip() {
+    command -v kreadconfig6 >/dev/null 2>&1 || return 0
+    for f in /etc/xdg/autostart/*.desktop; do
+        [ -e "$f" ] || continue
+        cond=$(sed -n 's/^X-KDE-autostart-condition=//p' "$f" | head -n 1)
+        [ -n "$cond" ] || continue
+        IFS=: read -r rc group key def <<EOF2
+$cond
+EOF2
+        val=$(kreadconfig6 --file "$rc" --group "$group" --key "$key" --default "${def:-true}" 2>/dev/null)
+        [ "$val" = false ] && systemctl --user mask --runtime "app-$(systemd-escape "$(basename "$f" .desktop)")@autostart.service" >/dev/null 2>&1
+    done
+    return 0
+}
+autostart_skip
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user start rift-hyprland-session.target 2>/dev/null || true
+fi
+if [ "$shell" = dms ]; then
+    systemctl --user start dms.service 2>/dev/null || run rift-hypr-shell
+fi
+wait

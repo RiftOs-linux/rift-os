@@ -1,0 +1,178 @@
+# Italian for Rift (rift_shell_inputpanel).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_inputpanel\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Emoji and clipboard"
+msgstr "Emoji e Appunti"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Kaomoji"
+msgstr "Kaomoji"
+
+msgid "Symbols"
+msgstr "Simboli"
+
+msgid "Clipboard history"
+msgstr "Cronologia degli Appunti"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Search emoji"
+msgstr "Cerca emoji"
+
+msgid "Results"
+msgstr "Risultati"
+
+msgid "Most recently used"
+msgstr "Usati di recente"
+
+msgid "Smileys and emotion"
+msgstr "Faccine ed emozioni"
+
+msgid "People"
+msgstr "Persone"
+
+msgid "Animals and nature"
+msgstr "Animali e natura"
+
+msgid "Food and drink"
+msgstr "Cibo e bevande"
+
+msgid "Travel and places"
+msgstr "Viaggi e luoghi"
+
+msgid "Activities"
+msgstr "Attività"
+
+msgid "Objects"
+msgstr "Oggetti"
+
+msgid "Flags"
+msgstr "Bandiere"
+
+msgid "Skin tone"
+msgstr "Tonalità della pelle"
+
+msgid "Default"
+msgstr "Predefinito"
+
+msgid "Light"
+msgstr "Chiaro"
+
+msgid "Medium-light"
+msgstr "Medio chiaro"
+
+msgid "Medium"
+msgstr "Medio"
+
+msgid "Medium-dark"
+msgstr "Medio scuro"
+
+msgid "Dark"
+msgstr "Scuro"
+
+msgid "No emoji found"
+msgstr "Nessuna emoji trovata"
+
+msgid "Emoji couldn't be loaded."
+msgstr "Impossibile caricare le emoji."
+
+msgid "Emoji you use show up here."
+msgstr "Qui compaiono le emoji che usi."
+
+msgid "Happy"
+msgstr "Felice"
+
+msgid "Greetings"
+msgstr "Saluti"
+
+msgid "Love"
+msgstr "Amore"
+
+msgid "Sad"
+msgstr "Triste"
+
+msgid "Angry"
+msgstr "Arrabbiato"
+
+msgid "Surprised"
+msgstr "Sorpreso"
+
+msgid "Shrug"
+msgstr "Alzata di spalle"
+
+msgid "Animals"
+msgstr "Animali"
+
+msgid "Classic"
+msgstr "Classici"
+
+msgid "Punctuation"
+msgstr "Punteggiatura"
+
+msgid "Currency"
+msgstr "Valuta"
+
+msgid "Latin"
+msgstr "Latino"
+
+msgid "Shapes"
+msgstr "Forme"
+
+msgid "Math"
+msgstr "Matematica"
+
+msgid "Arrows"
+msgstr "Frecce"
+
+msgid "Greek"
+msgstr "Greco"
+
+msgid "Other"
+msgstr "Altro"
+
+msgid "Clear all"
+msgstr "Cancella tutto"
+
+msgid "Pin"
+msgstr "Aggiungi"
+
+msgid "Unpin"
+msgstr "Rimuovi"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Nothing here yet"
+msgstr "Ancora niente qui"
+
+msgid "Copy something and it will show up here."
+msgstr "Copia qualcosa e comparirà qui."
+
+msgid "Clipboard history isn't available right now."
+msgstr "La cronologia degli Appunti non è disponibile al momento."
+
+msgid "Open on the clipboard history"
+msgstr "Apri sulla cronologia degli Appunti"
+
+msgid "Open on the emoji"
+msgstr "Apri sulle emoji"
+
+msgid "Open on the kaomoji"
+msgstr "Apri sui kaomoji"
+
+msgid "Open on the symbols"
+msgstr "Apri sui simboli"
+
+msgid "Paste what you picked into the window you were typing in"
+msgstr "Incolla ciò che hai scelto nella finestra in cui stavi scrivendo"
+

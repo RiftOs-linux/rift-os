@@ -1,0 +1,199 @@
+# Brazilian Portuguese for Rift (rift_decoration).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_decoration\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "New Exception - Rift Style Settings"
+msgstr "Nova exceção - Configurações do estilo Rift"
+
+msgid "Edit Exception - Rift Style Settings"
+msgstr "Editar exceção - Configurações do estilo Rift"
+
+msgid "Question - Rift Style Settings"
+msgstr "Pergunta - Configurações do estilo Rift"
+
+msgid "Remove selected exception?"
+msgstr "Remover a exceção selecionada?"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Warning - Rift Style Settings"
+msgstr "Aviso - Configurações do estilo Rift"
+
+msgid "Regular Expression syntax is incorrect"
+msgstr "A sintaxe da expressão regular está incorreta"
+
+msgid "Exception Type"
+msgstr "Tipo de exceção"
+
+msgid "Regular Expression"
+msgstr "Expressão regular"
+
+msgid "Window Title"
+msgstr "Título da janela"
+
+msgid "Window Class Name"
+msgstr "Nome da classe da janela"
+
+msgid "Enable/disable this exception"
+msgstr "Ativar/desativar esta exceção"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Tit&le alignment:"
+msgstr "A&linhamento do título:"
+
+msgid "Left"
+msgstr "Esquerda"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Center (Full Width)"
+msgstr "Centro (largura total)"
+
+msgid "Right"
+msgstr "Direita"
+
+msgid "B&utton size:"
+msgstr "Tamanho dos &botões:"
+
+msgid "Tiny"
+msgstr "Minúsculo"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Small"
+msgstr "Pequeno"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Medium"
+msgstr "Médio"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "Very Large"
+msgstr "Muito grande"
+
+msgid "Draw a circle around close button"
+msgstr "Desenhar um círculo ao redor do botão Fechar"
+
+msgid "Draw border on maximized and tiled windows"
+msgstr "Desenhar borda em janelas maximizadas e lado a lado"
+
+msgid "This setting will allow you to resize from window edges touching screen edges. Scrollbars and window close buttons will shift positions and will not touch screen edges."
+msgstr "Esta configuração permite redimensionar pelas bordas da janela que tocam as bordas da tela. As barras de rolagem e os botões Fechar mudarão de posição e não tocarão as bordas da tela."
+
+msgid "Draw titlebar background gradient"
+msgstr "Desenhar gradiente no fundo da barra de título"
+
+msgid "Round bottom corners of windows with no borders"
+msgstr "Arredondar os cantos inferiores das janelas sem bordas"
+
+msgid "Shadows and Outline"
+msgstr "Sombras e contorno"
+
+msgid "Shadow size:"
+msgstr "Tamanho da sombra:"
+
+msgctxt "@item:inlistbox Button size:"
+msgid "None"
+msgstr "Nenhum"
+
+msgctxt "strength of the shadow (from transparent to opaque)"
+msgid "Shadow strength:"
+msgstr "Intensidade da sombra:"
+
+msgid "%"
+msgstr "%"
+
+msgid "Shadow color:"
+msgstr "Cor da sombra:"
+
+msgid "Draw window outline"
+msgstr "Desenhar o contorno da janela"
+
+msgid "Window-Specific Overrides"
+msgstr "Configurações para janelas específicas"
+
+msgid "Dialog"
+msgstr "Caixa de diálogo"
+
+msgid "Window Identification"
+msgstr "Identificação da janela"
+
+msgid "&Matching window property: "
+msgstr "Propriedade da janela a &comparar:"
+
+msgid "Regular expression &to match: "
+msgstr "Expressão regular &a comparar:"
+
+msgid "Detect Window Properties…"
+msgstr "Detectar propriedades da janela…"
+
+msgid "Decoration Options"
+msgstr "Opções de decoração"
+
+msgid "Border size:"
+msgstr "Tamanho da borda:"
+
+msgid "Hide window title bar"
+msgstr "Ocultar a barra de título da janela"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "No Border"
+msgstr "Sem borda"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "No Side Borders"
+msgstr "Sem bordas laterais"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Tiny"
+msgstr "Minúscula"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Normal"
+msgstr "Normal"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Very Large"
+msgstr "Muito grande"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Huge"
+msgstr "Enorme"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Very Huge"
+msgstr "Gigante"
+
+msgctxt "@item:inlistbox Border size:"
+msgid "Oversized"
+msgstr "Exagerada"
+
+msgid "Move Up"
+msgstr "Mover para cima"
+
+msgid "Move Down"
+msgstr "Mover para baixo"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Edit"
+msgstr "Editar"
+

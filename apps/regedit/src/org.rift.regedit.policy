@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Rift OS</vendor>
+  <vendor_url>https://rift.example</vendor_url>
+  <action id="org.rift.regedit.write">
+    <description>Change a system setting in the Registry Editor</description>
+    <description xml:lang="fr">Modifier un paramètre du système dans l’Éditeur du Registre</description>
+    <description xml:lang="es">Cambiar una opción del sistema en el Editor del Registro</description>
+    <description xml:lang="de">Eine Systemeinstellung im Registrierungs-Editor ändern</description>
+    <description xml:lang="pt_BR">Alterar uma configuração do sistema no Editor do Registro</description>
+    <description xml:lang="it">Modifica un'impostazione di sistema nell'Editor del Registro di sistema</description>
+    <description xml:lang="ru">Изменить системный параметр в редакторе реестра</description>
+    <description xml:lang="uk">Змінити системний параметр у редакторі реєстру</description>
+    <message>Registry Editor wants to change a setting for everyone on this PC</message>
+    <message xml:lang="fr">L’Éditeur du Registre veut modifier un paramètre pour tous les utilisateurs de ce PC</message>
+    <message xml:lang="es">El Editor del Registro quiere cambiar una opción para todos los usuarios de este PC</message>
+    <message xml:lang="de">Der Registrierungs-Editor möchte eine Einstellung für alle Benutzer dieses PCs ändern</message>
+    <message xml:lang="pt_BR">O Editor do Registro quer alterar uma configuração para todos neste PC</message>
+    <message xml:lang="it">L'Editor del Registro di sistema vuole modificare un'impostazione per tutti gli utenti di questo PC</message>
+    <message xml:lang="ru">Редактор реестра хочет изменить параметр для всех пользователей этого ПК</message>
+    <message xml:lang="uk">Редактор реєстру хоче змінити параметр для всіх користувачів цього ПК</message>
+    <icon_name>org.rift.regedit</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/rift-regedit-helper</annotate>
+  </action>
+</policyconfig>

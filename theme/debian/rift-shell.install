@@ -1,0 +1,39 @@
+#!/bin/sh
+# The Rift desktop shell (shell/). The list is the one of the shell's
+# build tree; each part adds its files when it lands, so every line is
+# optional. See debian/install-built.
+exec debian/install-built <<'LIST'
+? usr/share/plasma/plasmoids/org.rift.*
+? usr/lib/*/qt6/qml/org/rift/shell*
+? usr/lib/*/qt6/qml/org/rift/signin
+? usr/lib/*/qt6/plugins/plasma/applets/org.rift.*
+? usr/lib/*/qt6/plugins/plasma/containmentactions/org.rift.*
+? usr/share/kwin-wayland/tabbox/rift
+usr/lib/*/qt6/plugins/kwin/effects/plugins/rift_launchfeedback.so
+? usr/share/kwin-wayland/scripts/org.rift.*
+? usr/lib/*/libexec/rift-snap-relay
+? usr/share/dbus-1/services/org.rift.Snap.service
+? usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/*
+? usr/bin/rift-inputpanel
+? usr/bin/rift-run
+? usr/bin/rift-project
+? usr/lib/systemd/user/plasma-kscreen-osd.service.d/*
+? usr/share/kconf_update/rift-run-shortcut.*
+? usr/share/kconf_update/rift-taskbar-community-pin.*
+? usr/share/applications/org.rift.*
+? etc/xdg/riftshellrc
+? etc/xdg/menus/rift-applications.menu
+? usr/share/desktop-directories/rift-*
+? etc/xdg/plasma-workspace/env/rift-menu.sh
+? usr/libexec/rift-taskbar-sync
+? usr/libexec/rift-taskbar-pins
+? usr/libexec/rift-taskbar-switch
+? usr/share/rift/taskbar/sync.js
+? usr/share/rift/taskbar/switch.js
+? usr/lib/systemd/user/rift-taskbar-sync.service
+? usr/libexec/rift-app-icons
+? usr/lib/systemd/user/rift-app-icons.service
+? usr/lib/systemd/user/rift-app-icons.path
+? usr/share/rift/shell/osd/*
+? usr/share/locale/*/LC_MESSAGES/rift_shell_*.mo
+LIST

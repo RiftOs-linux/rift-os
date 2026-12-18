@@ -1,0 +1,189 @@
+# Ukrainian for Rift (rift_shell_quicksettings).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_quicksettings\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Open quick settings"
+msgstr "Відкрити швидкі налаштування"
+
+msgid "Quick settings"
+msgstr "Швидкі налаштування"
+
+msgid "Sound off"
+msgstr "Звук вимкнено"
+
+msgid "Volume: %1%"
+msgstr "Гучність: %1%"
+
+msgid "Battery: %1%"
+msgstr "Акумулятор: %1%"
+
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Режим польоту"
+
+msgid "Energy saver"
+msgstr "Економія заряду"
+
+msgid "Night light"
+msgstr "Нічне світло"
+
+msgid "Accessibility"
+msgstr "Спеціальні можливості"
+
+msgid "Do not disturb"
+msgstr "Не турбувати"
+
+msgid "Mic off"
+msgstr "Мікрофон вимкнено"
+
+msgid "Project"
+msgstr "Проєціювати"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile hotspot"
+msgstr "Мобільний хот-спот"
+
+msgid "Brightness"
+msgstr "Яскравість"
+
+msgid "Volume"
+msgstr "Гучність"
+
+msgid "Mute"
+msgstr "Вимкнути звук"
+
+msgid "Unmute"
+msgstr "Увімкнути звук"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "Play"
+msgstr "Відтворити"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Connected"
+msgstr "Підключено"
+
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgid "No VPN connections yet"
+msgstr "Поки що немає VPN-підключень"
+
+msgid "Power and battery settings"
+msgstr "Налаштування живлення та акумулятора"
+
+msgid "Edit quick settings"
+msgstr "Редагувати швидкі налаштування"
+
+msgid "All settings"
+msgstr "Усі налаштування"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Add %1"
+msgstr "Додати %1"
+
+msgid "Remove %1"
+msgstr "Вилучити %1"
+
+msgid "Network and internet settings"
+msgstr "Налаштування мережі та інтернету"
+
+msgid "Sound settings"
+msgstr "Налаштування звуку"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Connecting…"
+msgstr "Підключення…"
+
+msgid "Connected · %1"
+msgstr "Підключено · %1"
+
+msgid "Secured"
+msgstr "Захищено"
+
+msgid "Open"
+msgstr "Відкрита"
+
+msgid "Connect"
+msgstr "Підключитися"
+
+msgid "Disconnect"
+msgstr "Відключити"
+
+msgid "Enter the network security key"
+msgstr "Введіть ключ безпеки мережі"
+
+msgid "Wi-Fi is turned off"
+msgstr "Wi-Fi вимкнено"
+
+msgid "No networks found"
+msgstr "Мереж не знайдено"
+
+msgid "More Bluetooth settings"
+msgstr "Більше налаштувань Bluetooth"
+
+msgid "Paired"
+msgstr "Сполучено"
+
+msgid "Bluetooth is turned off"
+msgstr "Bluetooth вимкнено"
+
+msgid "No paired devices"
+msgstr "Немає сполучених пристроїв"
+
+msgid "Sound output"
+msgstr "Виведення звуку"
+
+msgid "More volume settings"
+msgstr "Більше налаштувань гучності"
+
+msgid "No sound outputs found"
+msgstr "Пристроїв виведення звуку не знайдено"
+
+msgid "Go to settings"
+msgstr "Перейти до налаштувань"
+
+msgid "No cable plugged in"
+msgstr "Кабель не підключено"
+
+msgid "On"
+msgstr "Увімк."
+
+msgid "Off"
+msgstr "Вимк."
+
+msgid "Hide the key"
+msgstr "Приховати ключ"
+
+msgid "Show the key"
+msgstr "Показати ключ"

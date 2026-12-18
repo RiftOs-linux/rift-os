@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Netcat
+Name[fr]=Netcat
+Comment=Network troubleshooting utility.
+Comment[fr]=Utilitaire de dépannage réseau.
+Exec=nc
+Icon=utilities-terminal
+Terminal=true
+Categories=Network;Utility;
+StartupNotify=true

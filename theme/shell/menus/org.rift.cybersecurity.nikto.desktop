@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nikto
+Name[fr]=Nikto
+Comment=Web server configuration assessment.
+Comment[fr]=Évaluation de la configuration des serveurs web.
+Exec=nikto
+Icon=security-high
+Terminal=true
+Categories=Network;Security;Utility;
+StartupNotify=true

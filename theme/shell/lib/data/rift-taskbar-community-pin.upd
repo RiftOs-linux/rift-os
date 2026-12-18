@@ -1,0 +1,6 @@
+# Pin Rift Community next to Rift Settings on the taskbar for existing
+# accounts once after the update: see rift-taskbar-community-pin.sh
+Version=6
+
+Id=rift-taskbar-community-pin-1
+Script=rift-taskbar-community-pin.sh

@@ -1,0 +1,10 @@
+#!/bin/sh
+# KDE Plasma (standard): its session. See debian/install-built.
+exec debian/install-built <<'LIST'
+session/standard/rift-plasma-standard-session usr/bin
+session/standard/rift-plasma-standard.desktop usr/share/wayland-sessions
+session/standard/rift-standard-defaults usr/libexec
+session/standard/rift-standard-defaults.desktop etc/xdg/autostart
+session/standard/rift-file-manager usr/libexec
+session/standard/rift-kde-dolphin.conf usr/lib/systemd/user/plasma-dolphin.service.d
+LIST

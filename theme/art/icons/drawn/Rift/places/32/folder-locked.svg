@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56">
+   <stop offset="0" stop-color="#515151" id="stop1" />
+   <stop offset="1" stop-color="#5d5d5d" id="stop2" />
+  </linearGradient>
+  <linearGradient id="linearGradient21" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="56" gradientTransform="translate(592)">
+   <stop offset="0" stop-color="#515151" />
+   <stop offset="1" stop-color="#5d5d5d" />
+  </linearGradient>
+  <linearGradient id="linearGradient378" x1="596" y1="35" x2="652" y2="35" gradientUnits="userSpaceOnUse">
+   <stop style="stop-color:#8b8b8b;stop-opacity:1;" offset="0" />
+   <stop style="stop-color:#5c5c5c;stop-opacity:1;" offset="1" />
+  </linearGradient>
+  <filter style="color-interpolation-filters:sRGB" id="filter2439" x="-0.012857143" y="-0.017142858" width="1.0257143" height="1.0390476">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.498039" flood-color="rgb(255,255,255)" id="feFlood2437" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.300000" id="feGaussianBlur2437" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.200000" id="feOffset2437" />
+   <feComposite result="comp1" operator="out" in="flood" in2="offset" id="feComposite2438" />
+   <feComposite result="comp2" operator="atop" in="comp1" in2="SourceGraphic" id="feComposite2439" />
+  </filter>
+  <filter style="color-interpolation-filters:sRGB" id="filter4218" x="-0.034285714" y="-0.025531915" width="1.0685714" height="1.0897872">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="rgb(0,0,0)" id="feFlood4216" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4216" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4216" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4217" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4218" />
+  </filter>
+ </defs>
+ <g id="g3730" style="filter:url(#filter4218)" transform="translate(-592)">
+  <path d="m 596,13 a 4,4 0 0 1 4,-4 h 16 l 8,4 h 24 a 4,4 0 0 1 4,4 v 35 a 4,4 0 0 1 -4,4 h -48 a 4,4 0 0 1 -4,-4 z" fill="url(#g2)" id="path8-7" style="fill:url(#linearGradient21)" />
+  <path id="path49" style="fill:url(#linearGradient378);filter:url(#filter2439)" d="m 624,14 -8,4 h -20 v 7 21 6 a 4,4 0 0 0 4,4 h 48 a 4,4 0 0 0 4,-4 V 46 25 18 a 4,4 0 0 0 -4,-4 h -8 z" />
+  <g transform="matrix(2,0,0,2,612,26.25)" opacity="0.8" id="g14-9">
+   <path d="m 6.0000004,-1.125 c -0.6971106,0 -1.4046729,0.22854884 -1.955834,0.71846955 -0.551161,0.4899207 -0.911742,1.25281508 -0.911742,2.14910625 V 2.7467526 H 2.3425281 C 1.9470238,2.7470794 1.626486,3.0676173 1.6261592,3.4631214 V 8.6268589 C 1.626486,9.022363 1.9470238,9.3429009 2.3425281,9.3432276 H 9.6574724 C 10.052977,9.3429008 10.373514,9.0223628 10.373841,8.6268589 V 3.4631214 C 10.373514,3.0676174 10.052977,2.7470795 9.6574724,2.7467526 H 8.8675761 V 1.7425758 c 0,-0.89629117 -0.360581,-1.65918555 -0.911742,-2.14910625 C 7.4046731,-0.89645116 6.6971108,-1.125 6.0000004,-1.125 Z m 0,1.43273754 c 0.378493,0 0.7465343,0.12998599 1.0020758,0.35713402 C 7.2576179,0.89201955 7.4348387,1.2047296 7.4348387,1.7425758 V 2.7467526 H 4.5651618 V 1.7425758 c 0,-0.5378462 0.1772208,-0.85055625 0.4327626,-1.07770424 C 5.2534659,0.43772353 5.6215072,0.30773754 6.0000004,0.30773754 Z M 5.9211488,4.789438 C 6.5874021,4.7437945 7.1607698,5.2720534 7.1532038,5.9398254 7.1449859,6.6651164 6.6081561,7.0405068 6.060824,7.0663886 5.4729764,7.0941863 4.8563645,6.7187966 4.8467968,5.9398254 4.8393517,5.3336775 5.3163728,4.8308699 5.9211488,4.789438 Z" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#ffffff;stroke-width:0.999996;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1" id="path50" />
+  </g>
+ </g>
+</svg>

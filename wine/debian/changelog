@@ -1,0 +1,129 @@
+rift-wine (11.22-1~rift4) resolute; urgency=medium
+
+  * Rebrand as Rift OS.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Mon, 14 Dec 2026 00:00:00 +0000
+
+raye-wine (11.22-1~raye4) resolute; urgency=medium
+
+  * Windows games start on graphics cards that cannot run DXVK (Intel HD
+    Graphics 5500 and other older GPUs): every feature and extension DXVK
+    3.1 needs is checked, on the GPU it would really use, and Direct3D
+    draws with OpenGL otherwise. Direct3D 12 is checked on its own.
+  * The answer is kept until the GPU, its driver or the kernel changes,
+    and the choice is written once to the journal in plain words
+    (journalctl -t raye-winlayer).
+  * direct3d=vulkan, opengl or auto in windows.conf, in a program's
+    .raye-windows.conf or in RAYE_WINDOWS_DIRECT3D forces the choice.
+  * raye-wine-gpu --proton tells Raye Proton when to use OpenGL.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 11 Dec 2026 01:00:00 +0000
+
+raye-wine (11.22-1~raye3) resolute; urgency=medium
+
+  * Direct3D games start on GPUs that DXVK cannot use (older Intel HD):
+    the features DXVK 3.1 needs are checked, and the builtin path is used
+    otherwise.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
+
+raye-wine (11.22-1~raye2) resolute; urgency=medium
+
+  * Windows programs run on Wine 11.22: newer locale data, address space
+    randomization, better Tahoma, and 34 fixes from the release.
+  * Installers built with electron-builder (Obsidian and many others)
+    install again instead of quitting at once.
+  * When a Windows program crashes, the message now links to a page that
+    says what you can try, in English and French.
+  * New raye-windows-inspect command: says whether a .exe or .msi is a
+    32-bit, 64-bit or ARM program, or which installer it is and how it
+    installs without questions, without running it.
+  * The crash dialog, setup prompts, package messages and file dialog titles
+    of Windows programs are available in Spanish, German, Brazilian
+    Portuguese and Italian.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 02:00:00 +0000
+
+raye-wine (11.21-1~raye7) resolute; urgency=medium
+
+  * rekordbox gets its own settings, and programs that refuse to start
+    when they see the layer's version can be told not to see it.
+  * Checked settings for 14 more Windows programs; FL Studio and Affinity
+    marked as partly working.
+  * Windows programs open and save files with Raye's own dialog, starting
+    in Documents, and folders like Documents keep their usual names in the
+    program.
+  * System information tools show Windows device names, and a USB serial
+    adapter is COM1 instead of COM33.
+  * Windows programs that use Media Foundation see the camera, in the
+    sizes and formats it really gives, and 32-bit camera programs no
+    longer crash on the format list.
+  * Raye Synth is the first MIDI output, like the synth Windows ships, so
+    MIDI Mapper no longer picks a silent port. Documents printed to PDF no
+    longer name the layer as their creator.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 17:00:00 +0000
+
+raye-wine (11.21-1~raye6) resolute; urgency=medium
+
+  * Affinity and TikTok LIVE Studio get their own settings.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
+
+raye-wine (11.21-1~raye5) resolute; urgency=medium
+
+  * Windows programs get the fonts they ask for (Arial, Calibri, Courier
+    New, Segoe UI...), MS Sans Serif text is smooth, 32-bit games can use
+    4 GB, DLSS frame generation on NVIDIA, and Microsoft Store packages
+    open or say plainly why they can't.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 05:00:00 +0000
+
+raye-wine (11.21-1~raye4) resolute; urgency=medium
+
+  * Ship the layer in six parts (32-bit side, .NET, web views for 64-bit
+    and 32-bit programs, Direct3D on Vulkan) so no package is over 90 MB.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 13 Nov 2026 12:38:42 +0000
+
+raye-wine (11.21-1~raye3) resolute; urgency=medium
+
+  * Windows programs no longer bring up the screen share picker on their
+    own. It comes after a click or a key in the program, within 5 seconds,
+    from a menu item or a global hotkey, or when the program keeps reading
+    the screen like a recorder. Discord and Roblox Studio start without it.
+  * Screen capture works with Plasma's share picker: one source is asked
+    for, and a whole-desktop share gives each screen its own part.
+  * OBS Studio 33 for Windows starts and records.
+  * The MIDI mapper is called Microsoft MIDI Mapper, PipeWire's own MIDI
+    bridge is no longer listed, and an input that fails to connect is not
+    left marked as in use.
+  * crypt32 answers a certificate's SHA-256 thumbprint (Paint.NET's
+    installer asks for it).
+  * The mouse, keyboard, ACM codecs, DirectDraw devices, MCI players, the
+    C++ runtime error box and WMI devices no longer show the old project
+    name.
+  * Ships raye-windows-titles, the per-title answers and the Roblox
+    profiles; it says before anything runs that the Windows Minecraft
+    launcher and Bedrock can't work, and points to Java in the Store.
+  * New raye-wine-compat, which gives winetricks the wine it asks for.
+  * Raye ASIO switches the sound to 44.1 kHz when a program asks for it,
+    FL Studio's default, and PipeWire may run at 44.1 or 48 kHz.
+  * Depends on PipeWire's JACK library and the GStreamer plugins Windows
+    programs play media through.
+  * Direct2D custom effects work and color contexts are made instead of
+    refused, so Paint.NET's installer gets past its graphics check.
+  * A hidden window stays hidden when the window manager answers late.
+  * Roblox Studio runs with mimalloc in place of malloc.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:38:14 +0000
+
+raye-wine (11.21-1~raye1) resolute; urgency=medium
+
+  * First build: Wine 11.21 with the Raye patches, in /opt/raye-wine.
+    WoW64 runs 32-bit programs without any 32-bit system library. DXVK
+    3.1.1, VKD3D-Proton 3.1 and DXVK-NVAPI 0.9.3 in every prefix, Wine
+    Mono 11.3.0 and Wine Gecko 2.47.4 shipped. Users see "Windows
+    programs", never the project name.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Mon, 02 Nov 2026 01:00:00 -0500

@@ -1,0 +1,867 @@
+# Ukrainian for Rift (taskmanager).
+msgid ""
+msgstr ""
+"Project-Id-Version: taskmanager\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgctxt "@action:button refuse what the sheet asks"
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Назва"
+
+msgctxt "@title:column process number"
+msgid "PID"
+msgstr "PID"
+
+msgctxt "@title:column"
+msgid "Status"
+msgstr "Стан"
+
+msgctxt "@title:column"
+msgid "User name"
+msgstr "Ім’я користувача"
+
+msgctxt "@title:column share of the processor"
+msgid "CPU"
+msgstr "ЦП"
+
+msgctxt "@title:column memory in use"
+msgid "Memory"
+msgstr "Пам’ять"
+
+msgctxt "@title:column"
+msgid "Threads"
+msgstr "Потоки"
+
+msgctxt "@title:column"
+msgid "Priority"
+msgstr "Пріоритет"
+
+msgctxt "@item process priority"
+msgid "Low"
+msgstr "Низький"
+
+msgctxt "@item process priority"
+msgid "Below normal"
+msgstr "Нижче звичайного"
+
+msgctxt "@item process priority"
+msgid "Above normal"
+msgstr "Вище звичайного"
+
+msgctxt "@item process priority"
+msgid "High"
+msgstr "Високий"
+
+msgctxt "@item process priority"
+msgid "Normal"
+msgstr "Звичайний"
+
+msgctxt "@info:status a process using the processor"
+msgid "Running"
+msgstr "Виконується"
+
+msgctxt "@info:status a process waiting for something"
+msgid "Waiting"
+msgstr "Очікує"
+
+msgctxt "@info:status a process waiting on the disk"
+msgid "On the disk"
+msgstr "На диску"
+
+msgctxt "@info:status a process stopped by a signal"
+msgid "Suspended"
+msgstr "Призупинено"
+
+msgctxt "@info:status a process held by a debugger"
+msgid "Held"
+msgstr "Утримується"
+
+msgctxt "@info:status a process that has ended and not been collected"
+msgid "Ended"
+msgstr "Завершено"
+
+msgctxt "@info:status an idle kernel thread"
+msgid "Idle"
+msgstr "Простоює"
+
+msgctxt "@title"
+msgid "Details"
+msgstr "Подробиці"
+
+msgctxt "@action:button start a program by its command"
+msgid "Run new task"
+msgstr "Запустити нове завдання"
+
+msgctxt "@action:button ask a process to close"
+msgid "End task"
+msgstr "Завершити завдання"
+
+msgctxt "@info the command line of the selected process"
+msgid "Command line: %1"
+msgstr "Командний рядок: %1"
+
+msgctxt "@action:inmenu"
+msgid "End task"
+msgstr "Завершити завдання"
+
+msgctxt "@action:inmenu end a process and every process it started"
+msgid "End process tree"
+msgstr "Завершити дерево процесів"
+
+msgctxt "@action:inmenu"
+msgid "Efficiency mode"
+msgstr "Режим ефективності"
+
+msgctxt "@action:inmenu set the priority to"
+msgid "Priority: High"
+msgstr "Пріоритет: високий"
+
+msgctxt "@action:inmenu set the priority to"
+msgid "Priority: Above normal"
+msgstr "Пріоритет: вище звичайного"
+
+msgctxt "@action:inmenu set the priority to"
+msgid "Priority: Normal"
+msgstr "Пріоритет: звичайний"
+
+msgctxt "@action:inmenu set the priority to"
+msgid "Priority: Below normal"
+msgstr "Пріоритет: нижче звичайного"
+
+msgctxt "@action:inmenu set the priority to"
+msgid "Priority: Low"
+msgstr "Пріоритет: низький"
+
+msgctxt "@info"
+msgid "That process is no longer there."
+msgstr "Цього процесу більше немає."
+
+msgctxt "@info"
+msgid "Raising a priority needs root privileges."
+msgstr "Підвищення пріоритету потребує прав root."
+
+msgctxt "@title"
+msgid "End the process tree of “%1”?"
+msgstr "Завершити дерево процесів «%1»?"
+
+msgctxt "@action:button"
+msgid "End process tree"
+msgstr "Завершити дерево процесів"
+
+msgctxt "@info"
+msgid "%1 process was asked to close."
+msgid_plural "%1 processes were asked to close."
+msgstr[0] "%1 процесу надіслано запит на закриття."
+msgstr[1] "%1 процесам надіслано запит на закриття."
+msgstr[2] "%1 процесам надіслано запит на закриття."
+
+msgctxt "@info"
+msgid "That process has already ended."
+msgstr "Цей процес уже завершився."
+
+msgctxt "@title"
+msgid "Turn on efficiency mode for “%1”?"
+msgstr "Увімкнути режим ефективності для «%1»?"
+
+msgctxt "@action:button"
+msgid "Turn on"
+msgstr "Увімкнути"
+
+msgctxt "@title"
+msgid "Force “%1” to close?"
+msgstr "Примусово закрити «%1»?"
+
+msgctxt "@action:button"
+msgid "Force to close"
+msgstr "Закрити примусово"
+
+msgctxt "@info"
+msgid "“%1” was asked to close."
+msgstr "«%1» надіслано запит на закриття."
+
+msgctxt "@info"
+msgid "“%1” was already asked to close; giving it a moment."
+msgstr "«%1» уже надіслано запит на закриття; зачекайте мить."
+
+msgctxt "@info memory size in gibibytes"
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+msgctxt "@info memory size in mebibytes"
+msgid "%1 MB"
+msgstr "%1 МБ"
+
+msgctxt "@info memory size in kibibytes"
+msgid "%1 KB"
+msgstr "%1 КБ"
+
+msgctxt "@info a size in bytes"
+msgid "%1 B"
+msgstr "%1 Б"
+
+msgctxt "@info disk size in terabytes"
+msgid "%1 TB"
+msgstr "%1 ТБ"
+
+msgctxt "@info disk size in gigabytes"
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+msgctxt "@info a transfer rate"
+msgid "%1 MB/s"
+msgstr "%1 МБ/с"
+
+msgctxt "@info a transfer rate"
+msgid "%1 KB/s"
+msgstr "%1 КБ/с"
+
+msgctxt "@info a network speed"
+msgid "%1 Gbps"
+msgstr "%1 Гбіт/с"
+
+msgctxt "@info a network speed"
+msgid "%1 Mbps"
+msgstr "%1 Мбіт/с"
+
+msgctxt "@info a network speed"
+msgid "%1 Kbps"
+msgstr "%1 кбіт/с"
+
+msgctxt "@info a share, as a percentage"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info a clock speed"
+msgid "%1 GHz"
+msgstr "%1 ГГц"
+
+msgctxt "@title the apps section of the process list, with how many"
+msgid "Apps (%1)"
+msgstr "Програми (%1)"
+
+msgctxt "@title the background section of the process list, with how many"
+msgid "Background processes (%1)"
+msgstr "Фонові процеси (%1)"
+
+msgctxt "@info an app and how many processes it has"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info:status marks a process in the efficiency mode"
+msgid "Efficiency mode"
+msgstr "Режим ефективності"
+
+msgid "Task Manager"
+msgstr "Диспетчер завдань"
+
+msgctxt "@title:tab"
+msgid "Processes"
+msgstr "Процеси"
+
+msgctxt "@title:tab"
+msgid "Performance"
+msgstr "Швидкодія"
+
+msgctxt "@title:tab"
+msgid "Startup apps"
+msgstr "Програми автозапуску"
+
+msgctxt "@title:tab"
+msgid "Users"
+msgstr "Користувачі"
+
+msgctxt "@title:tab"
+msgid "Details"
+msgstr "Подробиці"
+
+msgctxt "@title:tab"
+msgid "Services"
+msgstr "Служби"
+
+msgctxt "@info:placeholder"
+msgid "Type a name or a process number to search"
+msgstr "Введіть назву або номер процесу для пошуку"
+
+msgctxt "@action:button"
+msgid "Close navigation"
+msgstr "Закрити навігацію"
+
+msgctxt "@action:button"
+msgid "Open navigation"
+msgstr "Відкрити навігацію"
+
+msgctxt "@title:tab"
+msgid "Settings"
+msgstr "Параметри"
+
+msgctxt "@title a wireless network adapter"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "@title a wired network adapter"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgctxt "@title a disk, its number and its name in the system"
+msgid "Disk %1 (%2)"
+msgstr "Диск %1 (%2)"
+
+msgctxt "@info a removable disk"
+msgid "Removable"
+msgstr "Знімний"
+
+msgctxt "@info a solid-state disk"
+msgid "SSD"
+msgstr "SSD"
+
+msgctxt "@info a spinning disk"
+msgid "HDD"
+msgstr "HDD"
+
+msgctxt "@title the page of graphs"
+msgid "Performance"
+msgstr "Швидкодія"
+
+msgctxt "@title the processor"
+msgid "CPU"
+msgstr "ЦП"
+
+msgctxt "@title"
+msgid "Memory"
+msgstr "Пам’ять"
+
+msgctxt "@info used of total, and the share"
+msgid "%1/%2 (%3)"
+msgstr "%1/%2 (%3)"
+
+msgctxt "@info sent and received"
+msgid "S: %1  R: %2"
+msgstr "Н: %1  О: %2"
+
+msgctxt "@info:status a network adapter"
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgctxt "@title a graphics card and its number"
+msgid "GPU %1"
+msgstr "GPU %1"
+
+msgctxt "@title a graphics card"
+msgid "GPU"
+msgstr "GPU"
+
+msgctxt "@label above the processor graph"
+msgid "% Utilization"
+msgstr "% використання"
+
+msgctxt "@label above the memory graph"
+msgid "Memory usage"
+msgstr "Використання пам’яті"
+
+msgctxt "@label above the disk graph"
+msgid "Active time"
+msgstr "Активний час"
+
+msgctxt "@label above the network graph"
+msgid "Throughput"
+msgstr "Пропускна здатність"
+
+msgctxt "@label above the graphics card graph"
+msgid "Utilization"
+msgstr "Використання"
+
+msgctxt "@label the top of a graph"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "@info"
+msgid "The driver of this graphics card does not say how busy it is."
+msgstr "Драйвер цієї відеокарти не повідомляє про її завантаженість."
+
+msgctxt "@label under a graph: how far back it goes"
+msgid "60 seconds"
+msgstr "60 секунд"
+
+msgctxt "@label"
+msgid "Utilization"
+msgstr "Використання"
+
+msgctxt "@label the processor's clock now"
+msgid "Speed"
+msgstr "Швидкість"
+
+msgctxt "@label"
+msgid "Processes"
+msgstr "Процеси"
+
+msgctxt "@label"
+msgid "Threads"
+msgstr "Потоки"
+
+msgctxt "@label time since the machine started"
+msgid "Up time"
+msgstr "Час роботи"
+
+msgctxt "@label memory"
+msgid "In use"
+msgstr "Використовується"
+
+msgctxt "@label memory"
+msgid "Available"
+msgstr "Доступно"
+
+msgctxt "@label memory promised to programs, and the most that can be"
+msgid "Committed"
+msgstr "Виділено"
+
+msgctxt "@info committed of the limit"
+msgid "%1/%2"
+msgstr "%1/%2"
+
+msgctxt "@label memory holding files"
+msgid "Cached"
+msgstr "Кешовано"
+
+msgctxt "@label"
+msgid "Active time"
+msgstr "Активний час"
+
+msgctxt "@label disk"
+msgid "Read speed"
+msgstr "Швидкість читання"
+
+msgctxt "@label disk"
+msgid "Write speed"
+msgstr "Швидкість запису"
+
+msgctxt "@label network"
+msgid "Send"
+msgstr "Надсилання"
+
+msgctxt "@label network"
+msgid "Receive"
+msgstr "Отримання"
+
+msgctxt "@info"
+msgid "Yes"
+msgstr "Так"
+
+msgctxt "@info"
+msgid "No"
+msgstr "Ні"
+
+msgctxt "@label the processor's highest clock"
+msgid "Base speed:"
+msgstr "Базова швидкість:"
+
+msgctxt "@label"
+msgid "Sockets:"
+msgstr "Сокети:"
+
+msgctxt "@label"
+msgid "Cores:"
+msgstr "Ядра:"
+
+msgctxt "@label"
+msgid "Logical processors:"
+msgstr "Логічні процесори:"
+
+msgctxt "@label running inside a virtual machine"
+msgid "Virtual machine:"
+msgstr "Віртуальна машина:"
+
+msgctxt "@label"
+msgid "L1 cache:"
+msgstr "Кеш L1:"
+
+msgctxt "@label"
+msgid "L2 cache:"
+msgstr "Кеш L2:"
+
+msgctxt "@label"
+msgid "L3 cache:"
+msgstr "Кеш L3:"
+
+msgctxt "@label memory"
+msgid "Total:"
+msgstr "Усього:"
+
+msgctxt "@label the swap space"
+msgid "Swap:"
+msgstr "Підкачка:"
+
+msgctxt "@info used of total"
+msgid "%1 of %2"
+msgstr "%1 з %2"
+
+msgctxt "@info no swap"
+msgid "None"
+msgstr "Немає"
+
+msgctxt "@label"
+msgid "Capacity:"
+msgstr "Ємність:"
+
+msgctxt "@label"
+msgid "Type:"
+msgstr "Тип:"
+
+msgctxt "@label the disk's name in the system"
+msgid "Device:"
+msgstr "Пристрій:"
+
+msgctxt "@label"
+msgid "Adapter name:"
+msgstr "Назва адаптера:"
+
+msgctxt "@label"
+msgid "Connection type:"
+msgstr "Тип підключення:"
+
+msgctxt "@label"
+msgid "Link speed:"
+msgstr "Швидкість з’єднання:"
+
+msgctxt "@label"
+msgid "IPv4 address:"
+msgstr "IPv4-адреса:"
+
+msgctxt "@label"
+msgid "IPv6 address:"
+msgstr "IPv6-адреса:"
+
+msgctxt "@label"
+msgid "Driver:"
+msgstr "Драйвер:"
+
+msgctxt "@label"
+msgid "Dedicated memory:"
+msgstr "Виділена пам’ять:"
+
+msgctxt "@title the page of running programs"
+msgid "Processes"
+msgstr "Процеси"
+
+msgctxt "@action:button put a process in the efficiency mode"
+msgid "Efficiency mode"
+msgstr "Режим ефективності"
+
+msgctxt "@title:column the process's name"
+msgid "Name"
+msgstr "Назва"
+
+msgctxt "@title:column what the process is doing"
+msgid "Status"
+msgstr "Стан"
+
+msgctxt "@title:column disk reads and writes"
+msgid "Disk"
+msgstr "Диск"
+
+msgctxt "@info a search found nothing"
+msgid "No results"
+msgstr "Немає результатів"
+
+msgctxt "@action:inmenu ask a process to close"
+msgid "End task"
+msgstr "Завершити завдання"
+
+msgctxt "@action:inmenu open the Details page on this process"
+msgid "Go to details"
+msgstr "Перейти до подробиць"
+
+msgctxt "@info"
+msgid "Only its disk priority could be lowered."
+msgstr "Вдалося знизити лише пріоритет диска."
+
+msgctxt "@title"
+msgid "Run new task"
+msgstr "Запустити нове завдання"
+
+msgctxt "@info"
+msgid "Type the name of a program and Rift will open it for you."
+msgstr "Введіть назву програми, і Rift відкриє її для вас."
+
+msgctxt "@info"
+msgid "That program could not be found."
+msgstr "Цю програму не знайдено."
+
+msgctxt "@option:check"
+msgid "Run this task as root"
+msgstr "Запустити це завдання з правами root"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgctxt "@action:button start the program"
+msgid "OK"
+msgstr "Гаразд"
+
+msgctxt "@info"
+msgid "You need root privileges to change “%1”."
+msgstr "Для зміни «%1» потрібні права root."
+
+msgctxt "@info"
+msgid "“%1” could not be changed."
+msgstr "Не вдалося змінити «%1»."
+
+msgctxt "@info:status a service"
+msgid "Running"
+msgstr "Виконується"
+
+msgctxt "@info:status a service that ran once and is done"
+msgid "Done"
+msgstr "Готово"
+
+msgctxt "@info:status a service"
+msgid "Failed"
+msgstr "Помилка"
+
+msgctxt "@info:status a service"
+msgid "Starting"
+msgstr "Запускається"
+
+msgctxt "@info:status a service"
+msgid "Stopping"
+msgstr "Зупиняється"
+
+msgctxt "@info:status a service"
+msgid "Stopped"
+msgstr "Зупинено"
+
+msgctxt "@info a service that starts with the computer"
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgctxt "@info a service started only when asked"
+msgid "Manual"
+msgstr "Вручну"
+
+msgctxt "@info a service that cannot be started"
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgctxt "@info a service started by another one"
+msgid "By another service"
+msgstr "Іншою службою"
+
+msgctxt "@title"
+msgid "Services"
+msgstr "Служби"
+
+msgctxt "@action:button a service"
+msgid "Start"
+msgstr "Запустити"
+
+msgctxt "@action:button a service"
+msgid "Stop"
+msgstr "Зупинити"
+
+msgctxt "@action:button a service"
+msgid "Restart"
+msgstr "Перезапустити"
+
+msgctxt "@title:column"
+msgid "Description"
+msgstr "Опис"
+
+msgctxt "@title:column how a service starts"
+msgid "Startup"
+msgstr "Запуск"
+
+msgctxt "@info:status waiting for an answer"
+msgid "Working…"
+msgstr "Виконання…"
+
+msgctxt "@info"
+msgid "The list of services could not be read."
+msgstr "Не вдалося прочитати список служб."
+
+msgctxt "@action:inmenu a service"
+msgid "Start"
+msgstr "Запустити"
+
+msgctxt "@action:inmenu a service"
+msgid "Stop"
+msgstr "Зупинити"
+
+msgctxt "@action:inmenu a service"
+msgid "Restart"
+msgstr "Перезапустити"
+
+msgctxt "@item update speed"
+msgid "High"
+msgstr "Висока"
+
+msgctxt "@item update speed"
+msgid "Normal"
+msgstr "Звичайна"
+
+msgctxt "@item update speed"
+msgid "Low"
+msgstr "Низька"
+
+msgctxt "@item update speed"
+msgid "Paused"
+msgstr "Призупинено"
+
+msgctxt "@title"
+msgid "Settings"
+msgstr "Параметри"
+
+msgctxt "@label"
+msgid "Default start page"
+msgstr "Типова початкова сторінка"
+
+msgctxt "@info"
+msgid "The page the Task Manager opens on."
+msgstr "Сторінка, на якій відкривається Диспетчер завдань."
+
+msgctxt "@label"
+msgid "Real time update speed"
+msgstr "Швидкість оновлення в реальному часі"
+
+msgctxt "@info"
+msgid "How often the figures are read. Slower uses less of the processor."
+msgstr "Як часто зчитуються показники. Повільніше оновлення менше навантажує процесор."
+
+msgctxt "@info startup impact"
+msgid "None"
+msgstr "Немає"
+
+msgctxt "@info startup impact"
+msgid "Low"
+msgstr "Низький"
+
+msgctxt "@info startup impact"
+msgid "Medium"
+msgstr "Середній"
+
+msgctxt "@info startup impact"
+msgid "High"
+msgstr "Високий"
+
+msgctxt "@info startup impact of an entry that is not running"
+msgid "Not measured"
+msgstr "Не виміряно"
+
+msgctxt "@info"
+msgid "The change could not be saved."
+msgstr "Не вдалося зберегти зміну."
+
+msgctxt "@title"
+msgid "Startup apps"
+msgstr "Програми автозапуску"
+
+msgctxt "@action:button stop an app starting at sign-in"
+msgid "Disable"
+msgstr "Вимкнути"
+
+msgctxt "@action:button let an app start at sign-in"
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgctxt "@title:column"
+msgid "Startup impact"
+msgstr "Вплив на запуск"
+
+msgctxt "@info:status starts at sign-in"
+msgid "Enabled"
+msgstr "Увімкнено"
+
+msgctxt "@info:status does not start at sign-in"
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgctxt "@info"
+msgid "Nothing starts at sign-in."
+msgstr "Під час входу нічого не запускається."
+
+msgctxt "@action:inmenu"
+msgid "Disable"
+msgstr "Вимкнути"
+
+msgctxt "@action:inmenu"
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgctxt "@title"
+msgid "Users"
+msgstr "Користувачі"
+
+msgctxt "@title:column"
+msgid "User"
+msgstr "Користувач"
+
+msgctxt "@title:column"
+msgid "Processes"
+msgstr "Процеси"
+
+msgctxt "@info the account in use, and its login"
+msgid "%1 (you)"
+msgstr "%1 (ви)"
+
+msgctxt "@info"
+msgid "Every program it started is asked to close too. Anything they have not saved may be lost."
+msgstr "Усім програмам, які він запустив, також буде надіслано запит на закриття. Усе незбережене може бути втрачено."
+
+msgctxt "@info"
+msgid "It will only run when nothing else needs the processor. You can turn it off later."
+msgstr "Він виконуватиметься лише тоді, коли процесор не потрібен іншим завданням. Ви можете вимкнути це пізніше."
+
+msgctxt "@info"
+msgid "It will only run when nothing else needs the processor. You can't turn this off until it restarts."
+msgstr "Він виконуватиметься лише тоді, коли процесор не потрібен іншим завданням. Ви не зможете вимкнути це до перезапуску."
+
+msgctxt "@info"
+msgid "It was asked to close and has not. Forcing it loses anything it has not saved."
+msgstr "Йому вже надіслано запит на закриття, але він не закрився. Примусове закриття призведе до втрати незбережених даних."
+
+msgctxt "@info"
+msgid "Programs with a window can't run as root. Open it the usual way: it asks for the password when it needs it."
+msgstr "Програми з вікном не можна запускати від імені root. Відкрийте її звичайним способом: вона запитає пароль, коли знадобиться."
+
+msgctxt "@info"
+msgid "The password wasn't given, so nothing ran."
+msgstr "Пароль не було введено, тому нічого не запущено."
+
+msgctxt "@info"
+msgid "Running it as root wasn't allowed."
+msgstr "Запуск із правами root не було дозволено."
+
+msgctxt "@info"
+msgid "It stopped with error code %1."
+msgstr "Зупинилося з кодом помилки %1."
+
+msgctxt "@info:placeholder"
+msgid "For example: notepad"
+msgstr "Наприклад: notepad"
+
+msgctxt "@info"
+msgid "Waiting for the root password…"
+msgstr "Очікування пароля root…"
+
+msgctxt "@info"
+msgid "Done. It wrote:"
+msgstr "Готово. Виведено:"
+
+msgctxt "@info"
+msgid "For commands without a window. What they write shows up here when they finish."
+msgstr "Для команд без вікна. Їхній вивід з’явиться тут після завершення."
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Закрити"
+
+msgctxt "@item what runs Windows programs, shown in place of its own processes"
+msgid "Windows programs support"
+msgstr "Підтримка програм Windows"

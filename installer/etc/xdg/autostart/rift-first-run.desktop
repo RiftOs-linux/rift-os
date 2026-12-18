@@ -1,0 +1,15 @@
+[Desktop Entry]
+# rift-first-run checks the user’s rift/welcome-done flag before opening.
+Type=Application
+Name=Rift welcome
+Name[fr]=Bienvenue dans Rift
+Name[es]=Bienvenida a Rift
+Name[de]=Willkommen bei Rift
+Name[pt_BR]=Boas-vindas ao Rift
+Name[it]=Benvenuto in Rift
+Name[uk]=Ласкаво просимо до Rift
+Exec=/usr/bin/rift-first-run
+Icon=rift-eye
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

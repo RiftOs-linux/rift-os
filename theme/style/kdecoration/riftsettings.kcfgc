@@ -1,0 +1,7 @@
+File=riftsettingsdata.kcfg
+ClassName=InternalSettings
+NameSpace=Rift
+Singleton=false
+Mutators=true
+GlobalEnums=true
+Notifiers=OutlineCloseButton

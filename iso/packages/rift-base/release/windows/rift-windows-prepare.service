@@ -1,0 +1,17 @@
+[Unit]
+Description=Prepare the Windows space programs start from
+Documentation=https://github.com/RiftOs-linux/handbook
+# not in the live session: it took the installer's CPU (D2)
+ConditionKernelCommandLine=!boot=casper
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+# once per account: Wine's own menu entries and file types go away
+ExecStartPre=-/usr/libexec/rift-windows-cleanup
+ExecStart=/usr/libexec/rift-windows-prepare
+# a space deleted from Settings leaves its link in the Windows programs folder
+ExecStartPost=-/usr/bin/rift-windows-programs
+# a first build with the Visual C++ runtime takes a few minutes
+TimeoutStartSec=45min

@@ -1,0 +1,73 @@
+# Which binary package ships each file of the installer.
+#
+#   package   source   [destination]
+#
+# The source is a file or a folder, relative to the top of the repo, or
+# under debian/tmp for what the CMake build installs. The destination is
+# the source path (without debian/tmp/) unless given. "?" in front of the
+# source: the part that brings it is not written yet, so the build skips
+# it while it is missing (RIFT_PATHS_STRICT=1 makes that an error). The
+# day the part lands, the "?" goes: on a path that is there it does
+# nothing but hide its disappearance later.
+#
+# Every file under etc/, usr/, qml/, assets/illustrations/ and data/, and
+# everything the CMake build installs, must be listed here, or the build
+# stops. debian/rift_paths.py reads this file.
+
+# Live image only. The installer removes this package from the new system.
+calamares-settings-rift  etc/calamares
+calamares-settings-rift  etc/xdg/plasma-nm
+calamares-settings-rift  ?etc/xdg/kscreenlockerrc
+calamares-settings-rift  ?etc/xdg/powerdevilrc
+calamares-settings-rift  usr/bin/rift-install
+calamares-settings-rift  ?debian/tmp/usr/bin/rift-setup
+calamares-settings-rift  usr/libexec/rift-preflight
+calamares-settings-rift  usr/libexec/rift-cpu-check
+calamares-settings-rift  usr/libexec/rift-disks
+calamares-settings-rift  usr/libexec/rift-install-logs
+calamares-settings-rift  usr/libexec/rift-setup-kernel
+calamares-settings-rift  usr/libexec/rift-efi-entry
+calamares-settings-rift  usr/libexec/rift-bios-grub
+calamares-settings-rift  usr/libexec/rift-safe-graphics
+calamares-settings-rift  usr/libexec/fixconkeys-part1
+calamares-settings-rift  usr/libexec/fixconkeys-part2
+calamares-settings-rift  usr/libexec/rift-setup-session
+calamares-settings-rift  usr/libexec/rift-setup-run
+calamares-settings-rift  usr/libexec/rift-setup-private
+calamares-settings-rift  usr/libexec/rift-try-session
+calamares-settings-rift  ?usr/libexec/rift-calamares
+calamares-settings-rift  ?usr/libexec/rift-restart
+calamares-settings-rift  usr/lib/calamares/modules/riftencryption
+calamares-settings-rift  usr/lib/calamares/modules/riftdisk
+calamares-settings-rift  usr/lib/calamares/modules/riftkeep
+calamares-settings-rift  usr/lib/calamares/modules/bootloader
+calamares-settings-rift  usr/lib/calamares/modules/riftsetupchoices
+calamares-settings-rift  usr/lib/calamares/modules/riftdesktop
+calamares-settings-rift  ?usr/lib/calamares/modules/riftlanguage
+calamares-settings-rift  ?usr/lib/systemd/system/rift-live-remove-usb.service
+calamares-settings-rift  ?usr/lib/tmpfiles.d/rift-setup.conf
+calamares-settings-rift  usr/share/applications/rift-install.desktop
+# Replaces the one from calamares-data (diverted in preinst).
+calamares-settings-rift  ?usr/share/applications/calamares.desktop
+calamares-settings-rift  usr/share/wayland-sessions/rift-setup.desktop
+calamares-settings-rift  usr/share/wayland-sessions/rift-try.desktop
+# Trying Rift: the PC's disks open read-only, and no updates into memory.
+calamares-settings-rift  usr/lib/udev/rules.d/90-rift-try.rules
+calamares-settings-rift  usr/lib/systemd/system/rift-update.service.d/rift-live.conf
+calamares-settings-rift  usr/share/initramfs-tools/scripts/casper-bottom/16rift_setup
+# Stands in for casper's 13swap: the stick never turns on the PC's swap.
+calamares-settings-rift  etc/initramfs-tools/scripts/casper-bottom/13swap
+calamares-settings-rift  usr/share/rift/setup
+
+# Shared look of the setup and first-run apps, pure QML.
+qml6-module-org-rift-setup  qml/org/rift/setup  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/rift/setup
+# Inside the module folder, so the QML reaches them with a relative URL
+# and the package stays the same on every architecture.
+qml6-module-org-rift-setup  assets/illustrations  usr/lib/${DEB_HOST_MULTIARCH}/qt6/qml/org/rift/setup/illustrations
+
+# Installed system: welcome after the first sign-in, "What's new" after
+# an upgrade.
+rift-first-run  debian/tmp/usr/bin/rift-first-run
+rift-first-run  etc/xdg/autostart/rift-first-run.desktop
+rift-first-run  usr/share/applications/rift-first-run.desktop
+rift-first-run  ?data/whatsnew  usr/share/rift/first-run/whatsnew

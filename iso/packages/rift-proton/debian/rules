@@ -1,0 +1,55 @@
+#!/usr/bin/make -f
+#
+# Rift Proton is GE-Proton built by build-ge.sh (hours, in the Proton
+# SDK container): the two archives it makes are not kept in git. Put
+# them in upstream/ (or point RIFT_PROTON_UPSTREAM at their folder);
+# the build checks them against upstream.sha512 before unpacking, and
+# ships the tool byte for byte, only its display name set.
+
+export PYTHONDONTWRITEBYTECODE = 1
+
+PKG = debian/rift-proton
+TOOLS = $(PKG)/usr/share/steam/compatibilitytools.d
+UP ?= $(or $(RIFT_PROTON_UPSTREAM),upstream)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	sh build-ge.sh check $(UP)
+
+override_dh_auto_build:
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	python3 -m pytest -q -p no:cacheprovider tests
+endif
+
+override_dh_auto_install:
+	install -d $(TOOLS) $(PKG)/usr/share/doc/rift-proton $(PKG)/usr/libexec $(PKG)/usr/lib/systemd/user
+	tar -C $(TOOLS) --no-same-owner -xzf $(UP)/rift-proton.tar.gz
+	test -x $(TOOLS)/rift-proton/proton
+	sh rift/rift-proton-name $(TOOLS)/rift-proton
+	# Direct3D on OpenGL on GPUs DXVK cannot use (Proton reads it before each game)
+	install -m 644 rift/user_settings.py $(TOOLS)/rift-proton/user_settings.py
+	tar -C $(PKG)/usr/share/doc/rift-proton --no-same-owner -xzf $(UP)/rift-proton-licenses.tar.gz
+	mv $(PKG)/usr/share/doc/rift-proton/rift-proton-licenses $(PKG)/usr/share/doc/rift-proton/licenses
+	install -m 755 rift/rift-proton-setup rift/rift-proton-default $(PKG)/usr/libexec/
+	install -m 644 rift/rift-proton-setup.service rift/rift-proton-default.service \
+		rift/rift-proton-default.path $(PKG)/usr/lib/systemd/user/
+
+# the tool is shipped as it was built: no stripping, no rewriting, and
+# its libraries need what Steam's runtime gives them, not system packages
+override_dh_strip:
+override_dh_dwz:
+override_dh_strip_nondeterminism:
+override_dh_shlibdeps:
+override_dh_makeshlibs:
+override_dh_fixperms:
+	dh_fixperms -Xusr/share/steam/compatibilitytools.d
+
+override_dh_compress:
+	dh_compress -Xlicenses
+
+override_dh_builddeb:
+	dh_builddeb -- -Zxz

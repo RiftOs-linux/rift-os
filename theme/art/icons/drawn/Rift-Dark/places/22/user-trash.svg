@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" version="1.1" id="svg13" xml:space="preserve">
+ <defs id="defs7">
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#f1f1f1}.ColorScheme-NegativeText{color:#FF6B85}.ColorScheme-NeutralText{color:#FFC857}.ColorScheme-PositiveText{color:#5FE0A1}.ColorScheme-Highlight{color:#a1a1a1}</style>
+  <filter style="color-interpolation-filters:sRGB" id="filter4252" x="-0.08598131" y="-0.088101317" width="1.1719635" height="1.1991035">
+   <feFlood result="flood" in="SourceGraphic" flood-opacity="0.200000" flood-color="#ffffff" id="feFlood4250" />
+   <feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="0.500000" id="feGaussianBlur4250" />
+   <feOffset result="offset" in="blur" dx="0.000000" dy="0.900000" id="feOffset4250" />
+   <feComposite result="comp1" operator="in" in="flood" in2="offset" id="feComposite4251" />
+   <feComposite result="comp2" operator="over" in="SourceGraphic" in2="comp1" id="feComposite4252" />
+  </filter>
+ </defs>
+ <g id="g13" transform="translate(-3.9999985e-7,-0.60574281)">
+  <path d="m 1677.6251,15.531681 c -11.7475,-0.03936 -23.5006,-0.01941 -35.2502,-0.01641 -1.4727,3.76e-4 -2.5917,1.191915 -2.4994,2.661775 l 2.1344,33.968831 a 2.8394792,2.8394792 43.20234 0 0 2.8339,2.661418 h 30.3124 a 2.8395973,2.8395973 136.79885 0 0 2.834,-2.661411 l 2.1342,-33.942805 c 0.092,-1.469857 -1.0266,-2.666463 -2.4993,-2.671397 z" style="fill:none;fill-opacity:1;stroke:currentColor;stroke-width:4.52471;stroke-linecap:round;stroke-linejoin:round;filter:url(#filter4252)" id="path1" transform="matrix(0.88432494,0,0,0.88374096,-1435.9794,8.0589642)" class="ColorScheme-Text" />
+  <path id="path13" style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:currentColor;stop-opacity:1;fill:currentColor;fill-opacity:1" d="m 29.010405,29.160573 -7.048154,1.881979 a 1.4428826,1.4428826 105.04135 0 0 -0.648623,2.413729 l 1.635591,1.637469 c -0.552143,1.235759 -0.859375,2.602353 -0.859375,4.035156 0,2.725163 1.110964,5.216428 2.902344,7.007813 0.781014,0.780847 2.04711,0.780847 2.828124,0 0.780847,-0.781014 0.780847,-2.047111 0,-2.828125 -1.072043,-1.072048 -1.730468,-2.535404 -1.730468,-4.179688 0,-0.285203 0.01625,-0.566626 0.05469,-0.839844 l 0.309416,0.309416 a 1.4655159,1.4655159 164.9839 0 0 2.45207,-0.657768 l 1.874072,-7.009907 a 1.4457636,1.4457636 45.008792 0 0 -1.769687,-1.77023 z m 8.583345,2.374583 c -0.530402,8e-5 -1.039051,0.210847 -1.414062,0.585938 -0.780847,0.781014 -0.780847,2.047111 0,2.828125 1.07204,1.072047 1.730468,2.535408 1.730468,4.179687 0,0.285203 -0.01625,0.566626 -0.05469,0.839844 l -0.3377,-0.337701 a 1.4423002,1.4423002 164.98155 0 0 -2.413257,0.647463 l -1.884799,7.052351 a 1.4448767,1.4448767 44.988857 0 0 1.769489,1.768801 l 7.048946,-1.886828 a 1.4429495,1.4429495 105.00733 0 0 0.647213,-2.414197 l -1.634577,-1.634577 c 0.552143,-1.235759 0.859375,-2.602356 0.859375,-4.035156 0,-2.725156 -1.11097,-5.216428 -2.902344,-7.007812 -0.375011,-0.375091 -0.88366,-0.585858 -1.414062,-0.585938 z" class="ColorScheme-Text" />
+ </g>
+</svg>

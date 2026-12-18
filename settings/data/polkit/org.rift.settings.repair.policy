@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Rift OS</vendor>
+  <action id="org.rift.settings.repair">
+    <description>Repair Rift</description>
+    <description xml:lang="fr">Réparer Rift</description>
+    <description xml:lang="es">Reparar Rift</description>
+    <description xml:lang="de">Rift reparieren</description>
+    <description xml:lang="pt_BR">Reparar o Rift</description>
+    <description xml:lang="it">Ripara Rift</description>
+    <description xml:lang="ru">Восстановить Rift</description>
+    <description xml:lang="uk">Відновити Rift</description>
+    <message>Repairing Rift's system files needs root access</message>
+    <message xml:lang="fr">La réparation des fichiers système de Rift demande l'accès root</message>
+    <message xml:lang="es">Para reparar los archivos del sistema de Rift se necesita acceso root</message>
+    <message xml:lang="de">Zum Reparieren der Systemdateien von Rift ist Root-Zugriff erforderlich</message>
+    <message xml:lang="pt_BR">Reparar os arquivos do sistema do Rift exige acesso root</message>
+    <message xml:lang="it">Per riparare i file di sistema di Rift serve l'accesso root</message>
+    <message xml:lang="ru">Для восстановления системных файлов Rift требуются права root</message>
+    <message xml:lang="uk">Для відновлення системних файлів Rift потрібні права root</message>
+    <!-- the user's own password if they are a sudo user, asked once for a few minutes -->
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/rift-settings/repair</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Restart to Windows
+Exec=rift-restart-to-windows
+Categories=System;

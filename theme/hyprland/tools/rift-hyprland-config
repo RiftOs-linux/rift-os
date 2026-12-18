@@ -1,0 +1,330 @@
+#!/bin/sh
+# Your own Hyprland settings on Rift (~/.config/rift-hyprland/user.conf),
+# read after Rift's, so your lines win. Rift never changes that file.
+#
+#   rift-hyprland-config [open]   make the file if it is not there, open it
+#   rift-hyprland-config reload   apply it now (Hyprland also does on save)
+#   rift-hyprland-config reset    back to Rift's settings, a copy kept first
+#   rift-hyprland-config --template   the empty file, with its notes
+#
+# Other people's Hyprland setups ("dots"), tried safely:
+#   rift-hyprland-config dots install <git-url>   save yours, fetch, show, ask, install
+#   rift-hyprland-config dots restore [archive]   put back exactly what you had
+#   rift-hyprland-config dots list|status|use|off
+set -eu
+
+user=${XDG_CONFIG_HOME:-$HOME/.config}/rift-hyprland/user.conf
+
+template() {
+    cat <<'TEXT'
+# Your own Hyprland settings. Rift never changes this file.
+#
+# Your lines here win over Rift's settings: they are read last. Hyprland
+# applies a change as soon as you save, no need to sign out.
+# To go back to Rift's settings, remove your lines, or run
+#     rift-hyprland-config reset
+# which keeps a copy of this file first.
+#
+# A few examples: remove the # in front of a line to use it.
+#
+# general {
+#     gaps_in = 2
+#     gaps_out = 4
+# }
+# decoration {
+#     rounding = 0
+# }
+# bind = SUPER, T, exec, konsole
+#
+# Every setting: https://wiki.hypr.land/Configuring/
+TEXT
+}
+
+reload() {
+    [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null 2>&1 || return 0
+    hyprctl reload >/dev/null 2>&1 || true
+}
+
+make_file() {
+    [ -e "$user" ] && return 0
+    mkdir -p "$(dirname "$user")"
+    template > "$user.new"
+    mv "$user.new" "$user"
+}
+
+# ---- dots: a community Hyprland setup, with a way back ---------------------
+cfg=${XDG_CONFIG_HOME:-$HOME/.config}
+data=${XDG_DATA_HOME:-$HOME/.local/share}/rift-hyprland
+backups=$data/backups
+marker=$cfg/rift-hyprland/dots-active
+# what a setup like that usually writes to
+tracked="hypr rift-hyprland quickshell waybar wlogout rofi wofi fuzzel swaylock mako dunst swaync eww ags kitty foot caelestia matugen cava fastfetch"
+
+say() { printf '%s\n' "$*"; }
+die() { printf 'rift-hyprland-config: %s\n' "$*" >&2; exit 1; }
+
+dots_backup() {
+    mkdir -p "$backups"
+    stamp=$(date +%Y%m%d-%H%M%S)
+    archive=$backups/dots-$stamp.tar.gz
+    stage=$(mktemp -d)
+    present=
+    for d in $tracked; do
+        [ -e "$cfg/$d" ] && present="$present $d"
+    done
+    printf '%s\n' $present > "$stage/.rift-present"
+    # shellcheck disable=SC2086
+    tar -czf "$archive" -C "$stage" .rift-present -C "$cfg" $present
+    rm -rf "$stage"
+    printf '%s\n' "$archive"
+}
+
+dots_restore() {
+    archive=${1:-}
+    if [ -z "$archive" ]; then
+        archive=$(ls -1t "$backups"/dots-*.tar.gz 2>/dev/null | head -n 1 || true)
+    fi
+    [ -n "$archive" ] && [ -f "$archive" ] || die "no saved setup to restore (see: rift-hyprland-config dots list)"
+    tar -tzf "$archive" >/dev/null 2>&1 || die "$archive is not a readable archive"
+    aside=$backups/replaced-$(date +%Y%m%d-%H%M%S)
+    mkdir -p "$aside"
+    # what is there now is kept aside, never deleted
+    for d in $tracked; do
+        if [ -e "$cfg/$d" ] || [ -L "$cfg/$d" ]; then
+            mv "$cfg/$d" "$aside/$d"
+        fi
+    done
+    # a setup links its own folders in place, under names no list can know
+    # (and sometimes to a folder it does not ship): every link into the
+    # downloaded setups goes aside too
+    for place in "$cfg" "$HOME/.local/bin" "${XDG_DATA_HOME:-$HOME/.local/share}"; do
+        [ -d "$place" ] || continue
+        for f in "$place"/* "$place"/.[!.]*; do
+            [ -L "$f" ] || continue
+            case "$(readlink "$f")" in
+            "$data/dots/"*)
+                mkdir -p "$aside/links${place#"$HOME"}"
+                mv "$f" "$aside/links${place#"$HOME"}/"
+                ;;
+            esac
+        done
+    done
+    tar -xzf "$archive" -C "$cfg" --exclude=.rift-present
+    rm -f "$marker"
+    rm -f "$data/dots.state"
+    reload
+    say "Your Hyprland and shell settings are back as they were in"
+    say "  $archive"
+    say "What was there before is kept in $aside"
+}
+
+dots_install() {
+    url=${1:-}
+    shift || true
+    yes=0
+    [ "${1:-}" = "--yes" ] && yes=1
+    case "$url" in
+    "") die "usage: rift-hyprland-config dots install <git-url> [--yes]" ;;
+    -*) die "that is not a repository address" ;;
+    https://*|ssh://*|git@*:*|file://*) ;;
+    *) [ -d "$url" ] || die "give the address of a git repository (https://...)" ;;
+    esac
+    command -v git >/dev/null 2>&1 || die "git is not installed (sudo apt install git)"
+    name=$(basename "$url" .git | tr -c 'A-Za-z0-9._\n-' '_')
+    [ -n "$name" ] || name=dots
+    dest=$data/dots/$name
+
+    say "Downloading $url ..."
+    rm -rf "$dest"
+    mkdir -p "$data/dots"
+    GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 -- "$url" "$dest" || die "could not download $url"
+    commit=$(git -C "$dest" rev-parse --short HEAD 2>/dev/null || echo unknown)
+
+    installer=
+    for f in install.sh setup.sh install setup install.fish setup.fish; do
+        [ -f "$dest/$f" ] && { installer=$f; break; }
+    done
+    [ -n "$installer" ] || {
+        say "This repository has no install script (install.sh, setup.sh ...)."
+        say "Its files are in $dest: read its README to install it by hand."
+        say "Nothing on your PC was changed."
+        return 1
+    }
+    # the script runs with what its first line names: most are bash, and sh
+    # is dash here, which stops at their first `set -o pipefail` or [[ ]]
+    shell=sh
+    case "$(head -n 1 "$dest/$installer")" in
+    '#!'*bash*) shell=bash ;;
+    '#!'*zsh*) shell=zsh ;;
+    '#!'*fish*) shell=fish ;;
+    esac
+    case "$installer" in *.fish) shell=fish ;; esac
+    command -v "$shell" >/dev/null 2>&1 || die "$installer needs $shell, which is not installed (sudo apt install $shell)"
+
+    say ""
+    say "  Repository : $url"
+    say "  Version    : $commit"
+    say "  Will run   : $dest/$installer  ($(wc -l < "$dest/$installer") lines)"
+    say ""
+    say "WARNING: this is someone else's code. Running it can install programs,"
+    say "replace your settings and change your system. Read it first:"
+    say "  $dest/$installer"
+    risky=$(grep -nE 'sudo|pacman|yay|paru|apt(-get)? |dnf |curl .*\|.*sh|wget .*\|.*sh|rm -rf|chmod|systemctl' "$dest/$installer" 2>/dev/null | head -n 15 || true)
+    if [ -n "$risky" ]; then
+        say "Lines in it that touch the system:"
+        printf '%s\n' "$risky" | sed 's/^/    /'
+    fi
+    say ""
+    say "Your current Hyprland and shell settings are saved first; you can go back"
+    say "with: rift-hyprland-config dots restore"
+
+    if [ "$yes" != 1 ]; then
+        printf 'Type yes to save your settings and run it: '
+        answer=
+        read -r answer || true
+        [ "$answer" = yes ] || { say "Cancelled. Nothing was changed."; return 1; }
+    fi
+
+    archive=$(dots_backup)
+    say "Your settings are saved in $archive"
+    {
+        printf 'url=%s\ncommit=%s\nbackup=%s\ndate=%s\n' "$url" "$commit" "$archive" "$(date -Iseconds)"
+    } > "$data/dots.state"
+
+    rc=0
+    (cd "$dest" && "$shell" "./$installer") || rc=$?
+    if [ "$rc" -ne 0 ]; then
+        say ""
+        say "The install script stopped with an error ($rc). Your own settings are saved:"
+        say "  rift-hyprland-config dots restore"
+        return "$rc"
+    fi
+    if [ -e "$cfg/hypr/hyprland.conf" ]; then
+        mkdir -p "$cfg/rift-hyprland"
+        : > "$marker"
+        say ""
+        say "Done. Sign out and back in to use it."
+        say "If it does not work: choose KDE Plasma on the sign-in screen, or from a text"
+        say "console (Ctrl+Alt+F3) run: rift-hyprland-config dots restore"
+    else
+        say "Done. It did not leave a Hyprland configuration in ~/.config/hypr,"
+        say "so your session still uses Rift's settings."
+    fi
+}
+
+dots_status() {
+    if [ -e "$marker" ]; then say "Dots in use (~/.config/hypr). Back to Rift: rift-hyprland-config dots off"
+    else say "Rift's own Hyprland settings are in use."; fi
+    [ -e "$data/dots.state" ] && cat "$data/dots.state"
+    return 0
+}
+
+dots() {
+    sub=${1:-status}
+    [ $# -gt 0 ] && shift
+    case "$sub" in
+    install) dots_install "$@" ;;
+    restore) dots_restore "${1:-}" ;;
+    backup) dots_backup ;;
+    list) ls -1t "$backups"/dots-*.tar.gz 2>/dev/null || say "No saved setups yet." ;;
+    status) dots_status ;;
+    use) [ -e "$cfg/hypr/hyprland.conf" ] || die "there is no ~/.config/hypr/hyprland.conf"
+         mkdir -p "$cfg/rift-hyprland"; : > "$marker"; say "The dots will be used from the next sign-in." ;;
+    off) rm -f "$marker"; say "Rift's settings will be used from the next sign-in." ;;
+    *) die "usage: rift-hyprland-config dots install|restore|backup|list|status|use|off" ;;
+    esac
+}
+
+shell_file=$cfg/rift-hyprland/shell
+shell_conf=$cfg/rift-hyprland/shell.conf
+system=${RIFT_HYPRLAND_DATA:-/usr/share/rift/hyprland}
+
+shell_now() {
+    if [ "$(cat "$shell_file" 2>/dev/null)" = dms ] && command -v dms >/dev/null 2>&1; then
+        echo dms
+    else
+        echo rift
+    fi
+}
+
+shell_keys() {
+    if [ "$(shell_now)" = dms ]; then
+        printf '# Made by Rift: DankMaterialShell is the shell of this account.\n'
+        printf '# Back to Rift'"'"'s: rift-hyprland-config shell rift\n'
+        printf 'source = %s/dms.conf\n' "$system"
+    else
+        printf '# Made by Rift: the Rift shell is the shell of this account.\n'
+    fi
+}
+
+shell_live() {
+    [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ ! -e "$marker" ]
+}
+
+shell_use() {
+    case "$1" in
+    dms)
+        command -v dms >/dev/null 2>&1 \
+            || die "DankMaterialShell is not installed. Settings > Personalization > Desktop environment sets it up."
+        mkdir -p "$cfg/rift-hyprland"
+        echo dms > "$shell_file.new"
+        mv "$shell_file.new" "$shell_file"
+        ;;
+    rift)
+        rm -f "$shell_file"
+        ;;
+    esac
+    mkdir -p "$cfg/rift-hyprland"
+    shell_keys > "$shell_conf.new"
+    mv "$shell_conf.new" "$shell_conf"
+    shell_live || return 0
+    if [ "$1" = dms ]; then
+        pkill -x rift-hypr-shell 2>/dev/null || true
+        if ! systemctl --user start dms.service; then
+            hyprctl dispatch exec rift-hypr-shell >/dev/null 2>&1 || true
+            die "DankMaterialShell did not start, so the Rift shell is back. It is tried again at your next sign-in."
+        fi
+    else
+        systemctl --user stop dms.service 2>/dev/null || true
+        pgrep -x rift-hypr-shell >/dev/null 2>&1 || hyprctl dispatch exec rift-hypr-shell >/dev/null 2>&1 || true
+    fi
+    reload
+}
+
+case "${1:-open}" in
+shell)
+    case "${2:-}" in
+    "") shell_now ;;
+    --keys) shell_keys ;;
+    dms|rift) shell_use "$2" ;;
+    *) die "usage: rift-hyprland-config shell [dms|rift]" ;;
+    esac
+    ;;
+dots)
+    shift
+    dots "$@"
+    ;;
+--template)
+    template
+    ;;
+open)
+    make_file
+    exec xdg-open "$user"
+    ;;
+reload)
+    reload
+    ;;
+reset)
+    rm -f "$marker"
+    if [ -e "$user" ]; then
+        cp -p "$user" "$user.$(date +%Y%m%d-%H%M%S).bak"
+        rm -f "$user"
+    fi
+    make_file
+    reload
+    ;;
+*)
+    echo "usage: rift-hyprland-config [open|reload|reset|dots|shell]" >&2
+    exit 2
+    ;;
+esac

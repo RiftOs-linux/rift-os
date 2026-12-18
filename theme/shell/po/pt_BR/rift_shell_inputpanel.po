@@ -1,0 +1,178 @@
+# Brazilian Portuguese for Rift (rift_shell_inputpanel).
+msgid ""
+msgstr ""
+"Project-Id-Version: rift_shell_inputpanel\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Emoji and clipboard"
+msgstr "Emoji e área de transferência"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Kaomoji"
+msgstr "Kaomoji"
+
+msgid "Symbols"
+msgstr "Símbolos"
+
+msgid "Clipboard history"
+msgstr "Histórico da área de transferência"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Search emoji"
+msgstr "Pesquisar emoji"
+
+msgid "Results"
+msgstr "Resultados"
+
+msgid "Most recently used"
+msgstr "Usados recentemente"
+
+msgid "Smileys and emotion"
+msgstr "Carinhas e emoções"
+
+msgid "People"
+msgstr "Pessoas"
+
+msgid "Animals and nature"
+msgstr "Animais e natureza"
+
+msgid "Food and drink"
+msgstr "Comida e bebida"
+
+msgid "Travel and places"
+msgstr "Viagens e lugares"
+
+msgid "Activities"
+msgstr "Atividades"
+
+msgid "Objects"
+msgstr "Objetos"
+
+msgid "Flags"
+msgstr "Bandeiras"
+
+msgid "Skin tone"
+msgstr "Tom de pele"
+
+msgid "Default"
+msgstr "Padrão"
+
+msgid "Light"
+msgstr "Clara"
+
+msgid "Medium-light"
+msgstr "Média clara"
+
+msgid "Medium"
+msgstr "Média"
+
+msgid "Medium-dark"
+msgstr "Média escura"
+
+msgid "Dark"
+msgstr "Escura"
+
+msgid "No emoji found"
+msgstr "Nenhum emoji encontrado"
+
+msgid "Emoji couldn't be loaded."
+msgstr "Não foi possível carregar os emojis."
+
+msgid "Emoji you use show up here."
+msgstr "Os emojis que você usa aparecem aqui."
+
+msgid "Happy"
+msgstr "Feliz"
+
+msgid "Greetings"
+msgstr "Cumprimentos"
+
+msgid "Love"
+msgstr "Amor"
+
+msgid "Sad"
+msgstr "Triste"
+
+msgid "Angry"
+msgstr "Bravo"
+
+msgid "Surprised"
+msgstr "Surpreso"
+
+msgid "Shrug"
+msgstr "Dar de ombros"
+
+msgid "Animals"
+msgstr "Animais"
+
+msgid "Classic"
+msgstr "Clássicos"
+
+msgid "Punctuation"
+msgstr "Pontuação"
+
+msgid "Currency"
+msgstr "Moeda"
+
+msgid "Latin"
+msgstr "Latim"
+
+msgid "Shapes"
+msgstr "Formas"
+
+msgid "Math"
+msgstr "Matemática"
+
+msgid "Arrows"
+msgstr "Setas"
+
+msgid "Greek"
+msgstr "Grego"
+
+msgid "Other"
+msgstr "Outros"
+
+msgid "Clear all"
+msgstr "Limpar tudo"
+
+msgid "Pin"
+msgstr "Fixar"
+
+msgid "Unpin"
+msgstr "Desafixar"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "Nothing here yet"
+msgstr "Nada aqui ainda"
+
+msgid "Copy something and it will show up here."
+msgstr "Copie algo e ele aparecerá aqui."
+
+msgid "Clipboard history isn't available right now."
+msgstr "O histórico da área de transferência não está disponível no momento."
+
+msgid "Open on the clipboard history"
+msgstr "Abrir no histórico da área de transferência"
+
+msgid "Open on the emoji"
+msgstr "Abrir nos emojis"
+
+msgid "Open on the kaomoji"
+msgstr "Abrir nos kaomojis"
+
+msgid "Open on the symbols"
+msgstr "Abrir nos símbolos"
+
+msgid "Paste what you picked into the window you were typing in"
+msgstr "Colar o que você escolheu na janela em que estava digitando"
+

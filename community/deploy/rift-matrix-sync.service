@@ -1,0 +1,14 @@
+[Unit]
+Description=Sync Rift Account roles and private rooms to Matrix
+After=network-online.target tuwunel.service
+
+[Service]
+Type=oneshot
+User=rift-community
+Group=rift-community
+EnvironmentFile=/etc/rift-community/matrix-sync.env
+ExecStart=/usr/bin/python3 -E -s -B /opt/rift/community/tools/matrix-rooms.py sync --homeserver http://127.0.0.1:8008 --domain rift.example
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

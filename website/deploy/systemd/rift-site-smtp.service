@@ -1,0 +1,6 @@
+[Unit]
+Description=Reload SMTP settings of the rift.example backend
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl try-restart rift-site.service

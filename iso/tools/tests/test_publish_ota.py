@@ -42,9 +42,10 @@ po = load("publish-ota")
 class FakeRunner:
     """Stands in for subprocess.run: records gh calls and answers them."""
 
-    def __init__(self, exists=False, fail_on=None):
+    def __init__(self, exists=False, fail_on=None, assets=None):
         self.exists = exists
         self.fail_on = fail_on
+        self.assets = assets
         self.calls = []
 
     def __call__(self, cmd, **kwargs):
@@ -53,6 +54,11 @@ class FakeRunner:
         if self.fail_on and self.fail_on(cmd):
             return subprocess.CompletedProcess(cmd, 1, "", "")
         if cmd[:3] == ["gh", "release", "view"]:
+            if "--json" in cmd:
+                if self.assets is None:
+                    return subprocess.CompletedProcess(cmd, 1, "", "no assets")
+                payload = [{"name": n, "size": s} for n, s in self.assets.items()]
+                return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
             return subprocess.CompletedProcess(cmd, 0 if self.exists else 1, "", "")
         return subprocess.CompletedProcess(cmd, 0, "", "")
 
@@ -390,17 +396,33 @@ class OtaBundleTests(unittest.TestCase):
         self.assertNotIn("--clobber", buf.getvalue())
 
         # a new release is created, then the files attached without clobber
-        runner = FakeRunner(exists=False)
+        _, assets = po.bundle_assets(self.out)
+        stored = {p.name: p.stat().st_size for p in assets}
+        runner = FakeRunner(exists=False, assets=stored)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             self.assertEqual(po.run_upload("2.0.1", "stable", self.out, runner=runner,
                                            keyring=self.keyring), 0)
-        self.assertEqual(runner.verbs(), [["release", "view"], ["release", "create"], ["release", "upload"]])
+        self.assertEqual(runner.verbs(), [["release", "view"], ["release", "create"],
+                                          ["release", "upload"], ["release", "view"]])
         self.assertEqual(runner.calls[2][3], "v2.0.1")
         self.assertNotIn("--clobber", runner.calls[2])
-        _, assets = po.bundle_assets(self.out)
         self.assertEqual(runner.calls[2][6:], [str(p) for p in assets])
+        self.assertEqual(runner.calls[3], ["gh", "release", "view", "v2.0.1",
+                                           "--repo", "RiftOs-linux/releases",
+                                           "--json", "assets"])
         self.assertIn("uploaded 4 files", buf.getvalue())
+
+        # GitHub rewriting an asset name after upload is reported, not ignored
+        old = "rift-system_2.0.1_amd64.deb"
+        renamed = dict(stored)
+        renamed["rift-system_2.0.1~x_amd64.deb"] = renamed.pop(old)
+        runner = FakeRunner(exists=False, assets=renamed)
+        with contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(rp.PublishError, "has no asset named rift-system_2.0.1_amd64.deb"):
+            po.run_upload("2.0.1", "stable", self.out, runner=runner, keyring=self.keyring)
+        self.assertEqual(runner.verbs(), [["release", "view"], ["release", "create"],
+                                          ["release", "upload"], ["release", "view"]])
 
         # an existing release is refused: never overwritten or deleted
         runner = FakeRunner(exists=True)

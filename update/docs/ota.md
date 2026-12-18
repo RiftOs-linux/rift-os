@@ -378,6 +378,8 @@ checks the manifest version/channel match the arguments, then runs
 [--prerelease for beta] --notes-file <notes>` (or `--notes "Rift OS
 <version>"` when no notes file is given) and attaches every bundle file
 with `gh release upload v<version> --repo <repo>` (without `--clobber`).
+It then lists the release assets once more and fails if any uploaded file
+is missing or was renamed by GitHub (for example `~` to `.`).
 An existing release is refused rather than replaced: publish a new higher
 version instead. Use `--dry-run` to print the commands without uploading
 (it still checks for an existing release and refuses it); `GH_TOKEN` must
@@ -433,7 +435,7 @@ present on `ubuntu-24.04`).
   download-now, QML surface checks).
 - `iso/tools/tests/test_publish_ota.py`: 13 tests covering bundle
   creation, GitHub-safe asset naming, signing, verification, tamper
-  detection, upload commands and CLI.
+  detection, upload commands, post-upload asset checks and CLI.
 
 Run them with:
 

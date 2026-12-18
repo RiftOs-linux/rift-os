@@ -377,6 +377,34 @@ def upload_commands(version, channel, out, repo=DEFAULT_REPO, notes_file=None,
     return tag, create, upload
 
 
+def verify_uploaded(tag, repo, files, runner=subprocess.run):
+    """Check that GitHub kept every uploaded name and size, so a renamed
+    asset (for example ``~`` rewritten to ``.``) is reported immediately."""
+    p = runner(["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+               capture_output=True, text=True)
+    if p.returncode != 0:
+        fail(f"could not verify uploaded assets of {tag} on {repo}")
+    try:
+        assets = json.loads(p.stdout)
+    except (TypeError, ValueError):
+        fail(f"could not read uploaded assets of {tag} on {repo}")
+    if not isinstance(assets, list):
+        fail(f"could not read uploaded assets of {tag} on {repo}")
+    found = {}
+    for asset in assets:
+        if isinstance(asset, dict) and isinstance(asset.get("name"), str):
+            found[asset["name"]] = asset
+    for path in files:
+        path = pathlib.Path(path)
+        asset = found.get(path.name)
+        if asset is None:
+            fail(f"{tag} on {repo} has no asset named {path.name} after upload")
+        if asset.get("size") != path.stat().st_size:
+            fail(f"{tag} on {repo} asset {path.name} has size "
+                 f"{asset.get('size')}, expected {path.stat().st_size}")
+    return True
+
+
 def run_upload(version, channel, out, repo=DEFAULT_REPO, notes_file=None,
                dry_run=False, runner=subprocess.run, keyring=rp.KEYRING):
     tag, create, upload = upload_commands(version, channel, out, repo, notes_file, keyring)
@@ -396,6 +424,7 @@ def run_upload(version, channel, out, repo=DEFAULT_REPO, notes_file=None,
         p = runner(cmd)
         if p.returncode != 0:
             fail(f"{' '.join(str(a) for a in cmd[:3])} failed with exit {p.returncode}")
+    verify_uploaded(tag, repo, [pathlib.Path(a) for a in upload[6:]], runner=runner)
     print(f"uploaded {len(upload) - 6} files to {repo} {tag}")
     return 0
 

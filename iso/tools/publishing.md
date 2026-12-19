@@ -285,17 +285,16 @@ it matches `SIGNING_KEY` from `release.conf`. It picks notes from
 `notes_file`, else `docs/release-notes-<version>.md`, then the base
 version (`X.Y.Z` for `X.Y.Z-beta.N`), then `X.Y.md`. It runs `publish-ota
 prepare` with the shipped keyring and `publish-ota upload` with `GH_TOKEN`
-from `OTA_RELEASE_TOKEN`; when the release repository is this repository
-and no such secret is set it falls back to the workflow's `GITHUB_TOKEN`
-(the workflow grants `contents: write` and `actions: read`).
-`RIFT_RELEASES_REPO` overrides the release repository (default
-`RiftOs-linux/releases`). The signed bundle is kept as the `rift-ota-<version>`
-workflow artifact.
+from `OTA_RELEASE_TOKEN`. `RIFT_RELEASES_REPO` overrides the release
+repository (default `RiftOs-linux/releases`). The workflow token is
+read-only (`contents: read`, `actions: read`), so the source repository
+token cannot upload releases. The signed bundle is kept as the
+`rift-ota-<version>` workflow artifact.
 
 Secrets: `RIFT_OTA_SIGNING_KEY` (required; unprotected archive signing
-subkey) and `OTA_RELEASE_TOKEN` (required when publishing to
-`RiftOs-linux/releases` from another repository; a token with `contents: write`
-on it).
+subkey) and `OTA_RELEASE_TOKEN` (required; a fine-grained token with
+`contents: write` on `RiftOs-linux/releases` only, not on the source
+repository).
 
 ### Publishing an OTA release
 

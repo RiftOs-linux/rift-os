@@ -409,16 +409,17 @@ repository variable `RIFT_RELEASES_REPO` (default `RiftOs-linux/releases`). It:
 4. finds the release notes (`notes_file`, else
    `iso/docs/release-notes-<version>.md`, then the base version, then
    `major.minor`), runs `publish-ota prepare` (with the shipped keyring),
-   then `publish-ota upload` with `GH_TOKEN` from `OTA_RELEASE_TOKEN`
-   (falling back to `GITHUB_TOKEN` when the release repository is the same
-   repo);
+   then `publish-ota upload` with `GH_TOKEN` from `OTA_RELEASE_TOKEN`.
+   The workflow token is read-only (`contents: read`, `actions: read`) and
+   is not used for release uploads.
 5. keeps the signed bundle as the `rift-ota-<version>` workflow artifact
    even when the upload step fails.
 
 Secrets required: `RIFT_OTA_SIGNING_KEY` (unprotected armored archive
 signing subkey, same key as `release.conf`) and `OTA_RELEASE_TOKEN` (a
-token with `contents: write` on `RiftOs-linux/releases`; required when that is
-a different repository from this one). `dry_run` runs `upload --dry-run`;
+fine-grained token with `contents: write` on `RiftOs-linux/releases` only;
+required because the workflow token is read-only). `dry_run` runs
+`upload --dry-run`;
 it still checks that the release exists so it can print the
 create/upload commands and still needs a token with read access. The
 runner needs `bash`, Python 3, `dpkg-deb`, `gpg`, `gpgv` and `gh` (all

@@ -1,6 +1,6 @@
 [Unit]
 Description=Use BBRv3 when the kernel has it
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 DefaultDependencies=no
 After=systemd-sysctl.service
 Before=sysinit.target shutdown.target

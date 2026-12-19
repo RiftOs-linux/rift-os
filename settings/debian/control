@@ -17,7 +17,7 @@ Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, pkgconf,
                python3-dbusmock, dbus, python3, openssl, iproute2
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/settings.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-settings
 Architecture: any

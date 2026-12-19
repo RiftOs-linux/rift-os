@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rift-apps
-Source: https://github.com/RiftOs-linux/apps
+Source: https://github.com/RiftOs-linux/rift-os/tree/main/apps
 
 Files: *
 Copyright: 2026 techoraye

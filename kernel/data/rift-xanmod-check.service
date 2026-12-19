@@ -1,6 +1,6 @@
 [Unit]
 Description=Look whether XanMod's LTS series or Ubuntu's kernel has moved
-Documentation=https://github.com/RiftOs-linux/kernel
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/kernel
 # It reads two web pages. Without this, a machine that boots before the
 # network is up records "cannot read XanMod's newest LTS tag (network?)" as
 # news, and announces a problem that does not exist.

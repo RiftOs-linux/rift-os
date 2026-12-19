@@ -28,7 +28,7 @@ PSTORE = pathlib.Path("/var/lib/systemd/pstore")
 SUMMARIES = pathlib.Path("/var/lib/rift/crash")
 LOCALES = (pathlib.Path(__file__).resolve().parent / "locale",
            pathlib.Path("/usr/share/rift/crash/locale"))
-HANDBOOK = "https://github.com/RiftOs-linux/handbook"
+HANDBOOK = "https://github.com/RiftOs-linux/rift-os/tree/main/handbook"
 
 # kmsg_dump reasons written on a clean shutdown when printk.always_kmsg_dump
 # is on: nothing went wrong.

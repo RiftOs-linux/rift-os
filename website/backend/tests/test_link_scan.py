@@ -25,7 +25,7 @@ def test_links_are_normalised_and_deduplicated():
 
 @pytest.mark.parametrize("url", [
     "https://rift.example/download", "https://dl.rift.example/x.iso",
-    "https://git.rift.example/rift/iso", "https://github.com/RiftOs-linux/iso",
+    "https://git.rift.example/rift/iso", "https://github.com/RiftOs-linux/rift-os/tree/main/iso",
     "https://www.youtube.com/watch?v=1", "https://youtu.be/1", "https://codeberg.org/a",
     "https://gitlab.com/a", "https://discord.com/channels/1/2",
 ])

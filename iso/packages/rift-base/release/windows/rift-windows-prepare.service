@@ -1,6 +1,6 @@
 [Unit]
 Description=Prepare the Windows space programs start from
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 # not in the live session: it took the installer's CPU (D2)
 ConditionKernelCommandLine=!boot=casper
 

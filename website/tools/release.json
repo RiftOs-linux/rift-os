@@ -8,9 +8,9 @@
   "urls": {
     "r2": "https://dl.rift.example/iso/2.0/rift-2.0-amd64.iso",
     "r2_folder": "https://dl.rift.example/iso/2.0/",
-    "github": "https://github.com/RiftOs-linux/iso/releases/tag/v2.0",
-    "github_download": "https://github.com/RiftOs-linux/iso/releases/download/v2.0/",
-    "issues": "https://github.com/RiftOs-linux/iso/issues"
+    "github": "https://github.com/RiftOs-linux/releases/releases/tag/v2.0",
+    "github_download": "https://github.com/RiftOs-linux/releases/releases/download/v2.0/",
+    "issues": "https://github.com/RiftOs-linux/releases/issues"
   },
   "parts": []
 }

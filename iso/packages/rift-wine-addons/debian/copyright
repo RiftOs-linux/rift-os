@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rift-wine-addons
-Source: https://github.com/RiftOs-linux/iso
+Source: https://github.com/RiftOs-linux/rift-os/tree/main/iso
 Comment: The four runtimes are shipped as their makers released them
  (archives listed in addons.sha256, unpacked unchanged). Their source:
   Wine Mono   https://dl.winehq.org/wine/wine-mono/10.4.1/wine-mono-10.4.1-src.tar.xz

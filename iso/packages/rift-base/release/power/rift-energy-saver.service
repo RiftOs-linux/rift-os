@@ -1,6 +1,6 @@
 [Unit]
 Description=Turn Energy saver on by itself on battery
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 # a laptop: it has a battery
 ConditionPathExistsGlob=/sys/class/power_supply/BAT*
 PartOf=graphical-session.target

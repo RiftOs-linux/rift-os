@@ -60,7 +60,7 @@ SetupFrame {
             model: page.last ? [
                 { label: "helpDiscord", url: "https://discord.gg/rift" },
                 { label: "helpWebsite", url: "https://rift.example" },
-                { label: "helpHandbook", url: "https://github.com/RiftOs-linux/handbook" }
+                { label: "helpHandbook", url: "https://github.com/RiftOs-linux/rift-os/tree/main/handbook" }
             ] : []
 
             LinkButton {

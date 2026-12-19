@@ -13,6 +13,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_V2 = path.resolve(__dirname, "..");
 const HANDBOOK_DIR = path.resolve(SITE_V2, "../../handbook");
 const OUT_FILE = path.join(SITE_V2, "src/content/docs-data.json");
+const MONOREPO = "https://github.com/RiftOs-linux/rift-os";
+const BUILTIN_DOCS_EDIT = `${MONOREPO}/edit/main/website/site-v2/scripts/build-docs.mjs`;
 
 const FORBIDDEN_NAMES =
   /\b(microsoft|ubuntu|kubuntu|debian|fedora|arch linux|mint|macos|apple|android|chrome ?os|wine|intelligence artificielle|artificial intelligence|chatgpt|claude|gpt|copilot|onedrive|calamares|plasma|kde)\b/gi;
@@ -573,26 +575,26 @@ Rift OS est un projet au code ouvert. Tous les documents légaux sont rédigés 
 
 // Ordered manifest matching FR <-> EN 1-to-1
 const MANIFEST = [
-  { key: "overview", section: "start", enSlug: "overview", frSlug: "apercu", builtin: "overview", editEn: "https://github.com/RiftOs-linux/website", editFr: "https://github.com/RiftOs-linux/website" },
+  { key: "overview", section: "start", enSlug: "overview", frSlug: "apercu", builtin: "overview", editEn: BUILTIN_DOCS_EDIT, editFr: BUILTIN_DOCS_EDIT },
   { key: "installing", section: "start", enSlug: "installing", frSlug: "installer", enFile: "en/01-installing.md", frFile: "fr/01-installer.md" },
   { key: "first-steps", section: "start", enSlug: "first-steps", frSlug: "premiers-pas", enFile: "en/02-first-steps.md", frFile: "fr/02-premiers-pas.md" },
   { key: "windows-alongside", section: "start", enSlug: "windows-alongside", frSlug: "windows-a-cote", enFile: "en/09-windows-alongside.md", frFile: "fr/09-windows-a-cote.md" },
 
   { key: "updates", section: "using", enSlug: "updates", frSlug: "mises-a-jour", enFile: "en/03-updates.md", frFile: "fr/03-mises-a-jour.md" },
   { key: "windows-programs", section: "using", enSlug: "windows-programs", frSlug: "programmes-windows", enFile: "en/04-windows-programs.md", frFile: "fr/04-programmes-windows.md" },
-  { key: "gaming", section: "using", enSlug: "gaming", frSlug: "jeux", builtin: "gaming", editEn: "https://github.com/RiftOs-linux/website", editFr: "https://github.com/RiftOs-linux/website" },
+  { key: "gaming", section: "using", enSlug: "gaming", frSlug: "jeux", builtin: "gaming", editEn: BUILTIN_DOCS_EDIT, editFr: BUILTIN_DOCS_EDIT },
   { key: "hyprland", section: "using", enSlug: "hyprland", frSlug: "hyprland", enFile: "en/12-hyprland.md", frFile: "fr/12-hyprland.md" },
 
-  { key: "hardware", section: "hardware", enSlug: "hardware", frSlug: "materiel", builtin: "hardware", editEn: "https://github.com/RiftOs-linux/website", editFr: "https://github.com/RiftOs-linux/website" },
+  { key: "hardware", section: "hardware", enSlug: "hardware", frSlug: "materiel", builtin: "hardware", editEn: BUILTIN_DOCS_EDIT, editFr: BUILTIN_DOCS_EDIT },
   { key: "chromebooks", section: "hardware", enSlug: "chromebooks", frSlug: "chromebooks", enFile: "en/11-chromebooks.md", frFile: "fr/11-chromebooks.md" },
   { key: "not-in-rift", section: "hardware", enSlug: "not-in-rift", frSlug: "pas-dans-rift", enFile: "en/08-not-in-rift.md", frFile: "fr/08-not-in-rift.md" },
 
   { key: "security", section: "troubleshoot", enSlug: "security", frSlug: "securite", enFile: "en/05-security.md", frFile: "fr/05-securite.md" },
   { key: "report-a-bug", section: "troubleshoot", enSlug: "report-a-bug", frSlug: "signaler-un-probleme", enFile: "en/06-report-a-bug.md", frFile: "fr/06-signaler-un-probleme.md" },
-  { key: "faq", section: "troubleshoot", enSlug: "faq", frSlug: "faq", builtin: "faq", editEn: "https://github.com/RiftOs-linux/website", editFr: "https://github.com/RiftOs-linux/website" },
+  { key: "faq", section: "troubleshoot", enSlug: "faq", frSlug: "faq", builtin: "faq", editEn: BUILTIN_DOCS_EDIT, editFr: BUILTIN_DOCS_EDIT },
 
   { key: "for-developers", section: "project", enSlug: "for-developers", frSlug: "pour-les-developpeurs", enFile: "en/10-for-developers.md", frFile: "fr/10-pour-les-developpeurs.md" },
-  { key: "legal", section: "project", enSlug: "legal", frSlug: "legal", builtin: "legal", editEn: "https://github.com/RiftOs-linux/website", editFr: "https://github.com/RiftOs-linux/website" },
+  { key: "legal", section: "project", enSlug: "legal", frSlug: "legal", builtin: "legal", editEn: BUILTIN_DOCS_EDIT, editFr: BUILTIN_DOCS_EDIT },
 ];
 
 async function loadDoc(entry, locale) {
@@ -608,7 +610,7 @@ async function loadDoc(entry, locale) {
       throw new Error(`Missing handbook file: ${full}`);
     }
     raw = await readFile(full, "utf8");
-    editUrl = `https://github.com/RiftOs-linux/handbook/edit/main/${rel}`;
+    editUrl = `${MONOREPO}/edit/main/handbook/${rel}`;
   }
   const clean = sanitizeRiftText(raw, locale);
   const parsed = markdownToHtml(clean);

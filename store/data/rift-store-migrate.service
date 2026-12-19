@@ -1,6 +1,6 @@
 [Unit]
 Description=Move the Store's Flatpak apps to their packages, once
-Documentation=https://github.com/RiftOs-linux/store
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/store
 # left by rift-store's postinst after an update from a version without it;
 # rift-store-migrate takes it away once every app is moved or kept
 ConditionPathExists=/var/lib/rift-store/flatpak-to-apt.pending

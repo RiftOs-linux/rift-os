@@ -112,7 +112,7 @@ ADMINISTRATOR = re.compile(r"administrat|\badmin\b", re.I)
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 ANCHOR = re.compile(r'<a id="([^"]+)"></a>')
 HANDBOOK_URL = re.compile(
-    r"https://github\.com/RiftOs-linux/handbook/blob/main/([A-Za-z0-9/._-]+\.md)")
+    r"https://github\.com/RiftOs-linux/rift-os/blob/main/handbook/([A-Za-z0-9/._-]+\.md)")
 FRAGMENT = re.compile(r'"#([A-Za-z0-9][A-Za-z0-9-]*)"')
 HEX_COLOUR = re.compile(r"^[0-9a-fA-F]{3,8}$")
 # Not worth walking: history, and what the builds leave behind.

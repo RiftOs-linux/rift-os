@@ -1,6 +1,6 @@
 [Unit]
 Description=Say when Rift restarted after a problem
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 # empty unless the kernel left a crash record
 ConditionDirectoryNotEmpty=/var/lib/systemd/pstore
 PartOf=graphical-session.target

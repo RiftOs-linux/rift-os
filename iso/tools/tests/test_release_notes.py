@@ -229,24 +229,18 @@ class TheTwoLanguagesAgreeOnFacts(unittest.TestCase):
 class OneAddressForBUGS(unittest.TestCase):
     """🚨 Where a bug report goes must be ONE address.
 
-    Measured 2026-11-06: the image said
-    BUG_REPORT_URL="https://github.com/RiftOs-linux/iso/issues" and
-    /etc/dpkg/origins/rift said the same, while the release notes in both
-    languages, both download pages and tools/release.json said
-    .../RiftOs-linux/releases/issues. Two visible uses against five. A
-    report that goes to a repository nobody watches is a bug that never
-    gets fixed, so the two were moved onto the five.
+    Measured 2026-11-06: the image pointed bug reports at the former
+    separate iso repository's issue tracker, while the release notes in both
+    languages, both download pages and tools/release.json pointed at
+    RiftOs-linux/releases/issues. Two visible uses against five. A report
+    that goes to a repository nobody watches is a bug that never gets fixed,
+    so the two were moved onto the five.
 
-    ⚠️ This test asserts they are EQUAL, never which one wins. Changing
-    the address is one edit in each of the four places and this test keeps
-    them together; hard-coding the value here would make this file the
-    fifth place to remember.
-
-    ⚠️ And neither repository exists. Measured the same day: the
-    organisation github.com/RiftOs-linux answers 200, and RiftOs-linux/iso,
-    RiftOs-linux/releases and RiftOs-linux/handbook all answer **404**. So
-    which address is right is not a measurable question -- it is the
-    owner's, and it is settled by creating the repository. What IS
+    The GitHub migration keeps the source in RiftOs-linux/rift-os and the
+    public issue tracker in RiftOs-linux/releases. This test asserts they
+    are EQUAL, never which one wins. Changing the address is one edit in
+    each of the four places and this test keeps them together; hard-coding
+    the value here would make this file the fifth place to remember. What IS
     measurable, and is a defect either way, is the two of them disagreeing.
     """
 

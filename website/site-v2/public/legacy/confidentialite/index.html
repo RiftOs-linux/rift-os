@@ -11,9 +11,9 @@
 <link rel="alternate" hreflang="fr" href="https://www.rift.example/confidentialite/">
 <link rel="alternate" hreflang="en" href="https://www.rift.example/en/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://www.rift.example/confidentialite/">
-<link rel="icon" href="/assets/favicon.svg?v=de3ed8fdee" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=99bbfa47c8">
-<link rel="stylesheet" href="/assets/v1.css?v=8f7f10b6ca">
+<link rel="icon" href="/assets/favicon.svg?v=dfe2cf401a" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=a7da98a451">
+<link rel="stylesheet" href="/assets/v1.css?v=1b8472ef5e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rift OS">
 <meta property="og:title" content="Politique de confidentialité · Rift OS">
@@ -24,9 +24,9 @@
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
-<script src="/assets/lang.js?v=62c18d6627"></script>
-<script src="/assets/app.js?v=022bbeeae9" defer></script>
-<script src="/assets/support.js?v=4cc97a9ac9" defer></script>
+<script src="/assets/lang.js?v=22a03b5e52"></script>
+<script src="/assets/app.js?v=95f7a940de" defer></script>
+<script src="/assets/support.js?v=577f0fa470" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -53,7 +53,7 @@
 <header class="topbar">
 <div class="topbar-in">
 <a class="brand" href="/" aria-label="Rift OS, accueil">
-<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28"><span>Rift OS</span></a>
+<img src="/assets/rift-mark.svg?v=cf73b6f87b" alt="" width="28" height="28"><span>Rift OS</span></a>
 <nav class="nav" aria-label="Pages">
 <ul>
 <li><a href="/bureau/">Le bureau</a></li>
@@ -278,6 +278,9 @@
 <p>Une fois la vérification passée, un message part dans un salon Discord privé de la Rift Team, pour qu'elle sache qu'une candidature attend. Il contient le rôle, votre nom Discord, vos langues, ce que vous savez faire et votre texte. Il ne contient <strong>pas</strong> votre adresse courriel, qui reste sur mon serveur. Discord est aux États-Unis : voyez la section sur les transferts plus bas. Seules les personnes de l'équipe qui étudient les candidatures y ont accès, et elles s'engagent à ne rien en faire d'autre.</p>
 <h3>Le panneau de l'équipe</h3>
 <p>Les personnes de la Rift Team qui étudient les candidatures les lisent dans un panneau réservé, protégé par un jeton ou par un compte Rift ayant le rôle équipe ; il n'a aucune adresse publique dans le site et n'est pas indexé. Elles y voient votre texte et votre courriel, y marquent la candidature (nouvelle, en revue, acceptée, refusée) et peuvent y écrire des <strong>notes internes</strong>, que vous ne voyez pas. Chaque ouverture d'une candidature et chaque action y est inscrite dans un journal : qui, quoi, quelle référence, quand. Ce journal ne contient ni courriel ni texte, et il est effacé au bout d'un an. Les notes sont effacées avec la candidature.</p>
+<h3>Une fois dans l'équipe : le Trust Score</h3>
+<p>Si vous êtes accepté, votre fiche d'équipe garde votre nom et votre identifiant Discord, votre nom GitHub si vous le donnez, vos rôles et un <strong>Trust Score</strong> avec son historique (points, raison, date). Le score monte avec vos contributions : pull requests fusionnées et revues sur GitHub, tâches terminées, et votre activité sur notre serveur Discord, dont mon serveur compte chaque jour le <strong>nombre de messages</strong> de la veille, jamais leur contenu. Les sanctions données par un modérateur le font baisser.</p>
+<p>Sans aucune activité pendant plus de 7 jours, le score baisse doucement ; un message Discord vous prévient avant, et encore avant qu'un rôle soit retiré parce que le score est passé sous le minimum de ce rôle. Une absence posée par l'équipe arrête tout. Après un retrait, la fiche garde le nombre de retraits et le score au moment du retrait, pour qu'un retour reparte plus bas et monte plus lentement, sauf si le retrait venait d'une erreur de notre part. Les noms Discord, scores et niveaux sont affichés aux membres de l'équipe dans un salon Discord réservé.</p>
 <h3>Combien de temps</h3>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Situation</th><th scope="col">Durée</th></tr></thead>
@@ -286,6 +289,7 @@
 <tr><td>Refusée ou retirée</td><td>effacée 30 jours après la décision</td></tr>
 <tr><td>Arrêtée par la vérification automatique</td><td>effacée 30 jours après</td></tr>
 <tr><td>Acceptée</td><td>tant que vous avez le rôle ; effacée sous 30 jours quand vous le quittez</td></tr>
+<tr><td>Fiche d'équipe et historique du Trust Score</td><td>tant que vous êtes dans l'équipe, puis gardée après un départ pour un retour ; effacée si vous le demandez</td></tr>
 <tr><td>Notes internes de l'équipe</td><td>effacées avec la candidature</td></tr>
 <tr><td>Journal des actions de l'équipe</td><td>un an, sans courriel ni texte</td></tr>
 <tr><td>Message du salon privé</td><td>supprimé en même temps que la candidature</td></tr>
@@ -332,7 +336,7 @@
 
 <section id="rift-community" tabindex="-1">
 <h2>Rift Community (bêta)</h2>
-<p>Rift Community est le clavardage de Rift, sur community.rift.example et dans Rift OS. Elle est ouverte en bêta depuis Rift OS 1.0. Vous y entrez avec votre compte Rift, qui ne lui transmet jamais votre mot de passe. Elle tourne sur mon serveur, au Québec, et garde :</p>
+<p>Rift Community est le clavardage de Rift, sur community.rift.example et dans Rift Linux. Elle est ouverte en bêta depuis Rift OS 1.0. Vous y entrez avec votre compte Rift, qui ne lui transmet jamais votre mot de passe. Elle tourne sur mon serveur, au Québec, et garde :</p>
 <ul>
 <li>votre profil : l'identifiant de votre compte, votre nom, votre rôle et vos badges, repris de votre compte Rift à chaque connexion, et les dates de votre arrivée et de votre dernière visite ;</li>
 <li>vos messages, du texte seulement (pas d'images ni de pièces jointes dans cette bêta), vus par les membres du salon et par la modération. Un message que vous supprimez est effacé tout de suite ; un message supprimé par la modération garde son texte dans le journal de modération, pour les contestations et les abus répétés ;</li>
@@ -461,7 +465,7 @@
 <div class="wrap">
 <div class="footer-cols">
 <div class="footer-brand">
-<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28">
+<img src="/assets/rift-mark.svg?v=cf73b6f87b" alt="" width="28" height="28">
 <p>© 2026 Rift OS<br><a href="mailto:bonjour@rift.example">bonjour@rift.example</a></p>
 <p><a class="btn btn-quiet btn-small" href="https://discord.gg/rift" rel="noopener">Discord</a></p>
 </div>

@@ -217,7 +217,7 @@ GITHUB_POINT_MAX = 8     # a merged pull request at most
 GITHUB_DAY_MAX = 5       # GitHub points a member gets in 24 hours at most; the rest the next days
 GITHUB_WEEK_MAX = 20     # and in 7 days: splitting work into many PRs cannot run away
 GITHUB_SOURCE = re.compile(r"(gh-pr|gh-review|gh-revert|red):([\w.:#/-]{3,200})")
-REPO_PAGE = "https://github.com/RiftOs-linux/%s/pull/%s"
+REPO_PAGE = "https://github.com/RiftOs-linux/rift-os/pull/%s"
 SOURCE_KINDS = (("gh-pr:", "GitHub pull request"), ("gh-review:", "GitHub review"),
                 ("gh-revert:", "GitHub revert"), ("red:", "Red flag"),
                 ("discord:good:", "Discord: helpful"), ("discord:", "Discord activity"),
@@ -234,7 +234,7 @@ def source_kind(source, by):
             rest = source[len(prefix):]
             m = re.match(r"([\w.-]+)#(\d+)", rest)
             if prefix.startswith(("gh-", "red:")) and m:
-                return kind, REPO_PAGE % m.groups()
+                return kind, REPO_PAGE % m.group(2)
             if prefix == "discord:good:" and re.fullmatch(r"\d+/\d+/\d+", rest):
                 return kind, "https://discord.com/channels/" + rest
             return kind, None

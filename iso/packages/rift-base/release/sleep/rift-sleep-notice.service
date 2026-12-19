@@ -1,6 +1,6 @@
 [Unit]
 Description=Say when sleep was turned off on this PC
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 # no file: this PC sleeps and wakes well, nothing to say
 ConditionPathExists=/var/lib/rift/sleep-guard/state.json
 PartOf=graphical-session.target

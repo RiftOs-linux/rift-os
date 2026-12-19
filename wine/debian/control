@@ -22,7 +22,7 @@ Build-Depends: debhelper-compat (= 13),
                linux-libc-dev (>= 6.14)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/wine.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-wine
 Architecture: amd64

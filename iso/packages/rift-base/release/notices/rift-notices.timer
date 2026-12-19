@@ -1,6 +1,6 @@
 [Unit]
 Description=Look for low disk, battery and network every minute
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 PartOf=graphical-session.target
 
 [Timer]

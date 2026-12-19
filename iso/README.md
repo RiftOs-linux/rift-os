@@ -19,10 +19,11 @@ On a Debian or Ubuntu machine (a VM is fine; the build needs real mounts):
         squashfs-tools xorriso mtools dosfstools debhelper build-essential \
         apt-cacher-ng nginx-light shim-signed sbsigntool \
         grub-efi-amd64-bin openssl
-    git clone https://github.com/RiftOs-linux/iso
-    git clone https://github.com/RiftOs-linux/theme
-    git clone https://github.com/RiftOs-linux/installer
-    cd iso && sudo ./build.sh
+    git clone https://github.com/RiftOs-linux/rift-os
+    cd rift-os/iso && sudo ./build.sh
+
+The sibling `theme/` and `installer/` directories from the same checkout are
+used by the build.
 
 `./build.sh packages` rebuilds only the Rift packages, `./build.sh iso`
 redoes the image. The image boots on UEFI, with Secure Boot on or off.

@@ -95,7 +95,7 @@ Build-Depends: debhelper-compat (= 13),
                qt6-svg-plugins <!nocheck>
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/theme.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-theme
 Architecture: all

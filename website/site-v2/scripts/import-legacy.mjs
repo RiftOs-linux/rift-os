@@ -23,7 +23,7 @@ async function visit(relative = "") {
       await cp(path.join(source, name), target);
       const html = await readFile(target, "utf8");
       const other = route.startsWith("/en/") ? "fr" : "en";
-      const alternate = html.match(new RegExp(`<link rel="alternate" hreflang="${other}" href="https://www\\.rift\\.com([^\"]+)"`));
+      const alternate = html.match(new RegExp(`<link rel="alternate" hreflang="${other}" href="https://www\\.rift\\.example([^\"]+)"`));
       if (alternate) languages[route] = alternate[1];
       pages.push({ source: route, destination: `/legacy/${name}` });
     }
@@ -37,5 +37,6 @@ for (const name of ["sitemap.xml", "robots.txt", "stats.json", "761e54fd28c384f5
 }
 await mkdir(path.join(root, "src/content"), { recursive: true });
 await writeFile(path.join(root, "src/content/legacy-routes.json"), JSON.stringify(pages.sort((a, b) => a.source.localeCompare(b.source)), null, 2) + "\n");
-await writeFile(path.join(root, "src/content/legacy-languages.json"), JSON.stringify(languages, null, 2) + "\n");
+const sortedLanguages = Object.fromEntries(Object.keys(languages).sort((a, b) => a.localeCompare(b)).map((route) => [route, languages[route]]));
+await writeFile(path.join(root, "src/content/legacy-languages.json"), JSON.stringify(sortedLanguages, null, 2) + "\n");
 console.log(`Preserved ${pages.length} secondary pages and their original assets.`);

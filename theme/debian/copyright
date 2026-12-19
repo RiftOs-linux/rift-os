@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rift-theme
-Source: https://github.com/RiftOs-linux/theme
+Source: https://github.com/RiftOs-linux/rift-os/tree/main/theme
 
 Files: *
 Copyright: 2026 techoraye

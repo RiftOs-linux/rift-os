@@ -185,7 +185,7 @@ class PanelSourceTests(Base):
         self.team.add_event("dev.one", 2, "helped on the forum", "staff:owner")
         events = self.team.member("dev.one")["events"]
         self.assertEqual(events[1]["kind"], "GitHub pull request")
-        self.assertEqual(events[1]["link"], "https://github.com/RiftOs-linux/apps/pull/9")
+        self.assertEqual(events[1]["link"], "https://github.com/RiftOs-linux/rift-os/pull/9")
         self.assertEqual(events[0]["kind"], "Staff")
         self.assertNotIn("link", {k for k, v in events[0].items() if v})
         sums = self.team.member("dev.one")["by_kind"]

@@ -59,7 +59,7 @@ CLASSIC = ("back", "forward", "refresh", "f11", "M-tab",
 PIXEL_ROW = ("back", "refresh", "f11", "M-tab", "brightnessdown",
              "brightnessup", "playpause", "mute", "volumedown", "volumeup")
 
-HANDBOOK = "https://github.com/RiftOs-linux/handbook/blob/main/{lang}/11-chromebooks.md#sound"
+HANDBOOK = "https://github.com/RiftOs-linux/rift-os/blob/main/handbook/{lang}/11-chromebooks.md#sound"
 WORDS = {
     "en": ("Sound is not working yet",
            "This Chromebook needs a fix for its speakers and microphone.",

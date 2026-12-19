@@ -1,6 +1,6 @@
 [Unit]
 Description=Look for a new XanMod LTS series every day
-Documentation=https://github.com/RiftOs-linux/kernel
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/kernel
 
 [Timer]
 OnCalendar=daily

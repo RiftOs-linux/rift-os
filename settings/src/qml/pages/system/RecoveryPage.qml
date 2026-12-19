@@ -12,8 +12,8 @@ PageScaffold {
     // the handbook page on making a Rift USB stick, in the user's language
     readonly property bool french: Qt.locale().name.startsWith("fr")
     readonly property string usbStickUrl: french
-        ? "https://github.com/RiftOs-linux/handbook/blob/main/fr/01-installer.md"
-        : "https://github.com/RiftOs-linux/handbook/blob/main/en/01-installing.md"
+        ? "https://github.com/RiftOs-linux/rift-os/blob/main/handbook/fr/01-installer.md"
+        : "https://github.com/RiftOs-linux/rift-os/blob/main/handbook/en/01-installing.md"
     // what went wrong last, for the bar at the top
     property string problem: ""
     // nothing restarts or goes back while apt is putting files back

@@ -6,7 +6,7 @@ Build-Depends: debhelper-compat (= 13), cargo (>= 1.89), rustc (>= 1.89),
                cmake, qt6-base-dev, qt6-declarative-dev, dbus, python3
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/account.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-account
 Architecture: any

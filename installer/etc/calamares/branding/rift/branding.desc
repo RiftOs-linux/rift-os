@@ -18,7 +18,7 @@ strings:
     shortVersionedName:  Rift 2.0
     bootloaderEntryName: Rift OS
     productUrl:          https://github.com/RiftOs-linux
-    supportUrl:          https://github.com/RiftOs-linux/handbook
+    supportUrl:          https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 
 images:
     productLogo:         "logo.png"

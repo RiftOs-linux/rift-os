@@ -39,7 +39,7 @@ index d6d3b8d..c8e8cb4 100644
 +	PANIC_LINE("Your files are safe. It restarts by itself."),
  	PANIC_LINE(""),
 -	PANIC_LINE("Please reboot your computer."),
-+	PANIC_LINE("Help: github.com/RiftOs-linux/handbook"),
++	PANIC_LINE("Help: github.com/RiftOs-linux/rift-os/tree/main/handbook"),
  	PANIC_LINE(""),
 -	PANIC_LINE(""), /* will be replaced by the panic description */
 +	PANIC_LINE(""), /* will be replaced by "Stop code: " and the panic description */

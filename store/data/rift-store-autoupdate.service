@@ -1,6 +1,6 @@
 [Unit]
 Description=Update apps from Rift Store
-Documentation=https://github.com/RiftOs-linux/store
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/store
 # like Windows: never on battery
 ConditionACPower=true
 

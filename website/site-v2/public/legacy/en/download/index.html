@@ -11,9 +11,9 @@
 <link rel="alternate" hreflang="en" href="https://www.rift.example/en/download/">
 <link rel="alternate" hreflang="fr" href="https://www.rift.example/telecharger/">
 <link rel="alternate" hreflang="x-default" href="https://www.rift.example/telecharger/">
-<link rel="icon" href="/assets/favicon.svg?v=de3ed8fdee" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=99bbfa47c8">
-<link rel="stylesheet" href="/assets/v1.css?v=8f7f10b6ca">
+<link rel="icon" href="/assets/favicon.svg?v=dfe2cf401a" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=a7da98a451">
+<link rel="stylesheet" href="/assets/v1.css?v=1b8472ef5e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rift OS">
 <meta property="og:title" content="Download Rift 2.0 · Rift OS">
@@ -24,9 +24,9 @@
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
-<script src="/assets/lang.js?v=62c18d6627"></script>
-<script src="/assets/app.js?v=022bbeeae9" defer></script>
-<script src="/assets/support.js?v=4cc97a9ac9" defer></script>
+<script src="/assets/lang.js?v=22a03b5e52"></script>
+<script src="/assets/app.js?v=95f7a940de" defer></script>
+<script src="/assets/support.js?v=577f0fa470" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -53,7 +53,7 @@
 <header class="topbar">
 <div class="topbar-in">
 <a class="brand" href="/en/" aria-label="Rift OS, home">
-<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28"><span>Rift OS</span></a>
+<img src="/assets/rift-mark.svg?v=cf73b6f87b" alt="" width="28" height="28"><span>Rift OS</span></a>
 <nav class="nav" aria-label="Pages">
 <ul>
 <li><a href="/en/desktop/">The desktop</a></li>
@@ -129,7 +129,6 @@ gpg --verify SHA256SUMS.asc SHA256SUMS</code></pre></li>
 <ul class="plain">
 <li><strong>Rufus</strong>: choose the ISO and, when asked, write it in <strong>DD image mode</strong>. ISO mode gives a stick that doesn't start.</li>
 <li><strong>balenaEtcher</strong>: choose the ISO, then the stick, then Flash.</li>
-<li><strong>Ventoy</strong>: copy the ISO onto the stick, wait until the copy has finished, and eject the stick before unplugging it. If the stick stops on "invalid magic number" or "you need to load the kernel first", the copy is incomplete: choose <strong>File checksum</strong> in Ventoy's menu, compare it with the SHA-256 above, and copy the ISO again.</li>
 <li><strong>dd</strong>: replace <code>sdX</code> with your stick and check twice with <code>lsblk</code>: everything on it will be erased.</li>
 </ul>
 <pre class="code"><code>sudo dd if=rift-2.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
@@ -139,14 +138,12 @@ gpg --verify SHA256SUMS.asc SHA256SUMS</code></pre></li>
 <section class="card dl-card" aria-labelledby="needs-title">
 <h2 id="needs-title">What you need</h2>
 <ul class="plain">
-<li>A 64-bit dual-core Intel or AMD processor from 2008 or newer (a Core 2 Duo is enough), and a PC that starts in UEFI mode or the older BIOS mode (MBR disks too)</li>
-<li>3 GB of memory minimum, 8 GB recommended</li>
-<li>25 GB of free disk space: a hard disk works, an SSD is recommended</li>
-<li>A graphics card supported by Mesa (Intel, AMD or NVIDIA)</li>
+<li>A 64-bit Intel or AMD processor and a PC that starts in UEFI mode or the older BIOS mode (MBR disks too)</li>
+<li>8 GB of memory recommended</li>
+<li>25 GB of free disk space</li>
 <li>A USB stick of 8 GB or more</li>
 <li>Secure Boot and a TPM chip are supported, not required</li>
 </ul>
-<p>Tested by our community on a 2009 laptop (Core 2 Duo, 3 GB of memory, hard disk). <a href="/en/old-pcs/">Older PCs</a>.</p>
 </section>
 
 <section class="card dl-card" aria-labelledby="known-title">
@@ -171,7 +168,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS</code></pre></li>
 <div class="wrap">
 <div class="footer-cols">
 <div class="footer-brand">
-<img src="/assets/rift-mark.svg?v=cc0b1e9aa1" alt="" width="28" height="28">
+<img src="/assets/rift-mark.svg?v=cf73b6f87b" alt="" width="28" height="28">
 <p>© 2026 Rift OS<br><a href="mailto:bonjour@rift.example">bonjour@rift.example</a></p>
 <p><a class="btn btn-quiet btn-small" href="https://discord.gg/rift" rel="noopener">Discord</a></p>
 </div>

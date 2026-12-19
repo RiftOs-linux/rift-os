@@ -1,6 +1,6 @@
 [Unit]
 Description=Install updates
-Documentation=https://github.com/RiftOs-linux/update
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/update
 # systemd offline updates: runs only when /system-update points at
 # /var/lib/rift-update/offline (rift-update arm), before anyone signs in
 DefaultDependencies=no

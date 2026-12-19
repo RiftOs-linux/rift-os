@@ -1366,7 +1366,7 @@ def source(lang):
     t, s = T[lang], SOURCE[lang]
     rows = []
     for name, en, fr in REPOS:
-        links = [("GitHub", f"https://github.com/RiftOs-linux/{name}"),
+        links = [("GitHub", f"https://github.com/RiftOs-linux/rift-os/tree/main/{name}"),
                  ("Codeberg", f"https://codeberg.org/Rift-OS/{name}"),
                  ("GitLab", f"https://gitlab.com/rift-linux/{GITLAB_NAME.get(name, name)}"),
                  ("Cloudflare", f"https://dl.rift.example/git/{name}.git"),

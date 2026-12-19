@@ -1,6 +1,6 @@
 [Unit]
 Description=Install updates that need no restart
-Documentation=https://github.com/RiftOs-linux/update
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/update
 # %i: "auto" after a download, "now" from the Install button. Never named in
 # debian/rules: dpkg must not stop it while it upgrades this very package.
 After=network-online.target

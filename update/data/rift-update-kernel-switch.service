@@ -1,6 +1,6 @@
 [Unit]
 Description=Switch to the Rift kernel (Rift OS 1.0)
-Documentation=https://github.com/RiftOs-linux/update
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/update
 # after the step of an earlier start (key turned down, trial boot kept),
 # and before anyone signs in: the console shows the code for the blue
 # screen of the restart

@@ -19,8 +19,8 @@ PageScaffold {
     // the handbook chapter on Hyprland, in the user's language
     readonly property bool french: Qt.locale().name.startsWith("fr")
     readonly property string guideUrl: french
-        ? "https://github.com/RiftOs-linux/handbook/blob/main/fr/12-hyprland.md"
-        : "https://github.com/RiftOs-linux/handbook/blob/main/en/12-hyprland.md"
+        ? "https://github.com/RiftOs-linux/rift-os/blob/main/handbook/fr/12-hyprland.md"
+        : "https://github.com/RiftOs-linux/rift-os/blob/main/handbook/en/12-hyprland.md"
 
     crumbs: [{ text: i18nc("@title settings category", "Personalization"), target: "personalization" },
              { text: i18nc("@title settings page", "Desktop environment") }]

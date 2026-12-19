@@ -9,7 +9,7 @@ Build-Depends: debhelper-compat (= 13),
                udev <!nocheck>
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/iso.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-archive-keyring
 Architecture: all

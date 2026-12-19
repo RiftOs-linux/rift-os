@@ -1,6 +1,6 @@
 [Unit]
 Description=Say that updates install at the next start
-Documentation=https://github.com/RiftOs-linux/update
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/update
 # pulled in on the way down; "Restarting" alone looked like nothing was
 # happening until the update screen came up after the restart
 DefaultDependencies=no

@@ -1,6 +1,6 @@
 [Unit]
 Description=Restart to finish updating when it is time
-Documentation=https://github.com/RiftOs-linux/update
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/update
 
 [Service]
 Type=oneshot

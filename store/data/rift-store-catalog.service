@@ -1,6 +1,6 @@
 [Unit]
 Description=Refresh the app catalog of Rift Store
-Documentation=https://github.com/RiftOs-linux/store
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/store
 Wants=network-online.target
 After=network-online.target
 

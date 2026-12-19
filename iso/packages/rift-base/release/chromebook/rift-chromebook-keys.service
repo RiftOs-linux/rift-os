@@ -1,6 +1,6 @@
 [Unit]
 Description=Map the top row of a Chromebook keyboard
-Documentation=https://github.com/RiftOs-linux/handbook/blob/main/en/11-chromebooks.md#keyboard
+Documentation=https://github.com/RiftOs-linux/rift-os/blob/main/handbook/en/11-chromebooks.md#keyboard
 Before=keyd.service
 ConditionPathIsReadWrite=/etc
 

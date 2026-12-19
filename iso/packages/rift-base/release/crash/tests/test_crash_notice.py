@@ -300,7 +300,7 @@ class NoticeTest(Sandbox):
         self.assertIn("sysrq triggered crash", text)
         self.assertIn("bash", text)
         self.assertIn("sysrq_handle_crash", text)
-        self.assertIn("github.com/RiftOs-linux/handbook", text)
+        self.assertIn("github.com/RiftOs-linux/rift-os/tree/main/handbook", text)
         self.assertIn(str(self.pstore / SYSRQ), text)
         # the test's own folder has a random name that can read like 0xd01
         self.assertNotRegex(text.replace(str(self.tmp), "<tmp>"), r"0x[0-9a-f]+")

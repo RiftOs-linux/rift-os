@@ -1,6 +1,6 @@
 [Unit]
 Description=Look for system updates and download them
-Documentation=https://github.com/RiftOs-linux/update
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/update
 Wants=network-online.target
 After=network-online.target
 

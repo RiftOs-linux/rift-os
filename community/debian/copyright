@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rift-community
-Source: https://github.com/RiftOs-linux/community
+Source: https://github.com/RiftOs-linux/rift-os/tree/main/community
 
 Files: *
 Copyright: 2026 techoraye

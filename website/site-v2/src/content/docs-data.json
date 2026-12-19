@@ -54,7 +54,7 @@
         "section": "start",
         "title": "Rift OS Documentation",
         "description": "Everything you need to install, update, game, run Windows programs, and contribute to Rift OS 1.0 — written plainly, without filler.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "start-here",
@@ -87,7 +87,7 @@
         "section": "start",
         "title": "Installing Rift OS",
         "description": "Download the Rift image (the .iso file, about 2.9 GB) from rift.example. To be sure the download is complete, its size must match the one on the download page, and its SHA-256 must",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/01-installing.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/01-installing.md",
         "headings": [
           {
             "id": "what-you-need",
@@ -130,7 +130,7 @@
         "section": "start",
         "title": "First steps",
         "description": "The bottom bar works like the one you know: the button with the Rift eye opens the Start menu, open apps sit in the middle, the clock, network and sound on the right.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/02-first-steps.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/02-first-steps.md",
         "headings": [
           {
             "id": "the-desktop",
@@ -163,7 +163,7 @@
         "section": "start",
         "title": "Installing next to Windows",
         "description": "Rift can take part of the disk and leave Windows where it is. The one thing that goes wrong, goes wrong before you ever start Rift.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/09-windows-alongside.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/09-windows-alongside.md",
         "headings": [
           {
             "id": "first-in-windows-shut-it-down-for-real",
@@ -196,7 +196,7 @@
         "section": "using",
         "title": "Updates",
         "description": "Rift keeps itself up to date without getting in your way.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/03-updates.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/03-updates.md",
         "headings": [
           {
             "id": "pausing-updates",
@@ -214,7 +214,7 @@
         "section": "using",
         "title": "Windows programs",
         "description": "Double-click an .exe or .msi file: it opens, like on Windows. Nothing to install first, no questions.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/04-windows-programs.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/04-windows-programs.md",
         "headings": [
           {
             "id": "what-has-been-tried",
@@ -232,7 +232,7 @@
         "section": "using",
         "title": "Gaming & NVIDIA Drivers",
         "description": "Rift OS ships with a tuned kernel, Game Mode, and graphics drivers ready so you can launch Steam, Epic, GOG, or standalone PC games without hunting through terminal guides.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "what-works-well",
@@ -260,7 +260,7 @@
         "section": "using",
         "title": "Hyprland on Rift: change everything",
         "description": "Hyprland is the tiling desktop of Rift: windows line up side by side on their own, and you do most things with the keyboard. This page shows how to change nearly anything, without ",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/12-hyprland.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/12-hyprland.md",
         "headings": [
           {
             "id": "two-kinds-of-files",
@@ -308,7 +308,7 @@
         "section": "hardware",
         "title": "Hardware Requirements & Older PCs",
         "description": "Check whether your PC is ready for Rift OS 1.0 before wiping a drive. You can also try Rift directly from the USB stick without installing anything.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "minimum-and-recommended-specs",
@@ -341,7 +341,7 @@
         "section": "hardware",
         "title": "Installing on a Chromebook",
         "description": "Many Chromebooks with an Intel or AMD processor can run Rift. It takes more work than a regular PC, and one step is not Rift's: the Chromebook needs a new firmware (the program tha",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/11-chromebooks.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/11-chromebooks.md",
         "headings": [
           {
             "id": "1-check-that-your-chromebook-is-supported",
@@ -414,7 +414,7 @@
         "section": "hardware",
         "title": "What Rift does not do (yet)",
         "description": "A few Windows features have no match in Rift. Rather than a button that does nothing, Settings says Not available on Rift and links here. Each part below says what Windows does, wh",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/08-not-in-rift.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/08-not-in-rift.md",
         "headings": [
           {
             "id": "voice-typing",
@@ -452,7 +452,7 @@
         "section": "troubleshoot",
         "title": "Security: encryption, recovery key, startup",
         "description": "If you ticked Encrypt the system when installing, the whole disk is encrypted: a stolen computer gives nothing away without the password.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/05-security.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/05-security.md",
         "headings": [
           {
             "id": "the-encrypted-disk",
@@ -495,7 +495,7 @@
         "section": "troubleshoot",
         "title": "Reporting a problem",
         "description": "This is a beta, so the most useful thing you can do with it is say what went wrong. Two doors, both read:",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/06-report-a-bug.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/06-report-a-bug.md",
         "headings": [
           {
             "id": "what-to-write",
@@ -533,7 +533,7 @@
         "section": "troubleshoot",
         "title": "Frequently Asked Questions",
         "description": "Straight answers to the questions people ask before installing Rift OS.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "is-rift-os-really-free",
@@ -576,7 +576,7 @@
         "section": "project",
         "title": "For developers",
         "description": "Settings → System → Advanced ends with a For developers section. Nothing in it is on until you turn it on.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/en/10-for-developers.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/en/10-for-developers.md",
         "headings": [
           {
             "id": "device-portal",
@@ -594,7 +594,7 @@
         "section": "project",
         "title": "Legal, Privacy & Licenses",
         "description": "Rift OS is an open-source project. All legal documents are written in plain language and kept public on the website.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "documents",
@@ -614,7 +614,7 @@
         "section": "start",
         "title": "Documentation Rift OS",
         "description": "Tout ce qu'il faut pour installer, mettre à jour, jouer, lancer des programmes Windows et contribuer à Rift OS 1.0 — expliqué simplement et sans détour.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "bien-commencer",
@@ -647,7 +647,7 @@
         "section": "start",
         "title": "Installer Rift OS",
         "description": "Téléchargez l'image de Rift (le fichier .iso, environ 2,9 Go) sur rift.example. Pour être sûr que le téléchargement est complet, sa taille doit correspondre à celle de la page de t",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/01-installer.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/01-installer.md",
         "headings": [
           {
             "id": "ce-qu-il-vous-faut",
@@ -690,7 +690,7 @@
         "section": "start",
         "title": "Premiers pas",
         "description": "La barre du bas fonctionne comme celle que vous connaissez : le bouton avec l'œil Rift ouvre le menu Démarrer, vos applications ouvertes sont au milieu, l'heure, le réseau et le so",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/02-premiers-pas.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/02-premiers-pas.md",
         "headings": [
           {
             "id": "le-bureau",
@@ -723,7 +723,7 @@
         "section": "start",
         "title": "Installer à côté de Windows",
         "description": "Rift peut prendre une partie du disque et laisser Windows où il est. La seule chose qui tourne mal, tourne mal avant même que vous démarriez Rift.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/09-windows-a-cote.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/09-windows-a-cote.md",
         "headings": [
           {
             "id": "d-abord-dans-windows-l-eteindre-pour-de-vrai",
@@ -756,7 +756,7 @@
         "section": "using",
         "title": "Les mises à jour",
         "description": "Rift se met à jour tout seul, sans vous déranger.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/03-mises-a-jour.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/03-mises-a-jour.md",
         "headings": [
           {
             "id": "mettre-les-mises-a-jour-en-pause",
@@ -774,7 +774,7 @@
         "section": "using",
         "title": "Les programmes Windows",
         "description": "Double-cliquez sur un fichier .exe ou .msi : il s'ouvre, comme sous Windows. Rien à installer avant, aucune question.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/04-programmes-windows.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/04-programmes-windows.md",
         "headings": [
           {
             "id": "ce-qui-a-ete-essaye",
@@ -792,7 +792,7 @@
         "section": "using",
         "title": "Jeux et pilotes NVIDIA",
         "description": "Rift OS inclut un noyau optimisé, le Mode Jeu et les pilotes graphiques prêts à l'emploi pour lancer Steam, Epic, GOG ou vos jeux PC sans passer par des commandes complexes.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "ce-qui-fonctionne-bien",
@@ -820,7 +820,7 @@
         "section": "using",
         "title": "Hyprland sur Rift : tout changer",
         "description": "Hyprland est le bureau en mosaïque de Rift : les fenêtres se rangent côte à côte toutes seules, et on fait presque tout au clavier. Cette page montre comment changer presque tout, ",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/12-hyprland.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/12-hyprland.md",
         "headings": [
           {
             "id": "deux-sortes-de-fichiers",
@@ -868,7 +868,7 @@
         "section": "hardware",
         "title": "Matériel requis et vieux PC",
         "description": "Vérifiez si votre PC est prêt pour Rift OS 1.0 avant d'effacer un disque. Vous pouvez aussi essayer Rift directement depuis la clé USB sans rien installer.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "configuration-minimale-et-recommandee",
@@ -901,7 +901,7 @@
         "section": "hardware",
         "title": "Installer sur un Chromebook",
         "description": "Beaucoup de Chromebooks à processeur Intel ou AMD peuvent faire tourner Rift. C'est plus long que sur un PC ordinaire, et une étape ne dépend pas de Rift : le Chromebook a besoin d",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/11-chromebooks.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/11-chromebooks.md",
         "headings": [
           {
             "id": "1-verifier-que-votre-chromebook-est-pris-en-charge",
@@ -974,7 +974,7 @@
         "section": "hardware",
         "title": "Ce que Rift ne fait pas (encore)",
         "description": "Quelques fonctions de Windows n'ont pas d'équivalent dans Rift. Plutôt qu'un bouton qui ne fait rien, les Paramètres affichent Non disponible sur Rift et renvoient ici. Chaque part",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/08-not-in-rift.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/08-not-in-rift.md",
         "headings": [
           {
             "id": "voice-typing",
@@ -1012,7 +1012,7 @@
         "section": "troubleshoot",
         "title": "Sécurité : chiffrement, clé de récupération, démarrage",
         "description": "Si vous avez coché Chiffrer le système à l'installation, tout le disque est chiffré : sans le mot de passe, un ordinateur volé ne livre rien.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/05-securite.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/05-securite.md",
         "headings": [
           {
             "id": "le-disque-chiffre",
@@ -1055,7 +1055,7 @@
         "section": "troubleshoot",
         "title": "Signaler un problème",
         "description": "C'est une version bêta : la chose la plus utile que vous puissiez en faire, c'est dire ce qui a mal tourné. Deux portes, lues toutes les deux :",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/06-signaler-un-probleme.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/06-signaler-un-probleme.md",
         "headings": [
           {
             "id": "quoi-ecrire",
@@ -1093,7 +1093,7 @@
         "section": "troubleshoot",
         "title": "Questions fréquentes",
         "description": "Des réponses directes aux questions que l'on se pose avant d'installer Rift OS.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "rift-os-est-il-vraiment-gratuit",
@@ -1136,7 +1136,7 @@
         "section": "project",
         "title": "Pour les développeurs",
         "description": "Paramètres → Système → Avancé se termine par une section Pour les développeurs. Rien n'y est activé tant que vous ne l'activez pas.",
-        "editUrl": "https://github.com/RiftOs-linux/handbook/edit/main/fr/10-pour-les-developpeurs.md",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/handbook/fr/10-pour-les-developpeurs.md",
         "headings": [
           {
             "id": "le-portail-d-appareil",
@@ -1154,7 +1154,7 @@
         "section": "project",
         "title": "Mentions légales, confidentialité et licences",
         "description": "Rift OS est un projet au code ouvert. Tous les documents légaux sont rédigés en termes simples et accessibles librement sur le site.",
-        "editUrl": "https://github.com/RiftOs-linux/website",
+        "editUrl": "https://github.com/RiftOs-linux/rift-os/edit/main/website/site-v2/scripts/build-docs.mjs",
         "headings": [
           {
             "id": "documents",

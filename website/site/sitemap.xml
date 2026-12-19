@@ -3,154 +3,154 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
 <loc>https://www.rift.example/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/"/>
 </url>
 <url>
 <loc>https://www.rift.example/bureau/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/bureau/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/desktop/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/bureau/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/desktop/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/bureau/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/desktop/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/bureau/"/>
 </url>
 <url>
 <loc>https://www.rift.example/programmes-windows/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/programmes-windows/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/windows-programs/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/programmes-windows/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/windows-programs/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/programmes-windows/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/windows-programs/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/programmes-windows/"/>
 </url>
 <url>
 <loc>https://www.rift.example/mises-a-jour/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/mises-a-jour/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/updates/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/mises-a-jour/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/updates/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/mises-a-jour/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/updates/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/mises-a-jour/"/>
 </url>
 <url>
 <loc>https://www.rift.example/securite/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/security/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/securite/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/security/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/securite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/security/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/securite/"/>
 </url>
 <url>
 <loc>https://www.rift.example/materiel/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/materiel/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/hardware/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/materiel/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/hardware/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/materiel/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/hardware/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/materiel/"/>
 </url>
 <url>
 <loc>https://www.rift.example/installer/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/installer/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/install/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/installer/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/install/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/installer/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/install/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/installer/"/>
 </url>
 <url>
 <loc>https://www.rift.example/questions/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/questions/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/questions/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/questions/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/questions/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/questions/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/questions/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/questions/"/>
 </url>
 <url>
 <loc>https://www.rift.example/versions/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/versions/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/releases/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/versions/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/releases/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/versions/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/releases/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/versions/"/>
 </url>
 <url>
 <loc>https://www.rift.example/a-propos/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/a-propos/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/about/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/a-propos/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/about/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/a-propos/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/about/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/a-propos/"/>
 </url>
 <url>
 <loc>https://www.rift.example/confidentialite/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/confidentialite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/privacy/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/confidentialite/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/privacy/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/confidentialite/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/privacy/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/confidentialite/"/>
@@ -171,308 +171,308 @@
 </url>
 <url>
 <loc>https://www.rift.example/jeux/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/jeux/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/games/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/jeux/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/games/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/jeux/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/games/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/jeux/"/>
 </url>
 <url>
 <loc>https://www.rift.example/deux-bureaux/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/deux-bureaux/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/two-desktops/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/deux-bureaux/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/two-desktops/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/deux-bureaux/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/two-desktops/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/deux-bureaux/"/>
 </url>
 <url>
 <loc>https://www.rift.example/vieux-pc/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/vieux-pc/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/old-pcs/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/vieux-pc/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/old-pcs/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/vieux-pc/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/old-pcs/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/vieux-pc/"/>
 </url>
 <url>
 <loc>https://www.rift.example/nouveautes/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/nouveautes/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/whats-new/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/nouveautes/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/whats-new/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/nouveautes/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/whats-new/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/nouveautes/"/>
 </url>
 <url>
 <loc>https://www.rift.example/insider/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/insider/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/insider/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/insider/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/insider/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/insider/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/insider/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/insider/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/beta-privee/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/beta-privee/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/beta/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/beta-privee/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/beta/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/beta-privee/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/beta/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/beta-privee/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/beta-publique/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/beta-publique/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/public-beta/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/beta-publique/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/public-beta/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/beta-publique/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/public-beta/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/beta-publique/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/beta-dev/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/beta-dev/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/beta-dev/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/beta-dev/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/beta-dev/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/beta-dev/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/beta-dev/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/beta-dev/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/moderation/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/moderation/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/moderator/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/moderation/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/moderator/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/moderation/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/moderator/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/moderation/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/traduction/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/traduction/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/translator/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/traduction/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/translator/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/traduction/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/translator/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/traduction/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/developpement/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/developpement/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/developer/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/developpement/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/developer/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/developpement/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/developer/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/developpement/"/>
 </url>
 <url>
 <loc>https://www.rift.example/rejoindre/design-et-autres/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/design-et-autres/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/design-and-more/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/design-et-autres/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/join/design-and-more/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/rejoindre/design-et-autres/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/join/design-and-more/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/rejoindre/design-et-autres/"/>
 </url>
 <url>
 <loc>https://www.rift.example/equipe/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/equipe/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/team/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/equipe/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/team/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/equipe/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/team/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/equipe/"/>
 </url>
 <url>
 <loc>https://www.rift.example/communaute/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/communaute/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/community/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/communaute/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/community/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/communaute/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/community/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/communaute/"/>
 </url>
 <url>
 <loc>https://www.rift.example/regles/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/regles/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/rules/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/regles/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/rules/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/regles/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/rules/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/regles/"/>
 </url>
 <url>
 <loc>https://www.rift.example/conditions-beta/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/conditions-beta/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/beta-terms/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/conditions-beta/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/beta-terms/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/conditions-beta/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/beta-terms/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/conditions-beta/"/>
 </url>
 <url>
 <loc>https://www.rift.example/temoins/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/temoins/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/cookies/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/temoins/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/cookies/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/temoins/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/cookies/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/temoins/"/>
 </url>
 <url>
 <loc>https://www.rift.example/conditions/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/conditions/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/terms/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/conditions/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/terms/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/conditions/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/terms/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/conditions/"/>
 </url>
 <url>
 <loc>https://www.rift.example/mentions-legales/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/mentions-legales/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/legal/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/mentions-legales/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/legal/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/mentions-legales/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/legal/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/mentions-legales/"/>
 </url>
 <url>
 <loc>https://www.rift.example/licences/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/licences/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/licenses/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/licences/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/licenses/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/licences/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/licenses/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/licences/"/>
 </url>
 <url>
 <loc>https://www.rift.example/code-source/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/code-source/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/source/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/code-source/"/>
 </url>
 <url>
 <loc>https://www.rift.example/en/source/</loc>
-<lastmod>2026-11-26</lastmod>
+<lastmod>2026-12-13</lastmod>
 <xhtml:link rel="alternate" hreflang="fr" href="https://www.rift.example/code-source/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.rift.example/en/source/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rift.example/code-source/"/>

@@ -16,7 +16,7 @@ Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, ninja-build,
                qml6-module-org-kde-kirigamiaddons-formcard
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/store.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-store
 Architecture: amd64

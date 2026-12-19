@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rift-proton
-Source: https://github.com/RiftOs-linux/iso
+Source: https://github.com/RiftOs-linux/rift-os/tree/main/iso
 Comment: Raye Proton is GE-Proton (https://github.com/GloriousEggroll/proton-ge-custom),
  tag and commit in ge-version.txt, built unchanged by build-ge.sh with
  GE-Proton's own build system; only the name Steam shows is set

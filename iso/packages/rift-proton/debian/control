@@ -7,7 +7,7 @@ Build-Depends: debhelper-compat (= 13),
                python3-pytest <!nocheck>
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/iso.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-proton
 Architecture: amd64

@@ -1,6 +1,6 @@
 [Unit]
 Description=Rest idle devices on battery, wake them on the charger
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 # a laptop: it has a battery; any other PC skips this
 ConditionPathExistsGlob=/sys/class/power_supply/BAT*
 

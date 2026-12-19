@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: calamares-settings-rift
-Source: https://github.com/RiftOs-linux/installer
+Source: https://github.com/RiftOs-linux/rift-os/tree/main/installer
 
 Files: *
 Copyright: 2026 techoraye

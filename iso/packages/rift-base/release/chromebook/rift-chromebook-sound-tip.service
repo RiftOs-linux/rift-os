@@ -1,6 +1,6 @@
 [Unit]
 Description=Point a Chromebook owner to the sound fix
-Documentation=https://github.com/RiftOs-linux/handbook/blob/main/en/11-chromebooks.md#sound
+Documentation=https://github.com/RiftOs-linux/rift-os/blob/main/handbook/en/11-chromebooks.md#sound
 PartOf=graphical-session.target
 After=graphical-session.target plasma-plasmashell.service wireplumber.service
 

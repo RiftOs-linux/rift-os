@@ -21,7 +21,7 @@ Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, pkgconf,
                python3
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/RiftOs-linux/apps.git
+Vcs-Git: https://github.com/RiftOs-linux/rift-os.git
 
 Package: rift-taskmanager
 Architecture: any

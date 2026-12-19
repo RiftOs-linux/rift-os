@@ -1,6 +1,6 @@
 [Unit]
 Description=Low disk, battery and network notices
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 PartOf=graphical-session.target
 After=graphical-session.target plasma-plasmashell.service
 # the first look comes with the session, the timer does the others

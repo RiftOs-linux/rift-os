@@ -1,6 +1,6 @@
 [Unit]
 Description=Fetch the Windows runtimes and fonts programs expect
-Documentation=https://github.com/RiftOs-linux/handbook
+Documentation=https://github.com/RiftOs-linux/rift-os/tree/main/handbook
 After=network-online.target
 Wants=network-online.target
 # nothing to keep in a live session

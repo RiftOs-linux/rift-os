@@ -240,9 +240,12 @@ and ignores a release that lacks any of the three bundle files.
         --notes-file docs/release-notes-2.1.0.md
 
 `prepare` copies the `.deb` files from `--deb-dir` (point it at a folder
-holding exactly the packages to ship), reads their metadata with
-`dpkg-deb -f`, rejects wrong architectures, duplicates, unsafe names and
-files larger than 2 GiB, writes `rift-ota.json` and `SHA256SUMS`, signs
+holding exactly the packages to ship), skipping live-only installer
+packages (`casper`, `calamares`, `calamares-data`, `calamares-settings-rift`
+and `libcalamares*`, which the installer removes from the installed system
+— see `iso/build.sh`), reads their metadata with `dpkg-deb -f`, rejects
+wrong architectures, duplicates, unsafe names and files larger than 2 GiB,
+writes `rift-ota.json` and `SHA256SUMS`, signs
 with `SIGNING_KEY` in the `GNUPGHOME` from `release.conf` (environment
 variables override both), verifies the bundle with
 `packages/rift-base/keyring/rift-archive-keyring.gpg`, and replaces

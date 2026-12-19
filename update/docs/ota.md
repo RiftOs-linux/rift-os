@@ -354,8 +354,11 @@ the build machine or in `.github/workflows/ota-release.yml`):
         --notes-file iso/docs/release-notes-2.1.0.md --repo RiftOs-linux/releases
 
 `prepare` copies every `.deb` in `--deb-dir` (point it at a folder holding
-exactly the packages to ship), reads `Package`, `Version` and
-`Architecture` from each with `dpkg-deb -f` and checks:
+exactly the packages to ship), skipping live-only installer packages
+(`casper`, `calamares`, `calamares-data`, `calamares-settings-rift` and
+`libcalamares*`, which the installer removes from the new system), reads
+`Package`, `Version` and `Architecture` from each with `dpkg-deb -f` and
+checks:
 
 - `--channel stable` requires a plain version; `--channel beta` requires a
   prerelease version (`2.1.0-beta.1`); the tag is `v` + version;
@@ -435,7 +438,7 @@ present on `ubuntu-24.04`).
 - `settings/tests`: `update_surfaces`, `updatepage` and `updatestatus`
   targets pass (OTA parsing/defaults, channel/auto-check actions,
   download-now, QML surface checks).
-- `iso/tools/tests/test_publish_ota.py`: 13 tests covering bundle
+- `iso/tools/tests/test_publish_ota.py`: 14 tests covering bundle
   creation, GitHub-safe asset naming, signing, verification, tamper
   detection, upload commands, post-upload asset checks and CLI.
 

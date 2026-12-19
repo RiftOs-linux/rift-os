@@ -148,6 +148,37 @@ class OtaBundleTests(unittest.TestCase):
         self.assertEqual(assets[:3], [out / po.MANIFEST, out / po.CHECKSUMS, out / po.SIGNATURE])
         self.assertEqual(assets[3:], [out / p["file"] for p in manifest["packages"]])
 
+    def test_prepare_skips_live_only_installer_packages(self):
+        # The installer removes these from the installed system (see
+        # iso/build.sh manifest-remove); an OTA bundle must not ask an
+        # installed PC to install them or their installer dependencies.
+        self.deb("rift-system", "2.0.1")
+        for name in ("casper", "calamares", "calamares-data",
+                     "calamares-settings-rift"):
+            self.deb(name, "1.0.7+rift1")
+        self.deb("libcalamaresui", "3.3.14-0ubuntu1")
+        manifest = self.build("2.1.0-beta.3", "beta")
+        self.assertEqual([p["name"] for p in manifest["packages"]], ["rift-system"])
+        self.assertEqual(sorted(x.name for x in self.out.glob("*.deb")),
+                         ["rift-system_2.0.1_amd64.deb"])
+        self.assertEqual(po.verify_bundle(self.out, self.keyring), manifest)
+        # a folder holding only live-only packages has nothing to ship
+        for path in self.debs.iterdir():
+            path.unlink()
+        shutil.rmtree(self.out)
+        self.deb("calamares-settings-rift", "1.0.7+rift1")
+        with self.assertRaisesRegex(rp.PublishError, "no .deb packages to ship"):
+            self.build("2.1.0-beta.3", "beta")
+        self.assertFalse(self.out.exists())
+        # the dry run refuses a folder with nothing left to ship too
+        buf, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err):
+            self.assertEqual(po.main(["prepare", "--version", "2.1.0-beta.3",
+                                      "--channel", "beta", "--deb-dir", str(self.debs),
+                                      "--out", str(self.out), "--dry-run"]), 1)
+        self.assertIn("no .deb packages to ship", err.getvalue())
+        self.assertFalse(self.out.exists())
+
     def test_prepare_uses_github_safe_asset_names(self):
         # GitHub rewrites "~" and ":" in uploaded asset names to "."; the
         # bundle files, manifest and SHA256SUMS must already use those names

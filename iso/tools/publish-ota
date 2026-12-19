@@ -53,6 +53,13 @@ ASSET_FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]*\.deb$")
 GITHUB_UNSAFE = re.compile(r"[^A-Za-z0-9\-_+@]+")
 KINDS = ("kernel", "driver", "security", "app", "system")
 CHANNELS = ("stable", "beta")
+# The live image's installer packages: the installer removes them from the
+# new system (iso/build.sh writes the same set to manifest-remove), so an
+# installed PC neither has them nor the installer dependencies they need.
+# They belong to the ISO, not to an OTA bundle for installed systems.
+LIVE_ONLY_PACKAGES = frozenset({"casper", "calamares", "calamares-data",
+                                "calamares-settings-rift"})
+LIVE_ONLY_PREFIXES = ("libcalamares",)
 DEFAULT_REPO = "RiftOs-linux/releases"
 MANIFEST = "rift-ota.json"
 CHECKSUMS = "SHA256SUMS"
@@ -150,6 +157,34 @@ def deb_metadata(path):
     return name, version, arch
 
 
+def live_only(name):
+    """True for a package only present on the live ISO, never installed."""
+    return name in LIVE_ONLY_PACKAGES or name.startswith(LIVE_ONLY_PREFIXES)
+
+
+def select_debs(deb_dir):
+    """(shipped, skipped) from a package folder. `shipped` holds
+    (path, package, version, architecture) for packages an installed system
+    can take; live-only installer packages are skipped by name."""
+    deb_dir = pathlib.Path(deb_dir)
+    if not deb_dir.is_dir():
+        fail(f"no package folder at {deb_dir}")
+    debs = sorted(p for p in deb_dir.iterdir() if p.is_file() and p.name.endswith(".deb"))
+    if not debs:
+        fail(f"no .deb packages in {deb_dir}")
+    shipped, skipped = [], []
+    for deb in debs:
+        name, pver, parch = deb_metadata(deb)
+        if live_only(name):
+            skipped.append(name)
+            continue
+        shipped.append((deb, name, pver, parch))
+    if not shipped:
+        fail(f"no .deb packages to ship in {deb_dir} "
+             f"(skipped live-only: {', '.join(sorted(set(skipped)))})")
+    return shipped, skipped
+
+
 def parse_kinds(items):
     kinds = {}
     for item in items or ():
@@ -194,13 +229,8 @@ def build_bundle(version, channel, deb_dir, out, notes="", min_version="", max_v
         fail(f"publishedAt is not seconds since 1970: {published_at!r}")
     if not isinstance(notes, str):
         fail("notes must be text")
-    deb_dir = pathlib.Path(deb_dir)
     out = pathlib.Path(out)
-    if not deb_dir.is_dir():
-        fail(f"no package folder at {deb_dir}")
-    debs = sorted(p for p in deb_dir.iterdir() if p.is_file() and p.name.endswith(".deb"))
-    if not debs:
-        fail(f"no .deb packages in {deb_dir}")
+    shipped, _skipped = select_debs(deb_dir)
     kinds = parse_kinds([]) if kind_map is None else dict(kind_map)
     for name in kinds:
         if not PACKAGE_NAME.match(name):
@@ -211,11 +241,10 @@ def build_bundle(version, channel, deb_dir, out, notes="", min_version="", max_v
     tmp.mkdir(parents=True)
     try:
         packages, seen_names, seen_files = [], set(), set()
-        for deb in debs:
+        for deb, name, pver, parch in shipped:
             if not PACKAGE_FILE.match(deb.name):
                 fail(f"package file name is not safe for a release asset: {deb.name}")
             asset = github_asset_name(deb.name)
-            name, pver, parch = deb_metadata(deb)
             if not PACKAGE_NAME.match(name):
                 fail(f"{deb.name}: bad package name {name!r}")
             if not pver:
@@ -472,13 +501,13 @@ def main(argv=None):
                 notes = path.read_text(encoding="utf-8")
             if args.dry_run:
                 version, channel, tag = channel_of(args.version, args.channel)
-                debs = sorted(pathlib.Path(args.deb_dir).glob("*.deb"))
-                if not debs:
-                    fail(f"no .deb packages in {args.deb_dir}")
-                print(f"{tag} ({channel}): {len(debs)} packages -> {args.out}/{MANIFEST}, "
+                shipped, skipped = select_debs(args.deb_dir)
+                print(f"{tag} ({channel}): {len(shipped)} packages -> {args.out}/{MANIFEST}, "
                       f"{CHECKSUMS}, {SIGNATURE}")
-                for deb in debs:
+                for deb, *_rest in shipped:
                     print(f"  {deb.name}")
+                if skipped:
+                    print(f"  skipped live-only: {', '.join(sorted(set(skipped)))}")
                 return 0
             manifest = build_bundle(
                 args.version, args.channel, args.deb_dir, args.out,

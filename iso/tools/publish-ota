@@ -385,9 +385,12 @@ def verify_uploaded(tag, repo, files, runner=subprocess.run):
     if p.returncode != 0:
         fail(f"could not verify uploaded assets of {tag} on {repo}")
     try:
-        assets = json.loads(p.stdout)
+        payload = json.loads(p.stdout)
     except (TypeError, ValueError):
         fail(f"could not read uploaded assets of {tag} on {repo}")
+    # `gh release view --json assets` prints {"assets": [...]}; accept a
+    # bare list too for callers that pass the asset list directly.
+    assets = payload.get("assets") if isinstance(payload, dict) else payload
     if not isinstance(assets, list):
         fail(f"could not read uploaded assets of {tag} on {repo}")
     found = {}

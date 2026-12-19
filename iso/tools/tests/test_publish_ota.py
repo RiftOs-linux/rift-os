@@ -57,7 +57,7 @@ class FakeRunner:
             if "--json" in cmd:
                 if self.assets is None:
                     return subprocess.CompletedProcess(cmd, 1, "", "no assets")
-                payload = [{"name": n, "size": s} for n, s in self.assets.items()]
+                payload = {"assets": [{"name": n, "size": s} for n, s in self.assets.items()]}
                 return subprocess.CompletedProcess(cmd, 0, json.dumps(payload), "")
             return subprocess.CompletedProcess(cmd, 0 if self.exists else 1, "", "")
         return subprocess.CompletedProcess(cmd, 0, "", "")
@@ -412,6 +412,14 @@ class OtaBundleTests(unittest.TestCase):
                                            "--repo", "RiftOs-linux/releases",
                                            "--json", "assets"])
         self.assertIn("uploaded 4 files", buf.getvalue())
+
+        # a changed remote size is reported as well
+        wrong_size = dict(stored)
+        wrong_size["rift-system_2.0.1_amd64.deb"] += 1
+        runner = FakeRunner(exists=False, assets=wrong_size)
+        with contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(rp.PublishError, "has size"):
+            po.run_upload("2.0.1", "stable", self.out, runner=runner, keyring=self.keyring)
 
         # GitHub rewriting an asset name after upload is reported, not ignored
         old = "rift-system_2.0.1_amd64.deb"

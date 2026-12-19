@@ -251,11 +251,15 @@ At start-up the existing service:
 2. runs the existing offline apt upgrade (`--no-download --fix-missing`) for
    apt updates;
 3. installs the staged OTA files with
-   `apt-get -y --no-download --fix-missing install <staged files>` (after
-   `dpkg --configure -a` and retry on failure), using the same
+   `apt-get -o Dir::Cache::archives=<staged tag>/.apt-cache -y --no-download --fix-missing install <staged files>`
+   (after `dpkg --configure -a` and retry on failure), using the same
    `--force-confdef --force-confold` policy so conffiles are preserved.
-   Packages already installed at that version or newer are skipped; a
-   staged file that is missing, has a wrong size or fails its SHA-256 is
+   With `--no-download` apt only takes archives already in its cache, under
+   the name it derives from the Debian version (epochs as `%3a`, GitHub-safe
+   names mapped back), so the verified staged files are hard-linked into that
+   private cache folder under the names apt expects; it is removed after the
+   attempt. Packages already installed at that version or newer are skipped;
+   a staged file that is missing, has a wrong size or fails its SHA-256 is
    skipped and re-downloaded on the next check;
 4. installs firmware, then creates the post-restore-point, clears the
    pending set and OTA staging, and restarts or shuts down as chosen.
@@ -430,7 +434,7 @@ present on `ubuntu-24.04`).
 
 ## Tests
 
-- `update/tests/test_ota.py`: 81 tests covering manifest/signature
+- `update/tests/test_ota.py`: 82 tests covering manifest/signature
   verification, tampering, semver/channel selection, rate-limit handling,
   ETag/caching, resumable/atomic downloads, merge with apt, start-up install
   including staged checksum failures, state schema and CLI.

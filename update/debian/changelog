@@ -1,3 +1,14 @@
+rift-update (1.0.8+rift4) resolute; urgency=medium
+
+  * Install staged OTA packages at start-up through apt's archive cache:
+    with --no-download apt only uses files already in its cache under the
+    name derived from the Debian version. The verified local files are
+    hard-linked into a private cache folder with the names apt expects
+    (epochs as %3a, GitHub-safe names mapped back), so the start-up
+    install works on apt 3.2 and removes the cache folder afterwards.
+
+ -- Rift OS Maintainers <maintainers@rift.example>  Sat, 19 Dec 2026 00:00:00 +0000
+
 rift-update (1.0.8+rift3) resolute; urgency=medium
 
   * Refuse an OTA release as a whole when any package listed in its signed

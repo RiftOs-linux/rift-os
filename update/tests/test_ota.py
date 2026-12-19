@@ -1176,14 +1176,31 @@ def stage_one(ota, tag="v2.0.1", package="linux-image-7.1.0-rift", kind="kernel"
     return st, rel["debs"][f"{package}_{tag[1:]}_{ru.NATIVE_ARCH}.deb"]
 
 
+def test_ota_archive_name_uses_the_name_apt_expects():
+    assert ru.ota_archive_name(
+        {"name": "konsole", "to": "4:25.12.3-0ubuntu1+rift10"},
+        "/stage/konsole_25.12.3-0ubuntu1+rift10_amd64.deb",
+    ) == "konsole_4%3a25.12.3-0ubuntu1+rift10_amd64.deb"
+    assert ru.ota_archive_name(
+        {"name": "rift-wine", "to": "11.22-1~rift4"},
+        "/stage/rift-wine_11.22-1.rift4_amd64.deb",
+    ) == "rift-wine_11.22-1~rift4_amd64.deb"
+    assert ru.ota_archive_name(
+        {"name": "rift-settings", "to": "2.0.0+rift2"},
+        "/stage/rift-settings_2.0.0+rift2_amd64.deb",
+    ) == "rift-settings_2.0.0+rift2_amd64.deb"
+
+
 def test_install_ota_packages_installs_staged_local_debs_without_network(ota, monkeypatch):
     st, payload = stage_one(ota, installed={"linux-image-7.1.0-rift": "1.0"})
     pending = st.pending
     seen = {"cmds": [], "items": [], "percents": [], "env": []}
+    archive = os.path.join(os.path.dirname(ru.ota_entry_path(pending[0])), ".apt-cache")
 
     def fake_status(cmd, on_status, **kw):
         seen["cmds"].append(cmd)
         seen["env"].append(ru.APT_ENV.get("DISABLE_APT_SNAPSHOT"))
+        seen["cache"] = sorted(os.listdir(archive))
         on_status("pmstatus", "linux-image-7.1.0-rift", 40.0, "Unpacking")
         on_status("pmstatus", "linux-image-7.1.0-rift", 50.0, "Unpacking")
         on_status("pmstatus", "linux-image-7.1.0-rift", 100.0, "Installed")
@@ -1199,7 +1216,10 @@ def test_install_ota_packages_installs_staged_local_debs_without_network(ota, mo
     assert len(seen["cmds"]) == 1
     cmd = seen["cmds"][0]
     path = ru.ota_entry_path(pending[0])
-    assert cmd == ["apt-get", *ru.APT_OPTS, "-y", *ru.FROM_CACHE, "install", path]
+    assert cmd == ["apt-get", *ru.APT_OPTS, "-o", f"Dir::Cache::archives={archive}",
+                   "-y", *ru.FROM_CACHE, "install", path]
+    assert seen["cache"] == [os.path.basename(path)]
+    assert not os.path.exists(archive)
     assert path.startswith(ota["paths"]["ota"])
     assert "--no-download" in cmd and "--fix-missing" in cmd
     assert seen["items"] == ["linux-image-7.1.0-rift"]

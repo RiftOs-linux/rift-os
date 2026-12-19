@@ -2829,6 +2829,18 @@ def ota_entry_ready(entry):
         return False
 
 
+def ota_archive_name(entry, path):
+    """The file name apt's own archive cache uses for a verified staged file.
+
+    apt builds it from the Debian version, not from the GitHub-safe asset
+    name: epochs become %3a and a renamed ~ stays ~. With --no-download apt
+    installs only from its archive cache, so the staged files are hard-linked
+    under this name in a private cache folder next to them."""
+    suffix = os.path.basename(path).rsplit("_", 1)[-1]
+    version = str(entry.get("to", "")).replace(":", "%3a")
+    return f"{entry['name']}_{version}_{suffix}"
+
+
 def ota_bytes_needed(pending):
     return sum(int(p.get("size", 0)) for p in ota_entries(pending)
                if not ota_entry_ready(p))
@@ -4155,7 +4167,7 @@ def install_ota_packages(pending, on_percent, on_item=None):
     if not entries:
         return True, ""
     installed = dpkg_installed()
-    paths = []
+    staged = []
     for p in entries:
         name, to = p["name"], p.get("to", "")
         have = installed.get(_base(name), ("", "", ""))[0]
@@ -4181,9 +4193,26 @@ def install_ota_packages(pending, on_percent, on_item=None):
                     pass
             log(f"rift-update: staged {name} failed its checksum, it is downloaded again")
             continue
-        paths.append(path)
-    if not paths:
+        staged.append((p, path))
+    if not staged:
         return True, ""
+    paths = [path for _p, path in staged]
+    stage_dirs = {os.path.dirname(path) for path in paths}
+    if len(stage_dirs) != 1:
+        return False, "OTA packages from more than one staged release cannot be installed together"
+    archive = os.path.join(stage_dirs.pop(), ".apt-cache")
+    # With --no-download apt only takes archives already in its cache, under
+    # the name it derives from the Debian version. Hard-link the verified
+    # files there so apt never needs the network and every file it can use
+    # passed the manifest checksum check above.
+    try:
+        shutil.rmtree(archive, ignore_errors=True)
+        os.makedirs(archive, mode=0o700)
+        for p, path in staged:
+            os.link(path, os.path.join(archive, ota_archive_name(p, path)))
+    except OSError as exc:
+        shutil.rmtree(archive, ignore_errors=True)
+        return False, f"could not prepare the local apt archive: {exc}"
     last = []
     current = [None]
 
@@ -4195,15 +4224,19 @@ def install_ota_packages(pending, on_percent, on_item=None):
             last.append(int(percent))
             on_percent(int(percent))
 
-    cmd = ["apt-get", *APT_OPTS, "-y", *FROM_CACHE, "install", *paths]
-    rc, out = run_with_status(cmd, on_status)
-    if rc != 0:
-        run(["dpkg", "--configure", "-a", "--force-confdef", "--force-confold"])
-        rc2, out2 = run_with_status(cmd, on_status)
-        if rc2 == 0:
-            return True, out2
-        out = (out + "\n" + out2)[-4000:]
-    return rc == 0, out
+    cmd = ["apt-get", *APT_OPTS, "-o", f"Dir::Cache::archives={archive}",
+           "-y", *FROM_CACHE, "install", *paths]
+    try:
+        rc, out = run_with_status(cmd, on_status)
+        if rc != 0:
+            run(["dpkg", "--configure", "-a", "--force-confdef", "--force-confold"])
+            rc2, out2 = run_with_status(cmd, on_status)
+            if rc2 == 0:
+                return True, out2
+            out = (out + "\n" + out2)[-4000:]
+        return rc == 0, out
+    finally:
+        shutil.rmtree(archive, ignore_errors=True)
 
 
 def start_up_holds(followups=()):
